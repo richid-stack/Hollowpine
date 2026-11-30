@@ -8,6 +8,7 @@ on:
       - "tools/addons_check/**"
       - "tools/anim/**"
       - "tools/voice/**"
+      - "tools/blender/**"
       - ".github/workflows/studio.yml"
   workflow_dispatch:
 permissions:

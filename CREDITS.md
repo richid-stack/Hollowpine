@@ -13,6 +13,11 @@ Nothing below is committed to this repository; the setup scripts download it. Ch
 | Rhubarb Lip Sync | Lip sync data | MIT | https://github.com/DanielSWolf/rhubarb-lip-sync |
 | kokoro-onnx and Kokoro model | Placeholder voice | MIT (code), Apache 2.0 (model) | https://github.com/thewh1teagle/kokoro-onnx |
 | MediaPipe | Pose tracking | Apache 2.0 | https://github.com/google-ai-edge/mediapipe |
+| gdtoolkit | Code checking | MIT | https://github.com/Scony/godot-gdscript-toolkit |
+| Building Tools (Blender) | Buildings | MIT | https://github.com/ranjian0/building_tools |
+| Expy Kit (Blender) | Rig conversion | GPL v3 (covers the tool) | https://github.com/pKrime/Expy-Kit |
+| Rigify, FBX, Cycles (ship with Blender) | Rigging, file import, rendering | GPL (covers the tool) | https://www.blender.org |
+| Lighting images bundled with Blender | Sky and room lighting | CC0, by Greg Zaal (Poly Haven) | Inside the `bpy` package, `datafiles/studiolights/world` |
 
 ## Godot add-ons (`tools/setup_addons.sh`)
 

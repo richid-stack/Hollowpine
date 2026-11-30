@@ -25,6 +25,14 @@ RHUBARB="$(find -L "$H/rhubarb" -type f -name rhubarb | head -1)"; test -x "$RHU
 "$RHUBARB" -q -f tsv -o "$OUT/mouth.tsv" "$OUT/line.wav"
 test -s "$OUT/mouth.tsv"
 
-echo "== pose tracking library"
-"$H/voice/venv/bin/python" -I -c "import mediapipe; print('mediapipe', mediapipe.__version__, '(library only, model not included)')"
+echo "== movement from a picture"
+"$PY" -I tools/anim/render_frame.py "$OUT/fighter.glb" "$OUT/frame.png" | grep "RENDER OK"
+"$H/voice/venv/bin/python" -I tools/anim/pose_check.py "$OUT/frame.png" "$OUT/pose.png"
+
+echo "== Blender add-ons"
+"$PY" -I tools/blender/addons_check.py "$H/blender-addons" "$OUT" | grep "BLENDER OK" | tee "$OUT/blender.txt"
+test "$(wc -l < "$OUT/blender.txt")" -eq 5
+
+echo "== code checker"
+"$H/voice/venv/bin/gdlint" --version
 echo "ALL STUDIO TOOLS OK"

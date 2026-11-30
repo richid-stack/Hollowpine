@@ -28,10 +28,10 @@ if [ ! -d "$H/rhubarb" ]; then
   unzip -oq "$DL/rhubarb.zip" -d "$H/rhubarb"; rm "$DL/rhubarb.zip"
 fi
 
-echo "== voice (Kokoro) and pose tracking (MediaPipe)"
+echo "== voice (Kokoro), video pose tracking (MediaPipe) and code checker (gdtoolkit)"
 mkdir -p "$H/voice"
 [ -x "$H/voice/venv/bin/python" ] || uv venv -q --clear -p 3.12 "$H/voice/venv"
-VIRTUAL_ENV="$H/voice/venv" uv pip install -q kokoro-onnx==0.6.1 soundfile mediapipe==1.2.3
+VIRTUAL_ENV="$H/voice/venv" uv pip install -q kokoro-onnx==0.6.1 soundfile mediapipe==0.10.14 gdtoolkit==4.5.0
 M="$GH/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
 download "$M/kokoro-v1.0.int8.onnx" "$H/voice/kokoro-v1.0.int8.onnx" 6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb
 download "$M/voices-v1.0.bin" "$H/voice/voices-v1.0.bin" bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
@@ -44,4 +44,14 @@ git -C "$H/mocap" sparse-checkout set --no-cone /READMEFIRST.txt /cmu-mocap-inde
   /data/002/02_05.bvh /data/013/13_17.bvh /data/014/14_01.bvh /data/056/56_06.bvh /data/074/74_03.bvh
 git -C "$H/mocap" fetch -q --depth 1 origin "$MOCAP_COMMIT"
 git -C "$H/mocap" checkout -q "$MOCAP_COMMIT"
+echo "== Blender add-ons"
+# pinned <folder> <owner/repo> <commit>
+pinned() {
+  [ -d "$H/blender-addons/$1/.git" ] && return
+  git init -q "$H/blender-addons/$1"
+  git -C "$H/blender-addons/$1" fetch -q --depth 1 "$GH/$2" "$3"
+  git -C "$H/blender-addons/$1" checkout -q FETCH_HEAD
+}
+pinned building-tools ranjian0/building_tools 0216534645b15b3f8aac0bd1d7e6674e2972b9b3
+pinned expy-kit pKrime/Expy-Kit 3c4d5d7b8b9aa585e9e304f6b9ed35c2690238ae
 echo "studio tools ready"
