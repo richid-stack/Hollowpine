@@ -1,0 +1,72 @@
+# Temporary check: which asset sites a GitHub machine can download from, and what a Windows one can do.
+name: reach-check
+on:
+  push:
+    branches: [probe/reach]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sites:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download a small piece from each asset source
+        run: |
+          UA="Hollowpine-build/0.1 (github.com/richid-stack/Hollowpine)"
+          get() { curl -sS -L --max-time 60 -A "$UA" "$@"; }
+          piece() { # name url : ask for the first 64 KB only
+            printf 'REACH %-22s ' "$1"
+            get -r 0-65535 -D headers.txt -o piece.bin -w 'http %{http_code}, got %{size_download} bytes' "$2" || printf 'no answer'
+            grep -i '^content-range' headers.txt | tail -1 | tr -d '\r' | sed 's/^/ | /' || true
+            echo; : > headers.txt; }
+          piece makehuman-system https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+          piece makehuman-faces-page https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html
+          get https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html | grep -o 'https://files[^"]*\.zip' | sort -u | sed 's/^/REACH faceunits-link /' || true
+          # Poly Haven: download one small sky picture through its public API
+          slug=$(get 'https://api.polyhaven.com/assets?t=hdris' | python3 -c 'import json,sys; print(sorted(json.load(sys.stdin))[0])') && \
+          url=$(get "https://api.polyhaven.com/files/$slug" | python3 -c 'import json,sys; print(json.load(sys.stdin)["hdri"]["1k"]["hdr"]["url"])') && \
+          get -o sky.hdr -w "REACH polyhaven-sky         http %{http_code}, got %{size_download} bytes ($slug)\n" "$url" || echo "REACH polyhaven failed"
+          link=$(get 'https://ambientcg.com/api/v2/full_json?type=Material&limit=1&include=downloadData' | python3 -c 'import json,sys; d=json.load(sys.stdin)["foundAssets"][0]; print(d["downloadFolders"]["default"]["downloadFiletypeCategories"]["zip"]["downloads"][0]["downloadLink"])') && \
+          piece ambientcg-material "$link" || echo "REACH ambientcg failed"
+          piece kenney https://kenney.nl/assets
+          piece sonniss https://gdc.sonniss.com/
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: What this machine has
+        shell: pwsh
+        run: |
+          "WIN system: $((Get-CimInstance Win32_OperatingSystem).Caption)"
+          "WIN processor threads: $env:NUMBER_OF_PROCESSORS"
+          "WIN memory GB: $([math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB,1))"
+          Get-PSDrive -PSProvider FileSystem | ForEach-Object { "WIN free disk $($_.Name): $([math]::Round($_.Free/1GB,1)) GB" }
+          Get-CimInstance Win32_VideoController | ForEach-Object { "WIN display adapter: $($_.Name)" }
+      - name: Fetch the latest Windows build
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 46463762552 -n Hollowpine-windows -D game -R ${{ github.repository }}; Get-ChildItem game -Recurse | ForEach-Object { "WIN file $($_.Name) $($_.Length)" }
+      - name: Start the game without a screen
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem game -Recurse -Filter *.exe | Select-Object -First 1).FullName
+          $p = Start-Process $exe -ArgumentList '--headless','--quit-after','120' -PassThru -NoNewWindow -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); "WIN headless: did not exit" } else { "WIN headless: exit code $($p.ExitCode)" }
+          Get-Content out.txt, err.txt | Select-Object -First 25
+      - name: Try to draw a picture with Windows software graphics
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem game -Recurse -Filter *.exe | Select-Object -First 1).FullName
+          $env:FRAMES = '8'; $env:SHOT = "$PWD\shot.png"
+          $p = Start-Process $exe -ArgumentList '--rendering-driver','d3d12','--audio-driver','Dummy','--resolution','960x540' -PassThru -NoNewWindow -RedirectStandardOutput out2.txt -RedirectStandardError err2.txt
+          if (-not $p.WaitForExit(420000)) { $p.Kill(); "WIN draw: timed out" } else { "WIN draw: exit code $($p.ExitCode)" }
+          Get-Content out2.txt, err2.txt | Select-Object -First 25
+          if (Test-Path shot.png) {
+            Add-Type -AssemblyName System.Drawing
+            $big = [System.Drawing.Image]::FromFile("$PWD\shot.png")
+            $small = New-Object System.Drawing.Bitmap $big, 640, ([int](640 * $big.Height / $big.Width))
+            $small.Save("$PWD\shot.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
+            "SHOTSTART"; [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\shot.jpg")); "SHOTEND"
+          } else { "WIN draw: no picture" }
