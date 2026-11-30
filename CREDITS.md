@@ -34,4 +34,7 @@ Nothing below is committed to this repository; the setup scripts download it. Ch
 | Debug Menu 1.2.0 | Frame-rate overlay | MIT | https://github.com/godot-extended-libraries/godot-debug-menu |
 | GUT 9.7.1 | Automated tests | MIT | https://github.com/bitwes/Gut |
 
-**Needs the owner's approval:** the project rule is CC0, MIT or the owner's own. The CMU motion capture and the Kokoro model fall outside it, so neither goes into the shipped game until approved. The same applies to the CC BY image in Sky3D (replace it or credit it).
+## Tiers (rule in `CLAUDE.md`)
+Everything listed above is **Ship** tier on the licences stated; nothing is Prototype tier yet. Before release:
+credit the CC BY Milky Way image in Sky3D (or replace it) and confirm Steam Audio's terms.
+Left out on purpose: ProtonScatter's demo art (its textures may not be redistributed).

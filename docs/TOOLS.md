@@ -75,7 +75,9 @@ The editor prints one error from Phantom Camera's online update check, which can
 | MakeHuman "Faceunits 01" (about 0.2 MB; licence not stated on its page) | Facial expressions, so lip sync can drive a face | https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html |
 | Sonniss GDC game audio bundle (royalty-free per Sonniss, about 7.5 GB for 2026; read the terms) | Recorded sound effects | https://gdc.sonniss.com |
 
-Upload route: attach the files to a Release on this repository (up to 2 GB per file).
+Upload route: attach the files to a Release on this repository (each file under 2 GB). The repository is
+public, so only attach files whose terms allow sharing; Mixamo files and other no-redistribution files
+need the repository to be private first.
 
 ## Requested tools that cannot run in the cloud workspace
 | Tool | Why | Route |
