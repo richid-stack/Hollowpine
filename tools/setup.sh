@@ -44,7 +44,7 @@ fi
 echo "== Blender and Python tools"
 export PATH="$HOME/.local/bin:$PATH"
 command -v uv >/dev/null || python3 -m pip install -q --user --break-system-packages uv
-[ -x "$PY" ] || uv venv -q -p 3.13 "$HOLLOWPINE_TOOLS/venv"
+[ -x "$PY" ] || uv venv -q --clear -p 3.13 "$HOLLOWPINE_TOOLS/venv"
 VIRTUAL_ENV="$HOLLOWPINE_TOOLS/venv" uv pip install -q \
   bpy==5.3.0 numpy==2.5.5 pillow==13.0.0 scipy==1.18.1 opencv-python-headless==5.1.0.95 \
   scikit-image==0.26.0 trimesh==5.2.2 opensimplex==0.4.5.1

@@ -1,0 +1,34 @@
+name: studio-check
+on:
+  push:
+    paths:
+      - "tools/setup*.sh"
+      - "tools/studio_check.sh"
+      - "tools/anim/**"
+      - "tools/voice/**"
+      - ".github/workflows/studio.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.hollowpine
+            ~/.local/share/godot/export_templates
+          key: studio-${{ runner.os }}-${{ hashFiles('tools/setup*.sh', 'tools/env.sh') }}
+      - run: bash tools/setup.sh --extras
+      - run: bash tools/setup_studio.sh
+      - run: bash tools/studio_check.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: studio-check
+          path: build/studio/
+          retention-days: 3
