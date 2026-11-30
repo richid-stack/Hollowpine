@@ -1,0 +1,15 @@
+{
+  "comment": "Third-party assets fetched at build time, never committed. All are CC0. Record new ones in CREDITS.md.",
+  "packs": [
+    {
+      "name": "makehuman_system",
+      "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+      "bytes": 280737770,
+      "sha256": "",
+      "licence": "CC0",
+      "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+    }
+  ],
+  "textures": [],
+  "skies": []
+}
