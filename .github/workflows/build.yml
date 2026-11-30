@@ -1,0 +1,43 @@
+name: build
+on:
+  push:
+    branches: [main, "setup/**", "feature/**"]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+permissions:
+  contents: write   # only used to publish the ci-previews branch
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.hollowpine
+            ~/.local/share/godot/export_templates
+          key: tools-${{ runner.os }}-${{ hashFiles('tools/setup.sh', 'tools/env.sh') }}
+      - name: Install tools
+        run: bash tools/setup.sh --extras
+      - name: Generate textures and models
+        run: bash tools/build_assets.sh
+      - name: Render preview
+        run: bash tools/preview.sh
+      - name: Build Windows game
+        run: bash tools/export_windows.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Hollowpine-windows
+          path: build/win/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Publish preview images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/publish_previews.sh
