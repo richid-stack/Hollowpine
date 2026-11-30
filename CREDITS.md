@@ -14,4 +14,19 @@ Nothing below is committed to this repository; the setup scripts download it. Ch
 | kokoro-onnx and Kokoro model | Placeholder voice | MIT (code), Apache 2.0 (model) | https://github.com/thewh1teagle/kokoro-onnx |
 | MediaPipe | Pose tracking | Apache 2.0 | https://github.com/google-ai-edge/mediapipe |
 
-**Needs the owner's approval:** the project rule is CC0, MIT or the owner's own. The CMU motion capture and the Kokoro model fall outside it, so neither goes into the shipped game until approved.
+## Godot add-ons (`tools/setup_addons.sh`)
+
+| Add-on | Use | Licence | Source |
+|---|---|---|---|
+| LimboAI 1.8.1 | Enemy behaviour | MIT | https://github.com/limbonaut/limboai |
+| Phantom Camera 0.12 | Game and cutscene cameras | MIT | https://github.com/ramokz/phantom-camera |
+| Dialogue Manager 4.2.0 | Branching conversations | MIT | https://github.com/nathanhoad/godot_dialogue_manager |
+| Nexus Resonance 1.0.0 (includes Valve's Steam Audio libraries) | Sound that reacts to walls and rooms | MIT; check Steam Audio's own terms before release | https://github.com/undomick/godot-nexus-resonance |
+| ProtonScatter | Scattering props and plants | MIT (demo art removed: Textures.com terms) | https://github.com/HungryProton/scatter |
+| Road Generator 0.9.5 | Streets and highways | MIT | https://github.com/TheDuckCow/godot-road-generator |
+| Godot Easy Vehicle Physics | Driving | MIT; demo car model from Kenney Car Kit | https://github.com/DAShoe1/Godot-Easy-Vehicle-Physics |
+| Sky3D 2.1.0 | Day and night sky | MIT; **Milky Way image is CC BY 4.0 (ESO/S. Brunier), moon map MIT (GPoSM)** | https://github.com/TokisanGames/Sky3D |
+| Debug Menu 1.2.0 | Frame-rate overlay | MIT | https://github.com/godot-extended-libraries/godot-debug-menu |
+| GUT 9.7.1 | Automated tests | MIT | https://github.com/bitwes/Gut |
+
+**Needs the owner's approval:** the project rule is CC0, MIT or the owner's own. The CMU motion capture and the Kokoro model fall outside it, so neither goes into the shipped game until approved. The same applies to the CC BY image in Sky3D (replace it or credit it).

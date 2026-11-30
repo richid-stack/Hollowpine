@@ -4,6 +4,8 @@ on:
     paths:
       - "tools/setup*.sh"
       - "tools/studio_check.sh"
+      - "tools/addons_check.sh"
+      - "tools/addons_check/**"
       - "tools/anim/**"
       - "tools/voice/**"
       - ".github/workflows/studio.yml"
@@ -27,8 +29,12 @@ jobs:
       - run: bash tools/setup.sh --extras
       - run: bash tools/setup_studio.sh
       - run: bash tools/studio_check.sh
+      - run: bash tools/setup_addons.sh
+      - run: bash tools/addons_check.sh
       - uses: actions/upload-artifact@v7
         with:
           name: studio-check
-          path: build/studio/
+          path: |
+            build/studio/
+            build/addons_logs/
           retention-days: 3

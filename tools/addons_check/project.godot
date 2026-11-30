@@ -1,0 +1,18 @@
+config_version=5
+
+[application]
+config/name="Hollowpine add-on check"
+run/main_scene="res://check.tscn"
+config/features=PackedStringArray("4.7")
+
+[autoload]
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
+DebugMenu="*res://addons/debug_menu/debug_menu.tscn"
+
+[filesystem]
+; one plugin demo ships a .blend file, which stops a headless import without this
+import/blender/enabled=false
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/debug_menu/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/gut/plugin.cfg", "res://addons/nexus_resonance/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/proton_scatter/plugin.cfg", "res://addons/road-generator/plugin.cfg", "res://addons/sky_3d/plugin.cfg")
