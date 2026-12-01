@@ -1,13 +1,26 @@
 # Roadmap
 
-Every milestone ends with screenshots, a Windows build and the owner's approval.
+A grounded third-person action thriller, working title **Hollowpine**. We prove the basics are excellent
+before building the campaign. Every milestone ends with pictures, a Windows build and the owner's approval.
 
-| # | Milestone | Done when |
-|---|---|---|
-| 0 | Pipeline | CI renders a preview and produces a Windows build |
-| 1 | Look target | One house, a stretch of shoreline and nearby pines at the best quality we can reach; owner approves the image and the frame rate on the test laptop |
-| 2 | Player | Movement, interaction, paper map, lantern, saving |
-| 3 | Day 1 | Playable start to finish at final quality |
-| 4 | Water and days 2–4 | Rising water changes routes; weather; documents |
-| 5 | Days 5–7 | Rowboat, June, three endings |
-| 6 | Release | Audio, voice, accessibility, optimisation, testing |
+| # | Milestone | Done when | State |
+|---|---|---|---|
+| 0 | Pipeline | GitHub builds the assets, tests the game, renders pictures and produces a Windows build | Done |
+| 1 | Movement and camera | A realistic character walks, jogs, sprints and turns convincingly in a test yard | **In review** |
+| 2 | One hand-to-hand fight | One encounter that feels heavy and dangerous: strikes, blocks, getting hit, stamina, one enemy who reacts | Next, after the owner's go-ahead |
+| 3 | Firearm | One weapon with believable handling, reloading, limited ammunition and enemy reactions | |
+| 4 | One detailed urban area | A street or compound at final quality, with sound | |
+| 5 | Enemy behaviour | Enemies communicate, take cover, flank, search and retreat | |
+| 6 | Investigation | Examine a scene, collect evidence, connect facts, be able to be wrong | |
+| 7 | Vertical slice | One chapter, start to finish, at the quality of the whole game | |
+| 8 | Campaign and release | Remaining chapters, voices, music, accessibility, performance, testing | |
+
+## Before milestone 2
+- The owner agrees the direction of the fight and, for combat animation, whether to use Mixamo
+  (needs the repository made private before any raw Mixamo file is added).
+
+## Known improvements to movement
+- Feet slide a little (about 0.24 m/s walking and jogging, 0.45 sprinting): add foot locking.
+- No footstep sounds yet.
+- Only one take per movement: add starts, stops and turns on the spot.
+- Frame rate has not been measured on real hardware.

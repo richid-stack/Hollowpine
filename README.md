@@ -1,21 +1,39 @@
 # Hollowpine
 
-A first-person narrative mystery set in a pine valley that is about to be flooded.
-Built with Godot 4.7.2 and Blender, targeting Windows PCs.
+A grounded third-person action thriller (working title), built with Godot 4.7.2 and Blender for Windows PCs.
 
-**Status:** pipeline and first tech test. The scene is a lighting and performance test, not the game yet.
+**Status:** first playable step. One character you can move around a test yard at sunset. No fighting, story
+or sound yet.
 
 ## Play the latest build (Windows)
 1. Open the **Actions** tab (sign in to GitHub).
 2. Click the newest green **build** run.
-3. Under **Artifacts**, download **Hollowpine-windows** and unzip it.
+3. Under **Artifacts**, download **Hollowpine-windows** and unzip it. Builds are kept for 3 days;
+   to make a fresh one, open the **build** workflow and press **Run workflow**.
 4. Run `Hollowpine.exe`. The build is unsigned, so Windows may warn you: **More info → Run anyway**.
-5. Controls: WASD, mouse, Shift, F11 (fullscreen), Esc. The FPS and graphics card show top left.
+
+## Controls
+| Action | Keyboard and mouse | Controller |
+|---|---|---|
+| Move | WASD or arrow keys | Left stick |
+| Look | Mouse | Right stick |
+| Sprint | Shift | Press left stick or left shoulder button |
+| Walk | Ctrl or Alt | Push the stick gently |
+| Swap shoulder | Q | Press right stick |
+| Menu (graphics level, full screen, quit) | Esc | Start |
+| Full screen / frame rate | F11 / F3 | |
+
+If it runs slowly, open the menu and lower the graphics level.
 
 ## Documents
-- [Story](docs/STORY.md) (spoilers)
 - [Roadmap](docs/ROADMAP.md)
+- [Story state](docs/STORY.md)
 - [Tools and graphics plan](docs/TOOLS.md)
+- [Third-party credits](CREDITS.md)
 
 ## Layout
-`game/` Godot project · `tools/` setup, asset generators, build scripts · `docs/` design
+`game/` Godot project · `tools/` setup, asset builders, tests, build scripts · `docs/` design
+
+## Building it
+`bash tools/setup.sh --extras`, then `bash tools/build_assets.sh`, `bash tools/test.sh`,
+`bash tools/preview.sh`, `bash tools/export_windows.sh`.

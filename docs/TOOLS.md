@@ -1,14 +1,20 @@
 # Tools and graphics plan
 
-| Tool | Version | Use | Checked |
-|---|---|---|---|
-| Godot | 4.7.2 | Engine, Forward+ renderer | Renders a preview and exports the Windows build on GitHub |
-| Blender (`bpy`) | 5.3.0 | Models, texture baking, Cycles reference renders | CPU Cycles render ran |
-| NumPy, SciPy, Pillow, OpenCV, scikit-image | pinned in `tools/setup.sh` | Texture generation and processing | Imported |
-| trimesh, opensimplex | pinned | Mesh checks, terrain noise | Imported |
-| FFmpeg, ImageMagick, SoX | Ubuntu packages | Video, image and audio processing | Installed |
-| Terrain3D | 1.1.0 | Large detailed terrain | Loads in Godot 4.7.2 headless; not yet used |
-| MPFB (MakeHuman) | pinned commit | Human base meshes | Creates a base body; no skin, hair, clothes or animation yet |
+## Used in the game now
+| Tool or source | What it does here |
+|---|---|
+| Godot 4.7.2 (Forward+, Jolt physics) | The game: movement, camera, lighting, wet ground, menus |
+| Blender (`bpy`) 5.3.0 | Builds the character and every object in the test yard from code |
+| MPFB with the MakeHuman system pack | Body, skeleton, skin, eyes, teeth and clothes. The pack's hairstyles looked like wigs, so the cropped haircut is our own code |
+| CMU motion capture + `tools/character/motion.py` | Standing, walking, jogging and sprinting from real recordings |
+| Poly Haven | Photo-scanned surface textures and the sunset sky, downloaded by GitHub |
+| GitHub Actions | Downloads assets, builds, tests, renders pictures and video, exports for Windows |
+| NumPy, OpenCV, FFmpeg, ImageMagick | Texture preparation, pictures and video |
+
+The Claude workspace cannot reach the asset websites, so a build there uses plain stand-in textures,
+sky and clothing. GitHub builds use the real downloads and stop if one is missing.
+
+Other tools below are installed and tested but not yet used in the game.
 
 ## Graphics hardware
 - Development needs no GPU: previews use software Vulkan (slow, appearance only).
@@ -17,9 +23,11 @@
   a self-hosted runner (risky on a public repository), or a rented cloud GPU (paid).
 
 ## Known gaps to photorealism
-- Scanned (photo-based) surface textures and models: needs CC0 packs added to the repo.
-- Foliage still reads as flat cards up close; water does not reflect distant trees.
-- Realistic characters, animation, voice and music.
+- Character: skin, face, eyes and clothing are from a free base-human pack. A film-quality hero needs a
+  sculpted or scanned head, better cloth and a skin shader of our own.
+- Objects are modelled from code: good for hard surfaces, plain next to scanned or hand-sculpted models.
+- No vegetation worth the name, no sea, no crowds, vehicles, voice, sound effects or music yet.
+- Frame rate is unmeasured: only real hardware can tell.
 
 ## How previews reach the developer
 The Claude workspace cannot download GitHub Actions artifacts (their storage host is blocked), so CI also
@@ -29,7 +37,7 @@ artifacts normally from the Actions tab.
 ## Studio extras (`tools/setup_studio.sh`, checked by the `studio-check` workflow)
 | Tool | Use | Result |
 |---|---|---|
-| MPFB + CMU motion capture + `tools/anim/retarget.py` | Rig a human and apply recorded movement | A boxing clip played on a character in Godot. Body, clothes, face and hands are placeholders |
+| MPFB + CMU motion capture + `tools/anim/retarget.py` | Rig a human and apply recorded movement | A boxing clip played on a test character in Godot (early test; fighting is not in the game yet) |
 | Material Maker 1.8 | Free alternative for procedural materials (not a painting equivalent of Substance 3D Painter) | Exports colour, normal and ORM maps from the command line; needs a timeout and retry |
 | Kokoro | Synthetic placeholder voice | Generates a line |
 | Rhubarb 1.14.0 | Mouth shapes from audio | Produces timed shapes; not yet driving a face |
@@ -47,6 +55,7 @@ used in the game yet.
 
 | Add-on | Job it did in the test |
 |---|---|
+| Terrain3D 1.1.0 | Loads in Godot 4.7.2 headless |
 | LimboAI 1.8.1 | Ran a behaviour tree to success |
 | Dialogue Manager 4.2.0 | Compiled a script and returned the first line |
 | Phantom Camera 0.12 | Camera followed a target at a set offset |
@@ -64,20 +73,22 @@ The editor prints one error from Phantom Camera's online update check, which can
 | Item | State |
 |---|---|
 | GodotOceanWaves (open sea) | Two fixes for Godot 4.7 remove its errors, but the sea still renders flat. Revisit for the port |
-| Godot motion matching | No ready-made binaries found; must be compiled. Revisit when building movement |
+| Godot motion matching | No ready-made binaries found; must be compiled. Revisit when movement needs it |
 | Godot Steam Audio (stechyo) | Release file names could not be read; Nexus Resonance used instead |
 | Rokoko Blender add-on | Aimed at their capture hardware; our own retargeting covers the need so far |
+| ambientCG, Kenney, OpenStreetMap data, Gaea (Godot) | Useful later, when we need more materials, filler objects, street layouts or terrain |
+| Godot Agent Kit, Blender MCP, Dialogic, CharMorph, Spatial Gardener, CloudRig, BlenderGIS | Skipped for now: overlap with what we have or add nothing to this way of working |
 
-## Downloads the owner would need to fetch (their hosts are blocked here)
+## Downloads that need the owner
 | What | Why it matters | Where |
 |---|---|---|
-| MakeHuman system assets (CC0, about 267 MB) | Hair, skin, eyes, teeth and clothes for our characters | https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html |
-| MakeHuman "Faceunits 01" (about 0.2 MB; licence not stated on its page) | Facial expressions, so lip sync can drive a face | https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html |
-| Sonniss GDC game audio bundle (royalty-free per Sonniss, about 7.5 GB for 2026; read the terms) | Recorded sound effects | https://gdc.sonniss.com |
+| Mixamo animations (Adobe sign-in) | Fight movements. Raw files must not be public: make the repository private first | https://www.mixamo.com |
+| Moveset Free (check its terms on download) | More fight movements | https://nomicrostudio.itch.io/moveset-free |
+| Sonniss GDC game audio bundle (royalty-free per Sonniss, several GB) | Recorded sound effects; GitHub may be able to fetch it, not yet tried | https://gdc.sonniss.com |
+| MakeHuman "Faceunits 01" (licence not stated on its page) | Facial expressions, so lip sync can drive a face | https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html |
 
-Upload route: attach the files to a Release on this repository (each file under 2 GB). The repository is
-public, so only attach files whose terms allow sharing; Mixamo files and other no-redistribution files
-need the repository to be private first.
+Upload route: attach the files to a Release on this repository (each file under 2 GB). Release files of a
+public repository are public, so only attach files whose terms allow sharing.
 
 ## Requested tools that cannot run in the cloud workspace
 | Tool | Why | Route |
@@ -85,4 +96,5 @@ need the repository to be private first.
 | Unreal Engine 5 | No GPU, small disk and memory; source and images need an Epic-linked GitHub account | A capable Windows PC |
 | MetaHuman | Made inside Unreal Editor | The same PC, then export to the engine |
 | Mixamo | Web service with Adobe sign-in | Owner downloads in a browser; do not commit raw files to a public repository |
+| Cascadeur, Auto-Rig Pro, Faceit, FMOD, Wwise | Desktop software with its own licence or price | Owner's PC if wanted later; check each licence |
 | Substance 3D Painter | Paid licence and a GPU | Owner's PC if bought; otherwise Blender painting and Material Maker |
