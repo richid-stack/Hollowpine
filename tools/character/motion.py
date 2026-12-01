@@ -209,33 +209,85 @@ def extract(clip, spec, gait):
     return samples, seconds, speed
 
 
+# finger: bend at each joint (degrees), share of the spread to close towards the middle finger
+FINGERS = (("Thumb", (4, 8, 8), 0.4), ("Index", (8, 16, 10), 0.75), ("Middle", (11, 20, 12), 0.0),
+           ("Ring", (14, 22, 14), 0.75), ("Pinky", (16, 24, 16), 0.75))
+
+
 def relaxed_fingers(rig):
-    """Local rotations that curl the fingers a little instead of leaving flat, stiff hands."""
+    """Local rotations that close and curl the fingers as a resting hand does."""
     bones = rig.data.bones
     out = {}
+
+    def along(bone):
+        return (bone.tail_local - bone.head_local).normalized()
+
     for side in ("Left", "Right"):
         hand = bones[side + "Hand"].head_local
         palm = (bones[side + "HandIndex1"].head_local - hand).cross(bones[side + "HandPinky1"].head_local - hand)
         palm.normalize()
         if palm.z > 0:
             palm.negate()
-        for finger, angles in (("Thumb", (6, 12, 10)), ("Index", (14, 22, 14)), ("Middle", (20, 28, 18)),
-                               ("Ring", (24, 32, 20)), ("Pinky", (28, 34, 22))):
+        for finger, angles, close in FINGERS:
             for joint, angle in enumerate(angles, 1):
                 bone = bones.get(f"{side}Hand{finger}{joint}")
                 if bone is None:
                     continue
-                direction = (bone.tail_local - bone.head_local).normalized()
+                direction = along(bone)
                 axis = direction.cross(palm)
                 if axis.length < 1e-4:
                     continue
-                rest = bone.matrix_local.to_quaternion()
                 turn = Quaternion(axis.normalized(), math.radians(angle))
+                middle = bones.get(f"{side}Hand{'Index' if finger == 'Thumb' else 'Middle'}1")
+                if joint == 1 and close and middle is not None:
+                    gather = direction.rotation_difference(along(middle))
+                    turn = turn @ Quaternion().slerp(gather, close)
+                rest = bone.matrix_local.to_quaternion()
                 out[bone.name] = rest.inverted() @ turn @ rest
     return out
 
 
-def bake(rig, clip, name, samples, arm_out_degrees):
+def head_angles(rotations):
+    """Average (turn, nod, tilt) of the head in degrees: 0 is level and straight ahead."""
+    ahead = sum((q @ FORWARD for q in rotations), Vector()).normalized()
+    up = sum((q @ UP for q in rotations), Vector()).normalized()
+    return (math.degrees(math.atan2(ahead.x, -ahead.y)),
+            math.degrees(math.asin(max(-1.0, min(1.0, ahead.z)))),
+            math.degrees(math.atan2(up.x, up.z)))
+
+
+def level_gaze(samples, pitch_goal, keep=0.2):
+    """Rotations that stop the character staring at the floor, off to one side or askew.
+
+    Recordings often have the performer watching their feet, looking at someone or holding
+    their head on one side. This moves the average head direction to straight ahead and
+    slightly down, and upright; the natural small movements stay in place.
+    """
+    heads = [s["rot"]["Head"] for s in samples]
+    yaw, pitch, _ = head_angles(heads)
+    turn = Quaternion(UP, math.radians(yaw * keep - yaw))
+    lift = Quaternion((1.0, 0.0, 0.0), math.radians(pitch - pitch_goal))
+    aim = lift @ turn
+    tilt = head_angles([aim @ q for q in heads])[2]
+    upright = Quaternion((0.0, 1.0, 0.0), math.radians(tilt * keep - tilt))
+    return upright @ aim
+
+
+def calm(samples, bones, keep):
+    """Shrinks the movement of the given joints towards their average (keep 1 changes nothing)."""
+    for bone in bones:
+        first = samples[0]["rot"][bone]
+        total = [0.0, 0.0, 0.0, 0.0]
+        for s in samples:
+            q = s["rot"][bone]
+            sign = 1.0 if q.dot(first) >= 0 else -1.0
+            total = [t + sign * c for t, c in zip(total, q)]
+        mean = Quaternion(total).normalized()
+        for s in samples:
+            s["rot"][bone] = mean.slerp(s["rot"][bone], keep)
+
+
+def bake(rig, clip, name, samples, arm_out_degrees, gaze_pitch=-4.0):
     """Writes the samples to a new action on our skeleton. Returns the action."""
     bones = rig.data.bones
     order = sorted(bones, key=lambda b: len(b.parent_recursive))
@@ -250,6 +302,14 @@ def bake(rig, clip, name, samples, arm_out_degrees):
     leg = bones["Hips"].head_local.z - min(bones["LeftToeBase"].head_local.z, bones["RightToeBase"].head_local.z)
     scale = leg / clip.leg
     fingers = relaxed_fingers(rig)
+    gaze = level_gaze(samples, gaze_pitch)
+    # the neck takes half the correction, and is then straightened if it still leans sideways
+    neck_share = Quaternion().slerp(gaze, 0.5)
+    lean = head_angles([neck_share @ s["rot"][BONE_MAP["Neck"]] for s in samples])[2]
+    neck_share = Quaternion((0.0, 1.0, 0.0), math.radians(-0.8 * lean)) @ neck_share
+    before = head_angles([s["rot"]["Head"] for s in samples])
+    after = head_angles([gaze @ s["rot"]["Head"] for s in samples])
+    print("HEAD %s turn/nod/tilt %.0f/%.0f/%.0f -> %.0f/%.0f/%.0f degrees" % (name, *before, *after))
     arm_out = {"Left": Quaternion((0.0, 1.0, 0.0), math.radians(-arm_out_degrees)),
                "Right": Quaternion((0.0, 1.0, 0.0), math.radians(arm_out_degrees))}
     rig.animation_data_create()
@@ -268,6 +328,10 @@ def bake(rig, clip, name, samples, arm_out_degrees):
                 for side in ("Left", "Right"):
                     if b.name in (side + "Arm", side + "ForeArm"):
                         want = arm_out[side] @ want
+                if b.name == "Head":
+                    want = gaze @ want
+                elif b.name == "Neck":
+                    want = neck_share @ want
             else:
                 want = carried @ fingers.get(b.name, Quaternion())
             posed[b.name] = want

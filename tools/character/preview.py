@@ -67,6 +67,18 @@ def render(rig, actions, info, folder):
         files.append(shot(file, width, 700))
     montage(files, "character.jpg", 4)
 
+    # Close-ups of the parts that give a computer character away: hair, face and hands.
+    hand = rig.matrix_world @ rig.pose.bones["LeftHandMiddle1"].head
+    files = []
+    for file, at, direction, distance, lens in (
+            ("face2.png", head + Vector((0, 0, 0.05)), (0.0, -1, 0.0), 0.8, 85),
+            ("side.png", head + Vector((0, 0, 0.07)), (1.0, -0.08, 0.02), 0.85, 85),
+            ("crown.png", head + Vector((0, 0, 0.08)), (0.55, 0.75, 0.45), 0.85, 85),
+            ("hand.png", hand, (0.6, -0.75, 0.15), 0.62, 85)):
+        look(camera, at, Vector(direction), distance, lens)
+        files.append(shot(file, 460, 520))
+    montage(files, "details.jpg", 4)
+
     # Each movement from the side, six moments of the loop.
     scene.cycles.samples = 8
     strips = []

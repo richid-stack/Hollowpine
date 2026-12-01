@@ -21,7 +21,8 @@ from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import motion  # noqa: E402  (our own module next to this file)
+import hair  # noqa: E402  (our own modules next to this file)
+import motion  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--mpfb", required=True)
@@ -74,6 +75,7 @@ body = HumanService.create_human(macro_detail_dict=hero["macro"])
 activate(body)
 if body.data.shape_keys:
     bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+marks = hair.landmarks(body)
 rig = HumanService.add_builtin_rig(body, "mixamo")
 rig.name = "Hero"
 body.name = "Body"
@@ -129,6 +131,10 @@ for obj in [o for o in scene.objects if o.type == "MESH"]:
     for p in obj.data.polygons:
         p.use_smooth = True
 
+if hero.get("haircut") == "crop":
+    activate(body)
+    hair.crop(body, marks)
+
 # Plain bone names ("mixamorig:Hips" -> "Hips"); vertex groups are renamed with them.
 for bone in rig.data.bones:
     bone.name = bone.name.split(":")[-1]
@@ -182,7 +188,9 @@ for label, spec in gaits.items():
     clip = motion.Clip(os.path.join(args.mocap, "data", spec["clip"] + ".bvh"))
     gait = label != "idle"
     samples, seconds, source_speed = motion.extract(clip, spec, gait)
-    action, scale = motion.bake(rig, clip, label, samples, hero["arm_out_degrees"])
+    if "head_motion" in spec:
+        motion.calm(samples, ("Neck1", "Head"), spec["head_motion"])
+    action, scale = motion.bake(rig, clip, label, samples, hero["arm_out_degrees"], spec.get("gaze_pitch", -4.0))
     clip.remove()
     frames = len(samples)
     lift = motion.ground(rig, action, frames)

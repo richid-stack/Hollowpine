@@ -22,6 +22,12 @@ extra=()
 grep -E "^(ATTACHED|CHARACTER|IDLE|ANIMATION|EXPORT|PREVIEWS)" build/logs/character.log
 grep -q "^EXPORT OK" build/logs/character.log
 
-echo "== textures and models"
-"$PY" -I tools/assets/textures.py game/assets
-"$PY" -I tools/assets/models.py game/assets
+echo "== surfaces and sky"
+prepare=("$HOLLOWPINE_ASSETS" game/assets)
+[ -z "${REQUIRE_ASSETS:-}" ] || prepare+=(--require)
+"$PY" -I tools/assets/prepare.py "${prepare[@]}" 2>&1 | tee build/logs/surfaces.log
+
+echo "== yard props"
+"$PY" -I tools/assets/props.py game/assets/props > build/logs/props.log 2>&1 || { tail -30 build/logs/props.log; exit 1; }
+grep -E "^PROP" build/logs/props.log
+grep -q "^PROPS OK" build/logs/props.log
