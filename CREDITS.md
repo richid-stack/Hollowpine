@@ -8,12 +8,14 @@ Nothing below is committed to this repository; the setup scripts download it. Ch
 | Blender (`bpy`) | Asset creation | GPL (covers the tool, not what is made with it) | https://www.blender.org |
 | Terrain3D | Terrain | MIT | https://github.com/TokisanGames/Terrain3D |
 | MPFB / MakeHuman | Human base meshes | Code GPL; bundled assets CC0 | https://github.com/makehumancommunity/mpfb2 |
-| CMU motion capture (BVH conversion by B. Hahne) | Animation tests | "Free for use in research and commercial projects"; no further restrictions from the converter. Data from mocap.cs.cmu.edu, funded by NSF EIA-0196217 | https://github.com/una-dinosauria/cmu-mocap |
+| CMU motion capture (BVH conversion by B. Hahne) | Walk, jog, sprint and idle animation; fight clips for later | "Free for use in research and commercial projects"; no further restrictions from the converter. Data from mocap.cs.cmu.edu, funded by NSF EIA-0196217 | https://github.com/una-dinosauria/cmu-mocap |
 | Material Maker | Procedural materials | MIT | https://github.com/RodZill4/material-maker |
 | Rhubarb Lip Sync | Lip sync data | MIT | https://github.com/DanielSWolf/rhubarb-lip-sync |
 | kokoro-onnx and Kokoro model | Placeholder voice | MIT (code), Apache 2.0 (model) | https://github.com/thewh1teagle/kokoro-onnx |
 | MediaPipe | Pose tracking | Apache 2.0 | https://github.com/google-ai-edge/mediapipe |
 | gdtoolkit | Code checking | MIT | https://github.com/Scony/godot-gdscript-toolkit |
+| MakeHuman system assets pack (`tools/assets/fetch.py`) | Character skin, eyes, hair, teeth, clothes and shoes | CC0 | https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html |
+| Poly Haven textures and sky (listed in `tools/assets/sources.json`) | Photo-scanned surfaces and sky lighting | CC0 | https://polyhaven.com |
 | Building Tools (Blender) | Buildings | MIT | https://github.com/ranjian0/building_tools |
 | Expy Kit (Blender) | Rig conversion | GPL v3 (covers the tool) | https://github.com/pKrime/Expy-Kit |
 | Rigify, FBX, Cycles (ship with Blender) | Rigging, file import, rendering | GPL (covers the tool) | https://www.blender.org |

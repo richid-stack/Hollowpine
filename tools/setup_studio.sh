@@ -6,7 +6,6 @@ source "$(dirname "$0")/env.sh"
 export PATH="$HOME/.local/bin:$PATH"
 H="$HOLLOWPINE_TOOLS"; DL="$H/downloads"; mkdir -p "$DL"
 GH="https://github.com"
-MOCAP_COMMIT="09a07f54f3bbb58797325f009282d0b2048a2871"
 # download <url> <destination> <sha256>
 download() {
   if [ -f "$2" ] && echo "$3  $2" | sha256sum -c --quiet - 2>/dev/null; then return; fi
@@ -37,13 +36,7 @@ download "$M/kokoro-v1.0.int8.onnx" "$H/voice/kokoro-v1.0.int8.onnx" 6e742170d30
 download "$M/voices-v1.0.bin" "$H/voice/voices-v1.0.bin" bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
 
 echo "== CMU motion capture (selected clips)"
-if [ ! -d "$H/mocap/.git" ]; then
-  git clone -q --depth 1 --filter=blob:none --no-checkout "$GH/una-dinosauria/cmu-mocap" "$H/mocap"
-fi
-git -C "$H/mocap" sparse-checkout set --no-cone /READMEFIRST.txt /cmu-mocap-index-text.txt \
-  /data/002/02_05.bvh /data/013/13_17.bvh /data/014/14_01.bvh /data/056/56_06.bvh /data/074/74_03.bvh
-git -C "$H/mocap" fetch -q --depth 1 origin "$MOCAP_COMMIT"
-git -C "$H/mocap" checkout -q "$MOCAP_COMMIT"
+bash "$(dirname "$0")/fetch_mocap.sh"
 echo "== Blender add-ons"
 # pinned <folder> <owner/repo> <commit>
 pinned() {

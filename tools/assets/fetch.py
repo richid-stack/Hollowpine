@@ -79,9 +79,15 @@ def checked_file(info, path):
 
 def fetch_texture(t, out):
     files = get_json(f"{API}/files/{t['id']}")
+    dest = os.path.join(out, "textures", t["name"])
     for key, short in TEXTURE_MAPS.items():
-        checked_file(files[key][t["res"]]["jpg"], os.path.join(out, "textures", t["name"], short + ".jpg"))
-    print("have texture", t["name"], "=", t["id"])
+        checked_file(files[key][t["res"]]["jpg"], os.path.join(dest, short + ".jpg"))
+    # The real-world size of one tile, so the game can show the surface at true scale.
+    millimetres = get_json(f"{API}/info/{t['id']}").get("dimensions") or []
+    size = [round(v / 1000.0, 3) for v in millimetres[:2]]
+    with open(os.path.join(dest, "info.json"), "w") as f:
+        json.dump({"id": t["id"], "size_m": size}, f)
+    print("have texture", t["name"], "=", t["id"], "tile", size, "m")
 
 
 def fetch_sky(s, out):

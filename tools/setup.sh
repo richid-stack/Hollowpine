@@ -61,6 +61,8 @@ if [ "${1:-}" = "--extras" ]; then
     git -C "$HOLLOWPINE_TOOLS/mpfb2" fetch -q --depth 1 https://github.com/makehumancommunity/mpfb2 "$MPFB_COMMIT"
     GIT_LFS_SKIP_SMUDGE=1 git -C "$HOLLOWPINE_TOOLS/mpfb2" checkout -q FETCH_HEAD
   fi
+  echo "== motion capture"
+  bash "$(dirname "$0")/fetch_mocap.sh"
 fi
 echo "== check"
 "$GODOT" --headless --version

@@ -22,10 +22,16 @@ jobs:
           path: |
             ~/.hollowpine
             ~/.local/share/godot/export_templates
-          key: tools-${{ runner.os }}-${{ hashFiles('tools/setup.sh', 'tools/env.sh') }}
+          key: tools-${{ runner.os }}-${{ hashFiles('tools/setup.sh', 'tools/env.sh', 'tools/fetch_mocap.sh') }}
+      - uses: actions/cache@v6
+        with:
+          path: ~/.hollowpine-assets
+          key: assets-${{ hashFiles('tools/assets/sources.json', 'tools/assets/fetch.py') }}
       - name: Install tools
         run: bash tools/setup.sh --extras
-      - name: Generate textures and models
+      - name: Build character and assets
+        env:
+          REQUIRE_ASSETS: "1"
         run: bash tools/build_assets.sh
       - name: Render preview
         run: bash tools/preview.sh
@@ -35,9 +41,10 @@ jobs:
         with:
           name: Hollowpine-windows
           path: build/win/
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: error
       - name: Publish preview images
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/publish_previews.sh

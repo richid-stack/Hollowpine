@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "tools/setup*.sh"
+      - "tools/fetch_mocap.sh"
       - "tools/studio_check.sh"
       - "tools/addons_check.sh"
       - "tools/addons_check/**"
@@ -26,7 +27,7 @@ jobs:
           path: |
             ~/.hollowpine
             ~/.local/share/godot/export_templates
-          key: studio-${{ runner.os }}-${{ hashFiles('tools/setup*.sh', 'tools/env.sh') }}
+          key: studio-${{ runner.os }}-${{ hashFiles('tools/setup*.sh', 'tools/env.sh', 'tools/fetch_mocap.sh') }}
       - run: bash tools/setup.sh --extras
       - run: bash tools/setup_studio.sh
       - run: bash tools/studio_check.sh

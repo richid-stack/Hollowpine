@@ -1,0 +1,14 @@
+{
+  "comment": "The main character. Asset names come from the MakeHuman system pack (see the ci-assets sheets). Name and looks are placeholders until the story talk.",
+  "macro": {
+    "gender": 1.0, "age": 0.6, "muscle": 0.82, "weight": 0.6, "proportions": 0.7, "height": 0.55,
+    "cupsize": 0.5, "firmness": 0.5,
+    "race": { "asian": 0.0, "caucasian": 0.0, "african": 1.0 }
+  },
+  "skin": "middleage_african_male",
+  "eyes": "low-poly",
+  "eye_material": "brown",
+  "parts": ["eyebrows/eyebrow012", "eyelashes/eyelashes01", "teeth/teeth_base", "tongue/tongue01", "hair/afro01"],
+  "clothes": ["male_casualsuit05", "shoes02"],
+  "arm_out_degrees": 4.0
+}

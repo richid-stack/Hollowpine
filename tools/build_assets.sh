@@ -1,7 +1,27 @@
 #!/usr/bin/env bash
-# Rebuilds every texture and model from code into game/assets/.
+# Downloads third-party assets and builds everything generated into game/assets/.
+#   REQUIRE_ASSETS=1   stop instead of falling back to plain stand-ins (used on GitHub)
+#   SKIP_PREVIEWS=1    do not render the character check pictures (faster local runs)
 set -euo pipefail
 cd "$(dirname "$0")/.."; source tools/env.sh
-mkdir -p game/assets
+mkdir -p game/assets build/previews build/logs "$HOLLOWPINE_ASSETS"
+
+echo "== third-party assets"
+if ! python3 -I tools/assets/fetch.py "$HOLLOWPINE_ASSETS" 2>&1 | tee build/logs/assets.log; then
+  [ -z "${REQUIRE_ASSETS:-}" ] || exit 1
+  echo "assets unavailable here: building plain stand-ins"
+fi
+
+echo "== character"
+extra=()
+[ -z "${REQUIRE_ASSETS:-}" ] || extra+=(--require-assets)
+[ -n "${SKIP_PREVIEWS:-}" ] || extra+=(--previews build/previews/character)
+"$PY" -I tools/character/build.py --mpfb "$HOLLOWPINE_TOOLS/mpfb2" --mocap "$HOLLOWPINE_TOOLS/mocap" \
+  --assets "$HOLLOWPINE_ASSETS" --out game/assets/character ${extra[@]+"${extra[@]}"} \
+  > build/logs/character.log 2>&1 || { tail -40 build/logs/character.log; exit 1; }
+grep -E "^(ATTACHED|CHARACTER|IDLE|ANIMATION|EXPORT|PREVIEWS)" build/logs/character.log
+grep -q "^EXPORT OK" build/logs/character.log
+
+echo "== textures and models"
 "$PY" -I tools/assets/textures.py game/assets
 "$PY" -I tools/assets/models.py game/assets

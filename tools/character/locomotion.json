@@ -1,0 +1,6 @@
+{
+  "idle": { "clip": "082/82_08", "seconds": 4.0 },
+  "walk": { "clip": "035/35_01", "cycle_seconds": [0.95, 1.35] },
+  "jog": { "clip": "035/35_17", "cycle_seconds": [0.62, 0.86] },
+  "sprint": { "clip": "009/09_01", "cycle_seconds": [0.52, 0.76] }
+}
