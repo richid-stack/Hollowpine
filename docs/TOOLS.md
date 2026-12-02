@@ -37,6 +37,20 @@ we pick (`probe-pack` workflow, branch `ci-probe`) and a build pulls them when w
 Poly Haven's live service asks for a "Powered by Poly Haven" credit and its own app name in requests; we do not
 call it. We use files already downloaded into the library, which are CC0.
 
+## The Hollowpine release (this repository's own Releases, public)
+The owner added two releases here on 2 December 2026. They were opened on GitHub and only a text report was kept;
+none of the files is in the repository or the game.
+
+| Release | What it holds | Tier and problem |
+|---|---|---|
+| `Annimate` (730 `.fbx` clips, 2.2 GB unpacked) | 29 clips exported straight from Mixamo; about 640 clips from Rokoko's free mocap packs (fight, pistol, rifle, shotgun, idle, walk and run, dance, two-person fight scenes); 35 clips from a motion-library set by "ERJA" | **Mixamo:** Ship for use in the game, but its terms forbid any free distribution of the raw files, and a public Release is free distribution. **Rokoko:** the page offering it allows commercial use in games and says nothing about passing the raw files on. **ERJA set:** no licence found in the files. |
+| `weapons` (5 `.glb` guns and a "Halo battle rifle" pack) | Real-gun models of unknown origin, no licence files | **Unknown** until the source and licence are known, so Prototype at best. The Halo rifle copies another company's game weapon: **Never**. Real gun brands can also need permission in a sold game |
+
+An unfinished browser download (`Unconfirmed....crdownload`, 75 MB) is in `Annimate` and is ignored.
+Fix before any of these are used: make the repository private (then raw files stay out of public view), or move them
+to a private place. Releases of a public repository can be downloaded by anyone with the link, whatever the owner's
+profile settings.
+
 ## Graphics hardware
 - Development needs no GPU: previews use software Vulkan (slow, appearance only).
 - Performance testing uses a real laptop with the Windows build.

@@ -15,12 +15,27 @@ before building the campaign. Every milestone ends with pictures, a Windows buil
 | 7 | Vertical slice | One chapter, start to finish, at the quality of the whole game | |
 | 8 | Campaign and release | Remaining chapters, voices, music, accessibility, performance, testing | |
 
+## Direction for the fight (owner, 2 December 2026)
+Brutal, grounded, cinematic close-quarters combat with explosive bursts of violence. It must feel like real life.
+In plain words, that means:
+- **Short and decisive.** A few clean hits end a fight, for the player as well as the enemy. Stamina, injury and
+  mistakes matter. No health-bar sponges.
+- **Real weight.** A tiny freeze on impact, a camera knock, layered recorded impact sounds, and enemies that
+  stagger, stumble and fall under physics instead of playing one canned fall.
+- **Real movement.** Motion-captured fighting from performers (including two-person fight captures), blended
+  with the walking and running we already have, with feet kept planted on the ground.
+- **A camera that fights with you.** Tighter and lower in close combat, with short cinematic angles on finishing
+  moves.
+- **Real sound.** Recorded impacts, breath, cloth and footsteps; no sound is invented by a synthesiser.
+
 ## Before milestone 2
 - The owner agrees the direction of the fight.
 - Combat animation source: the Quaternius Universal Animation Library in the owner's asset library (CC0, about
   250 clips including combat) can be used with no licence worry, so Mixamo is optional. Mixamo would still need
   the repository made private first, because its raw files may not be redistributed.
 - Before building on a pack, check how it looks and moves by opening it on GitHub (`probe-pack` workflow).
+- The repository is public and its Releases contain Mixamo files, so decide first: make the repository private, or
+  remove those files from the public Release. See "The Hollowpine release" in `docs/TOOLS.md`.
 
 ## Known improvements to movement
 - Feet slide a little (about 0.24 m/s walking and jogging, 0.45 sprinting): add foot locking.

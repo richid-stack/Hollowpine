@@ -55,3 +55,12 @@ All are **Ship** tier. Source records and per-item licences are in that reposito
 | The Free Firearm Sound Library (Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney, Still North Media) | CC0 | No |
 | Team Forbidden (Warfork), Wyzowl, Soundza, plinkfx, garsipal, Maximiliano Stradex sounds | CC0 | No |
 | MakeHuman community characters and clothing | CC0 and CC BY | **Yes** for CC BY items (author named inside each pack) |
+
+## Files in this repository's own Releases (not used in the game; see `docs/TOOLS.md`)
+| Item | Licence or terms found | Tier |
+|---|---|---|
+| Mixamo animations (29 clips in `Annimate`) | Adobe Mixamo: free for commercial games; raw files must not be distributed | Ship for use, **never in a public repository or Release** (Release is public today: fix first) |
+| Rokoko free mocap packs (in `Annimate`) | Rokoko: "including for commercial use" in games; redistribution not stated | Ship for use; keep the raw files private until redistribution is confirmed |
+| ERJA motion library (35 clips in `Annimate`) | None found | Unknown: do not use until the source and licence are known |
+| Gun models in `weapons` | None found | Unknown, Prototype at best; do not use |
+| Halo battle rifle in `weapons` | Another company's game weapon | **Never** |
