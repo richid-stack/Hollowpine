@@ -1,0 +1,35 @@
+name: library
+# Lists the owner's public asset library (Releases of richid-stack/Game-assets-new) and publishes the list and
+# its small catalogue files to the generated "ci-library" branch. Downloads no big files.
+on:
+  push:
+    branches: ["setup/**", "feature/**"]
+    paths: [".github/workflows/library.yml", "tools/library/**"]
+  workflow_dispatch:
+permissions:
+  contents: write   # only used to publish the ci-library branch
+concurrency:
+  group: library-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: List the library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/library/list.sh "$RUNNER_TEMP/library"
+      - name: Publish the list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/library"
+          git init -q -b ci-library
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Library list for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-library

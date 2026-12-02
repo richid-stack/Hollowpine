@@ -139,15 +139,15 @@ static func _build(label: String) -> Material:
 			return _plain(Color(0.045, 0.046, 0.055), 0.9)
 		"grit":  # loose stones and broken concrete on the ground
 			return _scanned("concrete", Color(0.42, 0.37, 0.32))
-		# Distant buildings: finer grain so stains read as weathering, and calmer colours.
+		# Distant buildings: worn concrete as stucco (the plaster scan repeats like wallpaper at this size).
 		"town_cream":
-			return _scanned("plaster", Color(0.9, 0.84, 0.72), 1.0, 0.0, 2.5)
+			return _scanned("concrete", Color(1.0, 0.93, 0.8), 1.0, 0.0, 1.5)
 		"town_ochre":
-			return _scanned("plaster", Color(0.8, 0.66, 0.5), 1.0, 0.0, 2.5)
+			return _scanned("concrete", Color(0.96, 0.76, 0.58), 1.0, 0.0, 1.5)
 		"town_grey":
-			return _scanned("concrete", Color(0.7, 0.7, 0.72), 1.0, 0.0, 2.0)
+			return _scanned("concrete", Color(0.8, 0.8, 0.82), 1.0, 0.0, 1.5)
 		"town_blue":
-			return _scanned("plaster", Color(0.62, 0.7, 0.74), 1.0, 0.0, 2.5)
+			return _scanned("concrete", Color(0.7, 0.8, 0.86), 1.0, 0.0, 1.5)
 		"town_brick":
 			return _scanned("brick", Color(0.78, 0.66, 0.6), 1.0, 0.0, 1.6)
 		"town_trim":
