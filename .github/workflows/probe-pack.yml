@@ -2,6 +2,9 @@ name: probe-pack
 # Opens chosen packs from the owner's public asset library and publishes a plain-text report of what is inside
 # to the generated "ci-probe" branch. Nothing from the packs is stored in this repository.
 on:
+  push:   # editing this file runs the default packs once (a push also registers the workflow for manual runs)
+    branches: ["setup/**", "feature/**"]
+    paths: [".github/workflows/probe-pack.yml"]
   workflow_dispatch:
     inputs:
       packs:
@@ -23,7 +26,7 @@ jobs:
       - name: Open the packs
         env:
           GH_TOKEN: ${{ github.token }}
-          PACKS: ${{ inputs.packs }}
+          PACKS: ${{ inputs.packs || 'assets-animation:quaternius-ual.part-001.zip assets-animation:thirdperson-shooter-anims.part-001.zip' }}
         run: bash tools/library/probe.sh "$RUNNER_TEMP/probe" $PACKS
       - name: Publish the reports
         env:
