@@ -1,0 +1,162 @@
+{
+ "category": "clothing",
+ "credit": "MakeHuman community assets (static.makehumancommunity.org); CC-BY packs credit their authors inside the pack.",
+ "items": {
+  "clothes_materials01": {
+   "author": "MakeHuman community",
+   "bytes": 98124273,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack clothes_materials01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/clothes_materials01.html"
+  },
+  "dress01": {
+   "author": "MakeHuman community",
+   "bytes": 46598791,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack dress01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/dress01.html"
+  },
+  "glasses01": {
+   "author": "MakeHuman community",
+   "bytes": 5782729,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack glasses01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
+  },
+  "gloves01": {
+   "author": "MakeHuman community",
+   "bytes": 3192691,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack gloves01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/gloves01.html"
+  },
+  "hair01": {
+   "author": "MakeHuman community",
+   "bytes": 227775853,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack hair01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/hair01.html"
+  },
+  "hats01": {
+   "author": "MakeHuman community",
+   "bytes": 6636192,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack hats01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/hats01.html"
+  },
+  "hats02": {
+   "author": "MakeHuman community",
+   "bytes": 24018546,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack hats02",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/hats02.html"
+  },
+  "jewelry01": {
+   "author": "MakeHuman community",
+   "bytes": 10748516,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack jewelry01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/jewelry01.html"
+  },
+  "masks01": {
+   "author": "MakeHuman community",
+   "bytes": 4296547,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack masks01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/masks01.html"
+  },
+  "pants01": {
+   "author": "MakeHuman community",
+   "bytes": 21908723,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack pants01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/pants01.html"
+  },
+  "shirts01": {
+   "author": "MakeHuman community",
+   "bytes": 24479483,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack shirts01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
+  },
+  "shoes01": {
+   "author": "MakeHuman community",
+   "bytes": 82953569,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack shoes01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes01.html"
+  },
+  "skirts01": {
+   "author": "MakeHuman community",
+   "bytes": 29554534,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack skirts01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/skirts01.html"
+  },
+  "suits01": {
+   "author": "MakeHuman community",
+   "bytes": 42624017,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack suits01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/suits01.html"
+  },
+  "suits05": {
+   "author": "MakeHuman community",
+   "bytes": 1309332,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack suits05",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/suits05.html"
+  },
+  "underwear04": {
+   "author": "MakeHuman community",
+   "bytes": 5619580,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-clothing.part-001.zip",
+   "title": "MakeHuman asset pack underwear04",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/underwear04.html"
+  }
+ },
+ "license": "per-item",
+ "parts": [
+  {
+   "items": 16,
+   "name": "makehuman-clothing.part-001.zip",
+   "size": 635626688
+  }
+ ],
+ "placeholder": false,
+ "source": "makehuman-clothing",
+ "type": "makehuman",
+ "updated": "2026-12-01T20:17:34Z"
+}

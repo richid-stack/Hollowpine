@@ -1,0 +1,68 @@
+{
+ "category": "buildings",
+ "items": {
+  "fps-buildings-env-kit/buildings/kenney-city-kit-suburban": {
+   "author": "Kenney (via petroulacl/fps-buildings-env-kit)",
+   "bytes": 8069616,
+   "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+   "files": 216,
+   "license": "cc0",
+   "part": "fps-kit-buildings.part-001.zip",
+   "title": "buildings/kenney-city-kit-suburban",
+   "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/buildings/kenney-city-kit-suburban"
+  },
+  "fps-buildings-env-kit/buildings/kenney-modular-buildings": {
+   "author": "Kenney (via petroulacl/fps-buildings-env-kit)",
+   "bytes": 4924582,
+   "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+   "files": 554,
+   "license": "cc0",
+   "part": "fps-kit-buildings.part-001.zip",
+   "title": "buildings/kenney-modular-buildings",
+   "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/buildings/kenney-modular-buildings"
+  },
+  "fps-buildings-env-kit/buildings/kenney-tiny-town": {
+   "author": "Kenney (via petroulacl/fps-buildings-env-kit)",
+   "bytes": 163379,
+   "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+   "files": 141,
+   "license": "cc0",
+   "part": "fps-kit-buildings.part-001.zip",
+   "title": "buildings/kenney-tiny-town",
+   "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/buildings/kenney-tiny-town"
+  },
+  "fps-buildings-env-kit/military/kenney-desert-shooter-pack": {
+   "author": "Kenney (via petroulacl/fps-buildings-env-kit)",
+   "bytes": 506350,
+   "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+   "files": 565,
+   "license": "cc0",
+   "part": "fps-kit-buildings.part-001.zip",
+   "title": "military/kenney-desert-shooter-pack",
+   "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/military/kenney-desert-shooter-pack"
+  },
+  "fps-buildings-env-kit/props/kenney-city-kit-roads": {
+   "author": "Kenney (via petroulacl/fps-buildings-env-kit)",
+   "bytes": 4734883,
+   "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+   "files": 372,
+   "license": "cc0",
+   "part": "fps-kit-buildings.part-001.zip",
+   "title": "props/kenney-city-kit-roads",
+   "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/props/kenney-city-kit-roads"
+  }
+ },
+ "license": "cc0",
+ "note": "Third-party compilation of Kenney (CC0) packs. Verify against the upstream Kenney licence.",
+ "parts": [
+  {
+   "items": 5,
+   "name": "fps-kit-buildings.part-001.zip",
+   "size": 11127248
+  }
+ ],
+ "placeholder": true,
+ "source": "fps-kit-buildings",
+ "type": "git_repo",
+ "updated": "2026-12-01T20:19:18Z"
+}

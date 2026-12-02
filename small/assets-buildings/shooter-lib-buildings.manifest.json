@@ -1,0 +1,29 @@
+{
+ "category": "buildings",
+ "credit": "Kenney (kenney.nl) and Quaternius (quaternius.com), CC0 1.0. Repackaged as GLB by github.com/Touhid-HZ/shooter-asset-library (its ATTRIBUTION.md lists each source pack).",
+ "items": {
+  "shooter-asset-library/assets/buildings": {
+   "author": "Kenney / Quaternius",
+   "bytes": 188532619,
+   "commit": "1009454e3be1490de7e25a14191a3f3248b06a6d",
+   "files": 903,
+   "license": "cc0",
+   "part": "shooter-lib-buildings.part-001.zip",
+   "title": "assets/buildings",
+   "url": "https://github.com/Touhid-HZ/shooter-asset-library/tree/1009454e3be1490de7e25a14191a3f3248b06a6d/assets/buildings"
+  }
+ },
+ "license": "cc0",
+ "note": "Kenney city commercial/industrial/suburban/roads, factory, retro-urban and modular buildings plus Quaternius downtown megakit and modular street (901 GLBs). Fills the missing city kits.",
+ "parts": [
+  {
+   "items": 1,
+   "name": "shooter-lib-buildings.part-001.zip",
+   "size": 188788654
+  }
+ ],
+ "placeholder": true,
+ "source": "shooter-lib-buildings",
+ "type": "git_repo",
+ "updated": "2026-12-02T01:16:01Z"
+}

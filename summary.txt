@@ -1,0 +1,16 @@
+repo=richid-stack/Game-assets-new
+releases=11
+files=74
+total_gb=11.85
+
+assets-animation	8 files	0.47 GB
+assets-audio	16 files	0.54 GB
+assets-buildings	6 files	0.21 GB
+assets-characters	11 files	4.79 GB
+assets-clothing	2 files	0.64 GB
+assets-effects	2 files	0.02 GB
+assets-environments	11 files	1.59 GB
+assets-index	3 files	0.00 GB
+assets-materials	5 files	3.54 GB
+assets-vehicles	4 files	0.03 GB
+assets-weapons	6 files	0.03 GB

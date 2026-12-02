@@ -1,0 +1,1223 @@
+{
+ "category": "characters",
+ "credit": "Microsoft Rocketbox Avatar Library (github.com/microsoft/Microsoft-Rocketbox), MIT licence.",
+ "items": {
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 108132570,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 14,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 82740297,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95865397,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_04": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95690832,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_04",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_04"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_05": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95449091,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_05",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_05"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_06": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 82552627,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_06",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_06"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_07": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95425974,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_07",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_07"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_08": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95425489,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_08",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_08"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_09": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95452726,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_09",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_09"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_10": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78939872,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_10",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_10"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_11": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95455588,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_11",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_11"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_12": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95498663,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_12",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_13": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95512337,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_13",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_13"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_14": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95479503,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_14",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_14"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_15": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95572303,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_15",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_15"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_16": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 39810701,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 7,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_16",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_16"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_17": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 82810202,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-001.zip",
+   "title": "Assets/Avatars/Adults/Female_Adult_17",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_17"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Party_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 96025092,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Female_Party_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Party_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Party_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95936800,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Female_Party_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Party_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95210679,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 107858661,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 12,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 86823936,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_04": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95533108,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_04",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_04"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_05": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95280084,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_05",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_05"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_06": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95392770,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_06",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_06"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_07": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95156356,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_07",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_07"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_08": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95146380,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_08",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_08"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_09": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 86812590,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_09",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_09"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_10": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 82569094,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_10",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_10"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_11": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78185492,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_11",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_11"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_12": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78265460,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_12",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_12"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_13": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78243672,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_13",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_13"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_14": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78215762,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_14",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_14"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_15": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78274797,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-002.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_15",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_15"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_16": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78346902,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_16",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_16"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_17": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78299136,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_17",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_17"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_18": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78090119,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_18",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_18"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_19": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 116027221,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_19",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_19"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_20": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78322569,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_20",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_20"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_21": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 115898635,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Adults/Male_Adult_21",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_21"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Children/Female_Child_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78249764,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Children/Female_Child_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Female_Child_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Children/Female_Child_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78239720,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Children/Female_Child_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Female_Child_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Children/Male_Child_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78273969,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Children/Male_Child_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Male_Child_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Children/Male_Child_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78327300,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Children/Male_Child_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Male_Child_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Female_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95502825,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Professions/Business_Female_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Female_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 96876185,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 14,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Professions/Business_Female_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Female_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95355013,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Professions/Business_Female_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Female_04": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 80683159,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Professions/Business_Female_04",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_04"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 82586470,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Professions/Business_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95170280,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Professions/Business_Male_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95260272,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-003.zip",
+   "title": "Assets/Avatars/Professions/Business_Male_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_04": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78281387,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Business_Male_04",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_04"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_05": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78231037,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Business_Male_05",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_05"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_06": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78121589,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Business_Male_06",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_06"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_07": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78154942,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Business_Male_07",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_07"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Chef_Female_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78201540,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Chef_Female_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Chef_Female_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Female_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 97490541,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Construction_Female_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Female_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 108638363,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 19,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Construction_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 97390884,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Construction_Male_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 107016389,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Construction_Male_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_04": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 107048550,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Construction_Male_04",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_04"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_05": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 97336515,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Construction_Male_05",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_05"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_06": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 107016765,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Construction_Male_06",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_06"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_07": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 97390946,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Construction_Male_07",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_07"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_08": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 97447563,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Construction_Male_08",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_08"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Delivery_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78317214,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Delivery_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Delivery_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Female_Party_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 684714,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 2,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Female_Party_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Female_Party_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Female_Party_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 658298,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 2,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Female_Party_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Female_Party_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Female_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 112689631,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 22,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-004.zip",
+   "title": "Assets/Avatars/Professions/Fire_Female_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Female_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Female_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 112729893,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 22,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Fire_Female_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Female_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Female_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 115340791,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 22,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Fire_Female_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Female_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 88216783,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Fire_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 89396110,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Fire_Male_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 88204947,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Fire_Male_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_04": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 112980860,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 22,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Fire_Male_04",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_04"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_05": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 90649280,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Fire_Male_05",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_05"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_06": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 88009245,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Fire_Male_06",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_06"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_07": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 112999023,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 22,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Fire_Male_07",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_07"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Gardener_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95223973,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Gardener_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Female_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95289779,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Medical_Female_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Female_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Female_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 83123240,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 14,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Medical_Female_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Female_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Female_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95320793,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Medical_Female_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Female_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 82606390,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Medical_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95386356,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Medical_Male_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 79971348,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 12,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-005.zip",
+   "title": "Assets/Avatars/Professions/Medical_Male_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_04": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 116416817,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Medical_Male_04",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_04"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_05": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 116470209,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Medical_Male_05",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_05"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Female_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 135937307,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Military_Female_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Female_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Female_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 135898055,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Military_Female_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Female_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 145918222,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 19,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Military_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78598497,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Military_Male_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 145770986,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 19,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Military_Male_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_04": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 136258492,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Military_Male_04",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_04"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_05": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78475992,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Military_Male_05",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_05"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_06": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78452653,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Military_Male_06",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_06"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Pilot_Female_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 97284573,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Pilot_Female_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Female_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Pilot_Female_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 97316318,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Pilot_Female_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Female_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Pilot_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78437452,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Pilot_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Pilot_Male_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78461254,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-006.zip",
+   "title": "Assets/Avatars/Professions/Pilot_Male_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Male_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Pilot_Male_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78351941,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Pilot_Male_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Male_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Female_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 242093110,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 28,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Police_Female_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 92708297,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Police_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 137836121,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 22,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Police_Male_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 220457248,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 28,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Police_Male_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_04": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 126165739,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Police_Male_04",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_04"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_05": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78281346,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Police_Male_05",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_05"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_06": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78281744,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Police_Male_06",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_06"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_07": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78242264,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Police_Male_07",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_07"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Security_Female_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 106979307,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 16,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Security_Female_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Security_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 97409726,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 13,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Security_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Female_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78453365,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Sports_Female_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Female_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Female_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 95411481,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-007.zip",
+   "title": "Assets/Avatars/Professions/Sports_Female_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Female_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78216236,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-008.zip",
+   "title": "Assets/Avatars/Professions/Sports_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78281080,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-008.zip",
+   "title": "Assets/Avatars/Professions/Sports_Male_02",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_03": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 83017692,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 11,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-008.zip",
+   "title": "Assets/Avatars/Professions/Sports_Male_03",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_03"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_04": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78267209,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-008.zip",
+   "title": "Assets/Avatars/Professions/Sports_Male_04",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_04"
+  },
+  "Microsoft-Rocketbox/Assets/Avatars/Professions/Wood_Male_01": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 78299636,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 10,
+   "license": "mit",
+   "part": "rocketbox-avatars.part-008.zip",
+   "title": "Assets/Avatars/Professions/Wood_Male_01",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Wood_Male_01"
+  }
+ },
+ "license": "mit",
+ "parts": [
+  {
+   "items": 17,
+   "name": "rocketbox-avatars.part-001.zip",
+   "size": 575152956
+  },
+  {
+   "items": 17,
+   "name": "rocketbox-avatars.part-002.zip",
+   "size": 559923518
+  },
+  {
+   "items": 17,
+   "name": "rocketbox-avatars.part-003.zip",
+   "size": 508247118
+  },
+  {
+   "items": 18,
+   "name": "rocketbox-avatars.part-004.zip",
+   "size": 506821278
+  },
+  {
+   "items": 16,
+   "name": "rocketbox-avatars.part-005.zip",
+   "size": 550589147
+  },
+  {
+   "items": 14,
+   "name": "rocketbox-avatars.part-006.zip",
+   "size": 548232783
+  },
+  {
+   "items": 13,
+   "name": "rocketbox-avatars.part-007.zip",
+   "size": 503991199
+  },
+  {
+   "items": 5,
+   "name": "rocketbox-avatars.part-008.zip",
+   "size": 150291959
+  }
+ ],
+ "placeholder": false,
+ "source": "rocketbox-avatars",
+ "type": "git_repo",
+ "updated": "2026-12-01T20:32:01Z"
+}

@@ -1,0 +1,28 @@
+{
+ "category": "audio",
+ "credit": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (Still North Media), CC0 1.0 'no rights reserved'. Via opengameart.org/content/the-free-firearm-sound-library.",
+ "items": {
+  "oga-free-firearm-sfx": {
+   "author": "Ben Jaszczak et al.",
+   "bytes": 344578562,
+   "files": 81,
+   "license": "cc0",
+   "part": "oga-free-firearm-sfx.part-001.zip",
+   "title": "The Free Firearm Sound Library (prepared)",
+   "url": "https://opengameart.org/content/the-free-firearm-sound-library"
+  }
+ },
+ "license": "cc0",
+ "note": "Real recorded firearm sounds (gunshots, mechanics, mag loads, dry fires), prepared/drag-and-drop version. Metadata inside the files.",
+ "parts": [
+  {
+   "items": 1,
+   "name": "oga-free-firearm-sfx.part-001.zip",
+   "size": 228359927
+  }
+ ],
+ "placeholder": false,
+ "source": "oga-free-firearm-sfx",
+ "type": "url_list",
+ "updated": "2026-12-02T01:54:45Z"
+}

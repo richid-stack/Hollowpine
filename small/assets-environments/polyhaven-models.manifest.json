@@ -1,0 +1,613 @@
+{
+ "category": "environments",
+ "credit": "Powered by Poly Haven (polyhaven.com), CC0.",
+ "items": {
+  "Barrel_01": {
+   "author": "Jorge Camacho",
+   "bytes": 2387211,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Barrel_01",
+   "url": "https://polyhaven.com/a/Barrel_01"
+  },
+  "Camera_01": {
+   "author": "Rajil Jose Macatangay",
+   "bytes": 6187969,
+   "files": 11,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Camera 01",
+   "url": "https://polyhaven.com/a/Camera_01"
+  },
+  "Chandelier_03": {
+   "author": "Kirill Sannikov",
+   "bytes": 2674489,
+   "files": 6,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Chandelier 03",
+   "url": "https://polyhaven.com/a/Chandelier_03"
+  },
+  "ClassicConsole_01": {
+   "author": "Kirill Sannikov",
+   "bytes": 2042270,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Classic Console 01",
+   "url": "https://polyhaven.com/a/ClassicConsole_01"
+  },
+  "CoffeeCart_01": {
+   "author": "Joe Seabuhr",
+   "bytes": 3833755,
+   "files": 8,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Coffee Cart 01",
+   "url": "https://polyhaven.com/a/CoffeeCart_01"
+  },
+  "GothicBed_01": {
+   "author": "Kirill Sannikov",
+   "bytes": 2204915,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Gothic Bed 01",
+   "url": "https://polyhaven.com/a/GothicBed_01"
+  },
+  "GothicCabinet_01": {
+   "author": "Kirill Sannikov",
+   "bytes": 2119665,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Gothic Cabinet 01",
+   "url": "https://polyhaven.com/a/GothicCabinet_01"
+  },
+  "GothicCommode_01": {
+   "author": "Kirill Sannikov",
+   "bytes": 1665699,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Gothic Commode 01",
+   "url": "https://polyhaven.com/a/GothicCommode_01"
+  },
+  "GreenChair_01": {
+   "author": "Kirill Sannikov",
+   "bytes": 1984916,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Green Chair 01",
+   "url": "https://polyhaven.com/a/GreenChair_01"
+  },
+  "Lantern_01": {
+   "author": "Rajil Jose Macatangay",
+   "bytes": 3043330,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Lantern 01",
+   "url": "https://polyhaven.com/a/Lantern_01"
+  },
+  "Sofa_01": {
+   "author": "Kirill Sannikov",
+   "bytes": 2218745,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Sofa 01",
+   "url": "https://polyhaven.com/a/Sofa_01"
+  },
+  "Television_01": {
+   "author": "Gabriel Radi\u0107",
+   "bytes": 1552832,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Television 01",
+   "url": "https://polyhaven.com/a/Television_01"
+  },
+  "Ukulele_01": {
+   "author": "Joseph Burgan",
+   "bytes": 2062651,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Ukulele 01",
+   "url": "https://polyhaven.com/a/Ukulele_01"
+  },
+  "alarm_clock_01": {
+   "author": "Yann Kervran, James Ray Cock",
+   "bytes": 4688271,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Alarm Clock 01",
+   "url": "https://polyhaven.com/a/alarm_clock_01"
+  },
+  "anthurium_botany_01": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 7054480,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Anthurium Botany 01",
+   "url": "https://polyhaven.com/a/anthurium_botany_01"
+  },
+  "book_encyclopedia_set_01": {
+   "author": "John Malcolm",
+   "bytes": 4682980,
+   "files": 8,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Book Encyclopedia Set 01",
+   "url": "https://polyhaven.com/a/book_encyclopedia_set_01"
+  },
+  "boulder_01": {
+   "author": "Rico Cilliers",
+   "bytes": 13536339,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Boulder 01",
+   "url": "https://polyhaven.com/a/boulder_01"
+  },
+  "cardboard_box_01": {
+   "author": "Rahul Chaudhary",
+   "bytes": 6687800,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Cardboard Box 01",
+   "url": "https://polyhaven.com/a/cardboard_box_01"
+  },
+  "celandine_01": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 4149353,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Celandine 01",
+   "url": "https://polyhaven.com/a/celandine_01"
+  },
+  "chess_set": {
+   "author": "Riley Queen",
+   "bytes": 19654140,
+   "files": 11,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Chess Set",
+   "url": "https://polyhaven.com/a/chess_set"
+  },
+  "concrete_cat_statue": {
+   "author": "Rico Cilliers, Riley Queen",
+   "bytes": 10952995,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Concrete Cat Statue",
+   "url": "https://polyhaven.com/a/concrete_cat_statue"
+  },
+  "covered_car": {
+   "author": "MP",
+   "bytes": 8056448,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Covered Car",
+   "url": "https://polyhaven.com/a/covered_car"
+  },
+  "dandelion_01": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 6335863,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Dandelion 01",
+   "url": "https://polyhaven.com/a/dandelion_01"
+  },
+  "dead_tree_trunk_02": {
+   "author": "Jenelle van Heerden, Rico Cilliers",
+   "bytes": 13351323,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Dead Tree Trunk 02",
+   "url": "https://polyhaven.com/a/dead_tree_trunk_02"
+  },
+  "dry_branches_medium_01": {
+   "author": "Rico Cilliers",
+   "bytes": 10805523,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Dry Branches Medium 01",
+   "url": "https://polyhaven.com/a/dry_branches_medium_01"
+  },
+  "fancy_picture_frame_01": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 2698429,
+   "files": 8,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Fancy Picture Frame 01",
+   "url": "https://polyhaven.com/a/fancy_picture_frame_01"
+  },
+  "fern_02": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 3393249,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Fern 02",
+   "url": "https://polyhaven.com/a/fern_02"
+  },
+  "fir_sapling_medium": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 87511667,
+   "files": 8,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Fir Sapling Medium",
+   "url": "https://polyhaven.com/a/fir_sapling_medium"
+  },
+  "fir_tree_01": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 510242724,
+   "files": 14,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Fir Tree 01",
+   "url": "https://polyhaven.com/a/fir_tree_01"
+  },
+  "grass_bermuda_01": {
+   "author": "Rico Cilliers",
+   "bytes": 4772987,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Grass Bermuda 01",
+   "url": "https://polyhaven.com/a/grass_bermuda_01"
+  },
+  "grass_medium_01": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 7987018,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Grass Medium 01",
+   "url": "https://polyhaven.com/a/grass_medium_01"
+  },
+  "grass_medium_02": {
+   "author": "Rico Cilliers",
+   "bytes": 1789378,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Grass Medium 02",
+   "url": "https://polyhaven.com/a/grass_medium_02"
+  },
+  "horse_statue_01": {
+   "author": "Rico Cilliers",
+   "bytes": 2367790,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Horse Statue 01",
+   "url": "https://polyhaven.com/a/horse_statue_01"
+  },
+  "island_tree_01": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 79783969,
+   "files": 11,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Island Tree 01",
+   "url": "https://polyhaven.com/a/island_tree_01"
+  },
+  "island_tree_02": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 59188881,
+   "files": 11,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Island Tree 02",
+   "url": "https://polyhaven.com/a/island_tree_02"
+  },
+  "jacaranda_tree": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 229608704,
+   "files": 11,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Jacaranda Tree",
+   "url": "https://polyhaven.com/a/jacaranda_tree"
+  },
+  "marble_bust_01": {
+   "author": "Rico Cilliers",
+   "bytes": 2023356,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Marble Bust 01",
+   "url": "https://polyhaven.com/a/marble_bust_01"
+  },
+  "modern_arm_chair_01": {
+   "author": "Vibrant Nordic",
+   "bytes": 9221649,
+   "files": 8,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Modern Arm Chair 01",
+   "url": "https://polyhaven.com/a/modern_arm_chair_01"
+  },
+  "moss_01": {
+   "author": "Rob Tuytel",
+   "bytes": 3265970,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Moss 01",
+   "url": "https://polyhaven.com/a/moss_01"
+  },
+  "namaqualand_boulder_02": {
+   "author": "Greg Zaal, Rico Cilliers",
+   "bytes": 13002615,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Namaqualand Boulder 02",
+   "url": "https://polyhaven.com/a/namaqualand_boulder_02"
+  },
+  "outdoor_table_chair_set_01": {
+   "author": "James Ray Cock",
+   "bytes": 3201451,
+   "files": 8,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Outdoor Table Chair Set 01",
+   "url": "https://polyhaven.com/a/outdoor_table_chair_set_01"
+  },
+  "pine_tree_01": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 982149009,
+   "files": 14,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Pine Tree 01",
+   "url": "https://polyhaven.com/a/pine_tree_01"
+  },
+  "potted_plant_01": {
+   "author": "Rico Cilliers",
+   "bytes": 9049704,
+   "files": 8,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Potted Plant 01",
+   "url": "https://polyhaven.com/a/potted_plant_01"
+  },
+  "potted_plant_02": {
+   "author": "Rico Cilliers",
+   "bytes": 4876997,
+   "files": 8,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Potted Plant 02",
+   "url": "https://polyhaven.com/a/potted_plant_02"
+  },
+  "potted_plant_04": {
+   "author": "James Ray Cock",
+   "bytes": 6257478,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Potted Plant 04",
+   "url": "https://polyhaven.com/a/potted_plant_04"
+  },
+  "power_box_01": {
+   "author": "Rico Cilliers, Yann Kervran",
+   "bytes": 8415922,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Power Box 01",
+   "url": "https://polyhaven.com/a/power_box_01"
+  },
+  "rock_moss_set_01": {
+   "author": "Kless Gyzen",
+   "bytes": 3260566,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Rock Moss Set 01",
+   "url": "https://polyhaven.com/a/rock_moss_set_01"
+  },
+  "rock_moss_set_02": {
+   "author": "Kless Gyzen",
+   "bytes": 3581402,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Rock Moss Set 02",
+   "url": "https://polyhaven.com/a/rock_moss_set_02"
+  },
+  "round_wooden_table_01": {
+   "author": "Ulan Cabanilla",
+   "bytes": 1318211,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Round Wooden Table 01",
+   "url": "https://polyhaven.com/a/round_wooden_table_01"
+  },
+  "rubber_duck_toy": {
+   "author": "Plat251",
+   "bytes": 2167622,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Rubber Duck Toy",
+   "url": "https://polyhaven.com/a/rubber_duck_toy"
+  },
+  "shrub_sorrel_01": {
+   "author": "Rico Cilliers",
+   "bytes": 3702135,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Shrub Sorrel 01",
+   "url": "https://polyhaven.com/a/shrub_sorrel_01"
+  },
+  "sofa_02": {
+   "author": "Kirill Sannikov",
+   "bytes": 1267388,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Sofa 02",
+   "url": "https://polyhaven.com/a/sofa_02"
+  },
+  "sofa_03": {
+   "author": "Fran Calvente",
+   "bytes": 1730061,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Sofa 03",
+   "url": "https://polyhaven.com/a/sofa_03"
+  },
+  "street_rat": {
+   "author": "Sean Buckley",
+   "bytes": 9685007,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Street Rat",
+   "url": "https://polyhaven.com/a/street_rat"
+  },
+  "tea_set_01": {
+   "author": "James Ray Cock, Rico Cilliers, Jurita Burger",
+   "bytes": 5181241,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Tea Set 01",
+   "url": "https://polyhaven.com/a/tea_set_01"
+  },
+  "treasure_chest": {
+   "author": "Rico Cilliers",
+   "bytes": 13009715,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-002.zip",
+   "title": "Treasure Chest",
+   "url": "https://polyhaven.com/a/treasure_chest"
+  },
+  "tree_small_02": {
+   "author": "Rico Cilliers",
+   "bytes": 115328490,
+   "files": 11,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Tree Small 02",
+   "url": "https://polyhaven.com/a/tree_small_02"
+  },
+  "wine_bottles_01": {
+   "author": "Rico Cilliers, Jurita Burger",
+   "bytes": 12287464,
+   "files": 14,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Wine Bottles 01",
+   "url": "https://polyhaven.com/a/wine_bottles_01"
+  },
+  "wooden_table_02": {
+   "author": "Serhii Khromov",
+   "bytes": 1947931,
+   "files": 5,
+   "kind": "models",
+   "license": "cc0",
+   "part": "polyhaven-models.part-001.zip",
+   "title": "Wooden Table 02",
+   "url": "https://polyhaven.com/a/wooden_table_02"
+  }
+ },
+ "license": "cc0",
+ "parts": [
+  {
+   "items": 46,
+   "name": "polyhaven-models.part-001.zip",
+   "size": 749518639
+  },
+  {
+   "items": 13,
+   "name": "polyhaven-models.part-002.zip",
+   "size": 536183493
+  }
+ ],
+ "placeholder": false,
+ "source": "polyhaven-models",
+ "type": "polyhaven",
+ "updated": "2026-12-01T20:24:19Z"
+}

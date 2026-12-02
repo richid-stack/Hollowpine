@@ -1,0 +1,39 @@
+{
+ "category": "animation",
+ "credit": "Universal Animation Library 1 & 2 by Quaternius (quaternius.com), CC0 1.0. Fetched from the community mirror github.com/tilakpatell/tilakverse-assets; each pack carries Quaternius's own License.txt.",
+ "items": {
+  "tilakverse-assets/quaternius/universal-animation-library": {
+   "author": "Quaternius",
+   "bytes": 216451230,
+   "commit": "85064399bbdacc0e8cc50807179490314bc4ff1c",
+   "files": 12,
+   "license": "cc0",
+   "part": "quaternius-ual.part-001.zip",
+   "title": "quaternius/universal-animation-library",
+   "url": "https://github.com/tilakpatell/tilakverse-assets/tree/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/universal-animation-library"
+  },
+  "tilakverse-assets/quaternius/universal-animation-library-2": {
+   "author": "Quaternius",
+   "bytes": 257617359,
+   "commit": "85064399bbdacc0e8cc50807179490314bc4ff1c",
+   "files": 16,
+   "license": "cc0",
+   "part": "quaternius-ual.part-001.zip",
+   "title": "quaternius/universal-animation-library-2",
+   "url": "https://github.com/tilakpatell/tilakverse-assets/tree/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/universal-animation-library-2"
+  }
+ },
+ "license": "cc0",
+ "note": "Quaternius Universal Animation Library 1 (120 clips) and 2 (134 clips): punches, kick, dodges, hit reactions, death, sword light/regular/heavy combos, block, shield, bow, pistol, spells, zombie set. One shared skeleton; GLB/FBX/Blend.",
+ "parts": [
+  {
+   "items": 2,
+   "name": "quaternius-ual.part-001.zip",
+   "size": 156253584
+  }
+ ],
+ "placeholder": false,
+ "source": "quaternius-ual",
+ "type": "git_repo",
+ "updated": "2026-12-01T21:03:55Z"
+}

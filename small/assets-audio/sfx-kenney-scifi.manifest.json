@@ -1,0 +1,29 @@
+{
+ "category": "audio",
+ "credit": "Kenney (kenney.nl), CC0 1.0 (pack's own License.txt). Fetched from github.com/Robj1925/free-sfx-library, which records each source's CC0 licence text.",
+ "items": {
+  "free-sfx-library/sounds/lavender-cc0-sounds/sci-fi-sounds": {
+   "author": "Robj1925",
+   "bytes": 6022116,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 75,
+   "license": "cc0",
+   "part": "sfx-kenney-scifi.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/sci-fi-sounds",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/sci-fi-sounds"
+  }
+ },
+ "license": "cc0",
+ "note": "Kenney Sci-fi Sounds (73 files): the pack the Kenney mirror lacked.",
+ "parts": [
+  {
+   "items": 1,
+   "name": "sfx-kenney-scifi.part-001.zip",
+   "size": 6036338
+  }
+ ],
+ "placeholder": false,
+ "source": "sfx-kenney-scifi",
+ "type": "git_repo",
+ "updated": "2026-12-02T01:16:51Z"
+}

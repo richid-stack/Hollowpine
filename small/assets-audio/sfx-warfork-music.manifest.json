@@ -1,0 +1,29 @@
+{
+ "category": "audio",
+ "credit": "Team Forbidden (Warfork), CC0 1.0. Fetched from github.com/Robj1925/free-sfx-library, which records each source's CC0 licence text.",
+ "items": {
+  "free-sfx-library/sounds/lavender-cc0-sounds/warfork-cc0/music": {
+   "author": "Robj1925",
+   "bytes": 37831839,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 11,
+   "license": "cc0",
+   "part": "sfx-warfork-music.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/warfork-cc0/music",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/warfork-cc0/music"
+  }
+ },
+ "license": "cc0",
+ "note": "Nine short electronic music tracks (fvi-*) from Warfork.",
+ "parts": [
+  {
+   "items": 1,
+   "name": "sfx-warfork-music.part-001.zip",
+   "size": 37827428
+  }
+ ],
+ "placeholder": false,
+ "source": "sfx-warfork-music",
+ "type": "git_repo",
+ "updated": "2026-12-02T01:16:35Z"
+}

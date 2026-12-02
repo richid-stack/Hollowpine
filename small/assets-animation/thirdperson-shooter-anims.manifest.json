@@ -1,0 +1,49 @@
+{
+ "category": "animation",
+ "credit": "ZenXChaos / Montray Davis (github.com/ZenXChaos/ThirdPersonShooter-AnimationSets), Unlicense (public domain).",
+ "items": {
+  "ThirdPersonShooter-AnimationSets/DefaultAnims": {
+   "author": "ZenXChaos",
+   "bytes": 22333818,
+   "commit": "f19adc2ece4cab0f89c9236223abb97d4d2badea",
+   "files": 16,
+   "license": "public-domain",
+   "part": "thirdperson-shooter-anims.part-001.zip",
+   "title": "DefaultAnims",
+   "url": "https://github.com/ZenXChaos/ThirdPersonShooter-AnimationSets/tree/f19adc2ece4cab0f89c9236223abb97d4d2badea/DefaultAnims"
+  },
+  "ThirdPersonShooter-AnimationSets/RevolverAnims": {
+   "author": "ZenXChaos",
+   "bytes": 32715002,
+   "commit": "f19adc2ece4cab0f89c9236223abb97d4d2badea",
+   "files": 24,
+   "license": "public-domain",
+   "part": "thirdperson-shooter-anims.part-001.zip",
+   "title": "RevolverAnims",
+   "url": "https://github.com/ZenXChaos/ThirdPersonShooter-AnimationSets/tree/f19adc2ece4cab0f89c9236223abb97d4d2badea/RevolverAnims"
+  },
+  "ThirdPersonShooter-AnimationSets/ShotgunAnims": {
+   "author": "ZenXChaos",
+   "bytes": 3684266,
+   "commit": "f19adc2ece4cab0f89c9236223abb97d4d2badea",
+   "files": 3,
+   "license": "public-domain",
+   "part": "thirdperson-shooter-anims.part-001.zip",
+   "title": "ShotgunAnims",
+   "url": "https://github.com/ZenXChaos/ThirdPersonShooter-AnimationSets/tree/f19adc2ece4cab0f89c9236223abb97d4d2badea/ShotgunAnims"
+  }
+ },
+ "license": "public-domain",
+ "note": "Humanoid FBX sets: default locomotion + deaths/hit reactions, revolver (aim, shoot, reload, crouch, 9 aim-direction idles) and 2 shotgun clips. Built for Unity Mecanim: needs retargeting to our skeleton. No rifle.",
+ "parts": [
+  {
+   "items": 3,
+   "name": "thirdperson-shooter-anims.part-001.zip",
+   "size": 9883999
+  }
+ ],
+ "placeholder": false,
+ "source": "thirdperson-shooter-anims",
+ "type": "git_repo",
+ "updated": "2026-12-02T01:45:06Z"
+}

@@ -1,0 +1,99 @@
+{
+ "category": "audio",
+ "credit": "Team Forbidden (Warfork), CC0 1.0. Fetched from github.com/Robj1925/free-sfx-library, which records each source's CC0 licence text.",
+ "items": {
+  "free-sfx-library/sounds/lavender-cc0-sounds/warfork-cc0/sounds/ambient": {
+   "author": "Robj1925",
+   "bytes": 223167,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 3,
+   "license": "cc0",
+   "part": "sfx-warfork-sounds-a.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/warfork-cc0/sounds/ambient",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/warfork-cc0/sounds/ambient"
+  },
+  "free-sfx-library/sounds/lavender-cc0-sounds/warfork-cc0/sounds/bomb": {
+   "author": "Robj1925",
+   "bytes": 18349,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 3,
+   "license": "cc0",
+   "part": "sfx-warfork-sounds-a.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/warfork-cc0/sounds/bomb",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/warfork-cc0/sounds/bomb"
+  },
+  "free-sfx-library/sounds/lavender-cc0-sounds/warfork-cc0/sounds/items": {
+   "author": "Robj1925",
+   "bytes": 773755,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 26,
+   "license": "cc0",
+   "part": "sfx-warfork-sounds-a.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/warfork-cc0/sounds/items",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/warfork-cc0/sounds/items"
+  },
+  "free-sfx-library/sounds/lavender-cc0-sounds/warfork-cc0/sounds/misc": {
+   "author": "Robj1925",
+   "bytes": 815815,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 14,
+   "license": "cc0",
+   "part": "sfx-warfork-sounds-a.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/warfork-cc0/sounds/misc",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/warfork-cc0/sounds/misc"
+  },
+  "free-sfx-library/sounds/lavender-cc0-sounds/warfork-cc0/sounds/movers": {
+   "author": "Robj1925",
+   "bytes": 142223,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 6,
+   "license": "cc0",
+   "part": "sfx-warfork-sounds-a.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/warfork-cc0/sounds/movers",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/warfork-cc0/sounds/movers"
+  },
+  "free-sfx-library/sounds/lavender-cc0-sounds/warfork-cc0/sounds/players": {
+   "author": "Robj1925",
+   "bytes": 1509886,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 63,
+   "license": "cc0",
+   "part": "sfx-warfork-sounds-a.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/warfork-cc0/sounds/players",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/warfork-cc0/sounds/players"
+  },
+  "free-sfx-library/sounds/lavender-cc0-sounds/warfork-cc0/sounds/weapons": {
+   "author": "Robj1925",
+   "bytes": 647183,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 45,
+   "license": "cc0",
+   "part": "sfx-warfork-sounds-a.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/warfork-cc0/sounds/weapons",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/warfork-cc0/sounds/weapons"
+  },
+  "free-sfx-library/sounds/lavender-cc0-sounds/warfork-cc0/sounds/world": {
+   "author": "Robj1925",
+   "bytes": 523736,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 20,
+   "license": "cc0",
+   "part": "sfx-warfork-sounds-a.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/warfork-cc0/sounds/world",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/warfork-cc0/sounds/world"
+  }
+ },
+ "license": "cc0",
+ "note": "Warfork arena-shooter sounds: weapon fire/impacts/explosions, player pain/footsteps, world and ambient. Game-style, not real recordings.",
+ "parts": [
+  {
+   "items": 8,
+   "name": "sfx-warfork-sounds-a.part-001.zip",
+   "size": 4468355
+  }
+ ],
+ "placeholder": false,
+ "source": "sfx-warfork-sounds-a",
+ "type": "git_repo",
+ "updated": "2026-12-02T01:16:11Z"
+}

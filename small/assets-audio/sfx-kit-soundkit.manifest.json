@@ -1,0 +1,39 @@
+{
+ "category": "audio",
+ "credit": "Wyzowl (sfx-kit) and Soundza (soundkit), CC0 1.0. Fetched from github.com/Robj1925/free-sfx-library, which records each source's CC0 licence text.",
+ "items": {
+  "free-sfx-library/sounds/sfx-kit": {
+   "author": "Robj1925",
+   "bytes": 67500277,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 322,
+   "license": "cc0",
+   "part": "sfx-kit-soundkit.part-001.zip",
+   "title": "sounds/sfx-kit",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/sfx-kit"
+  },
+  "free-sfx-library/sounds/soundkit": {
+   "author": "Robj1925",
+   "bytes": 149051588,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 299,
+   "license": "cc0",
+   "part": "sfx-kit-soundkit.part-001.zip",
+   "title": "sounds/soundkit",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/soundkit"
+  }
+ },
+ "license": "cc0",
+ "note": "General SFX incl. cinematic hits, booms and bass, plus music beds.",
+ "parts": [
+  {
+   "items": 2,
+   "name": "sfx-kit-soundkit.part-001.zip",
+   "size": 170998260
+  }
+ ],
+ "placeholder": false,
+ "source": "sfx-kit-soundkit",
+ "type": "git_repo",
+ "updated": "2026-12-02T01:16:53Z"
+}

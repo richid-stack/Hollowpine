@@ -1,0 +1,27 @@
+{
+ "category": "weapons",
+ "items": {
+  "equipment01": {
+   "author": "MakeHuman community",
+   "bytes": 18111388,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-equipment.part-001.zip",
+   "title": "MakeHuman asset pack equipment01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/equipment01.html"
+  }
+ },
+ "license": "per-item",
+ "note": "Low-poly MakeHuman-rigged equipment, not realistic hero weapons.",
+ "parts": [
+  {
+   "items": 1,
+   "name": "makehuman-equipment.part-001.zip",
+   "size": 18111967
+  }
+ ],
+ "placeholder": true,
+ "source": "makehuman-equipment",
+ "type": "makehuman",
+ "updated": "2026-12-01T20:18:58Z"
+}

@@ -1,0 +1,618 @@
+{
+ "category": "materials",
+ "credit": "Powered by Poly Haven (polyhaven.com), CC0.",
+ "items": {
+  "aerial_asphalt_01": {
+   "author": "Rob Tuytel",
+   "bytes": 10225164,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Aerial Asphalt 01",
+   "url": "https://polyhaven.com/a/aerial_asphalt_01"
+  },
+  "aerial_grass_rock": {
+   "author": "Rob Tuytel",
+   "bytes": 11557542,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Aerial Grass Rock",
+   "url": "https://polyhaven.com/a/aerial_grass_rock"
+  },
+  "aerial_rocks_02": {
+   "author": "Rob Tuytel",
+   "bytes": 11172892,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Aerial Rocks 02",
+   "url": "https://polyhaven.com/a/aerial_rocks_02"
+  },
+  "aerial_rocks_04": {
+   "author": "Rob Tuytel",
+   "bytes": 11556238,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Aerial Rocks 04",
+   "url": "https://polyhaven.com/a/aerial_rocks_04"
+  },
+  "asphalt_02": {
+   "author": "Rob Tuytel",
+   "bytes": 14720351,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Asphalt 02",
+   "url": "https://polyhaven.com/a/asphalt_02"
+  },
+  "bark_brown_02": {
+   "author": "Rob Tuytel",
+   "bytes": 10605663,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Bark Brown 02",
+   "url": "https://polyhaven.com/a/bark_brown_02"
+  },
+  "beige_wall_001": {
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "bytes": 3229895,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Beige Wall 001",
+   "url": "https://polyhaven.com/a/beige_wall_001"
+  },
+  "book_pattern": {
+   "author": "Rob Tuytel",
+   "bytes": 7352838,
+   "files": 5,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Book Pattern",
+   "url": "https://polyhaven.com/a/book_pattern"
+  },
+  "brick_4": {
+   "author": "Rob Tuytel",
+   "bytes": 6758611,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Brick 4",
+   "url": "https://polyhaven.com/a/brick_4"
+  },
+  "brown_leather": {
+   "author": "Rob Tuytel",
+   "bytes": 12410348,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Brown Leather",
+   "url": "https://polyhaven.com/a/brown_leather"
+  },
+  "brown_planks_03": {
+   "author": "Rob Tuytel",
+   "bytes": 8374621,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Brown Planks 03",
+   "url": "https://polyhaven.com/a/brown_planks_03"
+  },
+  "coast_sand_rocks_02": {
+   "author": "Rob Tuytel",
+   "bytes": 17428456,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Coast Sand Rocks 02",
+   "url": "https://polyhaven.com/a/coast_sand_rocks_02"
+  },
+  "concrete_floor_02": {
+   "author": "Rob Tuytel",
+   "bytes": 8498182,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Concrete Floor 02",
+   "url": "https://polyhaven.com/a/concrete_floor_02"
+  },
+  "concrete_floor_worn_001": {
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "bytes": 4094383,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Concrete Floor Worn 001",
+   "url": "https://polyhaven.com/a/concrete_floor_worn_001"
+  },
+  "concrete_layers_02": {
+   "author": "Rob Tuytel",
+   "bytes": 12907645,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Concrete Layers 02",
+   "url": "https://polyhaven.com/a/concrete_layers_02"
+  },
+  "cracked_concrete_wall": {
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "bytes": 16923740,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Cracked Concrete Wall",
+   "url": "https://polyhaven.com/a/cracked_concrete_wall"
+  },
+  "dark_wood": {
+   "author": "Dario Barresi, Dimitrios Savva, Rico Cilliers",
+   "bytes": 13797876,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Dark Wood",
+   "url": "https://polyhaven.com/a/dark_wood"
+  },
+  "denmin_fabric_02": {
+   "author": "Rob Tuytel",
+   "bytes": 22048977,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Denim Fabric 02",
+   "url": "https://polyhaven.com/a/denmin_fabric_02"
+  },
+  "fabric_pattern_05": {
+   "author": "Rob Tuytel",
+   "bytes": 7312019,
+   "files": 4,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Fabric Pattern 05",
+   "url": "https://polyhaven.com/a/fabric_pattern_05"
+  },
+  "fabric_pattern_07": {
+   "author": "Rob Tuytel",
+   "bytes": 6439665,
+   "files": 4,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Fabric Pattern 07",
+   "url": "https://polyhaven.com/a/fabric_pattern_07"
+  },
+  "fine_grained_wood": {
+   "author": "Rob Tuytel",
+   "bytes": 6488873,
+   "files": 5,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Fine Grained Wood",
+   "url": "https://polyhaven.com/a/fine_grained_wood"
+  },
+  "floor_tiles_06": {
+   "author": "Rob Tuytel",
+   "bytes": 4624409,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Floor Tiles 06",
+   "url": "https://polyhaven.com/a/floor_tiles_06"
+  },
+  "forest_ground_04": {
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 19393003,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Forest Ground 04",
+   "url": "https://polyhaven.com/a/forest_ground_04"
+  },
+  "forest_leaves_02": {
+   "author": "Rob Tuytel",
+   "bytes": 7492293,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Forest Leaves 02",
+   "url": "https://polyhaven.com/a/forest_leaves_02"
+  },
+  "forrest_ground_01": {
+   "author": "Rob Tuytel",
+   "bytes": 14239963,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Forest Ground 01",
+   "url": "https://polyhaven.com/a/forrest_ground_01"
+  },
+  "granite_tile": {
+   "author": "Charlotte Baglioni",
+   "bytes": 14257916,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Granite Tile",
+   "url": "https://polyhaven.com/a/granite_tile"
+  },
+  "green_metal_rust": {
+   "author": "Rob Tuytel",
+   "bytes": 4814965,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Green Metal Rust",
+   "url": "https://polyhaven.com/a/green_metal_rust"
+  },
+  "kitchen_wood": {
+   "author": "Rob Tuytel",
+   "bytes": 20080764,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Kitchen Wood",
+   "url": "https://polyhaven.com/a/kitchen_wood"
+  },
+  "laminate_floor_02": {
+   "author": "Dario Barresi, Charlotte Baglioni",
+   "bytes": 14881642,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Laminate Floor 02",
+   "url": "https://polyhaven.com/a/laminate_floor_02"
+  },
+  "laminate_floor_03": {
+   "author": "Dario Barresi, Charlotte Baglioni",
+   "bytes": 12076301,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Laminate Floor 03",
+   "url": "https://polyhaven.com/a/laminate_floor_03"
+  },
+  "leather_red_02": {
+   "author": "Rob Tuytel",
+   "bytes": 18061165,
+   "files": 5,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Leather Red 02",
+   "url": "https://polyhaven.com/a/leather_red_02"
+  },
+  "leather_white": {
+   "author": "Rob Tuytel",
+   "bytes": 20469569,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Leather White",
+   "url": "https://polyhaven.com/a/leather_white"
+  },
+  "marble_01": {
+   "author": "Rob Tuytel",
+   "bytes": 3405692,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Marble 01",
+   "url": "https://polyhaven.com/a/marble_01"
+  },
+  "medieval_blocks_03": {
+   "author": "Rob Tuytel",
+   "bytes": 14958456,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Medieval Blocks 03",
+   "url": "https://polyhaven.com/a/medieval_blocks_03"
+  },
+  "metal_plate": {
+   "author": "Rob Tuytel",
+   "bytes": 19018720,
+   "files": 7,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Metal Plate",
+   "url": "https://polyhaven.com/a/metal_plate"
+  },
+  "oak_veneer_01": {
+   "author": "Jenelle van Heerden",
+   "bytes": 15706939,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Oak Veneer 01",
+   "url": "https://polyhaven.com/a/oak_veneer_01"
+  },
+  "painted_plaster_wall": {
+   "author": "Amal Kumar",
+   "bytes": 14678091,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Painted Plaster Wall",
+   "url": "https://polyhaven.com/a/painted_plaster_wall"
+  },
+  "planks_brown_10": {
+   "author": "Rob Tuytel",
+   "bytes": 5598951,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Planks Brown 10",
+   "url": "https://polyhaven.com/a/planks_brown_10"
+  },
+  "plywood": {
+   "author": "Rob Tuytel",
+   "bytes": 19466861,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Plywood",
+   "url": "https://polyhaven.com/a/plywood"
+  },
+  "red_brick": {
+   "author": "Rob Tuytel",
+   "bytes": 14844395,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Red Brick",
+   "url": "https://polyhaven.com/a/red_brick"
+  },
+  "red_brick_03": {
+   "author": "Rob Tuytel",
+   "bytes": 10943570,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Red Brick 03",
+   "url": "https://polyhaven.com/a/red_brick_03"
+  },
+  "rock_boulder_dry": {
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "bytes": 15585336,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Rock Boulder Dry",
+   "url": "https://polyhaven.com/a/rock_boulder_dry"
+  },
+  "rock_face_03": {
+   "author": "Dario Barresi, Rico Cilliers",
+   "bytes": 17547826,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Rock Face 03",
+   "url": "https://polyhaven.com/a/rock_face_03"
+  },
+  "rocks_ground_02": {
+   "author": "Rob Tuytel",
+   "bytes": 14142984,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Rocks Ground 02",
+   "url": "https://polyhaven.com/a/rocks_ground_02"
+  },
+  "rocky_terrain_02": {
+   "author": "Amal Kumar",
+   "bytes": 13458939,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Rocky Terrain 02",
+   "url": "https://polyhaven.com/a/rocky_terrain_02"
+  },
+  "rough_wood": {
+   "author": "Rob Tuytel",
+   "bytes": 8089602,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Rough Wood",
+   "url": "https://polyhaven.com/a/rough_wood"
+  },
+  "rust_coarse_01": {
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "bytes": 17872829,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Rust Coarse 01",
+   "url": "https://polyhaven.com/a/rust_coarse_01"
+  },
+  "rusty_metal_02": {
+   "author": "Rob Tuytel",
+   "bytes": 7184975,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Rusty Metal 02",
+   "url": "https://polyhaven.com/a/rusty_metal_02"
+  },
+  "stone_tiles_02": {
+   "author": "Charlotte Baglioni",
+   "bytes": 15182546,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Stone Tiles 02",
+   "url": "https://polyhaven.com/a/stone_tiles_02"
+  },
+  "synthetic_wood": {
+   "author": "Dario Barresi, Charlotte Baglioni",
+   "bytes": 12700692,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Synthetic Wood",
+   "url": "https://polyhaven.com/a/synthetic_wood"
+  },
+  "weathered_brown_planks": {
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "bytes": 4684896,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Weathered Brown Planks",
+   "url": "https://polyhaven.com/a/weathered_brown_planks"
+  },
+  "weathered_planks": {
+   "author": "Dario Barresi, Dimitrios Savva",
+   "bytes": 12076468,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Weathered Planks",
+   "url": "https://polyhaven.com/a/weathered_planks"
+  },
+  "white_plaster_02": {
+   "author": "Rob Tuytel",
+   "bytes": 11595212,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "White Plaster 02",
+   "url": "https://polyhaven.com/a/white_plaster_02"
+  },
+  "wood_cabinet_worn_long": {
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "bytes": 7786084,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Wood Cabinet Worn Long",
+   "url": "https://polyhaven.com/a/wood_cabinet_worn_long"
+  },
+  "wood_floor": {
+   "author": "Dimitrios Savva",
+   "bytes": 14295831,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Wood Floor",
+   "url": "https://polyhaven.com/a/wood_floor"
+  },
+  "wood_floor_deck": {
+   "author": "Dimitrios Savva",
+   "bytes": 16584600,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Wood Floor Deck",
+   "url": "https://polyhaven.com/a/wood_floor_deck"
+  },
+  "wood_planks": {
+   "author": "Amal Kumar",
+   "bytes": 9997511,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Wood Planks",
+   "url": "https://polyhaven.com/a/wood_planks"
+  },
+  "wood_planks_dirt": {
+   "author": "Rob Tuytel",
+   "bytes": 12746831,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Wood Planks Dirt",
+   "url": "https://polyhaven.com/a/wood_planks_dirt"
+  },
+  "wood_table_001": {
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "bytes": 5270876,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Wood Table 001",
+   "url": "https://polyhaven.com/a/wood_table_001"
+  },
+  "wood_table_worn": {
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "bytes": 16504076,
+   "files": 6,
+   "kind": "textures",
+   "license": "cc0",
+   "part": "polyhaven-textures.part-001.zip",
+   "title": "Wood Table Worn",
+   "url": "https://polyhaven.com/a/wood_table_worn"
+  }
+ },
+ "license": "cc0",
+ "parts": [
+  {
+   "items": 60,
+   "name": "polyhaven-textures.part-001.zip",
+   "size": 726304798
+  }
+ ],
+ "placeholder": false,
+ "source": "polyhaven-textures",
+ "type": "polyhaven",
+ "updated": "2026-12-01T20:27:43Z"
+}

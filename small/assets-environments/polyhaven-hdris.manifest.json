@@ -1,0 +1,418 @@
+{
+ "category": "environments",
+ "credit": "Powered by Poly Haven (polyhaven.com), CC0.",
+ "items": {
+  "alps_field": {
+   "author": "Andreas Mischok",
+   "bytes": 6531494,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Alps Field",
+   "url": "https://polyhaven.com/a/alps_field"
+  },
+  "autumn_field_puresky": {
+   "author": "Jarod Guest, Sergej Majboroda",
+   "bytes": 4374736,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Autumn Field (Pure Sky)",
+   "url": "https://polyhaven.com/a/autumn_field_puresky"
+  },
+  "autumn_park": {
+   "author": "Sergej Majboroda",
+   "bytes": 6198039,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Autumn Park",
+   "url": "https://polyhaven.com/a/autumn_park"
+  },
+  "belfast_sunset_puresky": {
+   "author": "Greg Zaal, Dimitrios Savva, Jarod Guest",
+   "bytes": 4563204,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Belfast Sunset (Pure Sky)",
+   "url": "https://polyhaven.com/a/belfast_sunset_puresky"
+  },
+  "brown_photostudio_02": {
+   "author": "Sergej Majboroda",
+   "bytes": 6492863,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Brown Photostudio 02",
+   "url": "https://polyhaven.com/a/brown_photostudio_02"
+  },
+  "buikslotermeerplein": {
+   "author": "Greg Zaal",
+   "bytes": 6460786,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Buikslotermeerplein",
+   "url": "https://polyhaven.com/a/buikslotermeerplein"
+  },
+  "canary_wharf": {
+   "author": "Andreas Mischok",
+   "bytes": 6595538,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Canary Wharf",
+   "url": "https://polyhaven.com/a/canary_wharf"
+  },
+  "cannon": {
+   "author": "Greg Zaal",
+   "bytes": 5682084,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Cannon",
+   "url": "https://polyhaven.com/a/cannon"
+  },
+  "citrus_orchard_road_puresky": {
+   "author": "Dimitrios Savva, Jarod Guest",
+   "bytes": 4978718,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Citrus Orchard Road (Pure Sky)",
+   "url": "https://polyhaven.com/a/citrus_orchard_road_puresky"
+  },
+  "dikhololo_night": {
+   "author": "Greg Zaal",
+   "bytes": 7050455,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Dikhololo Night",
+   "url": "https://polyhaven.com/a/dikhololo_night"
+  },
+  "industrial_sunset_puresky": {
+   "author": "Jarod Guest, Sergej Majboroda",
+   "bytes": 4344656,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Industrial Sunset (Pure Sky)",
+   "url": "https://polyhaven.com/a/industrial_sunset_puresky"
+  },
+  "je_gray_02": {
+   "author": "Greg Zaal",
+   "bytes": 7367180,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "J&E Gray 02",
+   "url": "https://polyhaven.com/a/je_gray_02"
+  },
+  "kiara_1_dawn": {
+   "author": "Greg Zaal",
+   "bytes": 6149550,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Kiara 1 Dawn",
+   "url": "https://polyhaven.com/a/kiara_1_dawn"
+  },
+  "kloppenheim_02": {
+   "author": "Greg Zaal",
+   "bytes": 6936669,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Kloppenheim 02",
+   "url": "https://polyhaven.com/a/kloppenheim_02"
+  },
+  "kloppenheim_06": {
+   "author": "Greg Zaal",
+   "bytes": 5830386,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Kloppenheim 06",
+   "url": "https://polyhaven.com/a/kloppenheim_06"
+  },
+  "kloppenheim_06_puresky": {
+   "author": "Greg Zaal, Jarod Guest",
+   "bytes": 4434394,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Kloppenheim 06 (Pure Sky)",
+   "url": "https://polyhaven.com/a/kloppenheim_06_puresky"
+  },
+  "lilienstein": {
+   "author": "Andreas Mischok",
+   "bytes": 6953927,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Lilienstein",
+   "url": "https://polyhaven.com/a/lilienstein"
+  },
+  "meadow_2": {
+   "author": "Sergej Majboroda",
+   "bytes": 6280107,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Meadow 2",
+   "url": "https://polyhaven.com/a/meadow_2"
+  },
+  "moonless_golf": {
+   "author": "Greg Zaal",
+   "bytes": 6688317,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Moonless Golf",
+   "url": "https://polyhaven.com/a/moonless_golf"
+  },
+  "moonlit_golf": {
+   "author": "Greg Zaal",
+   "bytes": 6981963,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Moonlit Golf",
+   "url": "https://polyhaven.com/a/moonlit_golf"
+  },
+  "noon_grass": {
+   "author": "Greg Zaal",
+   "bytes": 6367923,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Noon Grass",
+   "url": "https://polyhaven.com/a/noon_grass"
+  },
+  "overcast_soil_puresky": {
+   "author": "Jarod Guest, Sergej Majboroda",
+   "bytes": 4568000,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Overcast Soil (Pure Sky)",
+   "url": "https://polyhaven.com/a/overcast_soil_puresky"
+  },
+  "photo_studio_01": {
+   "author": "Sergej Majboroda",
+   "bytes": 6375901,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Photo Studio 01",
+   "url": "https://polyhaven.com/a/photo_studio_01"
+  },
+  "preller_drive": {
+   "author": "Greg Zaal",
+   "bytes": 7405684,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Preller Drive",
+   "url": "https://polyhaven.com/a/preller_drive"
+  },
+  "rogland_clear_night": {
+   "author": "Greg Zaal",
+   "bytes": 6838156,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Rogland Clear Night",
+   "url": "https://polyhaven.com/a/rogland_clear_night"
+  },
+  "rooitou_park": {
+   "author": "Greg Zaal",
+   "bytes": 6555692,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Rooitou Park",
+   "url": "https://polyhaven.com/a/rooitou_park"
+  },
+  "satara_night": {
+   "author": "Greg Zaal",
+   "bytes": 7546667,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Satara Night",
+   "url": "https://polyhaven.com/a/satara_night"
+  },
+  "satara_night_no_lamps": {
+   "author": "Greg Zaal",
+   "bytes": 7492509,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Satara Night (No Lamps)",
+   "url": "https://polyhaven.com/a/satara_night_no_lamps"
+  },
+  "scythian_tombs_2": {
+   "author": "Sergej Majboroda",
+   "bytes": 6645042,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Scythian Tombs 2",
+   "url": "https://polyhaven.com/a/scythian_tombs_2"
+  },
+  "shanghai_bund": {
+   "author": "Greg Zaal",
+   "bytes": 6467753,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Shanghai Bund",
+   "url": "https://polyhaven.com/a/shanghai_bund"
+  },
+  "spiaggia_di_mondello": {
+   "author": "Andreas Mischok",
+   "bytes": 6230981,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Spiaggia di Mondello",
+   "url": "https://polyhaven.com/a/spiaggia_di_mondello"
+  },
+  "spruit_sunrise": {
+   "author": "Greg Zaal",
+   "bytes": 5934209,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Spruit Sunrise",
+   "url": "https://polyhaven.com/a/spruit_sunrise"
+  },
+  "studio_small_03": {
+   "author": "Greg Zaal",
+   "bytes": 6673807,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Studio Small 03",
+   "url": "https://polyhaven.com/a/studio_small_03"
+  },
+  "studio_small_08": {
+   "author": "Sergej Majboroda",
+   "bytes": 5930381,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Studio Small 08",
+   "url": "https://polyhaven.com/a/studio_small_08"
+  },
+  "studio_small_09": {
+   "author": "Sergej Majboroda",
+   "bytes": 6312947,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Studio Small 09",
+   "url": "https://polyhaven.com/a/studio_small_09"
+  },
+  "sunset_jhbcentral": {
+   "author": "Greg Zaal, Dimitrios Savva",
+   "bytes": 6099369,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Joburg Central Sunset",
+   "url": "https://polyhaven.com/a/sunset_jhbcentral"
+  },
+  "the_sky_is_on_fire": {
+   "author": "Greg Zaal, Rico Cilliers",
+   "bytes": 5996454,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "The Sky Is On Fire",
+   "url": "https://polyhaven.com/a/the_sky_is_on_fire"
+  },
+  "umhlanga_sunrise": {
+   "author": "Greg Zaal",
+   "bytes": 6186336,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Umhlanga Sunrise",
+   "url": "https://polyhaven.com/a/umhlanga_sunrise"
+  },
+  "venice_sunset": {
+   "author": "Greg Zaal",
+   "bytes": 5723224,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Venice Sunset",
+   "url": "https://polyhaven.com/a/venice_sunset"
+  },
+  "wide_street_01": {
+   "author": "Sergej Majboroda",
+   "bytes": 5834052,
+   "files": 1,
+   "kind": "hdris",
+   "license": "cc0",
+   "part": "polyhaven-hdris.part-001.zip",
+   "title": "Wide Street 01",
+   "url": "https://polyhaven.com/a/wide_street_01"
+  }
+ },
+ "license": "cc0",
+ "parts": [
+  {
+   "items": 40,
+   "name": "polyhaven-hdris.part-001.zip",
+   "size": 195901289
+  }
+ ],
+ "placeholder": false,
+ "source": "polyhaven-hdris",
+ "type": "polyhaven",
+ "updated": "2026-12-01T20:19:56Z"
+}

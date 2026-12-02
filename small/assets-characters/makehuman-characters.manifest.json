@@ -1,0 +1,189 @@
+{
+ "category": "characters",
+ "credit": "MakeHuman community assets (static.makehumancommunity.org); CC-BY packs credit their authors inside the pack.",
+ "items": {
+  "arms01": {
+   "author": "MakeHuman community",
+   "bytes": 210241,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack arms01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/arms01.html"
+  },
+  "bodyparts04": {
+   "author": "MakeHuman community",
+   "bytes": 4560444,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack bodyparts04",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/bodyparts04.html"
+  },
+  "bodyparts05": {
+   "author": "MakeHuman community",
+   "bytes": 6616507,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack bodyparts05",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/bodyparts05.html"
+  },
+  "cheek01": {
+   "author": "MakeHuman community",
+   "bytes": 354207,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack cheek01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/cheek01.html"
+  },
+  "ears01": {
+   "author": "MakeHuman community",
+   "bytes": 568297,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack ears01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/ears01.html"
+  },
+  "eyebrows01": {
+   "author": "MakeHuman community",
+   "bytes": 11477790,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack eyebrows01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/eyebrows01.html"
+  },
+  "eyelashes01": {
+   "author": "MakeHuman community",
+   "bytes": 3493692,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack eyelashes01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/eyelashes01.html"
+  },
+  "hands01": {
+   "author": "MakeHuman community",
+   "bytes": 176073,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack hands01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/hands01.html"
+  },
+  "makehuman_system_assets": {
+   "author": "MakeHuman community",
+   "bytes": 280737770,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack makehuman_system_assets",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+  },
+  "makehuman_system_poses": {
+   "author": "MakeHuman community",
+   "bytes": 820410,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack makehuman_system_poses",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_poses.html"
+  },
+  "nose01": {
+   "author": "MakeHuman community",
+   "bytes": 1322139,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack nose01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/nose01.html"
+  },
+  "skins01": {
+   "author": "MakeHuman community",
+   "bytes": 104227958,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack skins01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+  },
+  "skins02": {
+   "author": "MakeHuman community",
+   "bytes": 76112708,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack skins02",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+  },
+  "skins03": {
+   "author": "MakeHuman community",
+   "bytes": 136827522,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack skins03",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/skins03.html"
+  },
+  "system_clothes_materials01": {
+   "author": "MakeHuman community",
+   "bytes": 48153166,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack system_clothes_materials01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/system_clothes_materials01.html"
+  },
+  "system_eye_materials01": {
+   "author": "MakeHuman community",
+   "bytes": 14310685,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack system_eye_materials01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/system_eye_materials01.html"
+  },
+  "system_eye_materials02": {
+   "author": "MakeHuman community",
+   "bytes": 28464602,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack system_eye_materials02",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/system_eye_materials02.html"
+  },
+  "system_hair_materials01": {
+   "author": "MakeHuman community",
+   "bytes": 86848462,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack system_hair_materials01",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/system_hair_materials01.html"
+  },
+  "system_hair_materials02": {
+   "author": "MakeHuman community",
+   "bytes": 76607699,
+   "files": 1,
+   "license": "cc0",
+   "part": "makehuman-characters.part-001.zip",
+   "title": "MakeHuman asset pack system_hair_materials02",
+   "url": "https://static.makehumancommunity.org/assets/assetpacks/system_hair_materials02.html"
+  }
+ },
+ "license": "per-item",
+ "parts": [
+  {
+   "items": 19,
+   "name": "makehuman-characters.part-001.zip",
+   "size": 881894798
+  }
+ ],
+ "placeholder": false,
+ "source": "makehuman-characters",
+ "type": "makehuman",
+ "updated": "2026-12-01T20:17:55Z"
+}

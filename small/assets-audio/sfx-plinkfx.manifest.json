@@ -1,0 +1,29 @@
+{
+ "category": "audio",
+ "credit": "Maximilian Feix (plinkfx), CC0 1.0 sounds. Fetched from github.com/Robj1925/free-sfx-library, which records each source's CC0 licence text.",
+ "items": {
+  "free-sfx-library/sounds/plinkfx": {
+   "author": "Robj1925",
+   "bytes": 93045967,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 2194,
+   "license": "cc0",
+   "part": "sfx-plinkfx.part-001.zip",
+   "title": "sounds/plinkfx",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/plinkfx"
+  }
+ },
+ "license": "cc0",
+ "note": "180 game SFX incl. footsteps, explosions, impacts, alerts (synthesised, not recorded).",
+ "parts": [
+  {
+   "items": 1,
+   "name": "sfx-plinkfx.part-001.zip",
+   "size": 71297393
+  }
+ ],
+ "placeholder": false,
+ "source": "sfx-plinkfx",
+ "type": "git_repo",
+ "updated": "2026-12-02T01:16:32Z"
+}

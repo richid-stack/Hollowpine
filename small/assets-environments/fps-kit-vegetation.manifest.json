@@ -1,0 +1,28 @@
+{
+ "category": "environments",
+ "items": {
+  "fps-buildings-env-kit/environment/vegetation": {
+   "author": "Quaternius",
+   "bytes": 89247076,
+   "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+   "files": 68,
+   "license": "cc0",
+   "part": "fps-kit-vegetation.part-001.zip",
+   "title": "environment/vegetation",
+   "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/environment/vegetation"
+  }
+ },
+ "license": "cc0",
+ "note": "Quaternius Stylized Nature MegaKit (stylised).",
+ "parts": [
+  {
+   "items": 1,
+   "name": "fps-kit-vegetation.part-001.zip",
+   "size": 89270296
+  }
+ ],
+ "placeholder": true,
+ "source": "fps-kit-vegetation",
+ "type": "git_repo",
+ "updated": "2026-12-01T20:20:23Z"
+}

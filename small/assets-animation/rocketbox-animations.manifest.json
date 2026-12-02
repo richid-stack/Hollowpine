@@ -1,0 +1,48 @@
+{
+ "category": "animation",
+ "credit": "Microsoft Rocketbox animations (github.com/microsoft/Microsoft-Rocketbox), MIT licence.",
+ "items": {
+  "Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 1154663194,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 327,
+   "license": "mit",
+   "part": "rocketbox-animations.part-001.zip",
+   "title": "Assets/Animations/all_animations_max_motextr_static",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static"
+  },
+  "Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 74151946,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 72,
+   "license": "mit",
+   "part": "rocketbox-animations.part-001.zip",
+   "title": "Assets/Animations/all_animations_max_motextr_xy",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xy"
+  },
+  "Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xyz": {
+   "author": "Microsoft Rocketbox",
+   "bytes": 233900010,
+   "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+   "files": 75,
+   "license": "mit",
+   "part": "rocketbox-animations.part-001.zip",
+   "title": "Assets/Animations/all_animations_max_motextr_xyz",
+   "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xyz"
+  }
+ },
+ "license": "mit",
+ "parts": [
+  {
+   "items": 3,
+   "name": "rocketbox-animations.part-001.zip",
+   "size": 289266752
+  }
+ ],
+ "placeholder": false,
+ "source": "rocketbox-animations",
+ "type": "git_repo",
+ "updated": "2026-12-01T20:18:42Z"
+}

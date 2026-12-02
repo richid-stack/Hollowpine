@@ -1,0 +1,39 @@
+{
+ "category": "audio",
+ "credit": "garsipal (Red Eclipse) and Maximiliano Stradex, CC0. Fetched from github.com/Robj1925/free-sfx-library, which records each source's CC0 licence text.",
+ "items": {
+  "free-sfx-library/sounds/lavender-cc0-sounds/Maximiliano-Stradex-Ambient": {
+   "author": "Robj1925",
+   "bytes": 12394830,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 5,
+   "license": "cc0",
+   "part": "sfx-ambience.part-001.zip",
+   "title": "sounds/lavender-cc0-sounds/Maximiliano-Stradex-Ambient",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/lavender-cc0-sounds/Maximiliano-Stradex-Ambient"
+  },
+  "free-sfx-library/sounds/redeclipse-ambience": {
+   "author": "Robj1925",
+   "bytes": 4067858,
+   "commit": "acf729b10e368d749f15795e25927c6f1e503caf",
+   "files": 13,
+   "license": "cc0",
+   "part": "sfx-ambience.part-001.zip",
+   "title": "sounds/redeclipse-ambience",
+   "url": "https://github.com/Robj1925/free-sfx-library/tree/acf729b10e368d749f15795e25927c6f1e503caf/sounds/redeclipse-ambience"
+  }
+ },
+ "license": "cc0",
+ "note": "City, wind, eerie and alarm ambience loops.",
+ "parts": [
+  {
+   "items": 2,
+   "name": "sfx-ambience.part-001.zip",
+   "size": 16451682
+  }
+ ],
+ "placeholder": false,
+ "source": "sfx-ambience",
+ "type": "git_repo",
+ "updated": "2026-12-02T01:16:28Z"
+}

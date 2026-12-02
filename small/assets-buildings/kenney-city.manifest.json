@@ -1,0 +1,49 @@
+{
+ "category": "buildings",
+ "credit": "Kenney (kenney.nl), CC0 1.0. Fetched from the community mirror github.com/ETdoFresh/kenney.nl; each pack carries Kenney's own License.txt.",
+ "items": {
+  "kenney.nl/furniturekit_updated": {
+   "author": "Kenney (kenney.nl)",
+   "bytes": 17588325,
+   "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+   "files": 1546,
+   "license": "cc0",
+   "part": "kenney-city.part-001.zip",
+   "title": "furniturekit_updated",
+   "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/furniturekit_updated"
+  },
+  "kenney.nl/kenney_3droadpack_updated": {
+   "author": "Kenney (kenney.nl)",
+   "bytes": 6797918,
+   "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+   "files": 915,
+   "license": "cc0",
+   "part": "kenney-city.part-001.zip",
+   "title": "kenney_3droadpack_updated",
+   "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_3droadpack_updated"
+  },
+  "kenney.nl/kenney_modularbuildings_updated": {
+   "author": "Kenney (kenney.nl)",
+   "bytes": 2775985,
+   "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+   "files": 314,
+   "license": "cc0",
+   "part": "kenney-city.part-001.zip",
+   "title": "kenney_modularbuildings_updated",
+   "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_modularbuildings_updated"
+  }
+ },
+ "license": "cc0",
+ "note": "Stylised modular buildings, furniture and 3D roads; fine for blockout. The suburban/commercial/industrial city kits are not in the mirror.",
+ "parts": [
+  {
+   "items": 3,
+   "name": "kenney-city.part-001.zip",
+   "size": 11969198
+  }
+ ],
+ "placeholder": true,
+ "source": "kenney-city",
+ "type": "git_repo",
+ "updated": "2026-12-01T20:43:20Z"
+}

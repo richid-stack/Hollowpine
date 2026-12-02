@@ -1,0 +1,29 @@
+{
+ "category": "effects",
+ "credit": "Kenney (kenney.nl), CC0 1.0. Fetched from the community mirror github.com/ETdoFresh/kenney.nl; each pack carries Kenney's own License.txt.",
+ "items": {
+  "kenney.nl/particlePack_1.1": {
+   "author": "Kenney (kenney.nl)",
+   "bytes": 15222294,
+   "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+   "files": 195,
+   "license": "cc0",
+   "part": "kenney-effects.part-001.zip",
+   "title": "particlePack_1.1",
+   "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/particlePack_1.1"
+  }
+ },
+ "license": "cc0",
+ "note": "2D particle sprites (smoke, sparks, flames); use as a starting point for Godot particles.",
+ "parts": [
+  {
+   "items": 1,
+   "name": "kenney-effects.part-001.zip",
+   "size": 15266383
+  }
+ ],
+ "placeholder": true,
+ "source": "kenney-effects",
+ "type": "git_repo",
+ "updated": "2026-12-01T20:43:41Z"
+}

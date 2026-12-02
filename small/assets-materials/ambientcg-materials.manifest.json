@@ -1,0 +1,1203 @@
+{
+ "category": "materials",
+ "credit": "Textures from ambientCG.com, CC0.",
+ "items": {
+  "Asphalt025C": {
+   "author": "ambientCG",
+   "bytes": 32227619,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Asphalt025C",
+   "url": "https://ambientcg.com/view?id=Asphalt025C"
+  },
+  "Asphalt031": {
+   "author": "ambientCG",
+   "bytes": 30860071,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Asphalt031",
+   "url": "https://ambientcg.com/view?id=Asphalt031"
+  },
+  "Asphalt033": {
+   "author": "ambientCG",
+   "bytes": 35884100,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Asphalt033",
+   "url": "https://ambientcg.com/view?id=Asphalt033"
+  },
+  "Bricks042": {
+   "author": "ambientCG",
+   "bytes": 32610787,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Bricks042",
+   "url": "https://ambientcg.com/view?id=Bricks042"
+  },
+  "Bricks051": {
+   "author": "ambientCG",
+   "bytes": 27437337,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Bricks051",
+   "url": "https://ambientcg.com/view?id=Bricks051"
+  },
+  "Bricks053": {
+   "author": "ambientCG",
+   "bytes": 29289108,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Bricks053",
+   "url": "https://ambientcg.com/view?id=Bricks053"
+  },
+  "Bricks060": {
+   "author": "ambientCG",
+   "bytes": 26796847,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Bricks060",
+   "url": "https://ambientcg.com/view?id=Bricks060"
+  },
+  "Bricks061": {
+   "author": "ambientCG",
+   "bytes": 25389917,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Bricks061",
+   "url": "https://ambientcg.com/view?id=Bricks061"
+  },
+  "Bricks071": {
+   "author": "ambientCG",
+   "bytes": 23649057,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Bricks071",
+   "url": "https://ambientcg.com/view?id=Bricks071"
+  },
+  "Bricks072": {
+   "author": "ambientCG",
+   "bytes": 12473249,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Bricks072",
+   "url": "https://ambientcg.com/view?id=Bricks072"
+  },
+  "Bricks089": {
+   "author": "ambientCG",
+   "bytes": 16443365,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Bricks089",
+   "url": "https://ambientcg.com/view?id=Bricks089"
+  },
+  "Bricks097": {
+   "author": "ambientCG",
+   "bytes": 15927996,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Bricks097",
+   "url": "https://ambientcg.com/view?id=Bricks097"
+  },
+  "Bricks100": {
+   "author": "ambientCG",
+   "bytes": 14460318,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Bricks100",
+   "url": "https://ambientcg.com/view?id=Bricks100"
+  },
+  "Carpet016": {
+   "author": "ambientCG",
+   "bytes": 31203319,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Carpet016",
+   "url": "https://ambientcg.com/view?id=Carpet016"
+  },
+  "Concrete030": {
+   "author": "ambientCG",
+   "bytes": 28684655,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete030",
+   "url": "https://ambientcg.com/view?id=Concrete030"
+  },
+  "Concrete031": {
+   "author": "ambientCG",
+   "bytes": 29326830,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete031",
+   "url": "https://ambientcg.com/view?id=Concrete031"
+  },
+  "Concrete032": {
+   "author": "ambientCG",
+   "bytes": 31968116,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete032",
+   "url": "https://ambientcg.com/view?id=Concrete032"
+  },
+  "Concrete034": {
+   "author": "ambientCG",
+   "bytes": 10596878,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete034",
+   "url": "https://ambientcg.com/view?id=Concrete034"
+  },
+  "Concrete036": {
+   "author": "ambientCG",
+   "bytes": 24705001,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete036",
+   "url": "https://ambientcg.com/view?id=Concrete036"
+  },
+  "Concrete040": {
+   "author": "ambientCG",
+   "bytes": 33889422,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete040",
+   "url": "https://ambientcg.com/view?id=Concrete040"
+  },
+  "Concrete042A": {
+   "author": "ambientCG",
+   "bytes": 26556593,
+   "files": 12,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete042A",
+   "url": "https://ambientcg.com/view?id=Concrete042A"
+  },
+  "Concrete044C": {
+   "author": "ambientCG",
+   "bytes": 27239568,
+   "files": 12,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete044C",
+   "url": "https://ambientcg.com/view?id=Concrete044C"
+  },
+  "Concrete044D": {
+   "author": "ambientCG",
+   "bytes": 27096565,
+   "files": 12,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete044D",
+   "url": "https://ambientcg.com/view?id=Concrete044D"
+  },
+  "Concrete045": {
+   "author": "ambientCG",
+   "bytes": 20266129,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete045",
+   "url": "https://ambientcg.com/view?id=Concrete045"
+  },
+  "Concrete046": {
+   "author": "ambientCG",
+   "bytes": 23192510,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete046",
+   "url": "https://ambientcg.com/view?id=Concrete046"
+  },
+  "Concrete047A": {
+   "author": "ambientCG",
+   "bytes": 32916334,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete047A",
+   "url": "https://ambientcg.com/view?id=Concrete047A"
+  },
+  "Concrete047B": {
+   "author": "ambientCG",
+   "bytes": 33057814,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete047B",
+   "url": "https://ambientcg.com/view?id=Concrete047B"
+  },
+  "Concrete048": {
+   "author": "ambientCG",
+   "bytes": 28988219,
+   "files": 12,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete048",
+   "url": "https://ambientcg.com/view?id=Concrete048"
+  },
+  "Concrete049": {
+   "author": "ambientCG",
+   "bytes": 36430591,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Concrete049",
+   "url": "https://ambientcg.com/view?id=Concrete049"
+  },
+  "CorrugatedSteel007A": {
+   "author": "ambientCG",
+   "bytes": 17088757,
+   "files": 12,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "CorrugatedSteel007A",
+   "url": "https://ambientcg.com/view?id=CorrugatedSteel007A"
+  },
+  "CorrugatedSteel009": {
+   "author": "ambientCG",
+   "bytes": 10434210,
+   "files": 12,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "CorrugatedSteel009",
+   "url": "https://ambientcg.com/view?id=CorrugatedSteel009"
+  },
+  "DiamondPlate009": {
+   "author": "ambientCG",
+   "bytes": 32056865,
+   "files": 12,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "DiamondPlate009",
+   "url": "https://ambientcg.com/view?id=DiamondPlate009"
+  },
+  "Fabric030": {
+   "author": "ambientCG",
+   "bytes": 38030506,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Fabric030",
+   "url": "https://ambientcg.com/view?id=Fabric030"
+  },
+  "Fabric061": {
+   "author": "ambientCG",
+   "bytes": 33403239,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Fabric061",
+   "url": "https://ambientcg.com/view?id=Fabric061"
+  },
+  "Fabric066": {
+   "author": "ambientCG",
+   "bytes": 35767198,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Fabric066",
+   "url": "https://ambientcg.com/view?id=Fabric066"
+  },
+  "Fabric081C": {
+   "author": "ambientCG",
+   "bytes": 21427374,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Fabric081C",
+   "url": "https://ambientcg.com/view?id=Fabric081C"
+  },
+  "Fabric083": {
+   "author": "ambientCG",
+   "bytes": 22662681,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Fabric083",
+   "url": "https://ambientcg.com/view?id=Fabric083"
+  },
+  "Fabric084": {
+   "author": "ambientCG",
+   "bytes": 31658886,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Fabric084",
+   "url": "https://ambientcg.com/view?id=Fabric084"
+  },
+  "Fabric085": {
+   "author": "ambientCG",
+   "bytes": 32432545,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Fabric085",
+   "url": "https://ambientcg.com/view?id=Fabric085"
+  },
+  "Fabric086": {
+   "author": "ambientCG",
+   "bytes": 23891474,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Fabric086",
+   "url": "https://ambientcg.com/view?id=Fabric086"
+  },
+  "Fabric087": {
+   "author": "ambientCG",
+   "bytes": 33472384,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Fabric087",
+   "url": "https://ambientcg.com/view?id=Fabric087"
+  },
+  "Grass001": {
+   "author": "ambientCG",
+   "bytes": 38928098,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Grass001",
+   "url": "https://ambientcg.com/view?id=Grass001"
+  },
+  "Grass004": {
+   "author": "ambientCG",
+   "bytes": 39898002,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Grass004",
+   "url": "https://ambientcg.com/view?id=Grass004"
+  },
+  "Gravel043": {
+   "author": "ambientCG",
+   "bytes": 35910982,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Gravel043",
+   "url": "https://ambientcg.com/view?id=Gravel043"
+  },
+  "Ground103": {
+   "author": "ambientCG",
+   "bytes": 33793882,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Ground103",
+   "url": "https://ambientcg.com/view?id=Ground103"
+  },
+  "Ground106": {
+   "author": "ambientCG",
+   "bytes": 34245005,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Ground106",
+   "url": "https://ambientcg.com/view?id=Ground106"
+  },
+  "Ground107": {
+   "author": "ambientCG",
+   "bytes": 34713172,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Ground107",
+   "url": "https://ambientcg.com/view?id=Ground107"
+  },
+  "Ground108": {
+   "author": "ambientCG",
+   "bytes": 32546195,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Ground108",
+   "url": "https://ambientcg.com/view?id=Ground108"
+  },
+  "Ground109": {
+   "author": "ambientCG",
+   "bytes": 31759920,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Ground109",
+   "url": "https://ambientcg.com/view?id=Ground109"
+  },
+  "Ground110": {
+   "author": "ambientCG",
+   "bytes": 35156588,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Ground110",
+   "url": "https://ambientcg.com/view?id=Ground110"
+  },
+  "Ground111": {
+   "author": "ambientCG",
+   "bytes": 34399346,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Ground111",
+   "url": "https://ambientcg.com/view?id=Ground111"
+  },
+  "Ground112": {
+   "author": "ambientCG",
+   "bytes": 32966666,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Ground112",
+   "url": "https://ambientcg.com/view?id=Ground112"
+  },
+  "Leather008": {
+   "author": "ambientCG",
+   "bytes": 27972018,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Leather008",
+   "url": "https://ambientcg.com/view?id=Leather008"
+  },
+  "Leather026": {
+   "author": "ambientCG",
+   "bytes": 24015335,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Leather026",
+   "url": "https://ambientcg.com/view?id=Leather026"
+  },
+  "Leather030": {
+   "author": "ambientCG",
+   "bytes": 29529571,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Leather030",
+   "url": "https://ambientcg.com/view?id=Leather030"
+  },
+  "Leather034C": {
+   "author": "ambientCG",
+   "bytes": 27302606,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Leather034C",
+   "url": "https://ambientcg.com/view?id=Leather034C"
+  },
+  "Leather037": {
+   "author": "ambientCG",
+   "bytes": 21180778,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Leather037",
+   "url": "https://ambientcg.com/view?id=Leather037"
+  },
+  "Leather038": {
+   "author": "ambientCG",
+   "bytes": 25844498,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Leather038",
+   "url": "https://ambientcg.com/view?id=Leather038"
+  },
+  "Leather039": {
+   "author": "ambientCG",
+   "bytes": 29490319,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Leather039",
+   "url": "https://ambientcg.com/view?id=Leather039"
+  },
+  "Metal032": {
+   "author": "ambientCG",
+   "bytes": 13034006,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal032",
+   "url": "https://ambientcg.com/view?id=Metal032"
+  },
+  "Metal041A": {
+   "author": "ambientCG",
+   "bytes": 13363555,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal041A",
+   "url": "https://ambientcg.com/view?id=Metal041A"
+  },
+  "Metal041B": {
+   "author": "ambientCG",
+   "bytes": 24011290,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Metal041B",
+   "url": "https://ambientcg.com/view?id=Metal041B"
+  },
+  "Metal046A": {
+   "author": "ambientCG",
+   "bytes": 17396885,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal046A",
+   "url": "https://ambientcg.com/view?id=Metal046A"
+  },
+  "Metal046B": {
+   "author": "ambientCG",
+   "bytes": 22223704,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal046B",
+   "url": "https://ambientcg.com/view?id=Metal046B"
+  },
+  "Metal048A": {
+   "author": "ambientCG",
+   "bytes": 6438699,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal048A",
+   "url": "https://ambientcg.com/view?id=Metal048A"
+  },
+  "Metal048C": {
+   "author": "ambientCG",
+   "bytes": 12966716,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal048C",
+   "url": "https://ambientcg.com/view?id=Metal048C"
+  },
+  "Metal049A": {
+   "author": "ambientCG",
+   "bytes": 7186768,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal049A",
+   "url": "https://ambientcg.com/view?id=Metal049A"
+  },
+  "Metal050A": {
+   "author": "ambientCG",
+   "bytes": 6838172,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal050A",
+   "url": "https://ambientcg.com/view?id=Metal050A"
+  },
+  "Metal053C": {
+   "author": "ambientCG",
+   "bytes": 17866979,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal053C",
+   "url": "https://ambientcg.com/view?id=Metal053C"
+  },
+  "Metal055A": {
+   "author": "ambientCG",
+   "bytes": 13991365,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal055A",
+   "url": "https://ambientcg.com/view?id=Metal055A"
+  },
+  "Metal061B": {
+   "author": "ambientCG",
+   "bytes": 13092645,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal061B",
+   "url": "https://ambientcg.com/view?id=Metal061B"
+  },
+  "Metal063": {
+   "author": "ambientCG",
+   "bytes": 18355640,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal063",
+   "url": "https://ambientcg.com/view?id=Metal063"
+  },
+  "Metal064": {
+   "author": "ambientCG",
+   "bytes": 24032786,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Metal064",
+   "url": "https://ambientcg.com/view?id=Metal064"
+  },
+  "MetalWalkway014": {
+   "author": "ambientCG",
+   "bytes": 28418690,
+   "files": 13,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "MetalWalkway014",
+   "url": "https://ambientcg.com/view?id=MetalWalkway014"
+  },
+  "PaintedPlaster017": {
+   "author": "ambientCG",
+   "bytes": 14869613,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "PaintedPlaster017",
+   "url": "https://ambientcg.com/view?id=PaintedPlaster017"
+  },
+  "PavingStones128": {
+   "author": "ambientCG",
+   "bytes": 31874694,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "PavingStones128",
+   "url": "https://ambientcg.com/view?id=PavingStones128"
+  },
+  "PavingStones138": {
+   "author": "ambientCG",
+   "bytes": 15250069,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "PavingStones138",
+   "url": "https://ambientcg.com/view?id=PavingStones138"
+  },
+  "PavingStones142": {
+   "author": "ambientCG",
+   "bytes": 28951911,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "PavingStones142",
+   "url": "https://ambientcg.com/view?id=PavingStones142"
+  },
+  "PavingStones149": {
+   "author": "ambientCG",
+   "bytes": 16901682,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "PavingStones149",
+   "url": "https://ambientcg.com/view?id=PavingStones149"
+  },
+  "PavingStones150": {
+   "author": "ambientCG",
+   "bytes": 16080625,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "PavingStones150",
+   "url": "https://ambientcg.com/view?id=PavingStones150"
+  },
+  "PavingStones151": {
+   "author": "ambientCG",
+   "bytes": 28845161,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "PavingStones151",
+   "url": "https://ambientcg.com/view?id=PavingStones151"
+  },
+  "PavingStones152": {
+   "author": "ambientCG",
+   "bytes": 28436322,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "PavingStones152",
+   "url": "https://ambientcg.com/view?id=PavingStones152"
+  },
+  "PavingStones153": {
+   "author": "ambientCG",
+   "bytes": 14240564,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "PavingStones153",
+   "url": "https://ambientcg.com/view?id=PavingStones153"
+  },
+  "Plaster001": {
+   "author": "ambientCG",
+   "bytes": 26138599,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Plaster001",
+   "url": "https://ambientcg.com/view?id=Plaster001"
+  },
+  "Plaster002": {
+   "author": "ambientCG",
+   "bytes": 25961992,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Plaster002",
+   "url": "https://ambientcg.com/view?id=Plaster002"
+  },
+  "Plaster003": {
+   "author": "ambientCG",
+   "bytes": 28186055,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Plaster003",
+   "url": "https://ambientcg.com/view?id=Plaster003"
+  },
+  "Plaster004": {
+   "author": "ambientCG",
+   "bytes": 28889449,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Plaster004",
+   "url": "https://ambientcg.com/view?id=Plaster004"
+  },
+  "Plaster007": {
+   "author": "ambientCG",
+   "bytes": 27849689,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Plaster007",
+   "url": "https://ambientcg.com/view?id=Plaster007"
+  },
+  "Road007": {
+   "author": "ambientCG",
+   "bytes": 26832664,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Road007",
+   "url": "https://ambientcg.com/view?id=Road007"
+  },
+  "Road008A": {
+   "author": "ambientCG",
+   "bytes": 32749630,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Road008A",
+   "url": "https://ambientcg.com/view?id=Road008A"
+  },
+  "Road008B": {
+   "author": "ambientCG",
+   "bytes": 31493039,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Road008B",
+   "url": "https://ambientcg.com/view?id=Road008B"
+  },
+  "Road009C": {
+   "author": "ambientCG",
+   "bytes": 29284460,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Road009C",
+   "url": "https://ambientcg.com/view?id=Road009C"
+  },
+  "Road012A": {
+   "author": "ambientCG",
+   "bytes": 33772922,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Road012A",
+   "url": "https://ambientcg.com/view?id=Road012A"
+  },
+  "Road012B": {
+   "author": "ambientCG",
+   "bytes": 33028373,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Road012B",
+   "url": "https://ambientcg.com/view?id=Road012B"
+  },
+  "Road013A": {
+   "author": "ambientCG",
+   "bytes": 33002425,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Road013A",
+   "url": "https://ambientcg.com/view?id=Road013A"
+  },
+  "Road015C": {
+   "author": "ambientCG",
+   "bytes": 31207511,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Road015C",
+   "url": "https://ambientcg.com/view?id=Road015C"
+  },
+  "Rust009": {
+   "author": "ambientCG",
+   "bytes": 27815685,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Rust009",
+   "url": "https://ambientcg.com/view?id=Rust009"
+  },
+  "ScatteredLeaves009": {
+   "author": "ambientCG",
+   "bytes": 37988580,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "ScatteredLeaves009",
+   "url": "https://ambientcg.com/view?id=ScatteredLeaves009"
+  },
+  "Tiles107": {
+   "author": "ambientCG",
+   "bytes": 6703198,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Tiles107",
+   "url": "https://ambientcg.com/view?id=Tiles107"
+  },
+  "Tiles138": {
+   "author": "ambientCG",
+   "bytes": 22974876,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Tiles138",
+   "url": "https://ambientcg.com/view?id=Tiles138"
+  },
+  "Tiles139": {
+   "author": "ambientCG",
+   "bytes": 16288860,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Tiles139",
+   "url": "https://ambientcg.com/view?id=Tiles139"
+  },
+  "Tiles140": {
+   "author": "ambientCG",
+   "bytes": 16326835,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Tiles140",
+   "url": "https://ambientcg.com/view?id=Tiles140"
+  },
+  "Tiles141": {
+   "author": "ambientCG",
+   "bytes": 16857887,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Tiles141",
+   "url": "https://ambientcg.com/view?id=Tiles141"
+  },
+  "Tiles142": {
+   "author": "ambientCG",
+   "bytes": 16906311,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Tiles142",
+   "url": "https://ambientcg.com/view?id=Tiles142"
+  },
+  "Tiles143": {
+   "author": "ambientCG",
+   "bytes": 16964826,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Tiles143",
+   "url": "https://ambientcg.com/view?id=Tiles143"
+  },
+  "Tiles144": {
+   "author": "ambientCG",
+   "bytes": 17240354,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-002.zip",
+   "title": "Tiles144",
+   "url": "https://ambientcg.com/view?id=Tiles144"
+  },
+  "Wood049": {
+   "author": "ambientCG",
+   "bytes": 23168626,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Wood049",
+   "url": "https://ambientcg.com/view?id=Wood049"
+  },
+  "Wood051": {
+   "author": "ambientCG",
+   "bytes": 23150788,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Wood051",
+   "url": "https://ambientcg.com/view?id=Wood051"
+  },
+  "Wood066": {
+   "author": "ambientCG",
+   "bytes": 23167477,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Wood066",
+   "url": "https://ambientcg.com/view?id=Wood066"
+  },
+  "Wood092": {
+   "author": "ambientCG",
+   "bytes": 18186872,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Wood092",
+   "url": "https://ambientcg.com/view?id=Wood092"
+  },
+  "Wood094": {
+   "author": "ambientCG",
+   "bytes": 14805034,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Wood094",
+   "url": "https://ambientcg.com/view?id=Wood094"
+  },
+  "Wood095": {
+   "author": "ambientCG",
+   "bytes": 12930095,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Wood095",
+   "url": "https://ambientcg.com/view?id=Wood095"
+  },
+  "Wood096": {
+   "author": "ambientCG",
+   "bytes": 19618723,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Wood096",
+   "url": "https://ambientcg.com/view?id=Wood096"
+  },
+  "Wood097": {
+   "author": "ambientCG",
+   "bytes": 15600935,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Wood097",
+   "url": "https://ambientcg.com/view?id=Wood097"
+  },
+  "Wood098": {
+   "author": "ambientCG",
+   "bytes": 16842143,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Wood098",
+   "url": "https://ambientcg.com/view?id=Wood098"
+  },
+  "Wood099": {
+   "author": "ambientCG",
+   "bytes": 7560537,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "Wood099",
+   "url": "https://ambientcg.com/view?id=Wood099"
+  },
+  "WoodFloor051": {
+   "author": "ambientCG",
+   "bytes": 16425294,
+   "files": 11,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "WoodFloor051",
+   "url": "https://ambientcg.com/view?id=WoodFloor051"
+  },
+  "WoodFloor064": {
+   "author": "ambientCG",
+   "bytes": 12440077,
+   "files": 10,
+   "kind": "Material",
+   "license": "cc0",
+   "part": "ambientcg-materials.part-001.zip",
+   "title": "WoodFloor064",
+   "url": "https://ambientcg.com/view?id=WoodFloor064"
+  }
+ },
+ "license": "cc0",
+ "parts": [
+  {
+   "items": 67,
+   "name": "ambientcg-materials.part-001.zip",
+   "size": 1496479654
+  },
+  {
+   "items": 52,
+   "name": "ambientcg-materials.part-002.zip",
+   "size": 1316648798
+  }
+ ],
+ "placeholder": false,
+ "source": "ambientcg-materials",
+ "type": "ambientcg",
+ "updated": "2026-12-01T20:25:14Z"
+}
