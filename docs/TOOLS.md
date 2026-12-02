@@ -16,6 +16,27 @@ sky and clothing. GitHub builds use the real downloads and stop if one is missin
 
 Other tools below are installed and tested but not yet used in the game.
 
+## The owner's asset library (`richid-stack/Game-assets-new`, public)
+The owner collected free packs into the Releases of a separate public repository: 11 releases, 74 downloads,
+11.9 GB. Everything in it is CC0, public domain or MIT, so all of it is **Ship** tier. The Claude workspace can
+read the lists (`library` workflow, branch `ci-library`) but cannot download the zips, so GitHub opens the packs
+we pick (`probe-pack` workflow, branch `ci-probe`) and a build pulls them when we use them.
+**Nothing from the library is in the game yet.**
+
+| Pack (release) | What it holds | Licence | Plan |
+|---|---|---|---|
+| Quaternius Universal Animation Library 1 and 2 (animation) | About 250 clips on one skeleton: punches, kicks, dodges, hit reactions, deaths, melee combos, block, pistol | CC0 | Combat animation for milestone 2, instead of Mixamo |
+| ZenXChaos third-person shooter animations (animation) | Revolver and shotgun aim, shoot and reload; hit reactions and deaths. Made for Unity, no rifle | Public domain (Unlicense) | Firearm handling, milestone 3, after retargeting |
+| Microsoft Rocketbox avatars (characters) | Over 100 rigged adults, children and workers | MIT: credit required in the game | Enemies, crowds, townspeople |
+| Rocketbox animations (animation) | Large set of body motions | MIT: credit required | Crowd and background movement |
+| Poly Haven and ambientCG textures; Poly Haven sky images and models (materials, environments) | Photo-scanned surfaces, real skies, props | CC0 | More surfaces and lighting for milestone 4 |
+| Free Firearm Sound Library, Warfork, sfx-kit, Soundza, plinkfx, ambience, Kenney audio (audio) | Real gunshots and mechanics, hits, ambience, music | CC0 | Sound for milestones 3 and 4 |
+| Kenney and shooter-library weapons, vehicles, buildings, nature; fps-kit | Low-detail models | CC0 | Placeholders only; hero items are rebuilt later |
+| MakeHuman characters and clothing (characters, clothing) | More bodies and outfits | CC0, some CC BY (credit inside each pack) | Variety for non-hero characters |
+
+Poly Haven's live service asks for a "Powered by Poly Haven" credit and its own app name in requests; we do not
+call it. We use files already downloaded into the library, which are CC0.
+
 ## Graphics hardware
 - Development needs no GPU: previews use software Vulkan (slow, appearance only).
 - Performance testing uses a real laptop with the Windows build.

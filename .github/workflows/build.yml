@@ -2,7 +2,7 @@ name: build
 on:
   push:
     branches: [main, "setup/**", "feature/**"]
-    paths-ignore: ["**.md"]
+    paths-ignore: ["**.md", "tools/library/**", ".github/workflows/library.yml", ".github/workflows/probe-pack.yml"]
   workflow_dispatch:
 permissions:
   contents: write   # only used to publish the ci-previews branch

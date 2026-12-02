@@ -1,0 +1,37 @@
+name: probe-pack
+# Opens chosen packs from the owner's public asset library and publishes a plain-text report of what is inside
+# to the generated "ci-probe" branch. Nothing from the packs is stored in this repository.
+on:
+  workflow_dispatch:
+    inputs:
+      packs:
+        description: "Space-separated release-tag:zip-name pairs"
+        default: "assets-animation:quaternius-ual.part-001.zip assets-animation:thirdperson-shooter-anims.part-001.zip"
+permissions:
+  contents: write   # only used to publish the ci-probe branch
+concurrency:
+  group: probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Open the packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKS: ${{ inputs.packs }}
+        run: bash tools/library/probe.sh "$RUNNER_TEMP/probe" $PACKS
+      - name: Publish the reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/probe"
+          git init -q -b ci-probe
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Pack reports for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-probe

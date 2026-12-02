@@ -16,8 +16,11 @@ before building the campaign. Every milestone ends with pictures, a Windows buil
 | 8 | Campaign and release | Remaining chapters, voices, music, accessibility, performance, testing | |
 
 ## Before milestone 2
-- The owner agrees the direction of the fight and, for combat animation, whether to use Mixamo
-  (needs the repository made private before any raw Mixamo file is added).
+- The owner agrees the direction of the fight.
+- Combat animation source: the Quaternius Universal Animation Library in the owner's asset library (CC0, about
+  250 clips including combat) can be used with no licence worry, so Mixamo is optional. Mixamo would still need
+  the repository made private first, because its raw files may not be redistributed.
+- Before building on a pack, check how it looks and moves by opening it on GitHub (`probe-pack` workflow).
 
 ## Known improvements to movement
 - Feet slide a little (about 0.24 m/s walking and jogging, 0.45 sprinting): add foot locking.

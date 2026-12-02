@@ -40,3 +40,18 @@ Nothing below is committed to this repository; the setup scripts download it. Ch
 Everything listed above is **Ship** tier on the licences stated; nothing is Prototype tier yet. Before release:
 credit the CC BY Milky Way image in Sky3D (or replace it) and confirm Steam Audio's terms.
 Left out on purpose: ProtonScatter's demo art (its textures may not be redistributed).
+
+## Owner's asset library (`richid-stack/Game-assets-new`)
+Packs gathered by the owner. **None is used in the game yet**; each entry below becomes an in-game credit when it is.
+All are **Ship** tier. Source records and per-item licences are in that repository's `assets-index` release.
+
+| Pack | Licence | Credit needed in the game |
+|---|---|---|
+| Universal Animation Library 1 and 2, Quaternius | CC0 | No (listed anyway) |
+| Third-person shooter animation sets, ZenXChaos / Montray Davis | Unlicense (public domain) | No |
+| Microsoft Rocketbox avatars and animations | MIT | **Yes**, keep Microsoft's notice |
+| Kenney packs; Quaternius packs in the shooter asset library | CC0 | No |
+| Poly Haven; ambientCG | CC0 | No |
+| The Free Firearm Sound Library (Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney, Still North Media) | CC0 | No |
+| Team Forbidden (Warfork), Wyzowl, Soundza, plinkfx, garsipal, Maximiliano Stradex sounds | CC0 | No |
+| MakeHuman community characters and clothing | CC0 and CC BY | **Yes** for CC BY items (author named inside each pack) |
