@@ -8,8 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       packs:
-        description: "Space-separated release-tag:zip-name pairs"
+        description: "Space-separated release-tag:file-or-pattern pairs"
         default: "assets-animation:quaternius-ual.part-001.zip assets-animation:thirdperson-shooter-anims.part-001.zip"
+      repo:
+        description: "Repository whose releases to open"
+        default: "richid-stack/Game-assets-new"
 permissions:
   contents: write   # only used to publish the ci-probe branch
 concurrency:
@@ -26,8 +29,11 @@ jobs:
       - name: Open the packs
         env:
           GH_TOKEN: ${{ github.token }}
+          LIBRARY_REPO: ${{ inputs.repo || 'richid-stack/Game-assets-new' }}
           PACKS: ${{ inputs.packs || 'assets-animation:quaternius-ual.part-001.zip assets-animation:thirdperson-shooter-anims.part-001.zip' }}
-        run: bash tools/library/probe.sh "$RUNNER_TEMP/probe" $PACKS
+        run: |
+          set -f   # keep * in patterns for the downloader, not the shell
+          bash tools/library/probe.sh "$RUNNER_TEMP/probe" $PACKS
       - name: Publish the reports
         env:
           GH_TOKEN: ${{ github.token }}
