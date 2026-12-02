@@ -1,6 +1,7 @@
 # Story
 
-**State: not yet agreed.** Names, places and plot are still to be discussed with the owner.
+**State: not yet agreed.** A first story bible ("The Weight of Silence") has been written and is waiting for the
+owner's decisions. It is kept in the owner's private claude.ai Project, not in this public repository.
 
 ## Direction
 - A grounded, mature third-person action thriller with an investigation at its centre.
