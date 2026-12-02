@@ -1,0 +1,1046 @@
+# richid-stack/Hollowpine  Annimate  *  (953M downloaded, 2.2G unpacked)
+skipping unfinished download Unconfirmed.864387.crdownload
+
+## Files (736 in all, first 300 shown)
+sort: write failed: 'standard output': Broken pipe
+sort: write error
+    1.87 MB  ./Block.With.Rifle.fbx
+    1.93 MB  ./Center.Block.fbx
+    2.15 MB  ./Climbing.To.Top.fbx
+    1.34 MB  ./Combat/Combat/BigFrontKick_mixamo.fbx
+    1.79 MB  ./Combat/Combat/Boxing_mixamo.fbx
+    5.92 MB  ./Combat/Combat/FightingIdle_mixamo.fbx
+    2.11 MB  ./Combat/Combat/KnifeFight_mixamo.fbx
+    1.96 MB  ./Combat/Combat/KnockOut_Loser_mixamo.fbx
+    1.93 MB  ./Combat/Combat/KnockOut_Winner_mixamo.fbx
+    1.39 MB  ./Combat/Combat/RoundHouseKick_mixamo.fbx
+    2.63 MB  ./Combat/Combat/ShadowBoxing_mixamo.fbx
+    2.54 MB  ./Combat/Combat/SwordFight_mixamo.fbx
+    6.80 MB  ./Combat/Combat/SwordIdleLight_mixamo.fbx
+    6.22 MB  ./Combat/Combat/SwordIdleMedium_mixamo.fbx
+    2.60 MB  ./Dancing/Dancing/DancingMedium_mixamo.fbx
+    3.45 MB  ./Dancing/Dancing/DancingwithDrink_mixamo.fbx
+    2.91 MB  ./Dancing/Dancing/DoTheRobot_mixamo.fbx
+    2.32 MB  ./Dancing/Dancing/DoTheTwist_mixamo.fbx
+    3.99 MB  ./Dancing/Dancing/GentleSwayingDancing_mixamo.fbx
+    2.60 MB  ./Dancing/Dancing/NPC_DancingParty_mixamo.fbx
+    1.99 MB  ./Dismissing.Gesture.fbx
+    1.90 MB  ./Dodging.fbx
+    2.06 MB  ./Drop.Kick.fbx
+    0.01 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/.DS_Store
+    2.75 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/Idle_Arguing_MIXAMO_WHS.fbx
+    2.58 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/Idle_Chatting02_MIXAMO_WHS.fbx
+    1.96 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/Idle_Chatting_MIXAMO_WHS.fbx
+    1.88 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/Idle_Conversation_Loop_MIXAMO_769_segment-2.fbx
+    2.12 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/Idle_LeaningonWall_MIXAMO_WHS.fbx
+    2.55 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/Idle_ListeningtoMusic_MIXAMO_WHS.fbx
+    2.22 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/Idle_LookingAround02_MIXAMO_769.fbx
+    2.22 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/Idle_LookingAround_MIXAMO_769.fbx
+    1.61 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/Idle_Pointing_MIXAMO_769.fbx
+    1.94 MB  ./EVERYDAY-IDLES-MOCAP/EVERYDAY-IDLES-MOCAP/Idle_WatchingSomething_Loop_MIXAMO_769_segment.fbx
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/._EVERYDAY-IDLES-MOCAP
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._.DS_Store
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._Idle_Arguing_MIXAMO_WHS.fbx
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._Idle_Chatting02_MIXAMO_WHS.fbx
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._Idle_Chatting_MIXAMO_WHS.fbx
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._Idle_Conversation_Loop_MIXAMO_769_segment-2.fbx
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._Idle_LeaningonWall_MIXAMO_WHS.fbx
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._Idle_ListeningtoMusic_MIXAMO_WHS.fbx
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._Idle_LookingAround02_MIXAMO_769.fbx
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._Idle_LookingAround_MIXAMO_769.fbx
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._Idle_Pointing_MIXAMO_769.fbx
+    0.00 MB  ./EVERYDAY-IDLES-MOCAP/__MACOSX/EVERYDAY-IDLES-MOCAP/._Idle_WatchingSomething_Loop_MIXAMO_769_segment.fbx
+    1.86 MB  ./Firing.Rifle.fbx
+    2.04 MB  ./Flying.Knee.Punch.Combo.fbx
+    2.13 MB  ./Freehang.Climb.fbx
+    2.85 MB  ./Golf.Bad.Shot.fbx
+    2.82 MB  ./Golf.Pre-Putt.fbx
+    1.79 MB  ./Guns/Guns/Execution_01_mixamo.fbx
+    1.95 MB  ./Guns/Guns/Execution_02_mixamo.fbx
+    1.71 MB  ./Guns/Guns/Execution_Killed_03_mixamo.fbx
+    1.60 MB  ./Guns/Guns/GunFu_JohnWick_mixamo.fbx
+    2.48 MB  ./Guns/Guns/PistolFight_01_mixamo.fbx
+    2.57 MB  ./Guns/Guns/PistolFight_mixamo.fbx
+    7.01 MB  ./Guns/Guns/Pistol_Heavy_mixamo.fbx
+    4.21 MB  ./Guns/Guns/Pistol_Light_mixamo.fbx
+    6.95 MB  ./Guns/Guns/Pistol_Medium_mixamo.fbx
+    2.37 MB  ./Guns/Guns/RPGLauncher_mixamo.fbx
+    2.56 MB  ./Guns/Guns/RifleFight_mixamo.fbx
+    7.13 MB  ./Guns/Guns/Rifle_Heavy_mixamo.fbx
+    7.32 MB  ./Guns/Guns/Rifle_Light_mixamo.fbx
+    6.84 MB  ./Guns/Guns/Rifle_Medium_mixamo.fbx
+    2.29 MB  ./Guns/Guns/ShotgunFight_mixamo.fbx
+    2.15 MB  ./Idle.fbx
+    1.92 MB  ./Illegal.Elbow.Punch.fbx
+    2.02 MB  ./Jogging.fbx
+    1.98 MB  ./Jump.fbx
+    2.11 MB  ./Look.Over.Shoulder.fbx
+    5.74 MB  ./MotionLibrary_EricJacobus/20210714_s001_teaching_Guestures_tk01_ERJA-mvn001.fbx
+    5.34 MB  ./MotionLibrary_EricJacobus/20210714_s002_crossStage_Talk_tk01_ERJA-mvn222.fbx
+    6.39 MB  ./MotionLibrary_EricJacobus/20210714_s003_fingerWave_atAudience_tk01_ERJA-mvn002.fbx
+    2.00 MB  ./MotionLibrary_EricJacobus/20210714_s004_walk_assaultRiffle_tk01_ERJA-mvn225.fbx
+    1.15 MB  ./MotionLibrary_EricJacobus/20210714_s005_runBackward_assultRiffle1_tk01_ERJA-mvn227.fbx
+    1.24 MB  ./MotionLibrary_EricJacobus/20210714_s006_runBackward_assultRiffle2_tk01_ERJA-mvn226.fbx
+    0.91 MB  ./MotionLibrary_EricJacobus/20210714_s007_runForward_assultRiffle_tk01_ERJA-mvn228.fbx
+    1.06 MB  ./MotionLibrary_EricJacobus/20210714_s007_runForward_assultRiffle_tk02_ERJA-mvn229.fbx
+    1.13 MB  ./MotionLibrary_EricJacobus/20210714_s008_sprintForward_assultRiffle_tk01_ERJA-mvn230.fbx
+    1.22 MB  ./MotionLibrary_EricJacobus/20210714_s009_runToSprint_swordCarry_tk01_ERJA-mvn231.fbx
+    0.87 MB  ./MotionLibrary_EricJacobus/20210714_s010_runJump_overObstacle_tk01_ERJA-mvn232.fbx
+    0.81 MB  ./MotionLibrary_EricJacobus/20210714_s010_runJump_overObstacle_tk02_ERJA-mvn233.fbx
+    1.50 MB  ./MotionLibrary_WalkCycles/20210714_s165_walkCarry_leftShoulder_tk01_ERJA-mvn237.fbx
+    1.12 MB  ./MotionLibrary_WalkCycles/20210714_s166_walkCarry_rightShoulder_tk01_ERJA-mvn238.fbx
+    2.88 MB  ./MotionLibrary_WalkCycles/20210715_s040_walkUp_angle_35Degree_tk02_ERJA-mvn320.fbx
+    1.26 MB  ./MotionLibrary_WalkCycles/20210715_s202_walk_track_tk01_ERJA-mvn325.fbx
+    0.78 MB  ./MotionLibrary_WalkCycles/20210715_s211_walk_jumpOneHanded_tk01_ERJA-mvn329.fbx
+    0.72 MB  ./MotionLibrary_WalkCycles/20210715_s211_walk_jumpOneHanded_tk04_ERJA-mvn332.fbx
+    1.17 MB  ./MotionLibrary_WalkCycles/20210715_s213_walk_reveal_tk01_ERJA-mvn333.fbx
+    1.03 MB  ./MotionLibrary_WalkCycles/20210715_s213_walk_reveal_tk02_ERJA-mvn334.fbx
+    1.55 MB  ./MotionLibrary_WalkCycles/20210715_s219_walk_limpCycle_tk01_ERJA-mvn344.fbx
+    1.53 MB  ./MotionLibrary_WalkCycles/20210715_s229_walkDrunk_tk01_ERJA-mvn356.fbx
+    2.03 MB  ./MotionLibrary_WalkCycles/20210715_s229_walkDrunk_tk02_ERJA-mvn357.fbx
+    2.24 MB  ./MotionLibrary_WalkCycles/20210715_s230_walkZombie_tk01_ERJA-mvn358.fbx
+    5.89 MB  ./MotionLibrary_Weapons/20210714_s022_hunter_bowArrow_tk01_ERJA-mvn006.fbx
+    0.74 MB  ./MotionLibrary_Weapons/20210714_s055_leftHandThrow_grenade_tk01_ERJA-mvn051.fbx
+    0.57 MB  ./MotionLibrary_Weapons/20210714_s055_leftHandThrow_grenade_tk02_ERJA-mvn052.fbx
+    0.82 MB  ./MotionLibrary_Weapons/20210714_s077_taunt_shootSelfInHead_tk01_ERJA-mvn072.fbx
+    0.75 MB  ./MotionLibrary_Weapons/20210714_s077_taunt_shootSelfInHead_tk02_ERJA-mvn073.fbx
+    0.87 MB  ./MotionLibrary_Weapons/20210714_s085_stabTwist_Knife_tk01_ERJA-mvn085.fbx
+    0.71 MB  ./MotionLibrary_Weapons/20210714_s085_stabTwist_Knife_tk02_ERJA-mvn086.fbx
+    0.73 MB  ./MotionLibrary_Weapons/20210715_s231_idle_loadGun-Hand_tk01_ERJA-mvn359.fbx
+    0.67 MB  ./MotionLibrary_Weapons/20210715_s231_idle_loadGun-Hand_tk02_ERJA-mvn360.fbx
+    0.81 MB  ./MotionLibrary_Weapons/20210715_s231_idle_loadGun-Rifle_tk04_ERJA-mvn362.fbx
+    0.69 MB  ./MotionLibrary_Weapons/20210715_s231_idle_loadGun-Rifle_tk05_ERJA-mvn363.fbx
+    2.31 MB  ./Opening.Door.Inwards.fbx
+    2.11 MB  ./Pilot.Flips.Switches.fbx
+    1.87 MB  ./Receive.Uppercut.To.The.Face.fbx
+    2.07 MB  ./Rifle.Aiming.Idle.fbx
+    1.91 MB  ./Right.Turn.W_.Briefcase.fbx
+    0.00 MB  ./Rokoko_Free_Mocap_FBX_263/READ_ME_FIRST_.txt
+    1.34 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/BigFrontKick_mixamo.fbx
+    1.79 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/Boxing_mixamo.fbx
+    5.92 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/FightingIdle_mixamo.fbx
+    2.11 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/KnifeFight_mixamo.fbx
+    1.96 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/KnockOut_Loser_mixamo.fbx
+    1.93 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/KnockOut_Winner_mixamo.fbx
+    1.39 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/RoundHouseKick_mixamo.fbx
+    2.63 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/ShadowBoxing_mixamo.fbx
+    2.54 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/SwordFight_mixamo.fbx
+    6.80 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/SwordIdleLight_mixamo.fbx
+    6.22 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Combat/SwordIdleMedium_mixamo.fbx
+    2.60 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Dancing/DancingMedium_mixamo.fbx
+    3.45 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Dancing/DancingwithDrink_mixamo.fbx
+    2.91 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Dancing/DoTheRobot_mixamo.fbx
+    2.32 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Dancing/DoTheTwist_mixamo.fbx
+    3.99 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Dancing/GentleSwayingDancing_mixamo.fbx
+    2.60 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Dancing/NPC_DancingParty_mixamo.fbx
+    1.79 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/Execution_01_mixamo.fbx
+    1.95 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/Execution_02_mixamo.fbx
+    1.71 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/Execution_Killed_03_mixamo.fbx
+    1.60 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/GunFu_JohnWick_mixamo.fbx
+    2.48 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/PistolFight_01_mixamo.fbx
+    2.57 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/PistolFight_mixamo.fbx
+    7.01 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/Pistol_Heavy_mixamo.fbx
+    4.21 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/Pistol_Light_mixamo.fbx
+    6.95 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/Pistol_Medium_mixamo.fbx
+    2.37 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/RPGLauncher_mixamo.fbx
+    2.56 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/RifleFight_mixamo.fbx
+    7.13 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/Rifle_Heavy_mixamo.fbx
+    7.32 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/Rifle_Light_mixamo.fbx
+    6.84 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/Rifle_Medium_mixamo.fbx
+    2.29 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Guns/ShotgunFight_mixamo.fbx
+    3.97 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/FightingIdle_mixamo.fbx
+    4.72 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Light_mixamo.fbx
+    4.22 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Medium_mixamo.fbx
+    4.91 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Pistol_Heavy_mixamo.fbx
+    2.48 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Pistol_Light_mixamo.fbx
+    4.85 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Pistol_Medium_mixamo.fbx
+    5.45 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Regular_HeavyCHECK_mixamo.fbx
+    4.76 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Regular_Light_mixamo.fbx
+    4.16 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Regular_Medium_mixamo.fbx
+    5.01 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Rifle_Heavy_mixamo.fbx
+    5.17 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Rifle_Light_mixamo.fbx
+    4.75 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Rifle_Medium_mixamo.fbx
+    2.16 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Rise_01_mixamo.fbx
+    1.69 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Rise_02_mixamo.fbx
+    2.30 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Rise_03_mixamo.fbx
+    1.93 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Rise_04_Smooth_mixamo.fbx
+    1.96 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Rise_05_Smooth2_mixamo.fbx
+    2.06 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/StepForward_mixamo.fbx
+    2.75 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/IdlesMocapPack_noFACE/Turns_mixamo.fbx
+    2.95 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Magic/DrStrangeMagic_mixamo.fbx
+    3.03 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Magic/Fireballs_mixamo.fbx
+    2.56 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Magic/ForceLevitationProjectiles_mixamo.fbx
+    2.13 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Magic/GiantEnergyBlast_mixamo.fbx
+    2.23 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Magic/MagicExplosion_mixamo.fbx
+    2.38 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Magic/MagicShields_mixamo.fbx
+    2.57 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Magic/MagicSnaps_mixamo.fbx
+    2.69 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/Magic/WandSpells_mixamo.fbx
+    2.63 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Breaking4thWall_Docu/HumanIK/Documentary_PsstToCamera2_hik.fbx
+    2.70 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Breaking4thWall_Docu/HumanIK/Documentary_PsstToCamera_hik.fbx
+    2.33 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Breaking4thWall_Docu/Mixamo/Documentary_PsstToCamera2_mixamo.fbx
+    2.39 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Breaking4thWall_Docu/Mixamo/Documentary_PsstToCamera_mixamo.fbx
+    2.27 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Breaking4thWall_Docu/Unreal/Documentary_PsstToCamera2_ue.fbx
+    2.33 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Breaking4thWall_Docu/Unreal/Documentary_PsstToCamera_ue.fbx
+    3.02 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/HUMAN IK/AssaultRifle_hik.fbx
+    2.32 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/HUMAN IK/Pistol_01_hik.fbx
+    2.44 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/HUMAN IK/Pistol_02_hik.fbx
+    2.24 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/HUMAN IK/Pistol_BehindCover_hik.fbx
+    3.03 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/HUMAN IK/Sword_Generic_hik.fbx
+    3.29 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/HUMAN IK/Sword_Samurai_hik.fbx
+    2.67 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/MIXAMO/AssaultRifle_mixamo.fbx
+    2.05 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/MIXAMO/Pistol_01_mixamo.fbx
+    2.15 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/MIXAMO/Pistol_02_mixamo.fbx
+    1.98 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/MIXAMO/Pistol_BehindCover_mixamo.fbx
+    2.67 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/MIXAMO/Sword_Generic_mixamo.fbx
+    2.90 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/MIXAMO/Sword_Samurai_mixamo.fbx
+    2.60 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/UNREAL ENGINE/AssaultRifle_ue.fbx
+    1.98 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/UNREAL ENGINE/Fight_01_ue.fbx
+    1.85 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/UNREAL ENGINE/Fight_02_ue.fbx
+    2.00 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/UNREAL ENGINE/Pistol_01_ue.fbx
+    2.10 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/UNREAL ENGINE/Pistol_02_ue.fbx
+    1.94 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/UNREAL ENGINE/Pistol_BehindCover_ue.fbx
+    2.60 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/UNREAL ENGINE/Sword_Generic_ue.fbx
+    2.83 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COMBAT/UNREAL ENGINE/Sword_Samurai_ue.fbx
+    3.65 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/HUMAN IK/ChefCooking_hik.fbx
+    5.38 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/HUMAN IK/Judges_hik.fbx
+    3.22 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/MIXAMO/ChefCooking_mixamo.fbx
+    4.73 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/MIXAMO/Judges_mixamo.fbx
+    2.60 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/UNREAL ENGINE/AssaultRifle_ue.fbx
+    3.13 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/UNREAL ENGINE/ChefCooking_ue.fbx
+    1.98 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/UNREAL ENGINE/Fight_01_ue.fbx
+    1.85 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/UNREAL ENGINE/Fight_02_ue.fbx
+    4.59 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/UNREAL ENGINE/Judges_ue.fbx
+    2.00 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/UNREAL ENGINE/Pistol_01_ue.fbx
+    2.10 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/UNREAL ENGINE/Pistol_02_ue.fbx
+    1.94 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/UNREAL ENGINE/Pistol_BehindCover_ue.fbx
+    2.60 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/UNREAL ENGINE/Sword_Generic_ue.fbx
+    2.83 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COOKING/UNREAL ENGINE/Sword_Samurai_ue.fbx
+    3.65 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/HUMAN IK/Judge_hik.fbx
+    3.78 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/HUMAN IK/Lawyer_01_hik.fbx
+    4.72 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/HUMAN IK/Lawyer_02_hik.fbx
+    4.24 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/HUMAN IK/Witness_hik.fbx
+    3.21 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/MIXAMO/Judge_mixamo.fbx
+    3.33 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/MIXAMO/Lawyer_01_mixamo.fbx
+    4.16 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/MIXAMO/Lawyer_02_mixamo.fbx
+    3.73 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/MIXAMO/Witness_mixamo.fbx
+    3.13 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/UNREAL ENGINE/Judge_ue.fbx
+    3.24 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/UNREAL ENGINE/Lawyer_01_ue.fbx
+    4.04 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/UNREAL ENGINE/Lawyer_02_ue.fbx
+    3.63 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/COURTROOM/UNREAL ENGINE/Witness_ue.fbx
+    2.15 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Circus/HumanIK/Juggling_hik.fbx
+    3.42 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Circus/HumanIK/TightRope_Walk01_hik.fbx
+    2.99 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Circus/HumanIK/Tightrope_Falloff_hik.fbx
+    1.90 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Circus/Mixamo/Juggling_mixamo.fbx
+    3.01 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Circus/Mixamo/TightRope_Walk01_mixamo.fbx
+    2.64 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Circus/Mixamo/Tightrope_Falloff_mixamo.fbx
+    1.85 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Circus/Unreal/Juggling_ue.fbx
+    2.93 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Circus/Unreal/TightRope_Walk01_ue.fbx
+    2.57 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/Circus/Unreal/Tightrope_Falloff_ue.fbx
+    3.20 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/BurstThroughDoor_hik.fbx
+    3.27 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/Clap_SarcasticClap_hik.fbx
+    4.59 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/Clap_SlowClap_hik.fbx
+    4.51 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/DoubleTakes_hik.fbx
+    4.01 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/FacePalms_hik.fbx
+    4.14 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/FistPumps_hik.fbx
+    6.79 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/Flirty_hik.fbx
+    3.31 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/FootTapping_hik.fbx
+    3.03 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/HappyDance_hik.fbx
+    4.72 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/HeadTilts_hik.fbx
+    5.27 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/Laughs_hik.fbx
+    5.01 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/MiddleFingers_hik.fbx
+    2.88 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/ShoulderShimmy_hik.fbx
+    3.53 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/Shrugging_hik.fbx
+    5.30 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/SitcomCameraLooks_hik.fbx
+    5.46 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/HumanIK/SitcomIntroShots_hik.fbx
+    2.82 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/BurstThroughDoor_mixamo.fbx
+    2.88 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/Clap_SarcasticClap_mixamo.fbx
+    4.04 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/Clap_SlowClap_mixamo.fbx
+    3.96 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/DoubleTakes_mixamo.fbx
+    3.53 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/FacePalms_mixamo.fbx
+    3.65 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/FistPumps_mixamo.fbx
+    5.97 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/Flirty_mixamo.fbx
+    2.92 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/FootTapping_mixamo.fbx
+    2.67 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/HappyDance_mixamo.fbx
+    4.15 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/HeadTilts_mixamo.fbx
+    4.63 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/Laughs_mixamo.fbx
+    4.41 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/MiddleFingers_mixamo.fbx
+    2.54 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/ShoulderShimmy_mixamo.fbx
+    3.12 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/Shrugging_mixamo.fbx
+    4.66 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/SitcomCameraLooks_mixamo.fbx
+    4.80 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Mixamo/SitcomIntroShots_mixamo.fbx
+    2.74 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/BurstThroughDoor_ue.fbx
+    2.80 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/Clap_SarcasticClap_ue.fbx
+    3.93 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/Clap_SlowClap_ue.fbx
+    3.85 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/DoubleTakes_ue.fbx
+    3.43 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/FacePalms_ue.fbx
+    3.55 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/FistPumps_ue.fbx
+    5.79 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/Flirty_ue.fbx
+    2.84 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/FootTapping_ue.fbx
+    2.60 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/HappyDance_ue.fbx
+    4.03 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/HeadTilts_ue.fbx
+    4.50 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/Laughs_ue.fbx
+    4.28 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/MiddleFingers_ue.fbx
+    2.48 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/ShoulderShimmy_ue.fbx
+    3.03 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/Shrugging_ue.fbx
+    4.53 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/SitcomCameraLooks_ue.fbx
+    4.66 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ClassicTV_Shots/Unreal/SitcomIntroShots_ue.fbx
+    3.23 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ComputerAdminVarious/HumanIK/Clipboard_Lever_Computer_hik.fbx
+    3.79 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ComputerAdminVarious/HumanIK/SitDown_UseLaptop_hik.fbx
+    4.88 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ComputerAdminVarious/HumanIK/Typing_UsingMouse_hik.fbx
+    2.84 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ComputerAdminVarious/Mixamo/Clipboard_Lever_Computer_mixamo.fbx
+    3.34 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ComputerAdminVarious/Mixamo/SitDown_UseLaptop_mixamo.fbx
+    4.30 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ComputerAdminVarious/Mixamo/Typing_UsingMouse_mixamo.fbx
+    2.77 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ComputerAdminVarious/Unreal/Clipboard_Lever_Computer_ue.fbx
+    3.25 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ComputerAdminVarious/Unreal/SitDown_UseLaptop_ue.fbx
+    4.18 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/ComputerAdminVarious/Unreal/Typing_UsingMouse_ue.fbx
+    2.91 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/HUMAN IK/Interogation_BadCop_hik.fbx
+    3.40 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/HUMAN IK/Interogation_GoodCop_hik.fbx
+    3.52 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/HUMAN IK/Interogation_Suspect_hik.fbx
+    2.57 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/MIXAMO/Interogation_BadCop_mixamo.fbx
+    3.00 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/MIXAMO/Interogation_GoodCop_mixamo.fbx
+    3.11 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/MIXAMO/Interogation_Suspect_mixamo.fbx
+    2.60 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/UNREAL ENGINE/AssaultRifle_ue.fbx
+    1.98 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/UNREAL ENGINE/Fight_01_ue.fbx
+    1.85 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/UNREAL ENGINE/Fight_02_ue.fbx
+    2.51 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/UNREAL ENGINE/Interogation_BadCop_ue.fbx
+    2.92 MB  ./Rokoko_Free_Mocap_FBX_263/Rokoko Studio (Mocap)/RokokoTVContest_MocapAssets/DETECTIVE SHOW/UNREAL ENGINE/Interogation_GoodCop_ue.fbx
+
+## Licence and readme files
+--- ./Rokoko_Free_Mocap_FBX_263/READ_ME_FIRST_.txt
+Hello! Please head to www.youtube.com/rokokomotion and check out our video that covers how to use this asset pack specifically - we highly recommend watching the video before using the mocap - thank you!
+
+## fbx files
+730 fbx files, 225 with the Mixamo skeleton (mixamorig)
+Block.With.Rifle.fbx  1.87 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Center.Block.fbx  1.93 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Climbing.To.Top.fbx  2.15 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+BigFrontKick_mixamo.fbx  1.34 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Boxing_mixamo.fbx  1.79 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+FightingIdle_mixamo.fbx  5.92 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+KnifeFight_mixamo.fbx  2.11 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+KnockOut_Loser_mixamo.fbx  1.96 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+KnockOut_Winner_mixamo.fbx  1.93 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+RoundHouseKick_mixamo.fbx  1.39 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ShadowBoxing_mixamo.fbx  2.63 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SwordFight_mixamo.fbx  2.54 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SwordIdleLight_mixamo.fbx  6.80 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SwordIdleMedium_mixamo.fbx  6.22 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+DancingMedium_mixamo.fbx  2.60 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+DancingwithDrink_mixamo.fbx  3.45 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+DoTheRobot_mixamo.fbx  2.91 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+DoTheTwist_mixamo.fbx  2.32 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+GentleSwayingDancing_mixamo.fbx  3.99 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+NPC_DancingParty_mixamo.fbx  2.60 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Dismissing.Gesture.fbx  1.99 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Dodging.fbx  1.90 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Drop.Kick.fbx  2.06 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Idle_Arguing_MIXAMO_WHS.fbx  2.75 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+Idle_Chatting02_MIXAMO_WHS.fbx  2.58 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+Idle_Chatting_MIXAMO_WHS.fbx  1.96 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+Idle_Conversation_Loop_MIXAMO_769_segment-2.fbx  1.88 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+Idle_LeaningonWall_MIXAMO_WHS.fbx  2.12 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+Idle_ListeningtoMusic_MIXAMO_WHS.fbx  2.55 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+Idle_LookingAround02_MIXAMO_769.fbx  2.22 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+Idle_LookingAround_MIXAMO_769.fbx  2.22 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+Idle_Pointing_MIXAMO_769.fbx  1.61 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+Idle_WatchingSomething_Loop_MIXAMO_769_segment.fbx  1.94 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+._Idle_Arguing_MIXAMO_WHS.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._Idle_Chatting02_MIXAMO_WHS.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._Idle_Chatting_MIXAMO_WHS.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._Idle_Conversation_Loop_MIXAMO_769_segment-2.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._Idle_LeaningonWall_MIXAMO_WHS.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._Idle_ListeningtoMusic_MIXAMO_WHS.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._Idle_LookingAround02_MIXAMO_769.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._Idle_LookingAround_MIXAMO_769.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._Idle_Pointing_MIXAMO_769.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._Idle_WatchingSomething_Loop_MIXAMO_769_segment.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+Firing.Rifle.fbx  1.86 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Flying.Knee.Punch.Combo.fbx  2.04 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Freehang.Climb.fbx  2.13 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Golf.Bad.Shot.fbx  2.85 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Golf.Pre-Putt.fbx  2.82 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Execution_01_mixamo.fbx  1.79 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Execution_02_mixamo.fbx  1.95 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Execution_Killed_03_mixamo.fbx  1.71 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+GunFu_JohnWick_mixamo.fbx  1.60 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+PistolFight_01_mixamo.fbx  2.48 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+PistolFight_mixamo.fbx  2.57 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_Heavy_mixamo.fbx  7.01 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_Light_mixamo.fbx  4.21 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_Medium_mixamo.fbx  6.95 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+RPGLauncher_mixamo.fbx  2.37 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+RifleFight_mixamo.fbx  2.56 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rifle_Heavy_mixamo.fbx  7.13 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rifle_Light_mixamo.fbx  7.32 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rifle_Medium_mixamo.fbx  6.84 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ShotgunFight_mixamo.fbx  2.29 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Idle.fbx  2.15 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Illegal.Elbow.Punch.fbx  1.92 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Jogging.fbx  2.02 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Jump.fbx  1.98 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Look.Over.Shoulder.fbx  2.11 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+20210714_s001_teaching_Guestures_tk01_ERJA-mvn001.fbx  5.74 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s002_crossStage_Talk_tk01_ERJA-mvn222.fbx  5.34 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s003_fingerWave_atAudience_tk01_ERJA-mvn002.fbx  6.39 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s004_walk_assaultRiffle_tk01_ERJA-mvn225.fbx  2.00 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s005_runBackward_assultRiffle1_tk01_ERJA-mvn227.fbx  1.15 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s006_runBackward_assultRiffle2_tk01_ERJA-mvn226.fbx  1.24 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s007_runForward_assultRiffle_tk01_ERJA-mvn228.fbx  0.91 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s007_runForward_assultRiffle_tk02_ERJA-mvn229.fbx  1.06 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s008_sprintForward_assultRiffle_tk01_ERJA-mvn230.fbx  1.13 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s009_runToSprint_swordCarry_tk01_ERJA-mvn231.fbx  1.22 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s010_runJump_overObstacle_tk01_ERJA-mvn232.fbx  0.87 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s010_runJump_overObstacle_tk02_ERJA-mvn233.fbx  0.81 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s165_walkCarry_leftShoulder_tk01_ERJA-mvn237.fbx  1.50 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s166_walkCarry_rightShoulder_tk01_ERJA-mvn238.fbx  1.12 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s040_walkUp_angle_35Degree_tk02_ERJA-mvn320.fbx  2.88 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s202_walk_track_tk01_ERJA-mvn325.fbx  1.26 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s211_walk_jumpOneHanded_tk01_ERJA-mvn329.fbx  0.78 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s211_walk_jumpOneHanded_tk04_ERJA-mvn332.fbx  0.72 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s213_walk_reveal_tk01_ERJA-mvn333.fbx  1.17 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s213_walk_reveal_tk02_ERJA-mvn334.fbx  1.03 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s219_walk_limpCycle_tk01_ERJA-mvn344.fbx  1.55 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s229_walkDrunk_tk01_ERJA-mvn356.fbx  1.53 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s229_walkDrunk_tk02_ERJA-mvn357.fbx  2.03 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s230_walkZombie_tk01_ERJA-mvn358.fbx  2.24 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s022_hunter_bowArrow_tk01_ERJA-mvn006.fbx  5.89 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s055_leftHandThrow_grenade_tk01_ERJA-mvn051.fbx  0.74 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s055_leftHandThrow_grenade_tk02_ERJA-mvn052.fbx  0.57 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s077_taunt_shootSelfInHead_tk01_ERJA-mvn072.fbx  0.82 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s077_taunt_shootSelfInHead_tk02_ERJA-mvn073.fbx  0.75 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s085_stabTwist_Knife_tk01_ERJA-mvn085.fbx  0.87 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210714_s085_stabTwist_Knife_tk02_ERJA-mvn086.fbx  0.71 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s231_idle_loadGun-Hand_tk01_ERJA-mvn359.fbx  0.73 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s231_idle_loadGun-Hand_tk02_ERJA-mvn360.fbx  0.67 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s231_idle_loadGun-Rifle_tk04_ERJA-mvn362.fbx  0.81 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+20210715_s231_idle_loadGun-Rifle_tk05_ERJA-mvn363.fbx  0.69 MB  fbx7.7  binary  32 nodes  mesh=no  hints=motionbuilder e.g. Camera Switcher, Head, Hips, LeftArm, LeftFoot, LeftForeArm
+Opening.Door.Inwards.fbx  2.31 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Pilot.Flips.Switches.fbx  2.11 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Receive.Uppercut.To.The.Face.fbx  1.87 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Rifle.Aiming.Idle.fbx  2.07 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Right.Turn.W_.Briefcase.fbx  1.91 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+BigFrontKick_mixamo.fbx  1.34 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Boxing_mixamo.fbx  1.79 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+FightingIdle_mixamo.fbx  5.92 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+KnifeFight_mixamo.fbx  2.11 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+KnockOut_Loser_mixamo.fbx  1.96 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+KnockOut_Winner_mixamo.fbx  1.93 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+RoundHouseKick_mixamo.fbx  1.39 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ShadowBoxing_mixamo.fbx  2.63 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SwordFight_mixamo.fbx  2.54 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SwordIdleLight_mixamo.fbx  6.80 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SwordIdleMedium_mixamo.fbx  6.22 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+DancingMedium_mixamo.fbx  2.60 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+DancingwithDrink_mixamo.fbx  3.45 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+DoTheRobot_mixamo.fbx  2.91 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+DoTheTwist_mixamo.fbx  2.32 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+GentleSwayingDancing_mixamo.fbx  3.99 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+NPC_DancingParty_mixamo.fbx  2.60 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Execution_01_mixamo.fbx  1.79 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Execution_02_mixamo.fbx  1.95 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Execution_Killed_03_mixamo.fbx  1.71 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+GunFu_JohnWick_mixamo.fbx  1.60 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+PistolFight_01_mixamo.fbx  2.48 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+PistolFight_mixamo.fbx  2.57 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_Heavy_mixamo.fbx  7.01 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_Light_mixamo.fbx  4.21 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_Medium_mixamo.fbx  6.95 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+RPGLauncher_mixamo.fbx  2.37 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+RifleFight_mixamo.fbx  2.56 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rifle_Heavy_mixamo.fbx  7.13 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rifle_Light_mixamo.fbx  7.32 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rifle_Medium_mixamo.fbx  6.84 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ShotgunFight_mixamo.fbx  2.29 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+FightingIdle_mixamo.fbx  3.97 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Light_mixamo.fbx  4.72 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Medium_mixamo.fbx  4.22 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_Heavy_mixamo.fbx  4.91 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_Light_mixamo.fbx  2.48 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_Medium_mixamo.fbx  4.85 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Regular_HeavyCHECK_mixamo.fbx  5.45 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Regular_Light_mixamo.fbx  4.76 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Regular_Medium_mixamo.fbx  4.16 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rifle_Heavy_mixamo.fbx  5.01 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rifle_Light_mixamo.fbx  5.17 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rifle_Medium_mixamo.fbx  4.75 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rise_01_mixamo.fbx  2.16 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rise_02_mixamo.fbx  1.69 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rise_03_mixamo.fbx  2.30 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rise_04_Smooth_mixamo.fbx  1.93 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Rise_05_Smooth2_mixamo.fbx  1.96 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+StepForward_mixamo.fbx  2.06 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Turns_mixamo.fbx  2.75 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+DrStrangeMagic_mixamo.fbx  2.95 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Fireballs_mixamo.fbx  3.03 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ForceLevitationProjectiles_mixamo.fbx  2.56 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+GiantEnergyBlast_mixamo.fbx  2.13 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+MagicExplosion_mixamo.fbx  2.23 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+MagicShields_mixamo.fbx  2.38 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+MagicSnaps_mixamo.fbx  2.57 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+WandSpells_mixamo.fbx  2.69 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Documentary_PsstToCamera2_hik.fbx  2.63 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Documentary_PsstToCamera_hik.fbx  2.70 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Documentary_PsstToCamera2_mixamo.fbx  2.33 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Documentary_PsstToCamera_mixamo.fbx  2.39 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Documentary_PsstToCamera2_ue.fbx  2.27 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Documentary_PsstToCamera_ue.fbx  2.33 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+AssaultRifle_hik.fbx  3.02 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Pistol_01_hik.fbx  2.32 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Pistol_02_hik.fbx  2.44 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Pistol_BehindCover_hik.fbx  2.24 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Sword_Generic_hik.fbx  3.03 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Sword_Samurai_hik.fbx  3.29 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+AssaultRifle_mixamo.fbx  2.67 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_01_mixamo.fbx  2.05 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_02_mixamo.fbx  2.15 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Pistol_BehindCover_mixamo.fbx  1.98 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Sword_Generic_mixamo.fbx  2.67 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Sword_Samurai_mixamo.fbx  2.90 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+AssaultRifle_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_01_ue.fbx  1.98 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_02_ue.fbx  1.85 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_01_ue.fbx  2.00 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_02_ue.fbx  2.10 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_BehindCover_ue.fbx  1.94 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Generic_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Samurai_ue.fbx  2.83 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+ChefCooking_hik.fbx  3.65 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Judges_hik.fbx  5.38 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+ChefCooking_mixamo.fbx  3.22 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Judges_mixamo.fbx  4.73 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+AssaultRifle_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+ChefCooking_ue.fbx  3.13 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_01_ue.fbx  1.98 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_02_ue.fbx  1.85 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Judges_ue.fbx  4.59 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_01_ue.fbx  2.00 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_02_ue.fbx  2.10 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_BehindCover_ue.fbx  1.94 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Generic_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Samurai_ue.fbx  2.83 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Judge_hik.fbx  3.65 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Lawyer_01_hik.fbx  3.78 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Lawyer_02_hik.fbx  4.72 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Witness_hik.fbx  4.24 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Judge_mixamo.fbx  3.21 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Lawyer_01_mixamo.fbx  3.33 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Lawyer_02_mixamo.fbx  4.16 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Witness_mixamo.fbx  3.73 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Judge_ue.fbx  3.13 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Lawyer_01_ue.fbx  3.24 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Lawyer_02_ue.fbx  4.04 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Witness_ue.fbx  3.63 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Juggling_hik.fbx  2.15 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+TightRope_Walk01_hik.fbx  3.42 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Tightrope_Falloff_hik.fbx  2.99 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Juggling_mixamo.fbx  1.90 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+TightRope_Walk01_mixamo.fbx  3.01 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Tightrope_Falloff_mixamo.fbx  2.64 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Juggling_ue.fbx  1.85 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+TightRope_Walk01_ue.fbx  2.93 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Tightrope_Falloff_ue.fbx  2.57 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+BurstThroughDoor_hik.fbx  3.20 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Clap_SarcasticClap_hik.fbx  3.27 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Clap_SlowClap_hik.fbx  4.59 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+DoubleTakes_hik.fbx  4.51 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+FacePalms_hik.fbx  4.01 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+FistPumps_hik.fbx  4.14 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Flirty_hik.fbx  6.79 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+FootTapping_hik.fbx  3.31 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+HappyDance_hik.fbx  3.03 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+HeadTilts_hik.fbx  4.72 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Laughs_hik.fbx  5.27 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+MiddleFingers_hik.fbx  5.01 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+ShoulderShimmy_hik.fbx  2.88 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Shrugging_hik.fbx  3.53 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+SitcomCameraLooks_hik.fbx  5.30 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+SitcomIntroShots_hik.fbx  5.46 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+BurstThroughDoor_mixamo.fbx  2.82 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Clap_SarcasticClap_mixamo.fbx  2.88 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Clap_SlowClap_mixamo.fbx  4.04 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+DoubleTakes_mixamo.fbx  3.96 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+FacePalms_mixamo.fbx  3.53 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+FistPumps_mixamo.fbx  3.65 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Flirty_mixamo.fbx  5.97 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+FootTapping_mixamo.fbx  2.92 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+HappyDance_mixamo.fbx  2.67 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+HeadTilts_mixamo.fbx  4.15 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Laughs_mixamo.fbx  4.63 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+MiddleFingers_mixamo.fbx  4.41 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ShoulderShimmy_mixamo.fbx  2.54 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Shrugging_mixamo.fbx  3.12 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SitcomCameraLooks_mixamo.fbx  4.66 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SitcomIntroShots_mixamo.fbx  4.80 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+BurstThroughDoor_ue.fbx  2.74 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Clap_SarcasticClap_ue.fbx  2.80 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Clap_SlowClap_ue.fbx  3.93 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+DoubleTakes_ue.fbx  3.85 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+FacePalms_ue.fbx  3.43 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+FistPumps_ue.fbx  3.55 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Flirty_ue.fbx  5.79 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+FootTapping_ue.fbx  2.84 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+HappyDance_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+HeadTilts_ue.fbx  4.03 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Laughs_ue.fbx  4.50 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+MiddleFingers_ue.fbx  4.28 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+ShoulderShimmy_ue.fbx  2.48 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Shrugging_ue.fbx  3.03 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+SitcomCameraLooks_ue.fbx  4.53 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+SitcomIntroShots_ue.fbx  4.66 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Clipboard_Lever_Computer_hik.fbx  3.23 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+SitDown_UseLaptop_hik.fbx  3.79 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Typing_UsingMouse_hik.fbx  4.88 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Clipboard_Lever_Computer_mixamo.fbx  2.84 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SitDown_UseLaptop_mixamo.fbx  3.34 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Typing_UsingMouse_mixamo.fbx  4.30 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Clipboard_Lever_Computer_ue.fbx  2.77 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+SitDown_UseLaptop_ue.fbx  3.25 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Typing_UsingMouse_ue.fbx  4.18 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Interogation_BadCop_hik.fbx  2.91 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Interogation_GoodCop_hik.fbx  3.40 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Interogation_Suspect_hik.fbx  3.52 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Interogation_BadCop_mixamo.fbx  2.57 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Interogation_GoodCop_mixamo.fbx  3.00 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Interogation_Suspect_mixamo.fbx  3.11 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+AssaultRifle_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_01_ue.fbx  1.98 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_02_ue.fbx  1.85 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Interogation_BadCop_ue.fbx  2.51 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Interogation_GoodCop_ue.fbx  2.92 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Interogation_Suspect_ue.fbx  3.02 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_01_ue.fbx  2.00 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_02_ue.fbx  2.10 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_BehindCover_ue.fbx  1.94 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Generic_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Samurai_ue.fbx  2.83 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+NatureDocumentary_GoneWrong_hik.fbx  4.60 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+NatureDocumentary_GoneWrong_mixamo.fbx  4.05 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+AssaultRifle_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_01_ue.fbx  1.98 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_02_ue.fbx  1.85 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+NatureDocumentary_GoneWrong_ue.fbx  3.94 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_01_ue.fbx  2.00 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_02_ue.fbx  2.10 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_BehindCover_ue.fbx  1.94 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Generic_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Samurai_ue.fbx  2.83 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Contestant_hik.fbx  3.92 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Host_hik.fbx  3.63 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Contestant_mixamo.fbx  3.45 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Host_mixamo.fbx  3.20 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Contestant_ue.fbx  3.36 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Host_ue.fbx  3.11 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_BehindCover_ue.fbx  1.94 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Generic_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Samurai_ue.fbx  2.83 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+HomeShopping_TwoHosts_hik.fbx  4.56 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Shamwow_Guy_hik.fbx  4.98 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+HomeShopping_TwoHosts_mixamo.fbx  4.01 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Shamwow_Guy_mixamo.fbx  4.39 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+AssaultRifle_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_01_ue.fbx  1.98 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_02_ue.fbx  1.85 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+HomeShopping_TwoHosts_ue.fbx  3.90 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_01_ue.fbx  2.00 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_02_ue.fbx  2.10 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_BehindCover_ue.fbx  1.94 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Shamwow_Guy_ue.fbx  4.26 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Generic_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Samurai_ue.fbx  2.83 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+StomacheIssue_hik.fbx  1.95 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+StomacheIssue_mixamo.fbx  1.73 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+StomacheIssue_ue.fbx  1.69 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+RescuingDeadFriend_hik.fbx  3.54 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+TakingAGroupPhoto_hik.fbx  6.53 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+RescuingDeadFriend_mixamo.fbx  3.12 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+TakingAGroupPhoto_mixamo.fbx  5.73 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+RescuingDeadFriend_ue.fbx  3.04 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+TakingAGroupPhoto_ue.fbx  5.57 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+NinjaRise_hik.fbx  2.29 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+NinjaRise_mixamo.fbx  2.03 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+NinjaRise_ue.fbx  1.98 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+PlayingDrums_hik.fbx  2.87 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+PlayingGuitar_hik.fbx  3.40 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+PlayingPiano_hik.fbx  3.40 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+PlayingSaxophone_hik.fbx  2.45 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+PlayingTrumpet_hik.fbx  2.66 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Singer_hik.fbx  5.29 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+StandUpComedian_hik.fbx  4.42 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+PlayingDrums_mixamo.fbx  2.53 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+PlayingGuitar_mixamo.fbx  2.99 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+PlayingPiano_mixamo.fbx  2.99 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+PlayingSaxophone_mixamo.fbx  2.17 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+PlayingTrumpet_mixamo.fbx  2.35 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Singer_mixamo.fbx  4.65 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+StandUpComedian_mixamo.fbx  3.89 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+AssaultRifle_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_01_ue.fbx  1.98 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_02_ue.fbx  1.85 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_01_ue.fbx  2.00 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_02_ue.fbx  2.10 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_BehindCover_ue.fbx  1.94 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+PlayingDrums_ue.fbx  2.46 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+PlayingGuitar_ue.fbx  2.91 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+PlayingPiano_ue.fbx  2.92 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+PlayingSaxophone_ue.fbx  2.11 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+PlayingTrumpet_ue.fbx  2.29 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Singer_ue.fbx  4.52 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+StandUpComedian_ue.fbx  3.78 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Generic_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Samurai_ue.fbx  2.83 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_01_hik.fbx  2.29 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Fight_02_hik.fbx  2.14 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+OnCellPhone_hik.fbx  3.16 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+SittingTalking_Gossip_hik.fbx  3.86 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+TalkingHead_Intv_hik.fbx  2.33 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+Fight_01_mixamo.fbx  2.02 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Fight_02_mixamo.fbx  1.90 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+OnCellPhone_mixamo.fbx  2.79 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SittingTalking_Gossip_mixamo.fbx  3.40 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+TalkingHead_Intv_mixamo.fbx  2.06 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+AssaultRifle_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_01_ue.fbx  1.98 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Fight_02_ue.fbx  1.85 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+OnCellPhone_ue.fbx  2.71 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_01_ue.fbx  2.00 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_02_ue.fbx  2.10 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Pistol_BehindCover_ue.fbx  1.94 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+SittingTalking_Gossip_ue.fbx  3.31 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Generic_ue.fbx  2.60 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Sword_Samurai_ue.fbx  2.83 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+TalkingHead_Intv_ue.fbx  2.01 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+SomethingBehindMe_Eating_hik.fbx  3.25 MB  fbx7.5  binary  77 nodes  mesh=yes  hints=rokoko e.g. Body, Head, HeadEnd, HeadFaceless, Hips, LeftArm
+SomethingBehindMe_Eating_mixamo.fbx  2.87 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SomethingBehindMe_Eating_ue.fbx  2.79 MB  fbx7.5  binary  63 nodes  mesh=yes  hints=rokoko e.g. Body, HeadFaceless, ball_l, ball_r, calf_l, calf_r
+Baseball_Batter_mixamo.fbx  2.12 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Baseball_Pitcher_mixamo.fbx  2.25 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Football_Quarterback_mixamo.fbx  2.98 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Golf_mixamo.fbx  2.68 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ShadowBoxing_mixamo.fbx  2.63 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Soccer_Passing_mixamo.fbx  2.21 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Soccer_PenaltyKick_mixamo.fbx  2.46 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Tennis_mixamo.fbx  2.49 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Hawkeye_Archery_mixamo.fbx  2.17 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+HulkTransformation_mixamo.fbx  2.51 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+IronMan_Combat_mixamo.fbx  3.41 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+LaserEyes_mixamo.fbx  2.52 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+MutantClaws_mixamo.fbx  2.92 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SuperHeroFlying_mixamo.fbx  2.75 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+SuperHeroLanding_Takeoff_mixamo.fbx  2.05 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Telekenisis_mixamo.fbx  4.03 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+WatchOverCity_mixamo.fbx  2.29 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ZombieAttack_Walking_mixamo.fbx  1.88 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ZombieBeingShot_mixamo.fbx  2.18 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ZombieFeeding_Ground_mixamo.fbx  2.02 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ZombieIdle_Restless_mixamo.fbx  3.31 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ZombieIdle_Slow_mixamo.fbx  2.95 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ZombieWakeUp_Transform_mixamo.fbx  2.39 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ZombieWalk_01_mixamo.fbx  2.01 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+ZombieWalk_02_Slow_mixamo.fbx  2.54 MB  fbx7.5  binary  mixamorig 138 bones  mesh=yes  hints=mixamo,rokoko
+Boxing_GettingKnockedOut_HUMANIK_WHS.fbx  1.89 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Boxing_KnockoutPunch_HUMANIK_WHS_segment.fbx  1.87 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Combat_HeavySwordSlashes_HUMANIK_769.fbx  4.59 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Combat_LightSwordSlashes_HUMANIK_769.fbx  5.16 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Combat_SwingHeavyGreatsword_HUMANIK_TF1.fbx  4.51 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Diving and Shooting 01_HUMANIK_WHS.fbx  2.49 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Diving and Shooting 02_HUMANIK_WHS.fbx  2.52 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Diving and Shooting 03_HUMANIK_WHS.fbx  2.90 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Diving and Shooting 04_HUMANIK_WHS.fbx  2.96 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+DrawSword_ThrowAway_HUMANIK_769.fbx  3.82 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+DrinkingCoffee_PullingGun_HUMANIK_769.fbx  3.26 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+DyingonBattlefield_HUMANIK_769.fbx  3.67 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Explosion_DiveBackward_HUMANIK_WHS_segment.fbx  1.66 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+FightScene_PersonA_HUMANIK_WHS.fbx  2.84 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+FightScene_PersonB_HUMANIK_WHS.fbx  2.81 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Fight_GettingKickedinBalls_HUMANIK_WHS_segment.fbx  2.13 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Fight_KickinginBalls_HUMANIK_WHS.fbx  2.69 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+FiringandLoadingMusket_HUMANIK_769.fbx  5.36 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+GetUp_WipeBloodfromMouth_HUMANIK_769.fbx  3.31 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Gun Fight Explosion_HUMANIK_WHS_segment.fbx  1.37 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+GunFight_ShotinArmLeg_HUMANIK_WHS_segment.fbx  2.36 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Halo_EliteIdle_HUMANIK_769.fbx  4.24 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Halo_EliteWalking_HUMANIK_769.fbx  4.62 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+HoldingRifle_Idle_HUMANIK_769.fbx  8.17 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Homelander_Choking_HUMANIK_WHS.fbx  3.67 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Homelander_Getting Choked_HUMANIK_WHS.fbx  3.20 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Kamekameya_HUMANIK_769.fbx  1.79 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+KingKongFight_HUMANIK_769.fbx  4.17 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+LoadingCanon_HUMANIK_769.fbx  4.57 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+MartialArtsKata_HUMANIK_769.fbx  3.85 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Monster_Attacking_HUMANIK_769.fbx  3.60 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Monster_GettingoutofSuit_HUMANIK_769.fbx  7.69 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Monster_Shouting_HUMANIK_769.fbx  2.62 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+MuggingScene_Hero_HUMANIK_WHS.fbx  5.24 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+MuggingScene_Mugger1_HUMANIK_WHS.fbx  4.88 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+MuggingScene_Mugger2_HUMANIK_WHS.fbx  4.51 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+MuggingScene_Victim_HUMANIK_WHS.fbx  5.16 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+PrayingforMercy_HUMANIK_769.fbx  5.24 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+PunchingtheGround_HUMANIK_769.fbx  3.80 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Robbery_BeingHeldUp_HUMANIK_769.fbx  5.79 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Robbery_Robbery01_HUMANIK_769.fbx  5.90 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Robbery_Robbery02_HUMANIK_769.fbx  5.94 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Robbery_WorkingCashRegister_HUMANIK_769.fbx  6.34 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Samurai_DrawSword_HUMANIK_769.fbx  4.88 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Seppuku_HUMANIK_769.fbx  5.14 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+ShotinHead_HUMANIK_WHS.fbx  3.01 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StepForwardandPunch_HUMANIK_TF1.fbx  3.19 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Taunting_GettingPunched02_HUMANIK_WHS_segment.fbx  1.53 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Taunting_GettingPunched_HUMANIK_WHS_segment.fbx  1.29 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+WeNeedaMedic_HUMANIK_769.fbx  5.71 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+WoundedChestFight_HUMANIK_TF1.fbx  3.43 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+AirGuitar_HUMANIK_769.fbx  5.87 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+BalletTyingShoe_02_HUMANIK_769.fbx  3.99 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+BalletTyingShoe_HUMANIK_769.fbx  4.21 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Dance01_HUMANIK_769.fbx  2.94 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Dance02_FlappyDance_HUMANIK_769.fbx  2.47 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Dancing01_HUMANIK_769.fbx  3.51 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Dancing01_Loop_HUMANIK_769_segment.fbx  2.60 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Dancing02_HUMANIK_769.fbx  4.10 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Dancing_HUMANIK_769.fbx  6.61 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Dancing_Marching_HUMANIK_769.fbx  3.09 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+InflatableTubeManDance_HUMANIK_769.fbx  5.92 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+MacarenaDance_HUMANIK_769.fbx  4.84 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+SillowMill_L_HUMANIK_TF1.fbx  3.42 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+SillyDance_LongTake_HUMANIK_TF1.fbx  12.01 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+SillyDance_Short_HUMANIK_TF1.fbx  2.83 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Destiny_CatchandCockGun_HUMANIK_769.fbx  2.58 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Destiny_DrawSwordFight_HUMANIK_769.fbx  3.01 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Destiny_DrawSword_HUMANIK_769.fbx  2.11 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Destiny_DropDownandShoot_HUMANIK_769.fbx  3.91 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Destiny_EnemyWakingUp_HUMANIK_769.fbx  2.94 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Destiny_ExecutefromBehind_HUMANIK_769.fbx  3.64 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Destiny_FiringPistol_HUMANIK_769.fbx  2.88 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Destiny_FiringRifle_HUMANIK_769.fbx  3.71 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Destiny_GrabGunFromHigh_HUMANIK_769.fbx  3.11 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Destiny_SittingPlayingCards_HUMANIK_769.fbx  3.62 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+HarryPotter_Magic_HUMANIK_769.fbx  4.54 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+MagicHand_FlyOff2_HUMANIK_WHS.fbx  2.60 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+MagicHand_FlyOff_HUMANIK_WHS.fbx  2.80 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Magic_01_HUMANIK_TF1.fbx  2.64 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Magic_02_HUMANIK_TF1.fbx  2.49 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Magic_ConjureThrowFireball_HUMANIK_769.fbx  3.58 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Magic_Explode_HUMANIK_769.fbx  3.63 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Magic_Fireball_HUMANIK_769.fbx  3.06 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+HeresJohnny_HUMANIK_769.fbx  2.87 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Meme_ConfusedTravolta_HUMANIK_769.fbx  3.02 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Meme_CowboyAAAAH_HUMANIK_769.fbx  4.40 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Meme_LETMEIN_HUMANIK_WHS.fbx  2.25 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Meme_ShiaJustDoItLong_HUMANIK_769.fbx  9.12 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Meme_ShiaJustDoItShort_HUMANIK_769.fbx  7.17 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Meme_ShiaJustDoIt_HUMANIK_769.fbx  7.17 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Meme_ShiaJustDoItv2_HUMANIK_769.fbx  9.12 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Meme_Spiderman3Dance_HUMANIK_769.fbx  3.43 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Meme_TapHead_HUMANIK_769.fbx  2.12 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Meme_ThisIsSPARTA_HUMANIK_769.fbx  4.99 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+RapunzelLettingDownHair_HUMANIK_769.fbx  5.15 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Song_RickAstley_HUMANIK_769.fbx  3.68 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+WillSmithSlap_ChrisRock_HUMANIK_769.fbx  3.63 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+WillSmithSlap_Will_HUMANIK_769.fbx  3.23 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+AnimorphTransformation_HUMANIK_769.fbx  2.44 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+BattleTaunts_WithSword_HUMANIK_769.fbx  4.41 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+BlackSmithHammering_HUMANIK_TF1.fbx  4.82 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+CarCrash_Victim01_HUMANIK_WHS.fbx  2.78 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+CarCrash_Victim02_HUMANIK_WHS.fbx  3.41 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+CarCrash_Victim04_HUMANIK_WHS.fbx  2.67 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+CarCrash_Victime03_HUMANIK_WHS.fbx  2.15 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Celebration_HUMANIK_TF1.fbx  3.59 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+CradlingBaby_HUMANIK_769.fbx  5.41 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Falling_BouncingoffCouch_HUMANIK_TF1.fbx  3.48 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+SwingingBatMenacingly_HUMANIK_769.fbx  4.27 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Taunt_WithBat_HUMANIK_TF1.fbx  4.19 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+WrestlingIntro_HUMANIK_769.fbx  3.86 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+take-22_HUMANIK_769.fbx  7.38 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+take-5_HUMANIK_769.fbx  5.47 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Carosel_01_HUMANIK_TF1.fbx  2.76 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Carosel_01_HUMANIK_TF1_segment.fbx  2.12 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Carosel_02_HUMANIK_TF1.fbx  2.81 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Carosel_02_HUMANIK_TF1_segment.fbx  2.24 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Carosel_03_HUMANIK_TF1.fbx  4.03 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Carosel_03_HUMANIK_TF1_segment.fbx  3.37 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Crawling Treadmill Mode_HUMANIK_WHS.fbx  2.78 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Dive_HUMANIK_TF1.fbx  3.29 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Diving Somersault_HUMANIK_WHS.fbx  2.37 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+EldenRing_Emote_HUMANIK_769.fbx  2.72 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Emote_Celebrate_HUMANIK_769.fbx  2.32 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Emote_JumpforJoy_HUMANIK_769.fbx  2.03 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+EyeMovement_ROm_HUMANIK_WHS.fbx  3.72 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+FaceBody_ROM_HUMANIK_WHS.fbx  3.65 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+FaceMocap_ROM_HUMANIK_769.fbx  6.09 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+FaceMocap_ROM_HUMANIK_WHS.fbx  5.60 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Falling_HUMANIK_769.fbx  2.84 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Falling_HUMANIK_TF1.fbx  3.05 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Greeting_Handshakes_HUMANIK_769.fbx  4.20 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_01_HUMANIK_TF1.fbx  4.36 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_02_HUMANIK_TF1.fbx  4.49 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_03_HUMANIK_TF1.fbx  2.65 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_CharacterLoading01_HUMANIK_769.fbx  9.67 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_CharacterLoading02_HUMANIK_769.fbx  5.25 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_Conversation_HUMANIK_769.fbx  5.83 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_Conversation_Loop_HUMANIK_769_segment-2.fbx  3.74 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_FightStance_HUMANIK_769.fbx  2.73 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_HUMANIK_769.fbx  5.28 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_LookingAround02_HUMANIK_769.fbx  4.74 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_LookingAround_HUMANIK_769.fbx  4.68 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_Pointing_HUMANIK_769.fbx  2.78 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_WatchingSomething_HUMANIK_769.fbx  4.47 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_WatchingSomething_Loop_HUMANIK_769_segment.fbx  3.81 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Idle_ZeroGravityFloat_HUMANIK_769.fbx  4.48 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Imohtep_WalkandScare_HUMANIK_769.fbx  4.01 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+JogginginPlace_HUMANIK_769.fbx  2.21 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Juggling_HUMANIK_769.fbx  4.49 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Jump Rope_HUMANIK_WHS.fbx  3.48 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+JumpScare_ExitLeft_HUMANIK_769.fbx  3.16 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+JumpingJacks_HUMANIK_TF1.fbx  2.97 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Jumping_ROM_HUMANIK_WHS.fbx  2.51 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Junkie_FloatinginSpace_HUMANIK_769.fbx  3.17 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Junkie_FloatinginSpace_face_P_jgbZmX.fbx  1.52 MB  fbx7.5  binary  2 nodes  mesh=yes  hints=rokoko e.g. RokokoFaceRoot, face
+Junkie_Injecting_HUMANIK_769.fbx  4.31 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Junkie_Injecting_face_P_jgbZmX.fbx  1.75 MB  fbx7.5  binary  2 nodes  mesh=yes  hints=rokoko e.g. RokokoFaceRoot, face
+Junkie_LandingonCouch_HUMANIK_769.fbx  2.91 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Junkie_LandingonCouch_face_P_jgbZmX.fbx  1.25 MB  fbx7.5  binary  2 nodes  mesh=yes  hints=rokoko e.g. RokokoFaceRoot, face
+KnockedintoWall01_HUMANIK_TF1.fbx  3.38 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+KnockedintoWall02_HUMANIK_TF1.fbx  3.62 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Leaning_Idle01_HUMANIK_769.fbx  4.38 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Leaning_Idle02_Smoking_HUMANIK_769.fbx  4.96 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+LookBehind_LetsGo_HUMANIK_769.fbx  4.28 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+LookBehind_LetsGo_face_P_jgbZmX.fbx  1.72 MB  fbx7.5  binary  2 nodes  mesh=yes  hints=rokoko e.g. RokokoFaceRoot, face
+LookingTouchingMirrorReflection_HUMANIK_769.fbx  3.94 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+PartyIdle_01_HUMANIK_769.fbx  5.72 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+PartyIdle_02_HUMANIK_769.fbx  5.49 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+PartyIdle_03_HUMANIK_769.fbx  6.56 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+PogFace_HUMANIK_769.fbx  3.66 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+PogFace_face_P_jgbZmX.fbx  1.31 MB  fbx7.5  binary  2 nodes  mesh=yes  hints=rokoko e.g. RokokoFaceRoot, face
+Random_TheRingCrawl_HUMANIK_769.fbx  5.94 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+RangeofMotionTest_HUMANIK_TF1.fbx  6.06 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Raptor_Take1_HUMANIK_769.fbx  4.65 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Raptor_Take2_HUMANIK_769.fbx  5.38 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Raptor_Take3_HUMANIK_769.fbx  5.87 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Raptor_Take3_HUMANIK_769_segment.fbx  1.56 MB  fbx7.5  binary  53 nodes  mesh=no  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+RowingSlowly_HUMANIK_769.fbx  7.12 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Running on All Fours_HUMANIK_WHS.fbx  2.61 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+ScrollingPhone_HUMANIK_769.fbx  3.93 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Sitting_Idle01_HUMANIK_769.fbx  4.28 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Sitting_Idle02_HUMANIK_769.fbx  4.73 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+SkipCycle_HUMANIK_769.fbx  1.83 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Smearballs_Hammer_HUMANIK_FTC.fbx  2.53 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Smearballs_dance 150 bpm_HUMANIK_FTC.fbx  4.21 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Smearballs_guitar 150 bpm_HUMANIK_FTC.fbx  5.52 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Smearballs_hammer 150 bpm wall_HUMANIK_FTC.fbx  4.56 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Smearballs_hammer 150 bpm_HUMANIK_FTC.fbx  2.90 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Smearballs_nail gun1_HUMANIK_FTC.fbx  6.56 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Smearballs_saw_HUMANIK_FTC.fbx  2.85 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+SmilesandFrownss_HUMANIK_769.fbx  3.39 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+SmilesandFrownss_face_P_jgbZmX.fbx  1.60 MB  fbx7.5  binary  2 nodes  mesh=yes  hints=rokoko e.g. RokokoFaceRoot, face
+SuitHalf Off_HUMANIK_WHS.fbx  2.21 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+TakeOffHelmet_HUMANIK_769.fbx  3.23 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+TakingoffSuit2_HUMANIK_769.fbx  3.04 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+TongeTwister_HUMANIK_WHS.fbx  2.38 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+UndressingSuit_HUMANIK_769.fbx  6.48 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+sawzall_HUMANIK_FTC.fbx  7.20 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+AirGuitar_HUMANIK_769.fbx  5.87 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Music_PlayingDrums_HUMANIK_769.fbx  8.39 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Music_PlayingKeyboard_HUMANIK_769.fbx  5.78 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Music_PlayingSax_HUMANIK_769.fbx  5.58 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Music_Rapping_HUMANIK_769.fbx  5.09 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+PlayingGuitar_HUMANIK_TF1.fbx  5.10 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Rapping_HUMANIK_769.fbx  5.05 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Driving_Formula1_HUMANIK_769.fbx  7.19 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+FlyingPlaneJet_HUMANIK_769.fbx  7.78 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Pilot_Wave_HUMANIK_769.fbx  5.49 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Cricket_Hit01_HUMANIK_769.fbx  2.04 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Cricket_Hit02_HUMANIK_769.fbx  1.81 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Cricket_MissBall01_HUMANIK_769.fbx  2.67 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Cricket_MissBall02_HUMANIK_769.fbx  2.62 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Cricket_PickUpandThrow_HUMANIK_769.fbx  2.57 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Cricket_Pitch_HUMANIK_769.fbx  2.26 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Cricket_WatchingCelebration_HUMANIK_769.fbx  3.29 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Fishing_HUMANIK_769.fbx  6.07 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+SportsFan_Celebrating_HUMANIK_769.fbx  4.51 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Sports_NoNoNoYesYesYes_HUMANIK_WHS.fbx  3.35 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Sports_PlayingPingPong_HUMANIK_769.fbx  5.17 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Swimming_HUMANIK_TF1.fbx  4.10 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_BlasterFight_HUMANIK_769.fbx  3.63 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_BobaFettIdle_HUMANIK_769.fbx  5.27 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_ForceChokeVictim_HUMANIK_TF1.fbx  2.90 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_ForceLightning_HUMANIK_769.fbx  4.06 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_ForceRaise_HUMANIK_769.fbx  4.09 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_ForceSlam_HUMANIK_769.fbx  3.21 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_HelloThere_HUMANIK_769.fbx  2.27 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_JediAttack_HUMANIK_769.fbx  3.27 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_LightSaberFightForceSlam02_HUMANIK_769.fbx  4.86 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_LightsaberAccident01_HUMANIK_769.fbx  4.48 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_LightsaberAccident2_HUMANIK_769.fbx  3.81 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_LightsaberFightForceSlam_HUMANIK_769.fbx  4.09 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_LightsaberIgnite_HUMANIK_769.fbx  3.23 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_LightsaberMoves_HUMANIK_769.fbx  3.51 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_LightsaberandForce_HUMANIK_769.fbx  3.34 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_MissileHit_HUMANIK_769.fbx  3.41 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_PassingCheckPointWookie_HUMANIK_769.fbx  4.86 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_PassingCheckPoint_HUMANIK_769.fbx  4.25 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_TrooperCheckComms_HUMANIK_769.fbx  4.63 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_TrooperCheckingPapers_HUMANIK_769.fbx  5.76 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_TrooperGuardTower_HUMANIK_769.fbx  5.01 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_TrooperIdle_HUMANIK_769.fbx  5.10 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_TrooperPatrol_HUMANIK_769.fbx  5.56 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_VaderForceChoke_HUMANIK_TF1.fbx  3.35 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+StarWars_VaderIamYourFather_HUMANIK_769.fbx  3.86 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Batman_FightingTakedown_HUMANIK_769.fbx  4.05 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Batman_RiseUp_HUMANIK_769.fbx  6.48 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+IronMan_Flying_HUMANIK_769.fbx  4.27 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+IronMan_SuitUp_HUMANIK_769.fbx  3.31 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Superman_Flying_HUMANIK_769.fbx  4.60 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Mummy_ImhotepCatScare_HUMANIK_769.fbx  2.18 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Mummy_ImhotepScreams2_HUMANIK_769.fbx  4.06 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Mummy_ImhotepScreams_HUMANIK_769.fbx  3.39 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Mummy_ImhotepSoulSuck_HUMANIK_769.fbx  4.54 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Mummy_SummoningtheSands_HUMANIK_769.fbx  3.37 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Mummy_SummontheRivers_HUMANIK_769.fbx  3.63 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Mummy_WakingUp_HUMANIK_769.fbx  3.47 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+ZombieTransform_HUMANIK_769.fbx  3.90 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+ZombieWalk_HUMANIK_769.fbx  2.77 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Zombie_ClickerWalk_HUMANIK_769.fbx  3.45 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Zombie_ClickerWalk_HUMANIK_769_segment.fbx  1.07 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Zombie_Feeding_HUMANIK_769.fbx  4.16 MB  fbx7.5  binary  54 nodes  mesh=yes  hints=rokoko e.g. Character1_Head, Character1_Hips, Character1_LeftArm, Character1_LeftFoot, Character1_LeftForeArm, Character1_LeftHand
+Running.To.Turn.fbx  1.97 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Running.fbx  2.00 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Situp.To.Idle.fbx  2.13 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Stand.To.Cover.fbx  1.85 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Standing.Up.fbx  2.23 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Start.Walking.fbx  2.04 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Swinging.fbx  2.01 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+Talking.On.Phone.fbx  4.78 MB  fbx7.7  binary  mixamorig 66 bones  mesh=yes  hints=adobe,maya,mixamo
+01walkforward_walkspline.fbx  3.18 MB  fbx7.5  binary  78 nodes  mesh=yes  hints=rokoko e.g. Head, HeadTip, Hips, LeftArm, LeftFinger1Distal, LeftFinger1Metacarpal
+02-walkforward.fbx  2.82 MB  fbx7.5  binary  78 nodes  mesh=yes  hints=rokoko e.g. Head, HeadTip, Hips, LeftArm, LeftFinger1Distal, LeftFinger1Metacarpal
+03-walkspline.fbx  3.67 MB  fbx7.5  binary  78 nodes  mesh=yes  hints=rokoko e.g. Head, HeadTip, Hips, LeftArm, LeftFinger1Distal, LeftFinger1Metacarpal
+04-running-out-of-frame.fbx  2.74 MB  fbx7.5  binary  78 nodes  mesh=yes  hints=rokoko e.g. Head, HeadTip, Hips, LeftArm, LeftFinger1Distal, LeftFinger1Metacarpal
+05-running-treadmill.fbx  2.74 MB  fbx7.5  binary  78 nodes  mesh=yes  hints=rokoko e.g. Head, HeadTip, Hips, LeftArm, LeftFinger1Distal, LeftFinger1Metacarpal
+06-runninginjured-treadmill.fbx  2.75 MB  fbx7.5  binary  78 nodes  mesh=yes  hints=rokoko e.g. Head, HeadTip, Hips, LeftArm, LeftFinger1Distal, LeftFinger1Metacarpal
+07-runninginjured.fbx  2.75 MB  fbx7.5  binary  78 nodes  mesh=yes  hints=rokoko e.g. Head, HeadTip, Hips, LeftArm, LeftFinger1Distal, LeftFinger1Metacarpal
+08-Loop_HappyWalk_MIXAMO_769_segment.fbx  0.91 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+09-SlowWalkForward_MIXAMO_769.fbx  1.83 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+10-WalkCycle_01_MIXAMO_769.fbx  1.40 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+11-WalkCycle_Cool_MIXAMO_WHS_segment.fbx  0.96 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+12-WalkCycle_Pacing_MIXAMO_769.fbx  1.77 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+13-WalkingIntoWind01_MIXAMO_769.fbx  1.56 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+14-WalkingIntoWind02_MIXAMO_769.fbx  1.49 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+15-WalkingIntoWind03_MIXAMO_769.fbx  1.93 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+16-WalkingIntoWind04_MIXAMO_769.fbx  1.87 MB  fbx7.5  binary  mixamorig 54 bones  mesh=yes  hints=mixamo,rokoko
+._01walkforward_walkspline.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._02-walkforward.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._03-walkspline.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._04-running-out-of-frame.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._05-running-treadmill.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._06-runninginjured-treadmill.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._07-runninginjured.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._08-Loop_HappyWalk_MIXAMO_769_segment.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._09-SlowWalkForward_MIXAMO_769.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._10-WalkCycle_01_MIXAMO_769.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._11-WalkCycle_Cool_MIXAMO_WHS_segment.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._12-WalkCycle_Pacing_MIXAMO_769.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._13-WalkingIntoWind01_MIXAMO_769.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._14-WalkingIntoWind02_MIXAMO_769.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._15-WalkingIntoWind03_MIXAMO_769.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+._16-WalkingIntoWind04_MIXAMO_769.fbx  0.00 MB  fbx0.0  ascii/other  0 nodes  mesh=no  hints=- e.g. 
+
+## glb contents
+no .glb files found

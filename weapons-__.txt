@@ -1,0 +1,38 @@
+# richid-stack/Hollowpine  weapons  *  (149M downloaded, 149M unpacked)
+
+## Files (22 in all, first 300 shown)
+   13.53 MB  ./g17_gen_5_handgun__olight_-_nsw_police_force.glb
+    0.76 MB  ./halo-battle-rifle/source/BR_Textured.fbx
+    0.18 MB  ./halo-battle-rifle/textures/BR_Textures_AmmoCounter_BaseColor.png
+    0.03 MB  ./halo-battle-rifle/textures/BR_Textures_AmmoCounter_Emissive.png
+    0.22 MB  ./halo-battle-rifle/textures/BR_Textures_AmmoCounter_Roughness.png
+    3.73 MB  ./halo-battle-rifle/textures/BR_Textures_Base_BaseColor.png
+    2.40 MB  ./halo-battle-rifle/textures/BR_Textures_Base_Metallic.png
+    3.10 MB  ./halo-battle-rifle/textures/BR_Textures_Base_Normal.png
+    2.08 MB  ./halo-battle-rifle/textures/BR_Textures_Base_Roughness.png
+    3.53 MB  ./halo-battle-rifle/textures/BR_Textures_Main_BaseColor.png
+    1.96 MB  ./halo-battle-rifle/textures/BR_Textures_Main_Metallic.png
+    3.16 MB  ./halo-battle-rifle/textures/BR_Textures_Main_Normal.png
+    1.75 MB  ./halo-battle-rifle/textures/BR_Textures_Main_Roughness.png
+    3.61 MB  ./halo-battle-rifle/textures/BR_Textures_Top_BaseColor.png
+    0.02 MB  ./halo-battle-rifle/textures/BR_Textures_Top_Emissive.png
+    2.29 MB  ./halo-battle-rifle/textures/BR_Textures_Top_Metallic.png
+    3.14 MB  ./halo-battle-rifle/textures/BR_Textures_Top_Normal.png
+    2.15 MB  ./halo-battle-rifle/textures/BR_Textures_Top_Roughness.png
+   13.92 MB  ./howa_type_89_assault_rifle.glb
+   43.82 MB  ./minebea_p9_japanese_licence_p220.glb
+    6.26 MB  ./p08_luger_artillery_model.glb
+   44.50 MB  ./pp-19-01_vityaz.glb
+
+## Licence and readme files
+
+## fbx files
+1 fbx files, 0 with the Mixamo skeleton (mixamorig)
+BR_Textured.fbx  0.76 MB  fbx7.4  binary  30 nodes  mesh=no  hints=blender e.g. Ammo_counter_part, Base, Base2, Battle_Rifle, Bone, Bone.002
+
+## glb contents
+/tmp/tmp.g1PRPOvwAS/x/g17_gen_5_handgun__olight_-_nsw_police_force.glb  (13.5 MB)  meshes=7 nodes=15 skins=0 clips=0 materials=5 images=13
+/tmp/tmp.g1PRPOvwAS/x/howa_type_89_assault_rifle.glb  (13.9 MB)  meshes=10 nodes=22 skins=0 clips=0 materials=3 images=9
+/tmp/tmp.g1PRPOvwAS/x/minebea_p9_japanese_licence_p220.glb  (43.8 MB)  meshes=6 nodes=14 skins=0 clips=0 materials=2 images=6
+/tmp/tmp.g1PRPOvwAS/x/p08_luger_artillery_model.glb  (6.3 MB)  meshes=9 nodes=20 skins=0 clips=0 materials=2 images=6
+/tmp/tmp.g1PRPOvwAS/x/pp-19-01_vityaz.glb  (44.5 MB)  meshes=104 nodes=211 skins=0 clips=0 materials=6 images=18
