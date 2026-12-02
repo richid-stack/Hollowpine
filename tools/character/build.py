@@ -21,7 +21,8 @@ from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import hair  # noqa: E402  (our own modules next to this file)
+import eyes as eye_colour  # noqa: E402  (our own modules next to this file)
+import hair  # noqa: E402
 import motion  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -109,6 +110,7 @@ if dressed:
     body.data.materials[0].name = "skin"
     eyes = attach("eyes", hero["eyes"], "Eyes")
     game_material(eyes, os.path.join(pack, "eyes", "materials", hero["eye_material"] + ".mhmat"), "eyes")
+    eye_colour.deepen_iris(eyes.data.materials[0])
     for entry in hero["parts"]:
         kind, asset = entry.split("/")
         obj = attach(kind, asset, kind.capitalize())
