@@ -58,7 +58,7 @@ if [ "$WANT" = fight ]; then
   HOLLOWPINE_FIGHT_SECONDS="${FIGHT_SECONDS:-30}" play fight "${MOVIE_SIZE:-960x540}" --write-movie "$OUT/fight/fight.avi" --fixed-fps "${MOVIE_FPS:-24}"
   grep -q "^FIGHT OK" build/logs/fight.log
   grep "^FIGHT" build/logs/fight.log
-  ffmpeg -loglevel error -y -ss 0.5 -i "$OUT/fight/fight.avi" -an -c:v libx264 -preset slow -crf 22 \
+  ffmpeg -loglevel error -y -ss 0.5 -i "$OUT/fight/fight.avi" -c:a aac -b:a 160k -c:v libx264 -preset slow -crf 22 \
     -pix_fmt yuv420p -movflags +faststart "$OUT/fight.mp4"
   rm "$OUT/fight/fight.avi"
   ls -la "$OUT/fight.mp4"

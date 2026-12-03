@@ -45,7 +45,12 @@ func _on_blocked(victim: Fighter, _attacker: Fighter, hit: Dictionary) -> void:
 
 
 func _on_fell(who: Fighter) -> void:
-	# the recorded fall reaches the ground about three quarters of a second after the blow
-	await who.get_tree().create_timer(0.7).timeout
+	# The body is heard when it lands, not when the blow does. The fall plays in slow motion first, so ask the body
+	# itself: wait until the head has come down to about knee height (with a time limit in case it never does).
+	var started := Time.get_ticks_msec()
+	while is_instance_valid(who) and who.strike_point("Head").y - who.global_position.y > 0.6:
+		if Time.get_ticks_msec() - started > 5000:
+			break
+		await who.get_tree().process_frame
 	if is_instance_valid(who):
 		Sfx.play("fall", who.global_position + Vector3(0.0, 0.2, 0.0))

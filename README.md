@@ -2,8 +2,9 @@
 
 A grounded third-person action thriller (working title), built with Godot 4.7.2 and Blender for Windows PCs.
 
-**Status:** first playable step. One character you can move around a test yard at sunset. No fighting, story
-or sound yet.
+**Status:** first fight. One character you can move around a test yard at sunset, and one man to fight there.
+Punches, a kick, a guard, a dodge, stamina and a knockout. No story yet. The fight has sounds only in builds
+made with the owner's private sound library; the public build is silent.
 
 ## Play the latest build (Windows)
 1. Open the **Actions** tab (sign in to GitHub).
@@ -20,6 +21,12 @@ or sound yet.
 | Sprint | Shift | Press left stick or left shoulder button |
 | Walk | Ctrl or Alt | Push the stick gently |
 | Swap shoulder | Q | Press right stick |
+| Punch (tap three times for jab, cross, straight) | Left mouse button | X |
+| Heavy punch | E | Y |
+| Kick | F | B |
+| Guard (raise just before a blow to parry it) | Right mouse button | Left trigger |
+| Dodge | Space | A |
+| Fight again after a knockout | R | Back |
 | Menu (graphics level, full screen, quit) | Esc | Start |
 | Full screen / frame rate | F11 / F3 | |
 

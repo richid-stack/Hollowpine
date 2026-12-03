@@ -7,7 +7,7 @@ before building the campaign. Every milestone ends with pictures, a Windows buil
 |---|---|---|---|
 | 0 | Pipeline | GitHub builds the assets, tests the game, renders pictures and produces a Windows build | Done |
 | 1 | Movement and camera | A realistic character walks, jogs, sprints and turns convincingly in a test yard | **In review** |
-| 2 | One hand-to-hand fight | One encounter that feels heavy and dangerous: strikes, blocks, getting hit, stamina, one enemy who reacts | Next, after the owner's go-ahead |
+| 2 | One hand-to-hand fight | One encounter that feels heavy and dangerous: strikes, blocks, getting hit, stamina, one enemy who reacts | **In progress** (first version playable; see below) |
 | 3 | Firearm | One weapon with believable handling, reloading, limited ammunition and enemy reactions | |
 | 4 | One detailed urban area | A street or compound at final quality, with sound | |
 | 5 | Enemy behaviour | Enemies communicate, take cover, flank, search and retreat | |
@@ -42,3 +42,16 @@ In plain words, that means:
 - No footstep sounds yet.
 - Only one take per movement: add starts, stops and turns on the spot.
 - Frame rate has not been measured on real hardware.
+
+## Where the fight stands (3 December 2026)
+Works and is tested (54 automated checks): five strikes that hit where the fist or foot really is, a three-punch
+combination, guard with a short parry window, guard break, dodge with a moment of safety, stamina, stagger, shove,
+knockdown with slow motion, and an opponent who walks up, circles, guards, dodges and throws combinations.
+Sound is chosen for every swing, blow, block and fall (from the owner's private library; silent without it).
+
+Known to be rough, in the order they will be worked on:
+- The body movement is cut from the CMU motion-capture library and looks like shadow boxing: long stepping
+  strides, feet slide during dodges and sideways steps, no clips for being hit (the body only springs back).
+- Both men are the same body and face, the enemy only wears other colours. A second model is needed.
+- No footsteps, breathing or grunts yet; the knockdown is one fixed clip, not a ragdoll.
+- Sounds were picked by file name and loudness, not by ear. They need listening to and adjusting.

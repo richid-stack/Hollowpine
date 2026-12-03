@@ -18,6 +18,7 @@ var _falls := 0
 func _initialize() -> void:
 	OS.set_environment("HOLLOWPINE_TEST", "1")
 	OS.set_environment("HOLLOWPINE_FIGHT", "1")
+	seed(20261203)  # the opponent's choices are random; the same fight every run keeps the test from flickering
 	_run()
 
 
@@ -81,6 +82,7 @@ func _run() -> void:
 			heard += 1
 		Sfx.play(event, _player.global_position)  # must never fail, with or without sound files
 	print("    %d of 7 fight sounds have recordings in this build" % heard)
+	Sfx.history.clear()  # from here on, only what the fight itself asks for
 	var gap := _player.global_position.distance_to(_enemy.global_position)
 	_check(absf(gap - 7.5) < 0.6, "the opponent starts about seven and a half metres away (%.1f m)" % gap)
 	await _face_off(1.0)
@@ -100,6 +102,10 @@ func _run() -> void:
 			_check(_enemy.health < _enemy.max_health, "%s takes health off (%.1f of %.0f left)" % [move, _enemy.health, _enemy.max_health])
 			print("    %s hit the %s, direction %s, stun %.2f" % [move, hit.region, hit.direction, hit.stun])
 		_check(_swings.size() >= 1 and _swings[0] == move, "%s is announced as it is thrown" % move)
+
+	_check(Sfx.history.has("swing"), "a thrown punch is heard")
+	_check(Sfx.history.has("hit_face") or Sfx.history.has("hit_light") or Sfx.history.has("hit_heavy"), "a landed blow is heard")
+	_check(Sfx.history.has("hit_kick"), "a kick sounds like a kick")
 
 	# --- out of range a strike hits nothing, and costs stamina
 	await _face_off(3.0)
@@ -189,6 +195,7 @@ func _run() -> void:
 	_check(_falls >= 1, "the fall is announced")
 	_check(_encounter.state == "won", "the fight is won")
 	await _seconds(2.0)
+	_check(Sfx.history.has("fall"), "and the body is heard hitting the ground")
 	_check(_enemy.collision_layer == 0, "a man on the floor can be walked over")
 	var hits_before := _blows.size()
 	_player.command = {"attack": "jab"}

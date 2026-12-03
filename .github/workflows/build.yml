@@ -33,7 +33,7 @@ jobs:
         env:
           REQUIRE_ASSETS: "1"
         run: bash tools/build_assets.sh
-      - name: Test movement and camera
+      - name: Test movement, camera and fight
         run: bash tools/test.sh
       - name: Build Windows game
         run: bash tools/export_windows.sh
@@ -45,6 +45,8 @@ jobs:
           if-no-files-found: error
       - name: Record preview pictures and video
         run: bash tools/preview.sh
+      - name: Record fight pictures
+        run: bash tools/preview.sh fightstills
       - name: Publish preview images
         if: ${{ !cancelled() }}
         env:

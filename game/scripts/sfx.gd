@@ -5,6 +5,8 @@ extends Node
 ## not sound like a loop. An event with no files is silent: a build without the sound library still runs.
 
 static var instance: Sfx
+## The last events asked for, oldest first, whether or not a recording exists (so tests can hear what was meant).
+static var history: Array[String] = []
 
 const ROOT := "res://assets/audio/"
 const VOICES := 16
@@ -46,6 +48,9 @@ func _exit_tree() -> void:
 ## Plays one sound of `event` at `at`. `volume_db` adds to the event's own level.
 static func play(event: String, at: Vector3, volume_db := 0.0, pitch := 1.0) -> void:
 	if instance != null:
+		history.append(event)
+		if history.size() > 64:
+			history.pop_front()
 		instance._play(event, at, volume_db, pitch)
 
 
