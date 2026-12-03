@@ -70,8 +70,8 @@ func _run() -> void:
 	var head_height := (skeleton.global_transform * skeleton.get_bone_global_pose(head)).origin.y
 	_check(head_height > 1.4 and head_height < 1.9, "standing head height %.2f m is human" % head_height)
 
-	for gait: Array in [["walk", Player.WALK, {"walk": true}], ["jog", Player.JOG, {}],
-			["sprint", Player.SPRINT, {"sprint": true}]]:
+	for gait: Array in [["walk", Fighter.WALK, {"walk": true}], ["jog", Fighter.JOG, {}],
+			["sprint", Fighter.SPRINT, {"sprint": true}]]:
 		await _stand(Vector3(0.0, 0.02, 15.0), PI)
 		await _drive(Vector2(0.0, 1.0), 1.6, gait[2])
 		var from := _player.global_position

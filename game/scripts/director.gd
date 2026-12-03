@@ -21,6 +21,10 @@ const TOUR: Array[Dictionary] = [
 var _step := 0
 var _clock := 0.0
 var _out := ""
+var _bot_guard_until := 0.0
+var _bot_next := 1.0
+var _bot_moves: Array[String] = ["light", "light", "light", "heavy", "light", "kick", "light", "light", "heavy"]
+var _bot_index := 0
 
 
 func _ready() -> void:
@@ -30,6 +34,11 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(_out)
 	if mode == "movie":
 		_start_movie()
+	elif mode == "fight":
+		_start_fight()
+	elif mode == "fightstills":
+		set_physics_process(false)
+		_fight_stills()
 	else:
 		set_physics_process(false)
 		_stills()
@@ -47,6 +56,9 @@ func _start_movie() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if mode == "fight":
+		_fight_bot(delta)
+		return
 	if mode != "movie":
 		return
 	var step := TOUR[_step]
@@ -132,3 +144,130 @@ func _stills() -> void:
 		await _save(shot.name)
 	print("STILLS OK")
 	get_tree().quit()
+
+
+# ------------------------------------------------------------------------------------------ the fight
+## The player's side of a recorded bout, played by a simple bot that moves in, guards when the opponent swings,
+## and throws combinations. The opponent is the real one, thinking for himself; the camera is the game's own.
+func _start_fight() -> void:
+	seed(11)
+	main.player.command = {"move": Vector2.ZERO}
+
+
+func _fight_bot(delta: float) -> void:
+	_clock += delta
+	var player: Player = main.player
+	var enemy: Enemy = main.encounter.enemy
+	if not enemy.is_alive() or not player.is_alive():
+		player.command = {"move": Vector2.ZERO}
+		if _clock > float(OS.get_environment("HOLLOWPINE_FIGHT_SECONDS") if OS.get_environment("HOLLOWPINE_FIGHT_SECONDS") != "" else "40"):
+			print("FIGHT OVER player %.0f enemy %.0f" % [player.health, enemy.health])
+			print("FIGHT OK")
+			get_tree().quit()
+			set_physics_process(false)
+		return
+	var to := enemy.global_position - player.global_position
+	to.y = 0.0
+	var gap := to.length()
+	var command := {}
+	if _clock < 1.2:
+		command["move"] = Vector2.ZERO
+	elif gap > 1.1:
+		command["dir"] = to.normalized() * (1.0 if gap > 3.0 else 0.55)
+	else:
+		if enemy.mode == Fighter.Mode.ACTION and enemy.action_time < 0.3 and _clock > _bot_guard_until + 0.3:
+			_bot_guard_until = _clock + 0.65
+		command["guard"] = _clock < _bot_guard_until
+		if _clock >= _bot_next and not command["guard"]:
+			command["attack"] = _bot_moves[_bot_index % _bot_moves.size()]
+			_bot_index += 1
+			_bot_next = _clock + 0.35 + randf() * 0.35
+	player.command = command
+	if _clock > float(OS.get_environment("HOLLOWPINE_FIGHT_SECONDS") if OS.get_environment("HOLLOWPINE_FIGHT_SECONDS") != "" else "40"):
+		print("FIGHT TIME UP player %.0f enemy %.0f" % [player.health, enemy.health])
+		print("FIGHT OK")
+		get_tree().quit()
+		set_physics_process(false)
+
+
+## Every move as a strip of pictures taken from the side, then a few moments through the game's own camera.
+func _fight_stills() -> void:
+	var player: Player = main.player
+	var enemy: Enemy = main.encounter.enemy
+	var rig: CameraRig = main.rig
+	var only := OS.get_environment("HOLLOWPINE_ONLY")
+	enemy.thinking = false
+	for f: Fighter in [player, enemy]:
+		f.swung.connect(func(who: Fighter, move: String) -> void: print("STILLS swing %s by %s, %.2f m apart, floor %s/%s" % [move, "player" if who == player else "enemy", who.global_position.distance_to(who.target.global_position), who.is_on_floor(), who.target.is_on_floor()]))
+		f.struck.connect(func(who: Fighter, _by: Fighter, hit: Dictionary) -> void: print("STILLS hit %s on %s: %s, %.1f damage" % [hit.move, "player" if who == player else "enemy", hit.region, hit.damage_done]))
+		f.blocked.connect(func(who: Fighter, _by: Fighter, hit: Dictionary) -> void: print("STILLS blocked %s" % hit.move))
+		f.fell.connect(func(who: Fighter) -> void: print("STILLS fell %s" % ("player" if who == player else "enemy")))
+	var free := Camera3D.new()
+	add_child(free)
+	await _frames(int(OS.get_environment("HOLLOWPINE_SETTLE")) if OS.get_environment("HOLLOWPINE_SETTLE") != "" else 20)
+	var strips: Array[Dictionary] = [
+		{"name": "jab", "move": "jab", "frames": 8, "gap": 1.0},
+		{"name": "cross", "move": "cross", "frames": 8, "gap": 1.0},
+		{"name": "straight", "move": "straight", "frames": 8, "gap": 1.0},
+		{"name": "heavy", "move": "heavy", "frames": 8, "gap": 1.0},
+		{"name": "kick", "move": "kick", "frames": 8, "gap": 1.1},
+		{"name": "knockout", "move": "heavy", "frames": 12, "gap": 1.0, "weak": true, "every": 8},
+	]
+	for strip: Dictionary in strips:
+		if only != "" and not (strip.name in only.split(",")):
+			continue
+		await _stage(strip.gap)
+		free.fov = 36.0
+		free.look_at_from_position(Vector3(3.3, 1.2, 8.5), Vector3(0.0, 1.0, 8.5))
+		free.make_current()
+		if strip.get("weak", false):
+			enemy.health = 10.0
+		player.command = {"attack": strip.move}
+		for i in int(strip.frames):
+			await _frames(int(strip.get("every", 4)))
+			await _save("%s_%02d" % [strip.name, i])
+	# the same moments through the game's own camera
+	if only == "" or "game" in only.split(","):
+		await _stage(1.0)
+		rig.camera.make_current()
+		player.command = {"guard": true}
+		enemy.command = {"guard": true}
+		await _frames(30)
+		await _save("game_guard")
+		enemy.command = {"move": Vector2.ZERO}
+		player.command = {"attack": "light"}
+		await _frames(6)
+		await _save("game_jab")
+		await _frames(14)
+		player.command = {"attack": "light"}
+		await _frames(7)
+		await _save("game_cross")
+		await _frames(30)
+		await _stage(1.0)
+		rig.camera.make_current()
+		enemy.health = 9.0
+		player.command = {"attack": "heavy"}
+		await _frames(24)
+		await _save("game_ko_start")
+		await _frames(30)
+		await _save("game_ko_falling")
+		await _frames(60)
+		await _save("game_ko_down")
+	print("STILLS OK")
+	get_tree().quit()
+
+
+func _stage(gap: float) -> void:
+	var player: Player = main.player
+	var enemy: Enemy = main.encounter.enemy
+	var rig: CameraRig = main.rig
+	main.encounter.restart()  # state back to "fighting" and the "he's down" text away
+	player.command = {"move": Vector2.ZERO}
+	enemy.command = {"move": Vector2.ZERO}
+	player.teleport(Vector3(0.0, 0.02, 9.0), PI)
+	enemy.teleport(Vector3(0.0, 0.02, 9.0 - gap), 0.0)
+	rig.yaw = 0.0
+	rig.pitch = -0.09
+	await get_tree().physics_frame
+	rig.snap()
+	await _frames(int(OS.get_environment("HOLLOWPINE_SETTLE")) if OS.get_environment("HOLLOWPINE_SETTLE") != "" else 24)

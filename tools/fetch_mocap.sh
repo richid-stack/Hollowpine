@@ -6,7 +6,8 @@ source "$(dirname "$0")/env.sh"
 MOCAP_COMMIT="09a07f54f3bbb58797325f009282d0b2048a2871"
 DEST="$HOLLOWPINE_TOOLS/mocap"
 CLIPS=(
-  002/02_05 013/13_17 014/14_01 056/56_06 074/74_03   # fighting, kept for the combat work
+  014/14_01 014/14_02 014/14_03 015/15_13 077/77_18 086/86_06 090/90_18   # fighting, used in game (tools/character/combat.json)
+  002/02_05 013/13_17 056/56_06 074/74_03                                  # fighting, kept for reference
   035/35_01 035/35_17 009/09_01 082/82_08             # walk, jog, sprint, idle
 )
 if [ ! -d "$DEST/.git" ]; then

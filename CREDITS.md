@@ -8,7 +8,7 @@ Nothing below is committed to this repository; the setup scripts download it. Ch
 | Blender (`bpy`) | Asset creation | GPL (covers the tool, not what is made with it) | https://www.blender.org |
 | Terrain3D | Terrain | MIT | https://github.com/TokisanGames/Terrain3D |
 | MPFB / MakeHuman | Human base meshes | Code GPL; bundled assets CC0 | https://github.com/makehumancommunity/mpfb2 |
-| CMU motion capture (BVH conversion by B. Hahne) | Walk, jog, sprint and idle animation; fight clips for later | "Free for use in research and commercial projects"; no further restrictions from the converter. Data from mocap.cs.cmu.edu, funded by NSF EIA-0196217 | https://github.com/una-dinosauria/cmu-mocap |
+| CMU motion capture (BVH conversion by B. Hahne) | Walk, jog, sprint and idle animation; the fight moves (punches, kick, guard, knockdown, getting up) | "Free for use in research and commercial projects"; no further restrictions from the converter. Data from mocap.cs.cmu.edu, funded by NSF EIA-0196217 | https://github.com/una-dinosauria/cmu-mocap |
 | Material Maker | Procedural materials | MIT | https://github.com/RodZill4/material-maker |
 | Rhubarb Lip Sync | Lip sync data | MIT | https://github.com/DanielSWolf/rhubarb-lip-sync |
 | kokoro-onnx and Kokoro model | Placeholder voice | MIT (code), Apache 2.0 (model) | https://github.com/thewh1teagle/kokoro-onnx |
@@ -55,6 +55,14 @@ All are **Ship** tier. Source records and per-item licences are in that reposito
 | The Free Firearm Sound Library (Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney, Still North Media) | CC0 | No |
 | Team Forbidden (Warfork), Wyzowl, Soundza, plinkfx, garsipal, Maximiliano Stradex sounds | CC0 | No |
 | MakeHuman community characters and clothing | CC0 and CC BY | **Yes** for CC BY items (author named inside each pack) |
+
+## Owner's private asset library (`richid-stack/Game-Asset`)
+A second library, kept in a **private** repository because some of its files must not be redistributed in the open.
+Nothing from it is stored in this repository, its Releases or its public builds; the game looks for the files at
+`game/assets/` on the machine that builds it and stays silent where they are missing. Today that is the fight sounds
+(punch and kick impacts, swings, guard hits, falls), cut from sound-effect recordings the library lists as CC0 or
+CC BY. Both are **Ship** tier. The library's own index names the author of every file and says where it came from;
+the CC BY authors will be credited in the game's credits screen. That per-file list stays in the private repository.
 
 ## Files in this repository's own Releases (not used in the game; see `docs/TOOLS.md`)
 | Item | Licence or terms found | Tier |

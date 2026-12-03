@@ -22,6 +22,7 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import eyes as eye_colour  # noqa: E402  (our own modules next to this file)
+import combat  # noqa: E402
 import hair  # noqa: E402
 import motion  # noqa: E402
 
@@ -31,6 +32,8 @@ ap.add_argument("--mocap", required=True)
 ap.add_argument("--assets", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--previews", default="")
+ap.add_argument("--combat", default=os.path.join(HERE, "combat.json"), help="list of fighting moves to cut")
+ap.add_argument("--move-previews", default="", help="folder for pictures of every fighting move")
 ap.add_argument("--require-assets", action="store_true")
 args = ap.parse_args()
 hero = json.load(open(os.path.join(HERE, "hero.json")))
@@ -236,6 +239,15 @@ for label, action in actions.items():
     actions[label] = new
     bpy.data.actions.remove(action)
 
+# ---------------------------------------------------------------- fighting moves
+moves = json.load(open(args.combat))["moves"]
+combat_info = {}
+guard_pose = combat.reference_pose(args.mocap, moves["guard"])
+for label, spec in moves.items():
+    action, entry = combat.build_move(rig, args.mocap, label, spec, hero["arm_out_degrees"], guard_pose)
+    actions[label] = action
+    combat_info[label] = entry
+
 os.makedirs(args.out, exist_ok=True)
 rig.animation_data.action = None
 for pb in rig.pose.bones:
@@ -256,9 +268,12 @@ bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", use_selection=True,
                           export_animation_mode="NLA_TRACKS", export_image_format="AUTO",
                           export_force_sampling=True, export_optimize_animation_size=False)
 with open(os.path.join(args.out, "hero.json"), "w") as f:
-    json.dump({"dressed": dressed, "height": round(height, 3), "animations": info}, f, indent=2)
+    json.dump({"dressed": dressed, "height": round(height, 3), "animations": info, "combat": combat_info}, f)
 print("EXPORT OK", glb, os.path.getsize(glb), "bytes", "dressed" if dressed else "stand-in")
 
 if args.previews:
     import preview
     preview.render(rig, actions, info, args.previews)
+if args.move_previews:
+    import preview
+    preview.render_moves(rig, actions, combat_info, args.move_previews)

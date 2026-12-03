@@ -4,6 +4,7 @@ extends Node3D
 ## Environment variables used by the build scripts:
 ##   HOLLOWPINE_CAPTURE=movie|stills   play a scripted tour and save pictures
 ##   HOLLOWPINE_TEST=1                 no menu or mouse capture, for automated tests
+##   HOLLOWPINE_FIGHT=1|0              force the yard fight on or off (on in normal play, off in tests and tours)
 
 const SETTINGS := "user://settings.cfg"
 
@@ -11,6 +12,8 @@ var atmosphere: Atmosphere
 var yard: Yard
 var player: Player
 var rig: CameraRig
+var encounter: Encounter
+var fight_hud: FightHud
 var quality := "high"
 
 
@@ -37,6 +40,20 @@ func _ready() -> void:
 	if OS.get_environment("HOLLOWPINE_QUALITY") != "":
 		quality = OS.get_environment("HOLLOWPINE_QUALITY")
 	atmosphere.apply_quality(quality, get_viewport())
+
+	var fight := OS.get_environment("HOLLOWPINE_FIGHT")
+	if fight == "1" or (fight == "" and (not automated or capture.begins_with("fight"))):
+		encounter = Encounter.new()
+		encounter.player = player
+		encounter.rig = rig
+		add_child(encounter)
+		fight_hud = FightHud.new()
+		fight_hud.player = player
+		fight_hud.enemy = encounter.enemy
+		fight_hud.rig = rig
+		fight_hud.layer = film.layer + 1
+		add_child(fight_hud)
+		encounter.hud = fight_hud
 
 	if capture != "":
 		player.accepts_input = false

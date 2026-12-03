@@ -1,0 +1,62 @@
+{
+  "comment": "Fighting moves cut from CMU motion capture (see tools/character/combat.py). Times are seconds into the recording; chosen by looking at the result (python tools/character/build.py --move-previews). Strikes are cut so the hit lands about a third of a second in.",
+  "moves": {
+    "guard": {
+      "clip": "015/15_13",
+      "from": 11.15,
+      "to": 12.35,
+      "loop": true,
+      "kind": "stance"
+    },
+    "jab": {
+      "clip": "015/15_13",
+      "peak": 54.82,
+      "limb": "LeftHand",
+      "kind": "strike"
+    },
+    "cross": {
+      "clip": "014/14_03",
+      "peak": 29.73,
+      "limb": "RightHand",
+      "kind": "strike"
+    },
+    "straight": {
+      "clip": "014/14_01",
+      "peak": 6.68,
+      "limb": "RightHand",
+      "kind": "strike"
+    },
+    "heavy": {
+      "clip": "014/14_02",
+      "peak": 37.15,
+      "limb": "RightHand",
+      "kind": "strike"
+    },
+    "kick": {
+      "clip": "086/86_06",
+      "peak": 27.02,
+      "limb": "RightFoot",
+      "kind": "strike",
+      "before": [
+        0.3,
+        0.6
+      ],
+      "after": [
+        0.3,
+        0.9
+      ]
+    },
+    "knockdown": {
+      "clip": "090/90_18",
+      "from": 0.45,
+      "to": 3.27,
+      "kind": "reaction"
+    },
+    "getup": {
+      "clip": "077/77_18",
+      "from": 1.9,
+      "to": 5.4,
+      "kind": "reaction"
+    }
+  }
+}

@@ -14,13 +14,13 @@ var _resume := Button.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_hint.text = "WASD move    Shift sprint    Ctrl walk    Mouse look    Q swap shoulder    Esc menu"
+	_hint.text = "WASD move    Shift sprint    Ctrl walk    Mouse look    Q swap shoulder    Esc menu\nLeft click punch (tap again to chain)    E heavy    F kick    Right click hold to guard    Space dodge    R restart"
 	_style(_hint, 22)
 	_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 28)
 	_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(_hint)
 	var fade := create_tween()
-	fade.tween_interval(10.0)
+	fade.tween_interval(18.0)
 	fade.tween_property(_hint, "modulate:a", 0.0, 1.5)
 	_style(_fps, 20)
 	_fps.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 24)

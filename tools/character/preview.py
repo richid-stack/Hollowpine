@@ -97,3 +97,54 @@ def render(rig, actions, info, folder):
     for f in strips:
         os.remove(f)
     print("PREVIEWS OK", folder)
+
+
+def render_moves(rig, actions, moves, folder):
+    """One strip of pictures per fighting move, seen from the side, with the moment of impact marked."""
+    os.makedirs(folder, exist_ok=True)
+    scene = bpy.context.scene
+    camera = bpy.data.objects.new("move_camera", bpy.data.cameras.new("move_camera"))
+    scene.collection.objects.link(camera)
+    scene.camera = camera
+    sun = bpy.data.objects.new("move_sun", bpy.data.lights.new("move_sun", "SUN"))
+    scene.collection.objects.link(sun)
+    sun.data.energy = 3.0
+    sun.rotation_euler = (math.radians(48), 0, math.radians(-35))
+    world = bpy.data.worlds.new("move_world")
+    scene.world = world
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.32, 0.34, 0.38, 1)
+    bpy.ops.mesh.primitive_plane_add(size=20)
+    floor = bpy.context.object
+    mat = bpy.data.materials.new("move_floor")
+    mat.use_nodes = True
+    mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.12, 0.12, 0.12, 1)
+    floor.data.materials.append(mat)
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = 6
+    scene.cycles.use_denoising = True
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.resolution_x, scene.render.resolution_y = 250, 380
+    strips = []
+    for label, info in moves.items():
+        action = actions[label]
+        rig.animation_data.action = action
+        last = info["frames"]
+        picks = {1 + round((last - 1) * i / 6) for i in range(7)}
+        if "hit" in info:
+            picks.add(1 + round((info["hit"][0] + info["hit"][1]) / 2 * 30))
+        files = []
+        for frame in sorted(picks):
+            scene.frame_set(min(frame, last))
+            look(camera, Vector((0, 0, 0.95)), Vector((1, -0.12, 0.04)), 4.6, 70)
+            path = os.path.abspath(os.path.join(folder, f"{label}_{frame}.png"))
+            scene.render.filepath = path
+            bpy.ops.render.render(write_still=True)
+            files.append(path)
+        out = os.path.join(folder, f"strip_{label}.jpg")
+        subprocess.run(["montage", *files, "-tile", f"{len(files)}x", "-geometry", "+2+2", "-background", "#202020",
+                        "-quality", "88", out], check=True)
+        for f in files:
+            os.remove(f)
+        strips.append(out)
+    print("MOVE PREVIEWS OK", folder, len(strips))

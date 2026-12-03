@@ -7,8 +7,11 @@ const SHOULDER := 0.55
 const DISTANCE := 2.8
 const BODY := 0.17  ## radius of the camera's own collision ball
 const MOUSE := 0.0023
+## In a fight the camera stands this many radians off the line between the two men (on the side of the shoulder it
+## looks over), so the player's own back never hides the opponent.
+const COMBAT_ANGLE := 0.5
 
-var target: Player
+var target: Fighter
 var camera := Camera3D.new()
 var yaw := 0.0  ## 0 looks north (-Z); positive turns left
 var pitch := -0.09
@@ -16,10 +19,17 @@ var side := 1.0  ## 1 over the right shoulder, -1 over the left
 var distance := DISTANCE
 var shoulder := SHOULDER
 var current := DISTANCE  ## how far back the camera actually is after avoiding walls
+var opponent: Fighter  ## when set and close, the camera frames both fighters
+var combat := 0.0  ## 0 exploring, 1 in a fight: closer, with the opponent kept in view
 
 var _side := 1.0
 var _focus := Vector3.ZERO
 var _ball := SphereShape3D.new()
+var _since_look := 10.0
+var _clock := 0.0
+var _shake := 0.0  ## metres of shake, dying away
+var _fov_kick := 0.0  ## degrees of zoom punch, dying away
+var _fov := 60.0
 
 
 func _ready() -> void:
@@ -38,12 +48,23 @@ func snap() -> void:
 	_focus = target.global_position + Vector3(0.0, PIVOT_HEIGHT, 0.0)
 	_side = side
 	current = distance
+	if is_instance_valid(opponent) and combat > 0.35:
+		yaw = _fight_yaw(target.global_position, opponent.global_position)
 	_follow(0.0)
 
 
 func look(turn: float, tilt: float) -> void:
+	if absf(turn) + absf(tilt) > 0.0006:
+		_since_look = 0.0
 	yaw = wrapf(yaw - turn, -PI, PI)
 	pitch = clampf(pitch - tilt, -1.1, 0.7)
+
+
+## A blow lands somewhere in view: the picture shakes and punches in for a moment. `strength` is about 1 for a
+## jab and 3 for a hard hit.
+func kick(strength: float) -> void:
+	_shake = maxf(_shake, minf(strength, 4.0) * 0.012)
+	_fov_kick = maxf(_fov_kick, minf(strength, 4.0) * 1.1)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -61,23 +82,49 @@ func _process(delta: float) -> void:
 
 
 func _follow(delta: float) -> void:
+	_clock += delta
+	_since_look += delta
 	var feet := target.get_global_transform_interpolated().origin
+	var foe := feet
+	var gap := 99.0
+	if is_instance_valid(opponent):
+		foe = opponent.get_global_transform_interpolated().origin
+		gap = Vector2(foe.x - feet.x, foe.z - feet.z).length()
+	combat = lerpf(combat, smoothstep(10.0, 5.0, gap), 1.0 - exp(-3.0 * delta)) if delta > 0.0 else combat
+	if delta > 0.0 and combat > 0.35 and _since_look > 0.8:
+		# Ease the view round towards the opponent unless the player is steering it.
+		yaw = wrapf(lerp_angle(yaw, _fight_yaw(feet, foe), 1.0 - exp(-1.5 * combat * delta)), -PI, PI)
 	var goal := feet + Vector3(0.0, PIVOT_HEIGHT, 0.0)
+	goal += Vector3(foe.x - feet.x, 0.0, foe.z - feet.z) * 0.26 * combat
 	var quick := 1.0 - exp(-18.0 * delta)
 	var calm := 1.0 - exp(-9.0 * delta)
 	_focus = Vector3(lerpf(_focus.x, goal.x, quick), lerpf(_focus.y, goal.y, calm), lerpf(_focus.z, goal.z, quick))
 	_side = lerpf(_side, side, 1.0 - exp(-8.0 * delta))
 	var turn := Basis.from_euler(Vector3(pitch, yaw, 0.0))
-	var offset := turn.x * shoulder * _side
+	var offset := turn.x * lerpf(shoulder, shoulder * 1.2, combat) * _side
 	var over := _focus + offset * _clear(_focus, offset)
-	var back := turn.z * distance
-	var allowed := distance * _clear(over, back)
+	var wanted := lerpf(distance, minf(distance, 2.35), combat)
+	var back := turn.z * wanted
+	var allowed := wanted * _clear(over, back)
 	# Pull in at once when something is in the way; drift back out gently.
 	current = allowed if allowed < current else lerpf(current, allowed, 1.0 - exp(-3.5 * delta))
-	camera.global_transform = Transform3D(turn, over + turn.z * current)
-	var rush := smoothstep(Player.JOG, Player.SPRINT, target.speed)
-	camera.fov = lerpf(camera.fov, 60.0 + 9.0 * rush, 1.0 - exp(-5.0 * delta))
+	var place := Transform3D(turn, over + turn.z * current)
+	if _shake > 0.0005:
+		var wobble := Vector3(sin(_clock * 71.0), sin(_clock * 93.0 + 1.3), sin(_clock * 57.0 + 2.1)) * _shake
+		place.origin += turn * wobble
+		place.basis = place.basis * Basis.from_euler(Vector3(0.0, 0.0, wobble.x * 0.35))
+	_shake = _shake * exp(-9.0 * delta)
+	_fov_kick = _fov_kick * exp(-10.0 * delta)
+	camera.global_transform = place
+	var rush := smoothstep(Fighter.JOG, Fighter.SPRINT, target.speed)
+	_fov = lerpf(_fov, 60.0 + 9.0 * rush, 1.0 - exp(-5.0 * delta))
+	camera.fov = _fov - _fov_kick
 	target.set_body_hidden(current < 0.5)
+
+
+## The view direction that puts the camera behind the player and a little to the side of the line to the opponent.
+func _fight_yaw(feet: Vector3, foe: Vector3) -> float:
+	return atan2(feet.x - foe.x, feet.z - foe.z) + COMBAT_ANGLE * side
 
 
 ## The fraction of a motion the camera ball can travel before touching something.
@@ -87,4 +134,6 @@ func _clear(from: Vector3, motion: Vector3) -> float:
 	query.transform = Transform3D(Basis.IDENTITY, from)
 	query.motion = motion
 	query.exclude = [target.get_rid()]
+	if is_instance_valid(opponent):
+		query.exclude.append(opponent.get_rid())
 	return get_world_3d().direct_space_state.cast_motion(query)[0]

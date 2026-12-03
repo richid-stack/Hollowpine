@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Plays the game on a virtual screen and records still pictures and a short tour video.
 # Software rendering (no graphics card): checks appearance only, says nothing about speed.
-#   bash tools/preview.sh [stills|movie|all]
+#   bash tools/preview.sh [stills|movie|all|fightstills|fight]
 #   HOLLOWPINE_ONLY=3_yard bash tools/preview.sh stills     one picture only
 set -euo pipefail
 cd "$(dirname "$0")/.."; source tools/env.sh
@@ -39,4 +39,27 @@ if [ "$WANT" = movie ] || [ "$WANT" = all ]; then
     -pix_fmt yuv420p -movflags +faststart "$OUT/tour.mp4"
   rm "$OUT/movie/tour.avi"
   ls -la "$OUT/tour.mp4"
+fi
+
+if [ "$WANT" = fightstills ]; then
+  echo "== fight moves, picture by picture"
+  play fightstills "${FIGHT_STILL_SIZE:-1280x720}" --fixed-fps 30
+  grep -q "^STILLS OK" build/logs/fightstills.log
+  cd "$OUT/fightstills"
+  for move in jab cross straight heavy kick knockout; do
+    ls ${move}_*.png > /dev/null 2>&1 || continue
+    montage ${move}_*.png -tile 4x -geometry 640x360+2+2 -background '#101010' "$OUT/strip_${move}.jpg"
+  done
+  for f in game_*.png; do [ -f "$f" ] && convert "$f" -quality 92 "$OUT/${f%.png}.jpg"; done
+  ls "$OUT"/*.jpg
+fi
+if [ "$WANT" = fight ]; then
+  echo "== recorded fight"
+  HOLLOWPINE_FIGHT_SECONDS="${FIGHT_SECONDS:-30}" play fight "${MOVIE_SIZE:-960x540}" --write-movie "$OUT/fight/fight.avi" --fixed-fps "${MOVIE_FPS:-24}"
+  grep -q "^FIGHT OK" build/logs/fight.log
+  grep "^FIGHT" build/logs/fight.log
+  ffmpeg -loglevel error -y -ss 0.5 -i "$OUT/fight/fight.avi" -an -c:v libx264 -preset slow -crf 22 \
+    -pix_fmt yuv420p -movflags +faststart "$OUT/fight.mp4"
+  rm "$OUT/fight/fight.avi"
+  ls -la "$OUT/fight.mp4"
 fi

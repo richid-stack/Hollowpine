@@ -1,0 +1,51 @@
+class_name FightAudio
+extends Node
+## Chooses the sound for everything that happens in a fight: the whoosh of a swing, the kind of blow that lands
+## (a fist to the face is not a fist to the ribs, a kick is not a punch), a guard taking a hit, a body hitting the ground.
+
+var _fighters: Array[Fighter] = []
+
+
+func watch(fighter: Fighter) -> void:
+	_fighters.append(fighter)
+	fighter.swung.connect(_on_swung)
+	fighter.struck.connect(_on_struck)
+	fighter.blocked.connect(_on_blocked)
+	fighter.fell.connect(_on_fell)
+
+
+func _on_swung(attacker: Fighter, move: String) -> void:
+	var heavy: bool = Fighter.MOVES[move].label == "heavy"
+	Sfx.play("swing", attacker.global_position + Vector3(0.0, 1.2, 0.0), 0.0 if heavy else -2.0, 0.85 if move == "kick" else (0.95 if heavy else 1.1))
+
+
+func _on_struck(victim: Fighter, _attacker: Fighter, hit: Dictionary) -> void:
+	var at := victim.global_position + Vector3(0.0, 1.2 if hit.region != "legs" else 0.5, 0.0)
+	var heavy: bool = hit.heavy
+	var event := "hit_light"
+	if hit.move == "kick":
+		event = "hit_kick"
+	elif hit.region == "head":
+		event = "hit_face"
+	elif hit.region == "body" and not heavy and randf() < 0.5:
+		event = "hit_body"
+	elif heavy:
+		event = "hit_heavy"
+	Sfx.play(event, at)
+	if hit.knockdown:
+		# the end of the blow carries weight beyond the blow itself
+		Sfx.play("hit_heavy", at, -4.0, 0.8)
+
+
+func _on_blocked(victim: Fighter, _attacker: Fighter, hit: Dictionary) -> void:
+	var at := victim.global_position + Vector3(0.0, 1.3, 0.0)
+	Sfx.play("block", at, 1.0 if hit.heavy else -2.0, 0.9 if hit.heavy else 1.05)
+	if hit.parried:
+		Sfx.play("hit_light", at, -8.0, 1.2)
+
+
+func _on_fell(who: Fighter) -> void:
+	# the recorded fall reaches the ground about three quarters of a second after the blow
+	await who.get_tree().create_timer(0.7).timeout
+	if is_instance_valid(who):
+		Sfx.play("fall", who.global_position + Vector3(0.0, 0.2, 0.0))

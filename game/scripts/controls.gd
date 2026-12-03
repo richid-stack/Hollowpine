@@ -9,13 +9,26 @@ const KEYS := {
 	"sprint": [KEY_SHIFT],
 	"walk": [KEY_CTRL, KEY_ALT],
 	"swap_shoulder": [KEY_Q],
+	"attack_heavy": [KEY_E],
+	"kick": [KEY_F],
+	"dodge": [KEY_SPACE],
+	"restart": [KEY_R],
 	"pause": [KEY_ESCAPE],
 	"fullscreen": [KEY_F11],
 	"stats": [KEY_F3],
 }
+const MOUSE := {
+	"attack_light": [MOUSE_BUTTON_LEFT],
+	"guard": [MOUSE_BUTTON_RIGHT],
+}
 const BUTTONS := {
 	"sprint": [JOY_BUTTON_LEFT_STICK, JOY_BUTTON_LEFT_SHOULDER],
 	"swap_shoulder": [JOY_BUTTON_RIGHT_STICK],
+	"attack_light": [JOY_BUTTON_X],
+	"attack_heavy": [JOY_BUTTON_Y],
+	"kick": [JOY_BUTTON_B],
+	"dodge": [JOY_BUTTON_A],
+	"restart": [JOY_BUTTON_BACK],
 	"pause": [JOY_BUTTON_START],
 }
 const AXES := {
@@ -27,6 +40,7 @@ const AXES := {
 	"look_right": [JOY_AXIS_RIGHT_X, 1.0],
 	"look_up": [JOY_AXIS_RIGHT_Y, -1.0],
 	"look_down": [JOY_AXIS_RIGHT_Y, 1.0],
+	"guard": [JOY_AXIS_TRIGGER_LEFT, 1.0],
 }
 
 
@@ -35,6 +49,11 @@ static func setup() -> void:
 		for key: Key in KEYS[action]:
 			var event := InputEventKey.new()
 			event.physical_keycode = key
+			_bind(action, event)
+	for action: String in MOUSE:
+		for button: MouseButton in MOUSE[action]:
+			var event := InputEventMouseButton.new()
+			event.button_index = button
 			_bind(action, event)
 	for action: String in BUTTONS:
 		for button: JoyButton in BUTTONS[action]:
@@ -61,3 +80,18 @@ static func read_movement() -> Dictionary:
 		"sprint": Input.is_action_pressed("sprint"),
 		"walk": Input.is_action_pressed("walk"),
 	}
+
+
+## Movement plus the fight: guard held, and a strike or dodge pressed this moment.
+static func read_fight() -> Dictionary:
+	var wanted := read_movement()
+	wanted["guard"] = Input.is_action_pressed("guard")
+	if Input.is_action_just_pressed("attack_heavy"):
+		wanted["attack"] = "heavy"
+	elif Input.is_action_just_pressed("kick"):
+		wanted["attack"] = "kick"
+	elif Input.is_action_just_pressed("attack_light"):
+		wanted["attack"] = "light"
+	if Input.is_action_just_pressed("dodge"):
+		wanted["dodge"] = true
+	return wanted

@@ -287,8 +287,11 @@ def calm(samples, bones, keep):
             s["rot"][bone] = mean.slerp(s["rot"][bone], keep)
 
 
-def bake(rig, clip, name, samples, arm_out_degrees, gaze_pitch=-4.0):
-    """Writes the samples to a new action on our skeleton. Returns the action."""
+def bake(rig, clip, name, samples, arm_out_degrees, gaze_pitch=-4.0, level=True):
+    """Writes the samples to a new action on our skeleton. Returns (action, scale).
+
+    With level=False the head is left exactly as recorded (fighting looks at the opponent, not at the horizon).
+    """
     bones = rig.data.bones
     order = sorted(bones, key=lambda b: len(b.parent_recursive))
     rest = {b.name: b.matrix_local.to_quaternion() for b in bones}
@@ -302,14 +305,15 @@ def bake(rig, clip, name, samples, arm_out_degrees, gaze_pitch=-4.0):
     leg = bones["Hips"].head_local.z - min(bones["LeftToeBase"].head_local.z, bones["RightToeBase"].head_local.z)
     scale = leg / clip.leg
     fingers = relaxed_fingers(rig)
-    gaze = level_gaze(samples, gaze_pitch)
+    gaze = level_gaze(samples, gaze_pitch) if level else Quaternion()
     # the neck takes half the correction, and is then straightened if it still leans sideways
     neck_share = Quaternion().slerp(gaze, 0.5)
-    lean = head_angles([neck_share @ s["rot"][BONE_MAP["Neck"]] for s in samples])[2]
-    neck_share = Quaternion((0.0, 1.0, 0.0), math.radians(-0.8 * lean)) @ neck_share
-    before = head_angles([s["rot"]["Head"] for s in samples])
-    after = head_angles([gaze @ s["rot"]["Head"] for s in samples])
-    print("HEAD %s turn/nod/tilt %.0f/%.0f/%.0f -> %.0f/%.0f/%.0f degrees" % (name, *before, *after))
+    if level:
+        lean = head_angles([neck_share @ s["rot"][BONE_MAP["Neck"]] for s in samples])[2]
+        neck_share = Quaternion((0.0, 1.0, 0.0), math.radians(-0.8 * lean)) @ neck_share
+        before = head_angles([s["rot"]["Head"] for s in samples])
+        after = head_angles([gaze @ s["rot"]["Head"] for s in samples])
+        print("HEAD %s turn/nod/tilt %.0f/%.0f/%.0f -> %.0f/%.0f/%.0f degrees" % (name, *before, *after))
     arm_out = {"Left": Quaternion((0.0, 1.0, 0.0), math.radians(-arm_out_degrees)),
                "Right": Quaternion((0.0, 1.0, 0.0), math.radians(arm_out_degrees))}
     rig.animation_data_create()
