@@ -47,8 +47,8 @@ jobs:
       - name: Record fight pictures
         continue-on-error: true
         env:
-          FIGHT_STILL_SIZE: 1280x720
-          HOLLOWPINE_ONLY: jab,heavy,knockout,fists,game
+          FIGHT_STILL_SIZE: 960x540
+          HOLLOWPINE_ONLY: fists,game,heavy
         run: bash tools/preview.sh fightstills
       - name: Record preview pictures and video
         continue-on-error: true

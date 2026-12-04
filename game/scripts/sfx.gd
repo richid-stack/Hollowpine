@@ -81,7 +81,8 @@ func _bank(event: String) -> Array[AudioStream]:
 		return _banks[event]
 	var found: Array[AudioStream] = []
 	var seen := {}
-	for file: String in DirAccess.get_files_at(ROOT + event):
+	var folder := DirAccess.open(ROOT + event)  # no folder means no sounds for this event (a build without sounds)
+	for file: String in (folder.get_files() if folder != null else PackedStringArray()):
 		# an exported game lists "name.ogg.import" or "name.ogg.remap", the sound itself is loaded as "name.ogg"
 		var sound_file: String = file.trim_suffix(".import").trim_suffix(".remap")
 		if seen.has(sound_file) or sound_file.get_extension() not in ["ogg", "wav", "mp3"]:
