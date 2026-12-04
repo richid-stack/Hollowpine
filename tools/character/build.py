@@ -259,6 +259,14 @@ for label, spec in moves.items():
     action, entry = combat.build_move(rig, folders, label, spec, hero["arm_out_degrees"], guards[spec.get("source", "cmu")])
     actions[label] = action
     combat_info[label] = entry
+# A boxer's stance is turned: the hips face about 40 degrees away from the opponent and the fists point at him. The
+# strikes measure where their fist points (`aim`); the guard is turned by the typical amount, so that in guard the
+# fists, shoulders and head face the opponent, and a strike has little further to turn.
+stance = [e["aim"] for k, e in combat_info.items()
+          if "aim" in e and moves[k].get("kind") == "strike" and moves[k].get("source", "cmu") == moves["guard"].get("source", "cmu")]
+if stance:
+    combat_info["guard"]["aim"] = round(sorted(stance)[len(stance) // 2], 1)
+    print("STANCE turned", combat_info["guard"]["aim"], "degrees (strikes:", stance, ")")
 
 os.makedirs(args.out, exist_ok=True)
 rig.animation_data.action = None

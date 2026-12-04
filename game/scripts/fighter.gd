@@ -94,6 +94,7 @@ var _playback: AnimationNodeStateMachinePlayback
 var _gait: Dictionary
 var _moves: Dictionary
 var _rate := 1.0  ## playback rate of the strike being thrown
+var _stance_turn := 0.0  ## degrees the guard stance is turned from facing the opponent (from the recorded guard)
 var _flinches := 0  ## how many recorded flinches have been played, so that the variants take turns
 var _aim := 0.0  ## radians to the left of the body's forward that the striking limb points at full stretch
 var _turn := 0.0
@@ -130,6 +131,7 @@ func _ready() -> void:
 	var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MODEL_INFO))
 	_gait = info.animations
 	_moves = info.get("combat", {})
+	_stance_turn = float(_moves.get("guard", {}).get("aim", 0.0))
 	_model = (load(MODEL) as PackedScene).instantiate()
 	add_child(_model)
 	_model.rotation.y = heading
@@ -461,9 +463,10 @@ func _free(delta: float, wanted: Dictionary) -> void:
 	var goal := 0.0
 	var turn := 0.0
 	if locked:
-		# in guard a fighter keeps facing the opponent and shuffles in any direction
+		# in guard a fighter keeps facing the opponent and shuffles in any direction; the body is turned by the stance
+		# (hips angled away, fists, shoulders and head on the opponent) as a boxer stands
 		var to := target.global_position - global_position
-		var off := wrapf(atan2(to.x, to.z) - heading, -PI, PI)
+		var off := wrapf(atan2(to.x, to.z) - deg_to_rad(_stance_turn) - heading, -PI, PI)
 		turn = clampf(off * 8.0, -7.0, 7.0)
 		if absf(turn * delta) > absf(off):
 			turn = off / delta
