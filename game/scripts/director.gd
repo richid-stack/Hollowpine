@@ -260,7 +260,8 @@ func _fight_stills() -> void:
 			free.look_at_from_position(fist + Vector3(-0.8, 0.1, 0.1), fist)
 			await _save("fists_jab_%d" % i)
 	# the same moments through the game's own camera
-	if only == "" or "game" in only.split(","):
+	var things := only.split(",")
+	if only == "" or "game" in things:
 		await _stage(1.0)
 		rig.camera.make_current()
 		player.command = {"guard": true}
@@ -276,6 +277,7 @@ func _fight_stills() -> void:
 		await _frames(7)
 		await _save("game_cross")
 		await _frames(30)
+	if only == "" or "game" in things or "gameko" in things:
 		await _stage(1.0)
 		rig.camera.make_current()
 		enemy.health = 9.0

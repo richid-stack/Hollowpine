@@ -64,6 +64,13 @@ Nothing from it is stored in this repository, its Releases or its public builds;
 CC BY. Both are **Ship** tier. The library's own index names the author of every file and says where it came from;
 the CC BY authors will be credited in the game's credits screen. That per-file list stays in the private repository.
 
+## Private library (never in this repository, its builds or its Releases)
+The owner's private repository holds material that may not be redistributed. A build made with it is private too.
+
+| Item | Use | Terms | Tier |
+|---|---|---|---|
+| Mixamo animations (Adobe), via the private library | Fight moves: guard, punches, kick, hit reactions, knockdown, getting up (`tools/character/combat_mixamo.json`; clip folder given with `MIXAMO_DIR=`) | Adobe Mixamo: free for commercial games; the raw files must not be redistributed, so they stay out of the repository and public builds. The moves baked into a game are not raw files | Ship, in private builds only |
+
 ## Files in this repository's own Releases (not used in the game; see `docs/TOOLS.md`)
 | Item | Licence or terms found | Tier |
 |---|---|---|

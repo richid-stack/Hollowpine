@@ -1,0 +1,139 @@
+{
+ "comment": "Fighting moves cut from Mixamo clips (Adobe Mixamo, via the private Game-Asset library). Used instead of the CMU moves of the same name when a Mixamo folder is given to build.py; the clips themselves are never in this repository. Times are seconds into the clip.",
+ "moves": {
+  "guard": {
+   "clip": "hf_Fight_Idle.fbx",
+   "from": 0.0,
+   "to": 2.4,
+   "loop": true,
+   "kind": "stance"
+  },
+  "jab": {
+   "clip": "hf_Hook.fbx",
+   "peak": 1.0,
+   "limb": "LeftHand",
+   "kind": "strike",
+   "before": [
+    0.3,
+    0.6
+   ],
+   "speed": 1.1
+  },
+  "cross": {
+   "clip": "hf_Cross_Punch.fbx",
+   "peak": 0.97,
+   "limb": "RightHand",
+   "kind": "strike",
+   "speed": 1.1
+  },
+  "straight": {
+   "clip": "hf_Boxing_3.fbx",
+   "peak": 0.57,
+   "limb": "RightHand",
+   "kind": "strike",
+   "speed": 1.15
+  },
+  "heavy": {
+   "clip": "hf_Hook_Punch.fbx",
+   "peak": 0.93,
+   "limb": "RightHand",
+   "kind": "strike",
+   "before": [
+    0.3,
+    0.7
+   ],
+   "after": [
+    0.3,
+    0.9
+   ],
+   "speed": 1.1
+  },
+  "kick": {
+   "clip": "hf_Kicking_6.fbx",
+   "peak": 0.57,
+   "limb": "RightFoot",
+   "kind": "strike",
+   "before": [
+    0.3,
+    0.55
+   ],
+   "after": [
+    0.3,
+    0.8
+   ],
+   "speed": 1.0
+  },
+  "knockdown": {
+   "clip": "gh_Knocked_Down.fbx",
+   "from": 0.0,
+   "to": 2.8,
+   "kind": "reaction"
+  },
+  "getup": {
+   "clip": "gh_Getting_Up.fbx",
+   "from": 3.4,
+   "to": 6.1,
+   "kind": "reaction"
+  },
+  "hit_head_light_1": {
+   "clip": "hf_Head_Hit.fbx",
+   "from": 0.0,
+   "to": 0.97,
+   "kind": "reaction"
+  },
+  "hit_head_light_2": {
+   "clip": "hf_Head_Hit_4.fbx",
+   "from": 0.0,
+   "to": 1.1,
+   "kind": "reaction"
+  },
+  "hit_head_light_3": {
+   "clip": "hf_Head_Hit_7.fbx",
+   "from": 0.0,
+   "to": 1.25,
+   "kind": "reaction"
+  },
+  "hit_head_heavy_1": {
+   "clip": "hf_Big_Hit_To_Head.fbx",
+   "from": 0.0,
+   "to": 1.6,
+   "kind": "reaction"
+  },
+  "hit_head_heavy_2": {
+   "clip": "hf_Big_Hit_To_Head_3.fbx",
+   "from": 0.0,
+   "to": 1.3,
+   "kind": "reaction"
+  },
+  "hit_body_light_1": {
+   "clip": "hf_Hit_To_Body.fbx",
+   "from": 0.0,
+   "to": 1.2,
+   "kind": "reaction"
+  },
+  "hit_body_light_2": {
+   "clip": "hf_Hit_To_Body_4.fbx",
+   "from": 0.0,
+   "to": 1.2,
+   "kind": "reaction"
+  },
+  "hit_body_light_3": {
+   "clip": "hf_Kidney_Hit.fbx",
+   "from": 0.0,
+   "to": 1.15,
+   "kind": "reaction"
+  },
+  "hit_body_heavy_1": {
+   "clip": "hf_Big_Stomach_Hit.fbx",
+   "from": 0.0,
+   "to": 1.4,
+   "kind": "reaction"
+  },
+  "hit_body_heavy_2": {
+   "clip": "hf_Big_Rib_Hit.fbx",
+   "from": 0.0,
+   "to": 1.6,
+   "kind": "reaction"
+  }
+ }
+}

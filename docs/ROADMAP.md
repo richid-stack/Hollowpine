@@ -30,9 +30,11 @@ In plain words, that means:
 
 ## Before milestone 2
 - The owner agrees the direction of the fight.
-- Combat animation source: the Quaternius Universal Animation Library in the owner's asset library (CC0, about
-  250 clips including combat) can be used with no licence worry, so Mixamo is optional. Mixamo would still need
-  the repository made private first, because its raw files may not be redistributed.
+- Combat animation source: the public build uses CMU motion capture (stiff "shadow boxing", no hit-reaction clips).
+  Private builds can cut the moves from Mixamo clips instead (`MIXAMO_DIR=<folder> bash tools/build_assets.sh`):
+  a real boxer's guard, a hook and a cross that land, recorded hit reactions for head and body, a knockdown and
+  getting up. The raw Mixamo files must never be in the public repository, so those builds are made from the
+  owner's private repository. Still to do from the Mixamo set: blocks and dodges, a clean jab, a second enemy.
 - Before building on a pack, check how it looks and moves by opening it on GitHub (`probe-pack` workflow).
 - The repository is public and its Releases contain Mixamo files, so decide first: make the repository private, or
   remove those files from the public Release. See "The Hollowpine release" in `docs/TOOLS.md`.

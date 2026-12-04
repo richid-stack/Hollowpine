@@ -43,6 +43,11 @@ const MOVES := {
 ## fighter steps in a little as he throws it (up to LUNGE metres), as the fighters in every good brawler do.
 ## "radius" overrides HIT_RADIUS for wide swings.
 const LUNGE := 0.45
+## When a move says how far its fist or foot gets from where the fighter started ("reach_world"), the comfortable gap is
+## that plus this: the fist ends up this far from the middle of the body it hits (which is 0.25 m thick on each side).
+const RANGE_MARGIN := 0.35
+## How fast a recorded flinch (a hit reaction) is played; the strongest part of one is in its first half second.
+const FLINCH_RATE := 1.25
 ## How near a fist or foot must get to the middle of a body to hit it: the body's own radius, the thickness of the
 ## limb, and a little for the loose, human way the recorded motion aims.
 const HIT_RADIUS := 0.5
@@ -88,6 +93,9 @@ var _tree: AnimationTree
 var _playback: AnimationNodeStateMachinePlayback
 var _gait: Dictionary
 var _moves: Dictionary
+var _rate := 1.0  ## playback rate of the strike being thrown
+var _flinches := 0  ## how many recorded flinches have been played, so that the variants take turns
+var _aim := 0.0  ## radians to the left of the body's forward that the striking limb points at full stretch
 var _turn := 0.0
 var _origin := Vector3.ZERO  ## where the current strike started
 var _heading0 := 0.0
@@ -506,6 +514,7 @@ func _begin_strike(move: String) -> void:
 	_hit_done = false
 	_hit_at = 0.0
 	_lunge = 0.0
+	_aim = 0.0
 	_queued = ""
 	guarding = false
 	guard_amount = 0.0
@@ -515,13 +524,17 @@ func _begin_strike(move: String) -> void:
 	if is_instance_valid(target) and target.is_alive():
 		var to := target.global_position - global_position
 		if to.length() < 3.2:
-			# turn so that the move's own pivot ends up facing the opponent at the moment of impact
-			_heading0 = wrapf(atan2(to.x, to.z) - yaw_at_hit, -PI, PI)
-			_lunge = clampf(to.length() - float(spec.range), 0.0, LUNGE)
+			# turn so that the fist or foot, at its furthest, points at the opponent (or, for older data, so that the
+			# move's own pivot faces him at the moment of impact)
+			_aim = deg_to_rad(float(info.aim)) if info.has("aim") else yaw_at_hit
+			_heading0 = wrapf(atan2(to.x, to.z) - _aim, -PI, PI)
+			var comfortable := float(info.reach_world) + RANGE_MARGIN if info.has("reach_world") else float(spec.range)
+			_lunge = clampf(to.length() - comfortable, 0.0, LUNGE)
 	heading = _heading0
 	speed = 0.0
 	anim_speed = 0.0
-	_tree.set("parameters/machine/%s/scale/scale" % move, float(spec.speed))
+	_rate = float(info.get("speed", spec.speed))  # a recording may carry its own pace (real-speed Mixamo punches need no speeding up)
+	_tree.set("parameters/machine/%s/scale/scale" % move, _rate)
 	_enter(move)
 	swung.emit(self, move)
 
@@ -547,11 +560,12 @@ func _root_at(info: Dictionary, t: float) -> Vector2:
 func _acting(delta: float) -> void:
 	var info: Dictionary = _moves[action]
 	var spec: Dictionary = MOVES[action]
-	action_time += delta * float(spec.speed)
+	action_time += delta * _rate
 	var t := action_time
 	# The recorded body travel and turn become movement, so feet stay planted and walls still stop the fighter.
 	var local := _root_at(info, t)
-	local.y += _lunge * smoothstep(0.0, float(info.hit[0]) + 0.15, t)
+	var closing := _lunge * smoothstep(0.0, float(info.hit[0]) + 0.15, t)
+	local += Vector2(sin(_aim), cos(_aim)) * closing if info.has("aim") else Vector2(0.0, closing)
 	var wanted_at := _origin + Basis(Vector3.UP, _heading0) * Vector3(local.x, 0.0, local.y)
 	var step := wanted_at - global_position
 	velocity.x = step.x / delta
@@ -659,6 +673,7 @@ func receive(attacker: Fighter, hit: Dictionary) -> void:
 		_knock_down(hit)
 	else:
 		_stagger(float(hit.stun), hit.direction, float(hit.push))
+		_flinch(hit)
 	struck.emit(self, attacker, hit)
 
 
@@ -672,6 +687,23 @@ func _stagger(seconds: float, direction: Vector3, metres: float) -> void:
 	guard_amount = 0.0
 	if String(_playback.get_current_node()) != "move":
 		_enter("move")
+
+
+## Plays a recorded reaction to the blow, if the character has any ("hit_head_light_1", "hit_body_heavy_2" and so on):
+## one for the part that was hit and how hard, with the variants taking turns so two blows in a row do not look alike.
+func _flinch(hit: Dictionary) -> void:
+	var prefix := "hit_%s_%s_" % ["head" if hit.region == "head" else "body", "heavy" if hit.heavy else "light"]
+	var options: Array[String] = []
+	for label: String in _moves:
+		if label.begins_with(prefix):
+			options.append(label)
+	if options.is_empty():
+		return
+	options.sort()
+	var label := options[_flinches % options.size()]
+	_flinches += 1
+	_tree.set("parameters/machine/%s/scale/scale" % label, FLINCH_RATE)
+	_enter(label)
 
 
 ## A shove that carries the body about `metres` before friction stops it.
@@ -707,6 +739,8 @@ func _reacting(delta: float) -> void:
 	if _stun <= 0.0:
 		mode = Mode.FREE
 		_since_action = 0.5
+		if String(_playback.get_current_node()).begins_with("hit_"):
+			_enter("move")  # the flinch is over: back to standing
 
 
 func _down(delta: float) -> void:

@@ -2,6 +2,7 @@
 # Downloads third-party assets and builds everything generated into game/assets/.
 #   REQUIRE_ASSETS=1   stop instead of falling back to plain stand-ins (used on GitHub)
 #   SKIP_PREVIEWS=1    do not render the character check pictures (faster local runs)
+#   MIXAMO_DIR=...     folder of Mixamo .fbx clips: the fighting moves are cut from them (private builds only)
 set -euo pipefail
 cd "$(dirname "$0")/.."; source tools/env.sh
 mkdir -p game/assets build/previews build/logs "$HOLLOWPINE_ASSETS"
@@ -16,6 +17,7 @@ echo "== character"
 extra=()
 [ -z "${REQUIRE_ASSETS:-}" ] || extra+=(--require-assets)
 [ -n "${SKIP_PREVIEWS:-}" ] || extra+=(--previews build/previews/character)
+[ -z "${MIXAMO_DIR:-}" ] || extra+=(--mixamo "$MIXAMO_DIR")
 "$PY" -I tools/character/build.py --mpfb "$HOLLOWPINE_TOOLS/mpfb2" --mocap "$HOLLOWPINE_TOOLS/mocap" \
   --assets "$HOLLOWPINE_ASSETS" --out game/assets/character ${extra[@]+"${extra[@]}"} \
   > build/logs/character.log 2>&1 || { tail -40 build/logs/character.log; exit 1; }

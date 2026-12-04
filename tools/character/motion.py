@@ -24,6 +24,12 @@ for side in ("Left", "Right"):
         BONE_MAP[side + name] = side + name
 # Limbs rest in different poses on the two skeletons, so their directions are matched.
 ALIGNED = {side + name for side in ("Left", "Right") for name in ("Arm", "ForeArm", "UpLeg", "Leg")}
+# Mixamo recordings (FBX) already use our bone names once the "mixamorig:" prefix is dropped, and, unlike CMU,
+# they also move the hands and the toes. A hand or toe follows the correction made to the limb it hangs from.
+MIXAMO_MAP = {name: name for name in (
+    "Hips", "Spine", "Spine1", "Spine2", "Neck", "Head",
+    *(side + part for side in ("Left", "Right") for part in ("Shoulder", "Arm", "ForeArm", "Hand", "UpLeg", "Leg", "Foot", "ToeBase")))}
+MIXAMO_FOLLOWS = {side + "Hand": side + "ForeArm" for side in ("Left", "Right")}
 CYCLE_JOINTS = ("LeftFoot", "RightFoot", "LeftLeg", "RightLeg", "LeftHand", "RightHand", "Head")
 
 
@@ -34,15 +40,40 @@ def yaw_between(direction, target=FORWARD):
     return Quaternion(UP, b - a)
 
 
+def clip_path(folder, name):
+    """Where a recording is: "014/14_01" in the CMU folder, or "Jab_Cross.fbx" (a Mixamo clip) in its own folder."""
+    import os
+    if name.lower().endswith(".fbx"):
+        return os.path.join(folder, name)
+    return os.path.join(folder, "data", name + ".bvh")
+
+
 class Clip:
+    """One recording on its own skeleton: CMU (.bvh, 120 a second) or Mixamo (.fbx, 30 a second)."""
+
     def __init__(self, path):
         before = set(bpy.data.objects)
-        bpy.ops.import_anim.bvh(filepath=path, global_scale=MOCAP_SCALE, use_fps_scale=False,
-                                update_scene_fps=False, update_scene_duration=False,
-                                axis_forward="-Z", axis_up="Y")
-        self.rig = (set(bpy.data.objects) - before).pop()
-        first, last = (int(v) for v in self.rig.animation_data.action.frame_range)
-        self.first, self.last = first + 1, last  # frame 1 is the converter's T-pose
+        if path.lower().endswith(".fbx"):
+            bpy.ops.import_scene.fbx(filepath=path)
+            made = set(bpy.data.objects) - before
+            self.rig = next(o for o in made if o.type == "ARMATURE")
+            self._extra = [o for o in made if o is not self.rig]
+            for bone in self.rig.data.bones:
+                bone.name = bone.name.removeprefix("mixamorig:")
+            self.fps = float(bpy.context.scene.render.fps)
+            self.bone_map, self.aligned, self.follows = MIXAMO_MAP, ALIGNED, MIXAMO_FOLLOWS
+            first, last = (int(v) for v in self.rig.animation_data.action.frame_range)
+            self.first, self.last = first, last
+        else:
+            bpy.ops.import_anim.bvh(filepath=path, global_scale=MOCAP_SCALE, use_fps_scale=False,
+                                    update_scene_fps=False, update_scene_duration=False,
+                                    axis_forward="-Z", axis_up="Y")
+            self.rig = (set(bpy.data.objects) - before).pop()
+            self._extra = []
+            self.fps = MOCAP_FPS
+            self.bone_map, self.aligned, self.follows = BONE_MAP, ALIGNED, {}
+            first, last = (int(v) for v in self.rig.animation_data.action.frame_range)
+            self.first, self.last = first + 1, last  # frame 1 is the converter's T-pose
         bpy.context.view_layer.update()
         mw = self.rig.matrix_world
         bones = self.rig.data.bones
@@ -83,6 +114,8 @@ class Clip:
 
     def remove(self):
         action = self.rig.animation_data.action
+        for extra in self._extra:
+            bpy.data.objects.remove(extra)
         bpy.data.objects.remove(self.rig)
         bpy.data.actions.remove(action)
 
@@ -298,10 +331,12 @@ def bake(rig, clip, name, samples, arm_out_degrees, gaze_pitch=-4.0, level=True)
     align = {}
     for b in bones:
         a = Quaternion()
-        source = BONE_MAP.get(b.name)
-        if b.name in ALIGNED:
+        source = clip.bone_map.get(b.name)
+        if b.name in clip.aligned:
             a = (b.tail_local - b.head_local).normalized().rotation_difference(clip.rest_dir[source])
         align[b.name] = a
+    for name, limb in clip.follows.items():  # a hand turns with the forearm it hangs from
+        align[name] = align[limb]
     leg = bones["Hips"].head_local.z - min(bones["LeftToeBase"].head_local.z, bones["RightToeBase"].head_local.z)
     scale = leg / clip.leg
     fingers = relaxed_fingers(rig)
@@ -309,7 +344,7 @@ def bake(rig, clip, name, samples, arm_out_degrees, gaze_pitch=-4.0, level=True)
     # the neck takes half the correction, and is then straightened if it still leans sideways
     neck_share = Quaternion().slerp(gaze, 0.5)
     if level:
-        lean = head_angles([neck_share @ s["rot"][BONE_MAP["Neck"]] for s in samples])[2]
+        lean = head_angles([neck_share @ s["rot"][clip.bone_map["Neck"]] for s in samples])[2]
         neck_share = Quaternion((0.0, 1.0, 0.0), math.radians(-0.8 * lean)) @ neck_share
         before = head_angles([s["rot"]["Head"] for s in samples])
         after = head_angles([gaze @ s["rot"]["Head"] for s in samples])
@@ -326,7 +361,7 @@ def bake(rig, clip, name, samples, arm_out_degrees, gaze_pitch=-4.0, level=True)
         for b in order:
             parent = b.parent.name if b.parent else None
             carried = posed[parent] @ rest[parent].inverted() @ rest[b.name] if parent else rest[b.name]
-            source = BONE_MAP.get(b.name)
+            source = clip.bone_map.get(b.name)
             if source:
                 want = s["rot"][source] @ align[b.name] @ rest[b.name]
                 for side in ("Left", "Right"):

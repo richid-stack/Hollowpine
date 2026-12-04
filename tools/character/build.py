@@ -33,6 +33,8 @@ ap.add_argument("--assets", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--previews", default="")
 ap.add_argument("--combat", default=os.path.join(HERE, "combat.json"), help="list of fighting moves to cut")
+ap.add_argument("--mixamo", default="", help="folder of Mixamo .fbx clips (private: never in the public repository)")
+ap.add_argument("--combat-mixamo", default=os.path.join(HERE, "combat_mixamo.json"), help="moves cut from the Mixamo clips")
 ap.add_argument("--move-previews", default="", help="folder for pictures of every fighting move")
 ap.add_argument("--require-assets", action="store_true")
 args = ap.parse_args()
@@ -241,10 +243,20 @@ for label, action in actions.items():
 
 # ---------------------------------------------------------------- fighting moves
 moves = json.load(open(args.combat))["moves"]
+folders = {"cmu": args.mocap, "mixamo": args.mixamo}
+# Every strike starts from, and returns to, the guard of the recording it is cut from.
+guards = {"cmu": combat.reference_pose(folders, moves["guard"])}
+if args.mixamo:
+    # Mixamo clips are not in the public repository or its builds; with them, they replace the CMU moves of the same name.
+    better = json.load(open(args.combat_mixamo))["moves"]
+    for spec in better.values():
+        spec["source"] = "mixamo"
+    if "guard" in better:
+        guards["mixamo"] = combat.reference_pose(folders, better["guard"])
+    moves.update(better)
 combat_info = {}
-guard_pose = combat.reference_pose(args.mocap, moves["guard"])
 for label, spec in moves.items():
-    action, entry = combat.build_move(rig, args.mocap, label, spec, hero["arm_out_degrees"], guard_pose)
+    action, entry = combat.build_move(rig, folders, label, spec, hero["arm_out_degrees"], guards[spec.get("source", "cmu")])
     actions[label] = action
     combat_info[label] = entry
 

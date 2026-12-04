@@ -144,16 +144,28 @@ func _run() -> void:
 
 	# --- hits flinch the body, and it settles again
 	await _face_off(0.95)
-	await _strike(_player, "heavy", 0.55)
 	var reaction: Reaction = _enemy.find_children("*", "Reaction", true, false)[0]
-	_check(reaction.head_lean() > 0.04, "a heavy punch knocks the head off its pose (%.2f rad)" % reaction.head_lean())
+	_player.command = {"attack": "heavy"}
+	var most := 0.0
+	for i in 90:  # a second and a half: the swing, the blow, and the flinch
+		await physics_frame
+		most = maxf(most, reaction.head_lean())
+	_check(most > 0.04, "a heavy punch knocks the head off its pose (%.2f rad)" % most)
 	await _seconds(2.0)
 	_check(reaction.head_lean() < 0.03, "and it settles again (%.3f rad)" % reaction.head_lean())
 
 	# --- a staggered man can not act, then can
 	await _face_off(0.95)
-	await _strike(_player, "heavy", 0.7)
-	_check(_enemy.mode == Fighter.Mode.REACT or _enemy.mode == Fighter.Mode.DOWN, "a heavy punch staggers him")
+	_player.command = {"attack": "heavy"}
+	var staggered := false
+	var flinched := false
+	for i in 90:
+		await physics_frame
+		staggered = staggered or _enemy.mode == Fighter.Mode.REACT or _enemy.mode == Fighter.Mode.DOWN
+		flinched = flinched or String(_enemy._playback.get_current_node()).begins_with("hit_")
+	_check(staggered, "a heavy punch staggers him")
+	if _enemy._moves.has("hit_body_heavy_1"):  # only a character that has recorded reactions
+		_check(flinched, "and he flinches with a recorded reaction")
 	await _seconds(1.5)
 	_check(_enemy.mode == Fighter.Mode.FREE, "he recovers")
 

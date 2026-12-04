@@ -55,9 +55,9 @@ def find_guard(clip, length, lo, hi):
     """A stretch of `length` seconds inside [lo, hi] where the boxer holds a guard and bounces gently,
     with first and last poses alike so it can loop. Returns (from, to) in seconds."""
     step = 6
-    first = clip.first + int(lo * motion.MOCAP_FPS)
-    last = min(clip.last, clip.first + int(hi * motion.MOCAP_FPS))
-    span = int(length * motion.MOCAP_FPS)
+    first = clip.first + int(lo * clip.fps)
+    last = min(clip.last, clip.first + int(hi * clip.fps))
+    span = int(length * clip.fps)
     names = ("LeftHand", "RightHand", "LeftFoot", "RightFoot", "Head")
     frames = list(range(first, last - span, step))
     rows = {f: [in_hips(clip, f, n) for n in names] for f in range(first, last, step)}
@@ -74,7 +74,7 @@ def find_guard(clip, length, lo, hi):
             best = (total, a)
     if best is None:
         raise RuntimeError("no guard found")
-    t = (best[1] - clip.first) / motion.MOCAP_FPS
+    t = (best[1] - clip.first) / clip.fps
     print(f"GUARD choice {t:.2f}-{t + length:.2f} s, score {best[0]:.3f}")
     return t, t + length
 
@@ -86,12 +86,16 @@ def pose_vector(clip, frame):
     return [in_hips(clip, frame, n) for n in GUARD_JOINTS]
 
 
-def reference_pose(mocap_folder, spec):
+def source_clip(folders, spec):
+    """Opens the recording a move is cut from. `folders` says where each source lives: {"cmu": ..., "mixamo": ...}."""
+    return motion.Clip(motion.clip_path(folders[spec.get("source", "cmu")], spec["clip"]))
+
+
+def reference_pose(folders, spec):
     """The guard stance every strike should start from and return to, averaged over the guard loop."""
-    import os
-    clip = motion.Clip(os.path.join(mocap_folder, "data", spec["clip"] + ".bvh"))
-    a = clip.first + int(spec["from"] * motion.MOCAP_FPS)
-    b = clip.first + int(spec["to"] * motion.MOCAP_FPS)
+    clip = source_clip(folders, spec)
+    a = clip.first + int(spec["from"] * clip.fps)
+    b = clip.first + int(spec["to"] * clip.fps)
     rows = [pose_vector(clip, f) for f in range(a, b, 12)]
     clip.remove()
     return [sum((r[i] for r in rows), Vector()) / len(rows) for i in range(len(GUARD_JOINTS))]
@@ -107,7 +111,7 @@ def fit_window(clip, spec, reference):
     def best(seconds, penalty):
         found = None
         for t in seconds:
-            frame = clip.first + int(round(t * motion.MOCAP_FPS))
+            frame = clip.first + int(round(t * clip.fps))
             v = pose_vector(clip, frame)
             cost = sum((x - y).length_squared for x, y in zip(v, reference)) + penalty(t)
             if found is None or cost < found[0]:
@@ -131,9 +135,9 @@ def extract_move(clip, spec):
     if "search" in spec:
         spec["from"], spec["to"] = find_guard(clip, spec["length"], *spec["search"])
     t0, t1 = spec["from"], spec["to"]
-    a = clip.first + int(round(t0 * motion.MOCAP_FPS))
-    b = min(clip.last, clip.first + int(round(t1 * motion.MOCAP_FPS)))
-    count = max(2, int(round((b - a) / motion.MOCAP_FPS * FPS)))
+    a = clip.first + int(round(t0 * clip.fps))
+    b = min(clip.last, clip.first + int(round(t1 * clip.fps)))
+    count = max(2, int(round((b - a) / clip.fps * FPS)))
     heading0 = facing(clip, a)
     to_forward = math.atan2(motion.FORWARD.y, motion.FORWARD.x)
     turn0 = Quaternion(UP, to_forward - heading0)
@@ -152,7 +156,7 @@ def extract_move(clip, spec):
         limb = spec.get("limb")
         if limb:
             world.append((turn0 @ (heads[limb] - start), turn0 @ (heads["Hips"] - start)))
-    return samples, (b - a) / motion.MOCAP_FPS, root, yaw, world
+    return samples, (b - a) / clip.fps, root, yaw, world
 
 
 def contact(world, seconds, scale, spec):
@@ -177,8 +181,17 @@ def contact(world, seconds, scale, spec):
         while last < len(world) - 2 and speed[last + 1] > floor:
             last += 1
         hit = [max(0.0, (first - 1) * dt), min(seconds, (last + 1) * dt)]
+    # How far from where the fighter started the limb gets while it can hit (the game positions the fighter by this)
+    window = [i for i in range(len(world)) if hit[0] - 0.05 <= i * dt <= hit[1] + 0.16]
+    far = max(window, key=lambda i: math.hypot(world[i][0].x, world[i][0].y), default=best)
+    from_start = math.hypot(world[far][0].x, world[far][0].y)
+    # which way, from where the fighter started, the limb is at its furthest (degrees to the left of straight ahead:
+    # a jab is about 0, a hook swings in from the side); the game turns the fighter so that this points at the opponent
+    aim = math.degrees(math.atan2(world[far][0].x, -world[far][0].y))
     return {
         "limb": spec["limb"],
+        "reach_world": round(from_start * scale, 3),
+        "aim": round(aim, 1),
         "hit": [round(hit[0], 3), round(hit[1], 3)],
         "peak_speed": round(speed[peak], 2),
         "reach": round(away[best] * scale, 3),
@@ -187,10 +200,9 @@ def contact(world, seconds, scale, spec):
     }
 
 
-def build_move(rig, mocap_folder, label, spec, arm_out_degrees, reference=None):
+def build_move(rig, folders, label, spec, arm_out_degrees, reference=None):
     """Bakes one move onto the rig. Returns (action, info for the game)."""
-    import os
-    clip = motion.Clip(os.path.join(mocap_folder, "data", spec["clip"] + ".bvh"))
+    clip = source_clip(folders, spec)
     if "peak" in spec:
         fit_window(clip, spec, reference)
     samples, seconds, root, yaw, world = extract_move(clip, spec)
@@ -212,7 +224,7 @@ def build_move(rig, mocap_folder, label, spec, arm_out_degrees, reference=None):
     }
     if spec.get("limb"):
         info.update(contact(world, seconds, scale, spec))
-    for key in ("kind", "stage", "note"):
+    for key in ("kind", "stage", "note", "speed"):
         if key in spec:
             info[key] = spec[key]
     travel = math.hypot(*info["root"][-1])

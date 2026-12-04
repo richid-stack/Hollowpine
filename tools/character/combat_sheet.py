@@ -24,9 +24,9 @@ TRACE = {"LeftHand": (255, 150, 90), "RightHand": (90, 200, 255), "LeftFoot": (2
 def sheet(folder, out, spec):
     name, t0, t1 = spec.split(":")
     t0, t1 = float(t0), float(t1)
-    clip = motion.Clip(os.path.join(folder, "data", name + ".bvh"))
-    first = clip.first + int(t0 * motion.MOCAP_FPS)
-    last = min(clip.last, clip.first + int(t1 * motion.MOCAP_FPS))
+    clip = motion.Clip(motion.clip_path(folder, name))
+    first = clip.first + int(t0 * clip.fps)
+    last = min(clip.last, clip.first + int(t1 * clip.fps))
     ahead = clip.pose(first)[1]["Hips"] @ motion.FORWARD
     turn = motion.yaw_between(Vector((ahead.x, ahead.y, 0.0)), Vector((1.0, 0.0, 0.0)))
     origin = clip.pose(first)[0]["Hips"].copy()
@@ -72,7 +72,7 @@ def sheet(folder, out, spec):
     for p in panels:
         out_img.paste(p, (0, y))
         y += p.height + 4
-    path = os.path.join(out, name.replace("/", "_") + f"_{t0:g}-{t1:g}.png")
+    path = os.path.join(out, name.replace("/", "_").removesuffix(".fbx") + f"_{t0:g}-{t1:g}.png")
     out_img.save(path)
     print("SHEET", path)
     clip.remove()

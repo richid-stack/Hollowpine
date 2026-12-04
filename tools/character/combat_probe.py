@@ -42,15 +42,16 @@ def in_hip_frame(clip, frame, point):
 
 
 def probe(folder, name):
-    clip = motion.Clip(os.path.join(folder, "data", name + ".bvh"))
-    frames = list(range(clip.first, clip.last + 1, STEP))
+    clip = motion.Clip(motion.clip_path(folder, name))
+    step = max(1, round(clip.fps / 30))  # about 30 samples a second whatever the recording's speed
+    frames = list(range(clip.first, clip.last + 1, step))
     track = {n: [] for n in LIMBS + ("Hips",)}
     for f in frames:
         heads, _ = clip.pose(f)
         for n in track:
             track[n].append(heads[n])
-    dt = STEP / motion.MOCAP_FPS
-    print(f"\n== {name}: {(clip.last - clip.first) / motion.MOCAP_FPS:.1f} s")
+    dt = step / clip.fps
+    print(f"\n== {name}: {(clip.last - clip.first) / clip.fps:.1f} s")
     rows = []
     for limb in LIMBS:
         rel = [track[limb][i] - track["Hips"][i] for i in range(len(frames))]
@@ -62,7 +63,7 @@ def probe(folder, name):
             now = in_hip_frame(clip, frames[i], track[limb][i])
             before = in_hip_frame(clip, frames[back], track[limb][back])
             move = now - before
-            rows.append(((frames[i] - clip.first) / motion.MOCAP_FPS, limb, speed[i], reach[i], rel[i].z,
+            rows.append(((frames[i] - clip.first) / clip.fps, limb, speed[i], reach[i], rel[i].z,
                          -move.y, move.x, move.z))
     for t, limb, v, r, h, fwd, lat, up in sorted(rows):
         print(f"  t={t:6.2f}s  {limb:<10} speed {v:4.1f} m/s  reach {r:4.2f} m  height {h:+.2f} m"
