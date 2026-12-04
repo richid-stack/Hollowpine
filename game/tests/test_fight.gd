@@ -107,6 +107,16 @@ func _run() -> void:
 	_check(Sfx.history.has("hit_face") or Sfx.history.has("hit_light") or Sfx.history.has("hit_heavy"), "a landed blow is heard")
 	_check(Sfx.history.has("hit_kick"), "a kick sounds like a kick")
 
+	# --- hands: fists when there is a fight to be had, loose when there is not
+	await _face_off(0.95)
+	_check(_player.fist_closed("Left") > 0.9 and _player.fist_closed("Right") > 0.9, "with an opponent close both hands are fists")
+	await _face_off(7.0)
+	_check(_player.fist_closed("Left") < 0.1 and _player.fist_closed("Right") < 0.1, "with nobody near the hands hang loose")
+	_player.command = {"guard": true}
+	await _seconds(0.4)
+	_check(_player.fist_closed("Left") > 0.9, "a raised guard is made with fists")
+	_player.command = {"move": Vector2.ZERO}
+
 	# --- out of range a strike hits nothing, and costs stamina
 	await _face_off(3.0)
 	var stamina_before := _player.stamina

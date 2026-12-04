@@ -51,6 +51,7 @@ if [ "$WANT" = fightstills ]; then
     montage ${move}_*.png -tile 4x -geometry 640x360+2+2 -background '#101010' "$OUT/strip_${move}.jpg"
   done
   for f in game_*.png; do [ -f "$f" ] && convert "$f" -quality 92 "$OUT/${f%.png}.jpg"; done
+  ls fists_*.png > /dev/null 2>&1 && montage fists_*.png -tile 4x -geometry 640x360+2+2 -background '#101010' "$OUT/strip_fists.jpg" || true
   ls "$OUT"/*.jpg
 fi
 if [ "$WANT" = fight ]; then

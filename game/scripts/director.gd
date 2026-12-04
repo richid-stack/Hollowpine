@@ -226,6 +226,39 @@ func _fight_stills() -> void:
 		for i in int(strip.frames):
 			await _frames(int(strip.get("every", 4)))
 			await _save("%s_%02d" % [strip.name, i])
+	# the hands, close up: loose, in a guard, and at the end of a jab
+	if "fists" in only.split(",") or "fistjab" in only.split(","):
+		free.fov = 32.0
+		var jab_only := "fistjab" in only.split(",")
+		if not jab_only:
+			await _stage(6.0)
+			free.make_current()
+			await _frames(6)
+			var hand := player.strike_point("RightHand")
+			free.look_at_from_position(hand + Vector3(0.0, 0.1, -0.7), hand)
+			await _save("fists_relaxed_front")
+			free.look_at_from_position(hand + Vector3(0.7, 0.1, 0.0), hand)
+			await _save("fists_relaxed_side")
+			await _stage(1.0)
+			free.make_current()
+			player.command = {"guard": true}
+			await _frames(20)
+			var mid := (player.strike_point("RightHand") + player.strike_point("LeftHand")) * 0.5
+			free.fov = 40.0
+			free.look_at_from_position(mid + Vector3(0.0, 0.1, -0.9), mid)
+			await _save("fists_guard_front")
+			free.look_at_from_position(mid + Vector3(0.9, 0.1, 0.0), mid)
+			await _save("fists_guard_side")
+		await _stage(1.0)
+		free.make_current()
+		free.fov = 32.0
+		enemy.command = {"guard": true}
+		player.command = {"attack": "jab"}
+		for i in 6:
+			await _frames(3)
+			var fist := player.strike_point("LeftHand")
+			free.look_at_from_position(fist + Vector3(-0.8, 0.1, 0.1), fist)
+			await _save("fists_jab_%d" % i)
 	# the same moments through the game's own camera
 	if only == "" or "game" in only.split(","):
 		await _stage(1.0)

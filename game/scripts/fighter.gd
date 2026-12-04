@@ -49,6 +49,8 @@ const HIT_RADIUS := 0.5
 ## A fist or foot is still travelling when its recorded hit window closes, so the check stays open this much longer (seconds).
 ## Whatever is within reach of it then is hit; nothing is hit that the fist never gets near.
 const HIT_GRACE := 0.16
+## Within this many metres of an opponent the hands are kept in fists.
+const FIST_RANGE := 3.5
 const HEAD_HEIGHT := 1.42
 const BODY_HEIGHT := 0.8
 const CHAIN_WINDOW := 0.35  ## seconds after a strike in which the next one continues the combination
@@ -101,6 +103,7 @@ var _backwards := false
 var _before_speed := 0.0
 var _since_action := 10.0
 var _reaction: Reaction
+var _fists: FistPose
 var _dodge_time := 0.0
 var _since_hurt := 10.0
 static var _freeze_serial := 0
@@ -126,6 +129,8 @@ func _ready() -> void:
 	_dress()
 	_reaction = Reaction.new()
 	_skeleton.add_child(_reaction)
+	_fists = FistPose.new()
+	_skeleton.add_child(_fists)
 	_build_animation_tree()
 
 
@@ -388,6 +393,22 @@ func _physics_process(delta: float) -> void:
 	velocity.y = 0.0 if is_on_floor() else velocity.y - 9.81 * delta
 	move_and_slide()
 	_finish_move(delta)
+	_set_fists()
+
+
+## Hands are fists whenever there is fighting to do: striking, being struck, guarding, or with an opponent close
+## by. Otherwise they hang loose, slightly curled.
+func _set_fists() -> void:
+	var close := is_instance_valid(target) and target.is_alive() \
+			and global_position.distance_to(target.global_position) < FIST_RANGE
+	var closed := 1.0 if (mode == Mode.ACTION or mode == Mode.REACT or guarding or (close and mode == Mode.FREE)) else 0.0
+	_fists.want["Left"] = closed
+	_fists.want["Right"] = closed
+
+
+## How closed a hand is, 0 to 1 (for tests). `side` is "Left" or "Right".
+func fist_closed(side: String) -> float:
+	return _fists.closed(side)
 
 
 func _stamina(delta: float) -> void:

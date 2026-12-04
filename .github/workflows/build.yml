@@ -43,10 +43,16 @@ jobs:
           path: build/win/
           retention-days: 3
           if-no-files-found: error
-      - name: Record preview pictures and video
-        run: bash tools/preview.sh
+      # the pictures are for looking at; a slow runner must not make a good build look broken
       - name: Record fight pictures
+        continue-on-error: true
+        env:
+          FIGHT_STILL_SIZE: 1280x720
+          HOLLOWPINE_ONLY: jab,heavy,knockout,fists,game
         run: bash tools/preview.sh fightstills
+      - name: Record preview pictures and video
+        continue-on-error: true
+        run: bash tools/preview.sh
       - name: Publish preview images
         if: ${{ !cancelled() }}
         env:
