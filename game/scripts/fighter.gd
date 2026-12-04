@@ -43,6 +43,11 @@ const MOVES := {
 ## fighter steps in a little as he throws it (up to LUNGE metres), as the fighters in every good brawler do.
 ## "radius" overrides HIT_RADIUS for wide swings.
 const LUNGE := 0.45
+## Too close for a move to land with the arm in front of him, a fighter steps back as he throws it (up to this many metres),
+## the way a boxer slips out to get his punching distance, so the fist stops at the body instead of going into it.
+const RETREAT := 0.5
+## A button pressed during another move or a stagger is remembered this long (seconds).
+const QUEUE_TIME := 0.6
 ## When a move says how far its fist or foot gets from where the fighter started ("reach_world"), the comfortable gap is
 ## that plus this: the fist ends up this far from the middle of the body it hits (which is 0.25 m thick on each side).
 const RANGE_MARGIN := 0.35
@@ -94,6 +99,8 @@ var _playback: AnimationNodeStateMachinePlayback
 var _gait: Dictionary
 var _moves: Dictionary
 var _rate := 1.0  ## playback rate of the strike being thrown
+var closest_approach := 9.0  ## how near the last strike's fist or foot got to the middle of the opponent, in metres (for tests)
+var _closest := 9.0
 var _stance_turn := 0.0  ## degrees the guard stance is turned from facing the opponent (from the recorded guard)
 var _flinches := 0  ## how many recorded flinches have been played, so that the variants take turns
 var _aim := 0.0  ## radians to the left of the body's forward that the striking limb points at full stretch
@@ -381,7 +388,7 @@ func _physics_process(delta: float) -> void:
 	_since_action += delta
 	_since_hurt += delta
 	_queued_age += delta
-	if _queued_age > 0.45:
+	if _queued_age > QUEUE_TIME:
 		_queued = ""
 	var wish: String = wanted.get("attack", "")
 	if wish != "" and mode != Mode.FREE:
@@ -518,6 +525,7 @@ func _begin_strike(move: String) -> void:
 	_hit_at = 0.0
 	_lunge = 0.0
 	_aim = 0.0
+	_closest = 9.0
 	_queued = ""
 	guarding = false
 	guard_amount = 0.0
@@ -532,7 +540,7 @@ func _begin_strike(move: String) -> void:
 			_aim = deg_to_rad(float(info.aim)) if info.has("aim") else yaw_at_hit
 			_heading0 = wrapf(atan2(to.x, to.z) - _aim, -PI, PI)
 			var comfortable := float(info.reach_world) + RANGE_MARGIN if info.has("reach_world") else float(spec.range)
-			_lunge = clampf(to.length() - comfortable, 0.0, LUNGE)
+			_lunge = clampf(to.length() - comfortable, -RETREAT if info.has("reach_world") else 0.0, LUNGE)
 	heading = _heading0
 	speed = 0.0
 	anim_speed = 0.0
@@ -574,6 +582,9 @@ func _acting(delta: float) -> void:
 	velocity.x = step.x / delta
 	velocity.z = step.z / delta
 	heading = wrapf(_heading0 + deg_to_rad(_yaw_at(info, t)), -PI, PI)
+	if is_instance_valid(target):
+		var dp := strike_point(info.limb)
+		_closest = minf(_closest, Vector2(dp.x - target.global_position.x, dp.z - target.global_position.z).length())
 	var hit_from: float = info.hit[0]
 	var hit_to: float = info.hit[1]
 	if not _hit_done and t >= hit_from and t <= hit_to + HIT_GRACE:
@@ -587,6 +598,8 @@ func _acting(delta: float) -> void:
 
 func _end_action() -> void:
 	var finished := action
+	closest_approach = _closest
+	_closest = 9.0
 	action = ""
 	_since_action = 0.0
 	mode = Mode.FREE

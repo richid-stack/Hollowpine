@@ -102,6 +102,10 @@ func _run() -> void:
 			_check(_enemy.health < _enemy.max_health, "%s takes health off (%.1f of %.0f left)" % [move, _enemy.health, _enemy.max_health])
 			print("    %s hit the %s, direction %s, stun %.2f" % [move, hit.region, hit.direction, hit.stun])
 		_check(_swings.size() >= 1 and _swings[0] == move, "%s is announced as it is thrown" % move)
+		# thrown from a metre away, the fist or foot stops at his body (a body is about 0.25 m thick on each side of its
+		# middle) instead of going through it; the fighter steps back to find his distance
+		await _seconds(0.4)
+		_check(_player.closest_approach >= 0.25, "%s stops at his body, %.2f m from his middle" % [move, _player.closest_approach])
 
 	_check(Sfx.history.has("swing"), "a thrown punch is heard")
 	_check(Sfx.history.has("hit_face") or Sfx.history.has("hit_light") or Sfx.history.has("hit_heavy"), "a landed blow is heard")
