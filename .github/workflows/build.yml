@@ -54,7 +54,7 @@ jobs:
         continue-on-error: true
         env:
           STILL_SIZE: 1280x720
-          HOLLOWPINE_ONLY: a1,a3,a5,a6
+          HOLLOWPINE_ONLY: a1,a2,a3,a4,a5,a6,a7,a8
         run: bash tools/preview.sh area
       - name: Record preview pictures and video
         continue-on-error: true
