@@ -26,6 +26,8 @@ var _bot_next := 1.0
 var _bot_moves: Array[String] = ["light", "light", "light", "heavy", "light", "kick", "light", "light", "heavy"]
 var _bot_index := 0
 var _over_at := -1.0
+var _walk_stop := 0  ## which stop of WALK_IN he is heading for
+var _walk_wait := 0.0
 var _enemy_set := false
 var _finishing := false
 
@@ -37,7 +39,7 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(_out)
 	if mode == "movie":
 		_start_movie()
-	elif mode == "fight":
+	elif mode == "fight" or mode == "areawalk":
 		_start_fight()
 	elif mode == "fightstills":
 		set_physics_process(false)
@@ -62,7 +64,7 @@ func _start_movie() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if mode == "fight":
+	if mode == "fight" or mode == "areawalk":
 		_fight_bot(delta)
 		return
 	if mode != "movie":
@@ -187,6 +189,43 @@ func _start_fight() -> void:
 	main.player.command = {"move": Vector2.ZERO}
 
 
+## The recorded walk-in at the night yard, as a player might make it: from the gate to the cleaned patch (a stop to look
+## at it), across the yard to the floodlit mast and up the lane (a stop to let the man come out of the dark). Each stop is
+## x, z, seconds to stand there, whether to walk (not jog) to it, and the way the camera looks while he stands (degrees;
+## 0 is north, positive turns left; null leaves it to follow his path).
+const WALK_IN: Array = [
+	[-1.4, 11.0, 3.2, true, 74.0],
+	[13.0, 9.0, 0.0, false, null],
+	[13.0, 2.0, 2.4, true, null],
+]
+
+
+## One step of the walk-in: the stick towards the next stop, and the camera swung round behind him (or onto the patch).
+func _walk_in(delta: float) -> Dictionary:
+	var player: Player = main.player
+	var rig: CameraRig = main.rig
+	var stop: Array = WALK_IN[_walk_stop]
+	var goal := Vector3(stop[0], 0.0, stop[1])
+	var to := goal - player.global_position
+	to.y = 0.0
+	var look_at_stop: Variant = stop[4]
+	if to.length() > 0.45:
+		var dir := to.normalized()
+		var want := atan2(-dir.x, -dir.z)
+		rig.yaw = wrapf(lerp_angle(rig.yaw, want, 1.0 - exp(-2.2 * delta)), -PI, PI)
+		return {"dir": dir, "walk": stop[3]}
+	# arrived: stand a while, looking where the stop says
+	_walk_wait += delta
+	if look_at_stop != null:
+		var drift := deg_to_rad(float(look_at_stop)) + deg_to_rad(9.0) * _walk_wait  # a slow drift so that the picture is alive
+		rig.yaw = wrapf(lerp_angle(rig.yaw, drift, 1.0 - exp(-1.6 * delta)), -PI, PI)
+	if _walk_wait >= float(stop[2]):
+		print("WALK stop %d left at %.1f s, the man is %.1f m away" % [_walk_stop + 1, _clock, player.global_position.distance_to(main.encounter.enemy.global_position)])
+		_walk_stop += 1
+		_walk_wait = 0.0
+	return {"move": Vector2.ZERO}
+
+
 func _fight_bot(delta: float) -> void:
 	_clock += delta
 	var player: Player = main.player
@@ -204,7 +243,8 @@ func _fight_bot(delta: float) -> void:
 		enemy.thinking = false
 		enemy.command = {"move": Vector2.ZERO}
 		enemy.health = minf(enemy.health, 15.0)
-	if not enemy.is_alive() or not player.is_alive():
+	# the bout is over when someone is dead or the game itself has called it (a knockdown ends the fight, whatever health is left)
+	if not enemy.is_alive() or not player.is_alive() or main.encounter.state != "fighting":
 		if _over_at < 0.0:
 			_over_at = _clock
 		player.command = {"move": Vector2.ZERO}
@@ -221,6 +261,8 @@ func _fight_bot(delta: float) -> void:
 	var command := {}
 	if _clock < 1.2:
 		command["move"] = Vector2.ZERO
+	elif mode == "areawalk" and _walk_stop < WALK_IN.size():
+		command = _walk_in(delta)
 	elif gap > 1.1:
 		command["dir"] = to.normalized() * (1.0 if gap > 3.0 else 0.55)
 	else:

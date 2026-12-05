@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Plays the game on a virtual screen and records still pictures and a short tour video.
 # Software rendering (no graphics card): checks appearance only, says nothing about speed.
-#   bash tools/preview.sh [stills|movie|all|fightstills|fight|area]
+#   bash tools/preview.sh [stills|movie|all|fightstills|fight|area|areawalk]
 #   HOLLOWPINE_ONLY=3_yard bash tools/preview.sh stills     one picture only
 set -euo pipefail
 cd "$(dirname "$0")/.."; source tools/env.sh
@@ -76,4 +76,17 @@ if [ "$WANT" = area ]; then
   grep -q "^STILLS OK" build/logs/areastills.log
   for f in "$OUT"/areastills/*.png; do convert "$f" -quality 92 "$OUT/$(basename "${f%.png}").jpg"; done
   ls "$OUT"/a*.jpg
+fi
+
+if [ "$WANT" = areawalk ]; then
+  echo "== walk-in at the night yard, then the fight"
+  # a bot walks the route from the gate (stopping at the patch and in the lane), the man wakes in the dark and the fight follows;
+  # HOLLOWPINE_FIGHT_FINISH makes the clip end with the knockout. The picture and the sound (footsteps, ambience) are the game's own.
+  HOLLOWPINE_FIGHT_SECONDS="${FIGHT_SECONDS:-48}" play areawalk "${MOVIE_SIZE:-960x540}" --write-movie "$OUT/areawalk/areawalk.avi" --fixed-fps "${MOVIE_FPS:-12}"
+  grep -q "^FIGHT OK" build/logs/areawalk.log
+  grep "^FIGHT" build/logs/areawalk.log
+  ffmpeg -loglevel error -y -ss 0.5 -i "$OUT/areawalk/areawalk.avi" -c:a aac -b:a 160k -c:v libx264 -preset slow -crf 22 \
+    -pix_fmt yuv420p -movflags +faststart "$OUT/areawalk.mp4"
+  rm "$OUT/areawalk/areawalk.avi"
+  ls -la "$OUT/areawalk.mp4"
 fi
