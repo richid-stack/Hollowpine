@@ -4,14 +4,17 @@ extends Node
 ## two of them, passes what happens (blows, blocks, a fall) to the camera and the HUD, and says who won.
 ## R starts it again.
 
-const ENEMY_AT := Vector3(0.0, 0.02, 4.5)  ## seven and a half metres from where the player starts
-
+var yard: Yard  ## says where the two men start
 var player: Player
 var enemy: Enemy
 var rig: CameraRig
 var hud: FightHud
 var state := "fighting"  ## "fighting", "won" or "lost"
 var rounds := 0
+## In the night yard the opponent waits in the dark at the end of the lane and starts walking when the player comes close.
+var waiting := false
+
+const WAKE_DISTANCE := 11.0
 
 var _since_end := 0.0
 
@@ -19,12 +22,14 @@ var _since_end := 0.0
 func _ready() -> void:
 	enemy = Enemy.new()
 	enemy.heading = 0.0  # facing south, towards the player
-	enemy.position = ENEMY_AT
+	enemy.position = yard.enemy_at
 	get_parent().add_child(enemy)
 	enemy.target = player
 	player.target = enemy
 	rig.opponent = enemy
 	player.swung.connect(enemy.brain.on_swing)
+	if yard.area == "night":
+		wait_in_ambush()
 	add_child(Sfx.new())
 	var sound := FightAudio.new()
 	add_child(sound)
@@ -35,7 +40,15 @@ func _ready() -> void:
 		f.fell.connect(_on_fell)
 
 
+func wait_in_ambush() -> void:
+	waiting = true
+	enemy.thinking = false
+
+
 func _process(delta: float) -> void:
+	if waiting and player.global_position.distance_to(enemy.global_position) < WAKE_DISTANCE:
+		waiting = false
+		enemy.thinking = true
 	if state != "fighting":
 		_since_end += delta / maxf(Engine.time_scale, 0.001)
 	if Input.is_action_just_pressed("restart"):
@@ -50,8 +63,10 @@ func restart() -> void:
 	Engine.time_scale = 1.0
 	player.recover_fully()
 	enemy.recover_fully()
-	player.teleport(Yard.SPAWN, PI)
-	enemy.teleport(ENEMY_AT, 0.0)
+	player.teleport(yard.spawn, PI)
+	enemy.teleport(yard.enemy_at, 0.0)
+	if yard.area == "night":
+		wait_in_ambush()
 	rig.yaw = 0.0
 	rig.snap()
 	if hud:

@@ -26,7 +26,7 @@ PREVIEW_COLOURS = {
     "grass": (0.07, 0.12, 0.02), "far": (0.05, 0.055, 0.065), "grit": (0.13, 0.12, 0.1),
     "town_cream": (0.5, 0.43, 0.3), "town_ochre": (0.42, 0.22, 0.1), "town_grey": (0.26, 0.26, 0.28),
     "town_blue": (0.16, 0.24, 0.3), "town_brick": (0.28, 0.11, 0.08), "town_trim": (0.34, 0.32, 0.29),
-    "town_glass": (0.02, 0.025, 0.035),
+    "town_glass": (0.02, 0.025, 0.035), "lamp_cold": (0.8, 0.9, 1.0),
 }
 
 
@@ -588,6 +588,111 @@ def pole():
     p.save()
 
 
+def mast():
+    """A floodlight mast, 11 m: tapered steel pole, ladder, a platform and six lamps looking along +X."""
+    p = Prop("mast", 21)
+    p.box("concrete", (0.9, 0.9, 0.22), (0, 0, 0.11), 0.02)
+    p.cylinder("steel", 0.36, 0.035, (0, 0, 0.24), segments=8, bevel=0.008)
+    for a in range(8):
+        ang = a * math.tau / 8 + math.pi / 8
+        p.cylinder("rust", 0.022, 0.05, (0.3 * math.cos(ang), 0.3 * math.sin(ang), 0.285), segments=6)
+    p.cylinder("steel", 0.175, 10.5, (0, 0, 5.52), segments=8, top=0.088)
+    p.box("dark", (0.012, 0.16, 0.42), (0.172, 0, 1.0), 0.004)  # inspection hatch
+    # ladder on the back (-X), standing off from the tapering pole
+    for y in (-0.16, 0.16):
+        p.box("steel", (0.035, 0.035, 8.6), (-0.3, y, 5.1), 0.004)
+    for i in range(29):
+        p.box("steel", (0.03, 0.34, 0.025), (-0.3, 0.0, 1.0 + i * 0.28), 0.003)
+    for z in (1.3, 3.3, 5.3, 7.3, 9.1):
+        r = 0.175 - (0.175 - 0.088) * (z - 0.27) / 10.5
+        p.box("steel", (0.3 - r, 0.05, 0.05), (-(0.3 + r) / 2, 0.16, z), 0.004)
+        p.box("steel", (0.3 - r, 0.05, 0.05), (-(0.3 + r) / 2, -0.16, z), 0.004)
+    # platform and rail
+    p.box("steel", (1.5, 1.9, 0.05), (0.2, 0, 10.62), 0.01)
+    p.box("dark", (1.46, 1.86, 0.02), (0.2, 0, 10.6), 0.004)
+    for x, y in ((0.93, -0.92), (0.93, 0.92), (-0.53, -0.92), (-0.53, 0.92)):
+        p.box("steel", (0.04, 0.04, 1.0), (x, y, 11.1), 0.004)
+    for z in (11.1, 11.6):
+        p.box("steel", (0.035, 1.84, 0.035), (0.93, 0, z), 0.003)
+        p.box("steel", (0.035, 1.84, 0.035), (-0.53, 0, z), 0.003)
+        for x in (0.93, -0.53):
+            pass
+    for y in (-0.92, 0.92):
+        for z in (11.1, 11.6):
+            p.box("steel", (1.46, 0.035, 0.035), (0.2, y, z), 0.003)
+    # lamp frame on the front of the pole top, three across, two high
+    p.box("steel", (0.08, 2.0, 0.07), (0.4, 0, 11.0), 0.006)
+    p.box("steel", (0.08, 2.0, 0.07), (0.4, 0, 11.95), 0.006)
+    for y in (-0.95, 0.0, 0.95):
+        p.box("steel", (0.07, 0.07, 1.0), (0.4, y, 11.48), 0.006)
+    for row, z in enumerate((11.3, 11.78)):
+        for y in (-0.62, 0.0, 0.62):
+            housing = move(0.62, y, z, 0, 18, 0)
+            p.box("steel", (0.3, 0.52, 0.34), matrix=housing, bevel=0.035)
+            p.box("dark", (0.04, 0.5, 0.32), matrix=housing @ move(0.16, 0, 0), bevel=0.01)
+            p.box("lamp_cold", (0.012, 0.42, 0.25), matrix=housing @ move(0.182, 0, 0), bevel=0.004)
+            p.box("steel", (0.08, 0.54, 0.04), matrix=housing @ move(0.2, 0, 0.19), bevel=0.006)  # visor
+            p.rod("steel", (0.4, y, z), (0.52, y, z), 0.025)
+    p.save()
+
+
+def hut():
+    """A guard cabin: a steel box on a concrete plinth, door and window on the +X side, air conditioner on -Y."""
+    p = Prop("hut", 22)
+    d, w, h, base = 2.5, 3.0, 2.45, 0.2
+    p.box("concrete", (d + 0.5, w + 0.5, base), (0, 0, base / 2), 0.012)
+    p.box("paint", (d, w, h), (0, 0, base + h / 2), 0.02)
+    for y in (-1.2, -0.4, 0.4, 1.2):  # panel seams
+        p.box("paint", (d + 0.03, 0.035, h - 0.1), (0, y, base + h / 2), 0.005)
+    for z in (base + 0.12, base + h - 0.1):
+        p.box("paint", (d + 0.05, w + 0.05, 0.12), (0, 0, z), 0.01)
+    # roof: slight overhang and a drip edge
+    p.box("steel", (d + 0.5, w + 0.5, 0.09), (0, 0, base + h + 0.045), 0.015)
+    p.box("dark", (d + 0.52, w + 0.52, 0.025), (0, 0, base + h + 0.01), 0.004)
+    p.box("steel", (0.5, 0.6, 0.18), (-0.6, 0.7, base + h + 0.18), 0.02)  # roof vent
+    p.box("dark", (0.42, 0.52, 0.02), (-0.6, 0.7, base + h + 0.28), 0.004)
+    front = d / 2
+    # door
+    p.box("steel", (0.07, 1.1, 2.2), (front + 0.01, -0.75, base + 1.15), 0.01)
+    p.box("paint", (0.05, 0.96, 2.06), (front + 0.045, -0.75, base + 1.15), 0.01)
+    p.box("glass", (0.02, 0.5, 0.55), (front + 0.075, -0.75, base + 1.55), 0.005)
+    p.box("steel", (0.035, 0.28, 0.035), (front + 0.085, -0.4, base + 1.05), 0.006)  # handle
+    # window with a sill
+    p.box("steel", (0.08, 1.5, 1.0), (front + 0.01, 0.62, base + 1.45), 0.008)
+    p.box("glass_lit", (0.03, 1.36, 0.86), (front + 0.045, 0.62, base + 1.45), 0.004)
+    p.box("steel", (0.04, 0.03, 0.88), (front + 0.07, 0.62, base + 1.45), 0.003)
+    for z in (1.17, 1.73):
+        p.box("steel", (0.045, 1.36, 0.03), (front + 0.075, 0.62, base + z), 0.003)  # bars
+    p.box("concrete", (0.16, 1.7, 0.05), (front + 0.1, 0.62, base + 0.93), 0.006)
+    # step
+    p.box("concrete", (0.6, 1.3, 0.2), (front + 0.45, -0.75, 0.1), 0.01)
+    # lamp over the door
+    p.box("dark", (0.18, 0.34, 0.1), (front + 0.17, -0.75, base + 2.3), 0.02)
+    p.box("lamp", (0.14, 0.28, 0.02), (front + 0.17, -0.75, base + 2.24), 0.005)
+    # air conditioner on the side
+    p.box("steel", (0.28, 0.9, 0.55), (0.1, -w / 2 - 0.14, base + 1.9), 0.02)
+    p.cylinder("dark", 0.2, 0.02, (0.1, -w / 2 - 0.29, base + 1.9), rot=(90, 0, 0), segments=18)
+    for z in (-0.17, -0.06, 0.05, 0.16):
+        p.box("dark", (0.24, 0.015, 0.02), (0.1, -w / 2 - 0.295, base + 1.9 + z), 0.002)
+    p.rod("dark", (0.1, -w / 2 - 0.02, base + 1.65), (0.1, -w / 2 - 0.12, base + 1.6), 0.012)
+    p.save()
+
+
+def marker():
+    """A police evidence marker: a yellow plastic tent, 18 cm tall, with a dark number bar on each side."""
+    p = Prop("marker", 23)
+    p.extrude("yellow", [(-0.095, 0.0), (0.095, 0.0), (0.03, 0.18), (-0.03, 0.18)], 0.2, bevel=0.004)
+    for side in (-1, 1):
+        tilt = math.degrees(math.atan2(0.065, 0.18))
+        m = move(0.0, side * 0.0625, 0.09, side * tilt, 0, 0)
+        p.box("dark", (0.012, 0.02, 0.07), matrix=m @ move(0.0, side * 0.0035, 0.0), bevel=0.001)
+        p.box("dark", (0.04, 0.02, 0.012), matrix=m @ move(0.008, side * 0.0035, 0.03), bevel=0.001)
+    p.save()
+
+
+WINDOW_LIT = 0.06  # the share of windows that show a light; the night version of the skyline turns more of them on
+
+
 def town_block(p, x, y, w, d, h, wall, detail):
     """One building of the town: x is its left edge, its front faces -Y."""
     rng = p.rng
@@ -606,7 +711,7 @@ def town_block(p, x, y, w, d, h, wall, detail):
             wx = start + column * 1.75
             if rng.random() < 0.07:
                 continue
-            pane = "glass_lit" if rng.random() < 0.06 else "town_glass"
+            pane = "glass_lit" if rng.random() < WINDOW_LIT else "town_glass"
             if not detail:
                 p.box(pane, (0.9, 0.05, 1.15), (wx, front - 0.02, z + 0.05), 0.0)
                 continue
@@ -638,8 +743,10 @@ def town_block(p, x, y, w, d, h, wall, detail):
             p.rod("dark", (ax - half, front + 0.5, top - i * 0.25), (ax + half, front + 0.5, top - i * 0.25), 0.018, 4)
 
 
-def skyline():
-    p = Prop("skyline", 18)
+def skyline(name="skyline", lit=0.06):
+    global WINDOW_LIT
+    WINDOW_LIT = lit
+    p = Prop(name, 18)
     rng = p.rng
     walls = ("town_cream", "town_ochre", "town_grey", "town_blue", "town_brick", "town_cream")
     x = -34.0
@@ -653,6 +760,12 @@ def skyline():
         town_block(p, x, rng.uniform(15, 22), w, 6.0, h, rng.choice(walls), False)
         x += w + rng.uniform(2.0, 9.0)
     p.save()
+    WINDOW_LIT = 0.06
+
+
+def skyline_night():
+    """The same town with a third of its windows lit (the rng is used the same way, so the buildings do not change)."""
+    skyline("skyline_night", 0.34)
 
 
 def crane():
@@ -727,7 +840,7 @@ def main():
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     for build in (container, drum, pallet, crate, barrier, lamp_post, wall, gate, warehouse, tyre, pipes,
-                  spool, skip, bollard, pole, skyline, crane, weed, rubble, plank):
+                  spool, skip, bollard, pole, mast, hut, marker, skyline, skyline_night, crane, weed, rubble, plank):
         build()
     print("PROPS OK")
 

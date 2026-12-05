@@ -1,0 +1,125 @@
+extends SceneTree
+## Walks the chapter 1 night yard without a screen: the gate to the lane is walkable, the lane is clear and as wide
+## as planned, and the opponent waits in the dark until the player comes close.
+##   godot --headless --fixed-fps 60 --path game -s res://tests/test_area.gd
+
+var _failures := 0
+var _checks := 0
+var _game: Node
+var _player: Player
+var _enemy: Enemy
+var _rig: CameraRig
+var _yard: Yard
+
+
+func _initialize() -> void:
+	OS.set_environment("HOLLOWPINE_TEST", "1")
+	OS.set_environment("HOLLOWPINE_FIGHT", "1")
+	OS.set_environment("HOLLOWPINE_AREA", "night")
+	seed(20261205)
+	_run()
+
+
+func _check(ok: bool, what: String) -> void:
+	_checks += 1
+	if not ok:
+		_failures += 1
+	print("%s  %s" % ["PASS" if ok else "FAIL", what])
+
+
+func _seconds(duration: float) -> void:
+	for i in int(duration * 60.0):
+		await physics_frame
+
+
+## Walks towards a point until close to it or out of time. Returns true if it got there.
+func _walk_to(goal: Vector3, limit := 12.0) -> bool:
+	var waited := 0.0
+	while waited < limit:
+		var to := goal - _player.global_position
+		to.y = 0.0
+		if to.length() < 0.5:
+			_player.command = {"move": Vector2.ZERO}
+			return true
+		_player.command = {"dir": to.normalized(), "walk": false}
+		await physics_frame
+		waited += 1.0 / 60.0
+	_player.command = {"move": Vector2.ZERO}
+	return false
+
+
+## How far a ray from `from` along `dir` goes before it hits something, up to 30 m.
+func _distance_to_wall(from: Vector3, dir: Vector3) -> float:
+	var query := PhysicsRayQueryParameters3D.create(from, from + dir * 30.0)
+	query.exclude = [_player.get_rid(), _enemy.get_rid()]
+	var hit := _rig.get_world_3d().direct_space_state.intersect_ray(query)
+	return from.distance_to(hit.position) if not hit.is_empty() else 30.0
+
+
+func _run() -> void:
+	_game = (load("res://main.tscn") as PackedScene).instantiate()
+	root.add_child(_game)
+	await _seconds(1.0)
+	_player = _game.player
+	_enemy = _game.encounter.enemy
+	_rig = _game.rig
+	_yard = _game.yard
+
+	_check(_game.area == "night" and _yard.area == "night", "the night yard is the one that was built")
+	_check(_player.global_position.distance_to(_yard.spawn) < 0.3 and _player.is_on_floor(),
+		"the player starts at the gate, on the ground")
+
+	# the lane: 3.4 m between container faces (crates are stacked at its far end), and nothing in the way down the middle
+	var widths: Array[float] = []
+	for z: float in [4.5, 1.5, -1.5, -4.5, -7.5]:
+		var middle := Vector3(Yard.LANE_X, 1.2, z)
+		widths.append(_distance_to_wall(middle, Vector3.LEFT) + _distance_to_wall(middle, Vector3.RIGHT))
+	var narrowest: float = widths.min()
+	var widest: float = widths.max()
+	_check(narrowest > 3.2 and widest < 3.8, "the lane is about 3.4 m wide along its length (%.2f to %.2f m)" % [narrowest, widest])
+	var lane_ball := SphereShape3D.new()
+	lane_ball.radius = 0.45
+	var sweep := PhysicsShapeQueryParameters3D.new()
+	sweep.shape = lane_ball
+	sweep.transform = Transform3D(Basis.IDENTITY, Vector3(Yard.LANE_X, 0.9, 5.0))
+	sweep.motion = Vector3(0.0, 0.0, -14.0)
+	sweep.exclude = [_player.get_rid(), _enemy.get_rid()]
+	var free_run: float = _rig.get_world_3d().direct_space_state.cast_motion(sweep)[0]
+	_check(free_run > 0.99, "nothing blocks the middle of the lane for 14 m (free %.0f%%)" % (free_run * 100.0))
+
+	# the opponent waits in the dark while the player is far away
+	await _seconds(2.0)
+	_check(not _enemy.thinking and _enemy.global_position.distance_to(_yard.enemy_at) < 0.1,
+		"the opponent stands still at the dark end of the lane while the player is far off")
+
+	# walk from the gate, past the cleaned patch, to the mouth of the lane
+	var at_patch := await _walk_to(Vector3(-2.5, 0.0, 8.0))
+	_check(at_patch, "the player can walk from the gate to the cleaned patch")
+	var at_mouth := await _walk_to(Vector3(Yard.LANE_X, 0.0, 9.0))
+	_check(at_mouth, "and across the yard to the floodlit mast in front of the lane")
+	_check(_enemy.global_position.distance_to(_yard.enemy_at) < 0.1 and not _enemy.thinking,
+		"the opponent has not moved yet (the player is still %.1f m away)" % _player.global_position.distance_to(_enemy.global_position))
+	var in_lane := await _walk_to(Vector3(Yard.LANE_X, 0.0, 1.0))
+	_check(in_lane, "and up into the lane")
+	_check(_camera_is_free(), "the camera is not inside a container in the lane")
+
+	# the ambush: he starts walking once the player is within 11 m
+	await _seconds(1.5)
+	_check(_enemy.thinking, "the opponent wakes when the player is close")
+	_check(_enemy.global_position.distance_to(_yard.enemy_at) > 0.5, "and walks out of the dark towards the player")
+	_check(_enemy.global_position.x > Yard.LANE_X - 2.0 and _enemy.global_position.x < Yard.LANE_X + 2.0,
+		"he stays in the lane")
+
+	print("%d checks, %d failed" % [_checks, _failures])
+	print("TESTS OK" if _failures == 0 else "TESTS FAILED")
+	quit(0 if _failures == 0 else 1)
+
+
+func _camera_is_free() -> bool:
+	var ball := SphereShape3D.new()
+	ball.radius = 0.1
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = ball
+	query.transform = Transform3D(Basis.IDENTITY, _rig.camera.global_position)
+	query.exclude = [_player.get_rid(), _enemy.get_rid()]
+	return _rig.get_world_3d().direct_space_state.intersect_shape(query).is_empty()

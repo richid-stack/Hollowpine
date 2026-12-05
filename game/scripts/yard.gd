@@ -13,8 +13,23 @@ const BLUE := Color(0.045, 0.085, 0.2)
 const SAGE := Color(0.13, 0.19, 0.13)
 const GREY := Color(0.24, 0.24, 0.23)
 
+const LANE_X := 13.0  ## the night yard's container lane runs north-south along this line
+const LANE_HALF := 1.7  ## half the width between the two walls of containers
+
+## "test" is the open yard the automatic tests and tours use; "night" is chapter 1: the gate, the cleaned patch
+## where Danny died, and the lane between the stacks where Joe is ambushed.
+var area := "test"
+var spawn := SPAWN  ## where the player starts (and starts again)
+var enemy_at := Vector3(0.0, 0.02, 4.5)  ## where the opponent stands at the start of the fight
 var _meshes: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
+
+
+func _init(layout := "test") -> void:
+	area = layout
+	if area == "night":
+		spawn = Vector3(0.0, 0.02, 19.0)
+		enemy_at = Vector3(LANE_X, 0.02, -8.6)
 
 
 func _ready() -> void:
@@ -22,9 +37,12 @@ func _ready() -> void:
 	_ground()
 	_boundary()
 	_warehouse()
-	_containers()
-	_clutter()
-	_lamps()
+	if area == "night":
+		_night()
+	else:
+		_containers()
+		_clutter()
+		_lamps()
 	_distance()
 	_ground_cover()
 
@@ -78,6 +96,10 @@ func _make_solid(node: MeshInstance3D, prop: String) -> void:
 			_post(node, 0.13, 5.0, Vector3(0.0, 2.5, 0.0))
 		"pole":
 			_post(node, 0.16, 9.0, Vector3(0.0, 4.5, 0.0))
+		"mast":
+			_post(node, 0.22, 11.0, Vector3(0.0, 5.5, 0.0))
+		"hut":
+			_box(node, Vector3(3.0, 2.8, 3.5), Vector3(0.0, 1.4, 0.0))
 
 
 func _body(parent: Node3D, shape: Shape3D, centre: Vector3) -> void:
@@ -190,6 +212,24 @@ func _light(parent: Node3D, at: Vector3, colour: Color, energy: float, reach: fl
 	parent.add_child(lamp)
 
 
+## A spot that looks along the +X of its parent, tipped down by `pitch` degrees (a floodlight on a mast).
+func _flood(parent: Node3D, at: Vector3, colour: Color, energy: float, reach: float, pitch: float, angle: float,
+		shadows: bool, beam := 3.0) -> SpotLight3D:
+	var lamp := SpotLight3D.new()
+	lamp.position = at
+	lamp.rotation_degrees = Vector3(-pitch, -90.0, 0.0)
+	lamp.light_color = colour
+	lamp.light_energy = energy
+	lamp.light_volumetric_fog_energy = beam
+	lamp.spot_range = reach
+	lamp.spot_angle = angle
+	lamp.spot_angle_attenuation = 0.9
+	lamp.shadow_enabled = shadows
+	lamp.light_size = 0.35
+	parent.add_child(lamp)
+	return lamp
+
+
 func _lamps() -> void:
 	for spot: Array in [[-9.5, 8.5, 0.0, true], [10.6, 13.4, 180.0, false], [9.2, -9.6, 145.0, true],
 			[-18.6, -2.0, 0.0, false]]:
@@ -198,10 +238,11 @@ func _lamps() -> void:
 
 
 func _distance() -> void:
-	place("skyline", Vector3(4.0, 0.0, -78.0))
-	place("skyline", Vector3(-82.0, 0.0, -8.0), 90.0)
-	place("skyline", Vector3(84.0, 0.0, 6.0), -90.0)
-	place("skyline", Vector3(-6.0, 0.0, 86.0), 180.0)
+	var town := "skyline_night" if area == "night" else "skyline"  # the night one has a third of its windows lit
+	place(town, Vector3(4.0, 0.0, -78.0))
+	place(town, Vector3(-82.0, 0.0, -8.0), 90.0)
+	place(town, Vector3(84.0, 0.0, 6.0), -90.0)
+	place(town, Vector3(-6.0, 0.0, 86.0), 180.0)
 	place("crane", Vector3(30.0, 0.0, -52.0), 200.0)
 	place("crane", Vector3(-52.0, 0.0, -34.0), -38.0)
 	var tops: Array[Vector3] = []
@@ -292,3 +333,214 @@ func _ground_cover() -> void:
 		var basis := Basis.from_euler(Vector3(_rng.randf_range(-0.3, 0.3), _rng.randf() * TAU, _rng.randf_range(-0.3, 0.3)))
 		stones.append(Transform3D(basis.scaled(Vector3.ONE * s), at + Vector3(0.0, s * 0.25, 0.0)))
 	_scatter("rubble", stones, true)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Chapter 1 at night: the gate, the cleaned patch where Danny died, and the lane between the container stacks.
+# Walking order: gate (south) -> cleaned patch -> floodlit mast -> the lane -> the dark end of the lane (north).
+
+func _night() -> void:
+	_lane()
+	_gatehouse()
+	_cleaned_patch()
+	_night_clutter()
+	_night_lights()
+
+
+## Two walls of containers, 6 m long each, two high (three in places), 3.4 m apart. The lane is 18 m long.
+func _lane() -> void:
+	var tints: Array[Color] = [RED, TEAL, OCHRE, BLUE, SAGE, GREY, RED, TEAL]
+	var centres: Array[float] = [3.05, -3.01, -9.07]
+	for side: int in [-1, 1]:
+		var x := LANE_X + side * (LANE_HALF + 1.22)
+		for i in centres.size():
+			var turn := 90.0 if (i + side) % 2 == 0 else -90.0
+			var wobble := _rng.randf_range(-0.6, 0.6)
+			place("container", Vector3(x + _rng.randf_range(-0.03, 0.03), 0.0, centres[i]), turn + wobble,
+					tints[_rng.randi() % tints.size()])
+			var upstairs := (side < 0 and i < 2) or (side > 0 and i > 0)
+			if upstairs:
+				place("container", Vector3(x + _rng.randf_range(-0.05, 0.05), 2.6, centres[i] + _rng.randf_range(-0.2, 0.2)),
+						turn + _rng.randf_range(-1.2, 1.2), tints[_rng.randi() % tints.size()])
+	# a third level over the middle of the east wall, so the lane has a high shoulder
+	place("container", Vector3(LANE_X + LANE_HALF + 1.22, 5.2, -3.1), 90.0 + 0.7, tints[_rng.randi() % tints.size()])
+	# more stacks behind, so the yard looks full and the lane is not a stage set
+	place("container", Vector3(LANE_X + 6.4, 0.0, 1.0), 88.0, tints[_rng.randi() % tints.size()])
+	place("container", Vector3(LANE_X + 6.2, 0.0, -6.5), 92.0, tints[_rng.randi() % tints.size()])
+	place("container", Vector3(LANE_X + 6.3, 2.6, -6.2), 90.0, tints[_rng.randi() % tints.size()])
+	place("container", Vector3(7.0, 0.0, 12.2), 4.0, tints[_rng.randi() % tints.size()])
+	place("container", Vector3(-16.6, 0.0, 14.5), 90.0, tints[_rng.randi() % tints.size()])
+	place("container", Vector3(-16.2, 2.6, 14.2), 88.0, tints[_rng.randi() % tints.size()])
+
+
+func _gatehouse() -> void:
+	var hut := place("hut", Vector3(-6.3, 0.0, 21.2), 0.0, Color(0.1, 0.19, 0.22))
+	_light(hut, Vector3(1.55, 2.3, 0.0), Color(1.0, 0.72, 0.42), 1.8, 7.0, false)
+	for z: float in [17.4, 18.6]:
+		place("bollard", Vector3(-3.6, 0.0, z))
+	place("barrier", Vector3(-2.4, 0.0, 15.3), 82.0)
+	place("barrier", Vector3(3.0, 0.0, 14.6), 96.0)
+
+
+## Where Danny was found. The police have been and gone; someone else has been through since and scrubbed the
+## ground. The patch is pale and dry where everything around it is wet. Four bollards carry torn police tape.
+func _cleaned_patch() -> void:
+	var at := Vector3(-5.5, 0.0, 7.0)
+	_scrub_decal(at, Vector2(3.1, 2.2), 14.0)
+	var corners: Array[Vector3] = [Vector3(-2.2, 0.0, -1.7), Vector3(2.2, 0.0, -1.7), Vector3(2.2, 0.0, 1.7), Vector3(-2.2, 0.0, 1.7)]
+	var turn := Basis(Vector3.UP, deg_to_rad(14.0))
+	var posts: Array[Vector3] = []
+	for c in corners:
+		var spot := at + turn * c
+		posts.append(spot)
+		place("bollard", spot, _rng.randf_range(0.0, 360.0))
+	# tape on three sides, sagging; the fourth side has been pulled down and lies in the wet
+	for i in 3:
+		_ribbon(posts[i] + Vector3(0.0, 0.84, 0.0), posts[i + 1] + Vector3(0.0, 0.84, 0.0), 0.16)
+		_ribbon(posts[i] + Vector3(0.0, 0.62, 0.0), posts[i + 1] + Vector3(0.0, 0.66, 0.0), 0.11)
+	_ribbon(posts[3] + Vector3(0.0, 0.84, 0.0), posts[3] + turn * Vector3(1.4, 0.015, 0.5), 0.0, true)
+	place("marker", at + turn * Vector3(-0.6, 0.0, 0.2), 20.0)
+	place("marker", at + turn * Vector3(0.7, 0.0, -0.3), 75.0)
+	place("marker", at + turn * Vector3(0.1, 0.0, 0.9), 160.0)
+
+
+func _night_clutter() -> void:
+	for spot: Array in [[-2.0, 0.5, SAGE], [-1.3, 0.9, BLUE], [9.7, 6.9, RED], [10.6, 7.3, OCHRE], [-12.3, 3.2, BLUE]]:
+		place("drum", Vector3(spot[0], 0.0, spot[1]), _rng.randf_range(0.0, 360.0), spot[2])
+	for i in 4:
+		place("pallet", Vector3(16.9 + _rng.randf_range(-0.05, 0.05), 0.145 * i, 8.6), _rng.randf_range(-5.0, 5.0))
+	place("crate", Vector3(LANE_X - 1.1, 0.0, -10.6), 14.0)
+	place("crate", Vector3(LANE_X + 1.0, 0.0, -10.9), -9.0)
+	place("crate", Vector3(LANE_X - 1.2, 0.9, -10.7), 31.0)
+	place("barrier", Vector3(LANE_X + 2.0, 0.0, 7.3), 100.0)
+	place("pallet", Vector3(LANE_X - 0.4, 0.0, -1.2), 22.0)
+	place("spool", Vector3(2.6, 0.0, -2.8), 51.0)
+	place("skip", Vector3(-12.0, 0.0, -2.0), 92.0, Color(0.38, 0.27, 0.03))
+	for i in 4:
+		place("tyre", Vector3(-11.8 + _rng.randf_range(-0.08, 0.08), 0.21 * i, 11.4), _rng.randf_range(0.0, 90.0))
+	for spot: Array in [[LANE_X - 0.6, -5.0, 40.0], [LANE_X + 0.9, 2.2, 110.0], [3.0, 12.0, 70.0], [-8.0, 13.6, 10.0]]:
+		place("plank", Vector3(spot[0], 0.0, spot[1]), spot[2])
+
+
+func _night_lights() -> void:
+	# sodium lamp posts: warm pools on the ground, shadows on the ones that matter
+	for spot: Array in [[-9.5, 9.5, 0.0, true], [6.0, 18.0, 180.0, false], [-14.5, -3.0, 0.0, false],
+			[3.4, -10.6, 90.0, true]]:
+		var post := place("lamp_post", Vector3(spot[0], 0.0, spot[1]), spot[2])
+		_light(post, Vector3(0.97, 5.0, 0.0), Color(1.0, 0.64, 0.3), 9.0, 14.0, spot[3])
+	# the floodlight mast in front of the lane: cold white, looking up the lane to the north
+	var mast := place("mast", Vector3(LANE_X, 0.0, 12.0), 90.0)
+	_flood(mast, Vector3(0.7, 11.5, 0.0), Color(0.84, 0.91, 1.0), 120.0, 34.0, 11.0, 34.0, true, 4.0)
+	_flood(mast, Vector3(0.7, 11.3, 0.0), Color(0.84, 0.91, 1.0), 40.0, 22.0, 30.0, 70.0, false, 2.0)
+	# a second mast by the warehouse, aimed back across the yard
+	var north := place("mast", Vector3(-1.0, 0.0, -11.2), -150.0)
+	_flood(north, Vector3(0.7, 11.5, 0.0), Color(0.84, 0.91, 1.0), 70.0, 30.0, 18.0, 46.0, false, 3.0)
+
+
+## A strip of tape (or any flat ribbon) hanging between two points. `lying` lays it on the ground in a wavy line.
+func _ribbon(from: Vector3, to: Vector3, sag: float, lying := false) -> void:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var steps := 16
+	var width := 0.075
+	var along := 0.0
+	var last := from
+	for i in steps + 1:
+		var t := float(i) / steps
+		var centre := from.lerp(to, t)
+		if lying:
+			var eased := t * t * (3.0 - 2.0 * t)
+			centre = from.lerp(to, eased)
+			centre.y = lerpf(from.y, to.y, minf(t * 1.6, 1.0))
+			centre += Vector3(0.0, 0.0, sin(t * 9.0) * 0.07 * t)
+		else:
+			centre += Vector3.DOWN * sag * 4.0 * t * (1.0 - t)
+		along += centre.distance_to(last) if i > 0 else 0.0
+		last = centre
+		var heading := (to - from).normalized()
+		var side := heading.cross(Vector3.UP).normalized() if absf(heading.y) < 0.9 else Vector3.RIGHT
+		# the tape hangs loosely: it turns a little along its length
+		var twist := sin(t * 4.0 + from.x) * 0.22
+		var edge := (side * cos(twist) + Vector3.UP * sin(twist)) * width * 0.5
+		for flip: float in [-1.0, 1.0]:
+			tool.set_uv(Vector2(along / 1.1, 0.5 + flip * 0.5))
+			tool.add_vertex(centre + edge * flip)
+	for i in steps:
+		var a := i * 2
+		for k: int in [a, a + 1, a + 2, a + 1, a + 3, a + 2]:
+			tool.add_index(k)
+	tool.generate_normals()
+	var node := MeshInstance3D.new()
+	node.mesh = tool.commit()
+	node.material_override = _tape_material()
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+
+
+var _tape: StandardMaterial3D
+
+
+func _tape_material() -> StandardMaterial3D:
+	if _tape == null:
+		# yellow tape with black chevron blocks, a thin black line along each edge
+		var image := Image.create(160, 16, false, Image.FORMAT_RGBA8)
+		for y in 16:
+			for x in 160:
+				var block := fposmod(float(x) + float(y) * 1.1, 40.0) < 11.0 and x % 160 < 150
+				var edge := y < 1 or y > 14
+				var yellow := Color(0.8, 0.58, 0.02).darkened(0.08 * float((x / 7 + y / 5) % 2))
+				image.set_pixel(x, y, Color(0.014, 0.013, 0.011) if (block or edge) else yellow)
+		image.generate_mipmaps()
+		_tape = StandardMaterial3D.new()
+		_tape.albedo_texture = ImageTexture.create_from_image(image)
+		_tape.roughness = 0.55
+		_tape.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_tape.texture_repeat = true
+	return _tape
+
+
+## The scrubbed patch as a decal laid on the ground: pale where it was cleaned, with bristle streaks, a ragged
+## edge, a darker run-off where the dirty water was pushed away, and dry where the rest of the yard is wet.
+func _scrub_decal(at: Vector3, size: Vector2, yaw: float) -> void:
+	var w := 320
+	var h := int(round(w * size.y / size.x))
+	var big := FastNoiseLite.new()
+	big.seed = 11
+	big.frequency = 0.012
+	var ragged := FastNoiseLite.new()
+	ragged.seed = 23
+	ragged.frequency = 0.05
+	var bristles := FastNoiseLite.new()
+	bristles.seed = 31
+	bristles.frequency = 0.9
+	var albedo := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var orm := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	for y in h:
+		for x in w:
+			var u := float(x) / (w - 1)
+			var v := float(y) / (h - 1)
+			var edge := minf(minf(u, 1.0 - u) * size.x, minf(v, 1.0 - v) * size.y)  # metres from the nearest edge
+			var rough := ragged.get_noise_2d(x * 1.0, y * 1.0) * 0.28 + big.get_noise_2d(x * 2.0, y * 2.0) * 0.1
+			var mask := smoothstep(0.0, 0.3, edge + rough)
+			# brush strokes: noise stretched across the scrub direction
+			var streak := bristles.get_noise_2d(x * 0.12, y * 2.6) * 0.5 + 0.5
+			var swirl := big.get_noise_2d(x * 3.0, y * 3.0) * 0.5 + 0.5
+			var pale := 0.33 + 0.26 * streak + 0.1 * swirl
+			var tone := Color(pale * 1.02, pale * 0.99, pale * 0.93)
+			# the dirty water was pushed towards the bottom edge, leaving a dark rim there
+			var run := smoothstep(0.78, 1.0, v) * (0.5 + 0.5 * big.get_noise_2d(x * 1.5, 9.0))
+			tone = tone.lerp(Color(0.04, 0.04, 0.04), run * 0.8)
+			albedo.set_pixel(x, y, Color(tone.r, tone.g, tone.b, mask * 0.93))
+			var rough_value := lerpf(0.88, 0.45, run)
+			orm.set_pixel(x, y, Color(1.0, rough_value, 0.0, mask))
+	albedo.generate_mipmaps()
+	orm.generate_mipmaps()
+	var decal := Decal.new()
+	decal.size = Vector3(size.x, 0.5, size.y)
+	decal.position = at + Vector3(0.0, 0.1, 0.0)
+	decal.rotation_degrees.y = yaw
+	decal.texture_albedo = ImageTexture.create_from_image(albedo)
+	decal.texture_orm = ImageTexture.create_from_image(orm)
+	decal.upper_fade = 0.2
+	decal.lower_fade = 0.2
+	add_child(decal)

@@ -5,6 +5,8 @@ extends Node3D
 ##   HOLLOWPINE_CAPTURE=movie|stills   play a scripted tour and save pictures
 ##   HOLLOWPINE_TEST=1                 no menu or mouse capture, for automated tests
 ##   HOLLOWPINE_FIGHT=1|0              force the yard fight on or off (on in normal play, off in tests and tours)
+##   HOLLOWPINE_AREA=night|dusk        night is chapter 1's container yard (normal play); dusk is the open test yard
+##                                     (tests, tours and the recorded fight)
 
 const SETTINGS := "user://settings.cfg"
 
@@ -15,16 +17,23 @@ var rig: CameraRig
 var encounter: Encounter
 var fight_hud: FightHud
 var quality := "high"
+var area := "night"
 
 
 func _ready() -> void:
 	Controls.setup()
+	var capture := OS.get_environment("HOLLOWPINE_CAPTURE")
+	var automated := capture != "" or OS.get_environment("HOLLOWPINE_TEST") != ""
+	area = OS.get_environment("HOLLOWPINE_AREA")
+	if area == "":
+		area = "night" if (not automated or capture.begins_with("area")) else "dusk"
 	atmosphere = Atmosphere.new()
+	atmosphere.night = area == "night"
 	add_child(atmosphere)
-	yard = Yard.new()
+	yard = Yard.new("night" if area == "night" else "test")
 	add_child(yard)
 	player = Player.new()
-	player.position = Yard.SPAWN
+	player.position = yard.spawn
 	add_child(player)
 	rig = CameraRig.new()
 	rig.target = player
@@ -32,8 +41,6 @@ func _ready() -> void:
 	player.camera = rig
 	var film := _film_layer()
 
-	var capture := OS.get_environment("HOLLOWPINE_CAPTURE")
-	var automated := capture != "" or OS.get_environment("HOLLOWPINE_TEST") != ""
 	var settings := ConfigFile.new()
 	if not automated:
 		quality = _default_quality()  # the first time, a level that suits the graphics chip
@@ -44,10 +51,11 @@ func _ready() -> void:
 	atmosphere.apply_quality(quality, get_viewport())
 
 	var fight := OS.get_environment("HOLLOWPINE_FIGHT")
-	if fight == "1" or (fight == "" and (not automated or capture.begins_with("fight"))):
+	if fight == "1" or (fight == "" and (not automated or capture.begins_with("fight") or capture.begins_with("area"))):
 		encounter = Encounter.new()
 		encounter.player = player
 		encounter.rig = rig
+		encounter.yard = yard
 		add_child(encounter)
 		fight_hud = FightHud.new()
 		fight_hud.player = player
@@ -56,6 +64,11 @@ func _ready() -> void:
 		fight_hud.layer = film.layer + 1
 		add_child(fight_hud)
 		encounter.hud = fight_hud
+
+	if area == "night":
+		_fill_light(player)
+		if encounter != null:
+			_fill_light(encounter.enemy)
 
 	if capture != "":
 		player.accepts_input = false
@@ -71,6 +84,20 @@ func _ready() -> void:
 		if not OS.has_feature("editor"):
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## A soft cool light that rides along with a fighter, so that at night he is never a black cut-out. Games do this
+## too: moonlight alone would not show a face.
+func _fill_light(fighter: Node3D) -> void:
+	var fill := OmniLight3D.new()
+	fill.position = Vector3(0.0, 2.3, 0.0)
+	fill.light_color = Color(0.62, 0.74, 1.0)
+	fill.light_energy = 0.9
+	fill.omni_range = 5.0
+	fill.omni_attenuation = 1.6
+	fill.shadow_enabled = false
+	fill.light_specular = 0.25
+	fighter.add_child(fill)
 
 
 ## An integrated chip starts on "low" and a computer with no graphics chip on "lowest"; anything else on "high".

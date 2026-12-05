@@ -7,14 +7,22 @@ const LOWEST_SUN := deg_to_rad(17.0)  ## a sunset sun lower than this would leav
 const SKY_BRIGHTNESS := 0.62  ## average brightness the sky is scaled to
 
 var environment := Environment.new()
-var sun := DirectionalLight3D.new()
+var sun := DirectionalLight3D.new()  ## at night this is the moon
+## True builds the night: a maths-made sky, a faint moon and dense haze for the lamps' beams. Set before adding.
+var night := false
 
 
 func _ready() -> void:
 	var data: Dictionary = Materials.info().sky
-	_build_sky(data)
-	_build_light(data)
-	_build_effects()
+	if night:
+		_build_night_sky()
+		_build_moon()
+		_build_effects()
+		_night_effects()
+	else:
+		_build_sky(data)
+		_build_light(data)
+		_build_effects()
 	var world := WorldEnvironment.new()
 	world.environment = environment
 	add_child(world)
@@ -54,6 +62,65 @@ func _build_light(data: Dictionary) -> void:
 	sun.shadow_normal_bias = 1.2
 	add_child(sun)
 	sun.look_at_from_position(toward * 20.0, Vector3.ZERO)
+
+
+const MOON_BEARING := deg_to_rad(-38.0)  ## the moon stands to the north-west
+const MOON_HEIGHT := deg_to_rad(41.0)
+
+
+func _build_night_sky() -> void:
+	var material := ShaderMaterial.new()
+	material.shader = load("res://shaders/night_sky.gdshader")
+	var toward := _moon_direction()
+	material.set_shader_parameter("moon_direction", toward)
+	var sky := Sky.new()
+	sky.sky_material = material
+	sky.radiance_size = Sky.RADIANCE_SIZE_256
+	sky.process_mode = Sky.PROCESS_MODE_QUALITY
+	environment.background_mode = Environment.BG_SKY
+	environment.sky = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	environment.ambient_light_energy = 1.7
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+
+
+func _moon_direction() -> Vector3:
+	return Vector3(sin(MOON_BEARING) * cos(MOON_HEIGHT), sin(MOON_HEIGHT), -cos(MOON_BEARING) * cos(MOON_HEIGHT))
+
+
+func _build_moon() -> void:
+	sun.light_color = Color(0.62, 0.74, 1.0)
+	sun.light_energy = 0.45
+	sun.light_angular_distance = 0.9
+	sun.light_volumetric_fog_energy = 0.5
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_max_distance = 80.0
+	sun.directional_shadow_blend_splits = true
+	sun.shadow_blur = 1.4
+	sun.shadow_bias = 0.04
+	sun.shadow_normal_bias = 1.2
+	add_child(sun)
+	sun.look_at_from_position(_moon_direction() * 20.0, Vector3.ZERO)
+
+
+## Night: darker, cooler, with plenty of haze so that lamps show their beams.
+func _night_effects() -> void:
+	var e := environment
+	e.tonemap_exposure = 1.35
+	e.fog_light_color = Color(0.1, 0.13, 0.2)
+	e.fog_light_energy = 1.0
+	e.fog_density = 0.0024
+	e.fog_aerial_perspective = 0.4
+	e.fog_sun_scatter = 0.0
+	e.volumetric_fog_density = 0.012
+	e.volumetric_fog_albedo = Color(0.58, 0.66, 0.8)
+	e.volumetric_fog_anisotropy = 0.7
+	e.volumetric_fog_gi_inject = 1.0
+	e.glow_intensity = 0.8
+	e.glow_hdr_threshold = 0.85
+	e.glow_bloom = 0.03
+	e.adjustment_saturation = 0.98
 
 
 func _build_effects() -> void:

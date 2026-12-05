@@ -129,6 +129,8 @@ static func _build(label: String) -> Material:
 			return _glow(Color(1.0, 0.62, 0.25), 1.6)
 		"lamp":
 			return _glow(Color(1.0, 0.76, 0.45), 7.0)
+		"lamp_cold":  # LED floodlights
+			return _glow(Color(0.82, 0.9, 1.0), 9.0)
 		"grass":
 			var m := _plain(Color(0.085, 0.105, 0.032), 0.9)
 			m.cull_mode = BaseMaterial3D.CULL_DISABLED

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Plays the game on a virtual screen and records still pictures and a short tour video.
 # Software rendering (no graphics card): checks appearance only, says nothing about speed.
-#   bash tools/preview.sh [stills|movie|all|fightstills|fight]
+#   bash tools/preview.sh [stills|movie|all|fightstills|fight|area]
 #   HOLLOWPINE_ONLY=3_yard bash tools/preview.sh stills     one picture only
 set -euo pipefail
 cd "$(dirname "$0")/.."; source tools/env.sh
@@ -67,4 +67,13 @@ if [ "$WANT" = fight ]; then
     -pix_fmt yuv420p -movflags +faststart "$OUT/fight.mp4"
   rm "$OUT/fight/fight.avi"
   ls -la "$OUT/fight.mp4"
+fi
+
+if [ "$WANT" = area ]; then
+  echo "== chapter 1 yard at night"
+  # HOLLOWPINE_ONLY=a5 keeps one picture (the shot names are in Director._area_shots)
+  play areastills "${STILL_SIZE:-1600x900}" --fixed-fps 30
+  grep -q "^STILLS OK" build/logs/areastills.log
+  for f in "$OUT"/areastills/*.png; do convert "$f" -quality 92 "$OUT/$(basename "${f%.png}").jpg"; done
+  ls "$OUT"/a*.jpg
 fi

@@ -42,6 +42,9 @@ func _ready() -> void:
 	elif mode == "fightstills":
 		set_physics_process(false)
 		_fight_stills()
+	elif mode == "areastills":
+		set_physics_process(false)
+		_take_shots(_area_shots())
 	else:
 		set_physics_process(false)
 		_stills()
@@ -99,12 +102,6 @@ func _save(name: String) -> void:
 
 ## Poses the character and camera for each picture, lets the lighting settle, then saves it.
 func _stills() -> void:
-	var player: Player = main.player
-	var rig: CameraRig = main.rig
-	var settle := int(OS.get_environment("HOLLOWPINE_SETTLE")) if OS.get_environment("HOLLOWPINE_SETTLE") != "" else 30
-	var only := OS.get_environment("HOLLOWPINE_ONLY")
-	var free := Camera3D.new()
-	add_child(free)
 	var shots: Array[Dictionary] = [
 		{"name": "1_behind", "at": Vector3(0.6, 0.02, 8.0), "face": PI, "yaw": -8.0, "pitch": -6.0},
 		{"name": "2_front", "at": Vector3(-1.0, 0.02, 3.0), "face": deg_to_rad(-100.0), "yaw": -82.0, "pitch": -4.0,
@@ -115,8 +112,22 @@ func _stills() -> void:
 			"yaw": 90.0, "eye": Vector3(-4.5, 1.1, -3.2), "target": Vector3(0.6, 1.0, -6.0), "fov": 42.0},
 		{"name": "5_face", "at": Vector3(-2.0, 0.02, 4.0), "face": deg_to_rad(-95.0), "head": true},
 	]
+	_take_shots(shots)
+
+
+## Poses the character and camera for each shot in turn and saves a picture. A shot has "name", "at" and "face" for
+## the player, then either "yaw"/"pitch"/"distance"/"shoulder" for the game's camera or "eye"/"target"/"fov" for a
+## free camera. HOLLOWPINE_ONLY=a1,a3 keeps only the shots with one of those texts in their name.
+func _take_shots(shots: Array[Dictionary]) -> void:
+	var player: Player = main.player
+	var rig: CameraRig = main.rig
+	var settle := int(OS.get_environment("HOLLOWPINE_SETTLE")) if OS.get_environment("HOLLOWPINE_SETTLE") != "" else 30
+	var only := OS.get_environment("HOLLOWPINE_ONLY")
+	var free := Camera3D.new()
+	add_child(free)
+	var wanted: Array = Array(only.split(",", false))
 	for shot in shots:
-		if only != "" and not only in shot.name:
+		if not wanted.is_empty() and not wanted.any(func(text: String) -> bool: return text in String(shot.name)):
 			continue
 		player.command = {"move": Vector2.ZERO}
 		player.teleport(shot.at, shot.face)
@@ -147,6 +158,25 @@ func _stills() -> void:
 		await _save(shot.name)
 	print("STILLS OK")
 	get_tree().quit()
+
+
+## The chapter 1 yard from the gate to the end of the lane.
+func _area_shots() -> Array[Dictionary]:
+	return [
+		{"name": "a0_sky", "at": Vector3(0.0, 0.02, 19.0), "face": PI, "eye": Vector3(4.0, 1.7, 17.0),
+			"target": Vector3(-3.0, 14.0, 4.0), "fov": 80.0},
+		{"name": "a1_gate", "at": Vector3(0.0, 0.02, 20.5), "face": PI, "yaw": -6.0, "pitch": -5.0},
+		{"name": "a2_patch", "at": Vector3(-1.4, 0.02, 11.0), "face": deg_to_rad(110.0), "yaw": 70.0, "pitch": -9.0,
+			"distance": 3.2},
+		{"name": "a3_patch_close", "at": Vector3(-5.5, 0.02, 7.0), "face": deg_to_rad(40.0),
+			"eye": Vector3(-1.9, 1.5, 11.0), "target": Vector3(-5.6, 0.1, 6.8), "fov": 52.0},
+		{"name": "a4_mast", "at": Vector3(8.5, 0.02, 14.0), "face": deg_to_rad(-60.0), "yaw": -66.0, "pitch": -6.0},
+		{"name": "a5_lane", "at": Vector3(13.0, 0.02, 8.0), "face": PI, "yaw": 0.0, "pitch": -4.0},
+		{"name": "a6_lane_inside", "at": Vector3(13.0, 0.02, 0.5), "face": PI, "yaw": 0.0, "pitch": -4.0},
+		{"name": "a7_yard", "at": Vector3(0.5, 0.02, 15.0), "face": PI,
+			"eye": Vector3(-14.0, 7.5, 21.0), "target": Vector3(8.0, 1.5, -2.0), "fov": 66.0},
+		{"name": "a8_dark_end", "at": Vector3(13.0, 0.02, -3.0), "face": PI, "yaw": 0.0, "pitch": -3.0},
+	]
 
 
 # ------------------------------------------------------------------------------------------ the fight
