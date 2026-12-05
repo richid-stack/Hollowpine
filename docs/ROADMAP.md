@@ -9,7 +9,7 @@ before building the campaign. Every milestone ends with pictures, a Windows buil
 | 1 | Movement and camera | A realistic character walks, jogs, sprints and turns convincingly in a test yard | **In review** |
 | 2 | One hand-to-hand fight | One encounter that feels heavy and dangerous: strikes, blocks, getting hit, stamina, one enemy who reacts | **In progress** (first version playable; see below) |
 | 3 | Firearm | One weapon with believable handling, reloading, limited ammunition and enemy reactions | |
-| 4 | One detailed urban area | A street or compound at final quality, with sound | |
+| 4 | One detailed urban area | A street or compound at final quality, with sound | **In progress** (night yard first version; see below) |
 | 5 | Enemy behaviour | Enemies communicate, take cover, flank, search and retreat | |
 | 6 | Investigation | Examine a scene, collect evidence, connect facts, be able to be wrong | |
 | 7 | Vertical slice | One chapter, start to finish, at the quality of the whole game | |
@@ -45,7 +45,7 @@ In plain words, that means:
 
 ## Known improvements to movement
 - Feet slide a little (about 0.24 m/s walking and jogging, 0.45 sprinting): add foot locking.
-- No footstep sounds yet.
+- Footstep sounds play whenever a foot lands (found from where the ankle bone is, so every stride has one); the recordings are only in private builds.
 - Only one take per movement: add starts, stops and turns on the spot.
 - Frame rate has not been measured on real hardware.
 
@@ -59,5 +59,28 @@ Known to be rough, in the order they will be worked on:
 - The body movement is cut from the CMU motion-capture library and looks like shadow boxing: long stepping
   strides, feet slide during dodges and sideways steps, no clips for being hit (the body only springs back).
 - Both men are the same body and face, the enemy only wears other colours. A second model is needed.
-- No footsteps, breathing or grunts yet; the knockdown is one fixed clip, not a ragdoll.
+- No breathing or grunts yet (footsteps exist now); the knockdown is one fixed clip, not a ragdoll.
 - Sounds were picked by file name and loudness, not by ear. They need listening to and adjusting.
+
+## The night yard (5 December 2026, milestone 4)
+The first area is chapter 1: a container yard at night in Port Meridian. It is the default for normal play. The older
+open yard at dusk is kept for the tests, the tours and the recorded fight video.
+- **Layout.** You start at the gate. A floodlit mast stands in front of a 3.4 m lane between stacked containers, with
+  a hut, a cleaned patch of ground under police tape, drums, a barrier and clutter. A man waits in the dark at the
+  far end of the lane and starts walking when you come within 11 m (an ambush).
+- **Look.** A sky made from maths (stars, a moon and halo, cloud lit orange from below by the town), a moon light, thick
+  haze so that the floodlights show their beams, a cool light that rides on each fighter so they never go black, and
+  lit and dark windows in the skyline.
+- **Sound.** Harbour, night insects and a low town hum loop for as long as you are there; a ship's horn and a far dog
+  sound now and then from a long way off; footsteps come from the feet. All of it is cut from the private library by
+  `hollowpine/make_area_sounds.py` in the private repository (silent in public builds).
+- **Choosing the yard.** `HOLLOWPINE_AREA=night` or `dusk`. Pictures of the night yard:
+  `HOLLOWPINE_ONLY=a1,a5 bash tools/preview.sh area` (shot names are in `Director._area_shots`). The build workflow
+  publishes four of them to the `ci-previews` branch.
+- **Tests.** `game/tests/test_area.gd` (17 checks): the lane width and clear run, the gate to the lane is walkable,
+  the camera is not inside a container, the opponent waits until you are close, footsteps happen only when moving,
+  and the beds play and loop.
+
+Still to do for this milestone: look at the real-texture pictures from the build and fix what is wrong, listen to
+the sounds and adjust their levels, evidence to examine at the cleaned patch (milestone 6), weather (rain), more
+variety in the windows and the props, and frame rate on a real graphics chip.

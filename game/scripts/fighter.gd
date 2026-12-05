@@ -15,6 +15,7 @@ signal struck(victim: Fighter, attacker: Fighter, hit: Dictionary)
 signal blocked(victim: Fighter, attacker: Fighter, hit: Dictionary)
 signal swung(attacker: Fighter, move: String)
 signal fell(fighter: Fighter)
+signal stepped(fighter: Fighter, speed: float)  ## a foot came down while moving
 
 enum Mode { FREE, ACTION, REACT, DOWN }
 
@@ -95,6 +96,7 @@ var last_hit: Dictionary = {}
 
 var _model: Node3D
 var _skeleton: Skeleton3D
+var _planted: Array[bool] = [true, true]  ## left and right foot: flat on the ground (so the next one down is a step)
 var _collider: CollisionShape3D
 var _tree: AnimationTree
 var _playback: AnimationNodeStateMachinePlayback
@@ -413,6 +415,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_finish_move(delta)
 	_set_fists()
+	_listen_for_steps()
 
 
 ## Hands are fists whenever there is fighting to do: striking, being struck, guarding, or with an opponent close
@@ -809,6 +812,29 @@ func slow_motion(scale: float, seconds: float) -> void:
 
 
 # ------------------------------------------------------------------------------------------ pose and animation
+## An ankle is 8 to 11 cm up with the foot flat and rises above 20 cm in a stride (measured on walk, jog and sprint).
+## A step is the foot coming back down below 14 cm; the gap between the two heights stops a foot that hovers from
+## counting twice.
+const STEP_DOWN := 0.14
+const STEP_UP := 0.2
+const FOOT_BONES: Array[String] = ["LeftFoot", "RightFoot"]
+
+
+func _listen_for_steps() -> void:
+	if mode == Mode.DOWN or _skeleton == null:
+		return
+	var speed := Vector2(velocity.x, velocity.z).length()
+	for i in 2:
+		var height := strike_point(FOOT_BONES[i]).y - global_position.y
+		if _planted[i]:
+			if height > STEP_UP:
+				_planted[i] = false
+		elif height < STEP_DOWN:
+			_planted[i] = true
+			if speed > 0.6:
+				stepped.emit(self, speed)
+
+
 func _finish_move(delta: float) -> void:
 	var real := Vector2(get_real_velocity().x, get_real_velocity().z).length()
 	if is_on_wall() and mode == Mode.FREE:

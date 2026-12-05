@@ -92,11 +92,31 @@ func _run() -> void:
 	_check(not _enemy.thinking and _enemy.global_position.distance_to(_yard.enemy_at) < 0.1,
 		"the opponent stands still at the dark end of the lane while the player is far off")
 
+	# standing still makes no footsteps; the night yard has its own sound node
+	Sfx.history.clear()
+	await _seconds(1.0)
+	_check(_steps_heard() == 0, "no footsteps are heard while the player stands still")
+	var area_sound: AreaAudio = _game.encounter.find_children("*", "AreaAudio", false, false)[0]
+	var recorded := 0
+	for bed: String in AreaAudio.BEDS:
+		if Sfx.has(bed):
+			recorded += 1
+	_check(area_sound != null and area_sound.beds_playing == recorded,
+		"the night yard plays every bed of sound it has a recording for (%d of %d)" % [area_sound.beds_playing, AreaAudio.BEDS.size()])
+
+	var endless := true
+	for voice: Node in area_sound.get_children():
+		var ogg := (voice as AudioStreamPlayer).stream as AudioStreamOggVorbis
+		endless = endless and ogg != null and ogg.loop and (voice as AudioStreamPlayer).playing
+	_check(endless, "the beds are playing and loop without an end")
+
 	# walk from the gate, past the cleaned patch, to the mouth of the lane
 	var at_patch := await _walk_to(Vector3(-2.5, 0.0, 8.0))
 	_check(at_patch, "the player can walk from the gate to the cleaned patch")
 	var at_mouth := await _walk_to(Vector3(Yard.LANE_X, 0.0, 9.0))
 	_check(at_mouth, "and across the yard to the floodlit mast in front of the lane")
+	var steps := _steps_heard()
+	_check(steps >= 12 and steps <= 80, "walking about 25 m made footsteps, one per stride (%d heard)" % steps)
 	_check(_enemy.global_position.distance_to(_yard.enemy_at) < 0.1 and not _enemy.thinking,
 		"the opponent has not moved yet (the player is still %.1f m away)" % _player.global_position.distance_to(_enemy.global_position))
 	var in_lane := await _walk_to(Vector3(Yard.LANE_X, 0.0, 1.0))
@@ -113,6 +133,15 @@ func _run() -> void:
 	print("%d checks, %d failed" % [_checks, _failures])
 	print("TESTS OK" if _failures == 0 else "TESTS FAILED")
 	quit(0 if _failures == 0 else 1)
+
+
+## How many footsteps are in the recent sound history (the history keeps the last 64 events of any kind).
+func _steps_heard() -> int:
+	var count := 0
+	for event in Sfx.history:
+		if event.begins_with("step_"):
+			count += 1
+	return count
 
 
 func _camera_is_free() -> bool:

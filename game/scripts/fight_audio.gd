@@ -12,6 +12,13 @@ func watch(fighter: Fighter) -> void:
 	fighter.struck.connect(_on_struck)
 	fighter.blocked.connect(_on_blocked)
 	fighter.fell.connect(_on_fell)
+	fighter.stepped.connect(_on_stepped)
+
+
+## A foot comes down on wet concrete; now and then it is in a puddle. Faster means harder.
+func _on_stepped(who: Fighter, speed: float) -> void:
+	var event := "step_puddle" if randf() < 0.3 else "step_concrete"
+	Sfx.play(event, who.global_position, clampf(remap(speed, 1.2, 5.4, -8.0, 0.0), -8.0, 0.0), randf_range(0.93, 1.06))
 
 
 func _on_swung(attacker: Fighter, move: String) -> void:

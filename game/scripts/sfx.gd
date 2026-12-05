@@ -21,6 +21,10 @@ const LEVEL := {
 	"hit_kick": 0.0,
 	"block": 1.0,
 	"fall": -2.0,
+	"step_concrete": -9.0,
+	"step_puddle": -7.0,
+	"far_horn": -3.0,
+	"far_dog": -5.0,
 }
 
 var _banks := {}
@@ -52,6 +56,11 @@ static func play(event: String, at: Vector3, volume_db := 0.0, pitch := 1.0) -> 
 		if history.size() > 64:
 			history.pop_front()
 		instance._play(event, at, volume_db, pitch)
+
+
+## The sounds of an event (for the area's beds, which loop instead of playing once).
+static func sounds(event: String) -> Array[AudioStream]:
+	return instance._bank(event) if instance != null else Array([], TYPE_OBJECT, &"AudioStream", null)
 
 
 ## True if the event has at least one sound (for tests).

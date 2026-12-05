@@ -31,6 +31,10 @@ func _ready() -> void:
 	if yard.area == "night":
 		wait_in_ambush()
 	add_child(Sfx.new())
+	if yard.area == "night":
+		var night_sound := AreaAudio.new()
+		night_sound.player = player
+		add_child(night_sound)
 	var sound := FightAudio.new()
 	add_child(sound)
 	for f: Fighter in [player, enemy]:
