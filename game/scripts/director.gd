@@ -25,6 +25,9 @@ var _bot_guard_until := 0.0
 var _bot_next := 1.0
 var _bot_moves: Array[String] = ["light", "light", "light", "heavy", "light", "kick", "light", "light", "heavy"]
 var _bot_index := 0
+var _over_at := -1.0
+var _enemy_set := false
+var _finishing := false
 
 
 func _ready() -> void:
@@ -158,9 +161,25 @@ func _fight_bot(delta: float) -> void:
 	_clock += delta
 	var player: Player = main.player
 	var enemy: Enemy = main.encounter.enemy
+	# HOLLOWPINE_FIGHT_ENEMY_HEALTH=35 starts him hurt, so a short recording reaches the knockout
+	if not _enemy_set and _clock > 0.5:
+		_enemy_set = true
+		if OS.get_environment("HOLLOWPINE_FIGHT_ENEMY_HEALTH") != "":
+			enemy.health = float(OS.get_environment("HOLLOWPINE_FIGHT_ENEMY_HEALTH"))
+	# HOLLOWPINE_FIGHT_FINISH=14: from that second the opponent is spent. He stops fighting back and is nearly beaten,
+	# so the clip always ends with the knockout, the fall and the sounds that go with them.
+	var finish := float(OS.get_environment("HOLLOWPINE_FIGHT_FINISH")) if OS.get_environment("HOLLOWPINE_FIGHT_FINISH") != "" else -1.0
+	if finish > 0.0 and not _finishing and _clock > finish:
+		_finishing = true
+		enemy.thinking = false
+		enemy.command = {"move": Vector2.ZERO}
+		enemy.health = minf(enemy.health, 15.0)
 	if not enemy.is_alive() or not player.is_alive():
+		if _over_at < 0.0:
+			_over_at = _clock
 		player.command = {"move": Vector2.ZERO}
-		if _clock > float(OS.get_environment("HOLLOWPINE_FIGHT_SECONDS") if OS.get_environment("HOLLOWPINE_FIGHT_SECONDS") != "" else "40"):
+		# the recording stops a few seconds after the knockout, or at the time limit
+		if _clock > _over_at + 4.0 or _clock > float(OS.get_environment("HOLLOWPINE_FIGHT_SECONDS") if OS.get_environment("HOLLOWPINE_FIGHT_SECONDS") != "" else "40"):
 			print("FIGHT OVER player %.0f enemy %.0f" % [player.health, enemy.health])
 			print("FIGHT OK")
 			get_tree().quit()
