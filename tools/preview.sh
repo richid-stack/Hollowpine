@@ -52,6 +52,9 @@ if [ "$WANT" = fightstills ]; then
     montage ${move}_*.png -tile 4x -geometry 640x360+2+2 -background '#101010' "$OUT/strip_${move}.jpg"
   done
   for f in game_*.png; do [ -f "$f" ] && convert "$f" -quality 92 "$OUT/${f%.png}.jpg"; done
+  for label in $(ls clip_*_00.png 2>/dev/null | sed 's/_00\.png$//'); do  # HOLLOWPINE_CLIPS: one strip per recorded move
+    montage ${label}_*.png -tile 4x -geometry 640x360+2+2 -background '#101010' "$OUT/strip_${label}.jpg"
+  done
   ls fists_*.png > /dev/null 2>&1 && montage fists_*.png -tile 4x -geometry 640x360+2+2 -background '#101010' "$OUT/strip_fists.jpg" || true
   ls "$OUT"/*.jpg
 fi

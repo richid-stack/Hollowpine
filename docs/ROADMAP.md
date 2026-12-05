@@ -35,6 +35,10 @@ In plain words, that means:
   a real boxer's guard, a hook and a cross that land, recorded hit reactions for head and body, a knockdown and
   getting up. The raw Mixamo files must never be in the public repository, so those builds are made from the
   owner's private repository. Still to do from the Mixamo set: blocks and dodges, a clean jab, a second enemy.
+  The Rokoko free mocap pack was looked at too (5 Dec 2026, any move can be viewed with
+  `HOLLOWPINE_CLIPS=<move names> HOLLOWPINE_ONLY=clipsonly bash tools/preview.sh fightstills`): its fights are staged
+  or stylised (reality-TV scuffles, a jumping spin kick, a tumbling knockout), so the fighting stays on Mixamo.
+  Keep the pack for the movement and gun clips.
 - Before building on a pack, check how it looks and moves by opening it on GitHub (`probe-pack` workflow).
 - The repository is public and its Releases contain Mixamo files, so decide first: make the repository private, or
   remove those files from the public Release. See "The Hollowpine release" in `docs/TOOLS.md`.

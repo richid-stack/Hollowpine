@@ -226,6 +226,26 @@ func _fight_stills() -> void:
 		for i in int(strip.frames):
 			await _frames(int(strip.get("every", 4)))
 			await _save("%s_%02d" % [strip.name, i])
+	# any recorded move on its own, from the side, as evenly spaced pictures of its whole length:
+	# HOLLOWPINE_CLIPS=name,name (names from the character's "combat" list); HOLLOWPINE_CLIP_PICTURES sets how many
+	for label in OS.get_environment("HOLLOWPINE_CLIPS").split(",", false):
+		if not player._moves.has(label):
+			print("STILLS no such move: %s" % label)
+			continue
+		await _stage(8.0)
+		free.fov = 36.0
+		free.look_at_from_position(Vector3(3.6, 1.1, 9.0), Vector3(0.0, 0.95, 9.0))
+		free.make_current()
+		player.set_physics_process(false)  # the fighter stands still while the recording plays on his body
+		var span := float(player._moves[label].seconds)
+		var count := int(OS.get_environment("HOLLOWPINE_CLIP_PICTURES")) if OS.get_environment("HOLLOWPINE_CLIP_PICTURES") != "" else 12
+		player._playback.start(label, true)
+		for i in count:
+			# the animation is moved on directly, so a long recording does not mean waiting for every frame to be drawn
+			player._tree.advance(maxf(0.0, span / count - 2.0 / 30.0))
+			await _frames(2)
+			await _save("clip_%s_%02d" % [label, i])
+		player.set_physics_process(true)
 	# the hands, close up: loose, in a guard, and at the end of a jab
 	if "fists" in only.split(",") or "fistjab" in only.split(","):
 		free.fov = 32.0
