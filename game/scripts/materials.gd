@@ -123,6 +123,10 @@ static func _build(label: String) -> Material:
 			return _plain(Color(0.028, 0.028, 0.03), 0.5, 0.35, 0.5)
 		"rubber":
 			return _plain(Color(0.011, 0.011, 0.012), 0.82, 0.0, 0.2)
+		"cable":  # overhead wires: matte black, and haze may not brighten them (a wire thinner than a pixel would flicker)
+			var wire := _plain(Color(0.008, 0.008, 0.01), 0.9)
+			wire.disable_fog = true
+			return wire
 		"glass":
 			return _plain(Color(0.015, 0.02, 0.028), 0.06, 0.55)
 		"glass_lit":

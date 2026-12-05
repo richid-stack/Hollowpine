@@ -361,7 +361,7 @@ def wall():
         p.rod("rust", (x, 0, 2.48), (x, -0.12, 2.82), 0.012, 6)
     for i in range(15):  # coiled wire along the top
         x = -1.82 + i * 0.26
-        p.torus("steel", 0.15, 0.0045, move(x, -0.05, 2.7, ry=90 + p.rng.uniform(-14, 14), rz=p.rng.uniform(-16, 16)), 18, 5)
+        p.torus("steel", 0.15, 0.0075, move(x, -0.05, 2.7, ry=90 + p.rng.uniform(-14, 14), rz=p.rng.uniform(-16, 16)), 18, 5)
     p.save()
 
 

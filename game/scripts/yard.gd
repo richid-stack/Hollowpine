@@ -269,7 +269,7 @@ func _cable(from: Vector3, to: Vector3, sag: float) -> void:
 		var ring: Array[Vector3] = []
 		for k in 3:
 			var a := k * TAU / 3.0
-			ring.append(centre + Vector3(0.0, cos(a), sin(a)) * 0.014)
+			ring.append(centre + Vector3(0.0, cos(a), sin(a)) * 0.024)  # about 5 cm across: thinner than a pixel at 40 m shows as dashes
 		rings.append(ring)
 	for i in steps:
 		for k in 3:
@@ -279,7 +279,7 @@ func _cable(from: Vector3, to: Vector3, sag: float) -> void:
 	tool.generate_normals()
 	var node := MeshInstance3D.new()
 	node.mesh = tool.commit()
-	node.material_override = Materials.named("dark")
+	node.material_override = Materials.named("cable")
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 
