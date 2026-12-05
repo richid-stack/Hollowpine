@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  the fight is set up
+PASS  both men start alive
+    0 of 7 fight sounds have recordings in this build
+PASS  the opponent starts about seven and a half metres away (7.5 m)
+PASS  jab lands on a man a metre away (1 blows)
+PASS  jab does 6.0 damage (table says 6)
+PASS  jab takes health off (79.0 of 85 left)
+    jab hit the body, direction (-0.16944, 0.0, -0.985541), stun 0.24
+PASS  jab is announced as it is thrown
+PASS  jab reaches his body and stops there, 0.18 m from his middle
+PASS  cross lands on a man a metre away (1 blows)
+PASS  cross does 10.0 damage (table says 10)
+PASS  cross takes health off (75.0 of 85 left)
+    cross hit the body, direction (-0.029017, 0.0, -0.999579), stun 0.34
+PASS  cross is announced as it is thrown
+PASS  cross reaches his body and stops there, 0.26 m from his middle
+PASS  straight lands on a man a metre away (1 blows)
+PASS  straight does 12.0 damage (table says 12)
+PASS  straight takes health off (73.0 of 85 left)
+    straight hit the body, direction (0.03283, 0.0, -0.999461), stun 0.46
+PASS  straight is announced as it is thrown
+PASS  straight reaches his body and stops there, 0.26 m from his middle
+PASS  heavy lands on a man a metre away (1 blows)
+PASS  heavy does 19.0 damage (table says 19)
+PASS  heavy takes health off (66.0 of 85 left)
+    heavy hit the body, direction (-0.020873, 0.0, -0.999782), stun 0.75
+PASS  heavy is announced as it is thrown
+PASS  heavy reaches his body and stops there, 0.37 m from his middle
+PASS  kick lands on a man a metre away (1 blows)
+PASS  kick does 10.5 damage (table says 15)
+PASS  kick takes health off (74.5 of 85 left)
+    kick hit the legs, direction (0.006264, 0.0, -0.99998), stun 0.75
+PASS  kick is announced as it is thrown
+PASS  kick reaches his body and stops there, 0.44 m from his middle
+PASS  a thrown punch is heard
+PASS  a landed blow is heard
+PASS  a kick sounds like a kick
+PASS  with an opponent close both hands are fists
+PASS  with nobody near the hands hang loose
+PASS  a raised guard is made with fists
+PASS  a punch three metres short hits nothing
+PASS  throwing a punch costs stamina (100 to 91)
+PASS  a jab thrown 35 degrees off still finds him (1 blows)
+    swings: ["jab", "cross", "straight"]
+PASS  tapping three times throws jab, cross, straight
+PASS  a heavy punch knocks the head off its pose (0.26 rad)
+PASS  and it settles again (0.000 rad)
+PASS  a heavy punch staggers him
+PASS  he recovers
+PASS  a heavy punch pushes him back 1.13 m
+PASS  a raised guard blocks the punch (1 blocks, 0 blows)
+PASS  and takes almost no damage (0.8 lost)
+PASS  blocking costs stamina (100 to 96)
+PASS  heavy blows on a guard wear it out and break it
+PASS  a punch thrown at a man who steps aside misses (0 blows)
+PASS  the dodge moves him 2.81 m
+PASS  a heavy punch on a hurt man knocks him down
+PASS  the fall is announced
+PASS  the fight is won
+PASS  and the body is heard hitting the ground
+PASS  a man on the floor can be walked over
+PASS  nobody hits a man who is already down
+PASS  R puts him back on his feet
+PASS  and the fight starts again
+PASS  time runs normally again
+PASS  he walks up to the player (came within 0.9 m)
+PASS  and hits him (42 of 100 health left)
+PASS  he throws strikes of his own (8)
+PASS  a player who keeps his guard up loses little health (8)
+62 checks, 0 failed
+TESTS OK
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)

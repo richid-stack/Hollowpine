@@ -1,0 +1,222 @@
+/home/runner/work/Hollowpine/Hollowpine/tools/character/build.py:94: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+STATUS Installed "mpfb"
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.3/mpfb/config/log_levels.json
+[WARN ] services.locationservice ...............: User home directory does not exist /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb/data
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb/config
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb/cache
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb/logs
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[WARN ] services.humanservice ..................: Creating game engine skin material
+ATTACHED eyes low-poly vertices 96
+EYES iris brown_eye.png: colour [0.25999999046325684, 0.05000000074505806, 0.009999999776482582] -> [0.10000000149011612, 0.029999999329447746, 0.019999999552965164] (76090 pixels)
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+ATTACHED eyebrows eyebrow012 vertices 124
+ATTACHED eyelashes eyelashes01 vertices 250
+ATTACHED teeth teeth_base vertices 3868
+ATTACHED tongue tongue01 vertices 226
+ATTACHED clothes male_casualsuit05 vertices 3195
+ATTACHED clothes shoes02 vertices 1594
+Info: Applied modifier was not first, result may not be as expected
+Info: Applied modifier was not first, result may not be as expected
+Info: Applied modifier was not first, result may not be as expected
+HAIR painted 402898 scalp pixels on middleage_darkskinned_male_diffuse.png (2048x2048)
+HAIR 278 scalp vertices, 966 stubble faces
+CHARACTER height 1.87 m, meshes 9, vertices 18455, bones 52
+	parsing bvh '/home/runner/.hollowpine/mocap/data/082/82_08.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0380
+	importing to blender...Done in 0.3144
+
+IDLE choice: frame 351, score 0.016
+HEAD idle turn/nod/tilt 47/-6/-4 -> 9/-3/-2 degrees
+ANIMATION idle 082/82_08 {'seconds': 4.0, 'speed': 0.0, 'frames': 121} floor offset -0.017
+	parsing bvh '/home/runner/.hollowpine/mocap/data/035/35_01.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0091
+	importing to blender...Done in 0.0721
+
+HEAD walk turn/nod/tilt -12/-20/-4 -> -2/-5/-0 degrees
+ANIMATION walk 035/35_01 {'seconds': 1.1167, 'speed': 1.3221, 'frames': 33, 'foot_slide': 0.238} floor offset -0.028
+	parsing bvh '/home/runner/.hollowpine/mocap/data/035/35_17.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0035
+	importing to blender...Done in 0.0359
+
+HEAD jog turn/nod/tilt -6/-5/-5 -> -2/-4/-1 degrees
+ANIMATION jog 035/35_17 {'seconds': 0.7417, 'speed': 3.276, 'frames': 33, 'foot_slide': 0.236} floor offset -0.035
+	parsing bvh '/home/runner/.hollowpine/mocap/data/009/09_01.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0037
+	importing to blender...Done in 0.0326
+
+HEAD sprint turn/nod/tilt 1/3/2 -> 0/-4/0 degrees
+ANIMATION sprint 009/09_01 {'seconds': 0.7333, 'speed': 3.9043, 'frames': 33, 'foot_slide': 0.446} floor offset -0.055
+	parsing bvh '/home/runner/.hollowpine/mocap/data/015/15_13.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.2111
+	importing to blender...Done in 1.7957
+
+	parsing bvh '/home/runner/.hollowpine/mocap/data/015/15_13.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.2107
+	importing to blender...Done in 1.7560
+
+MOVE guard 015/15_13 1.20s travel 0.00 m turn +0 deg hit None reach None floor offset -0.049
+	parsing bvh '/home/runner/.hollowpine/mocap/data/015/15_13.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.2104
+	importing to blender...Done in 1.7613
+
+FIT 015/15_13 peak 54.82: 54.32-55.35 s (starts 0.50 s before the strike, ends 0.53 s after), guard distance 0.291 / 0.173
+MOVE jab 015/15_13 1.03s travel 0.11 m turn -21 deg hit [0.233, 0.667] reach 0.699 floor offset -0.047
+	parsing bvh '/home/runner/.hollowpine/mocap/data/014/14_03.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.3148
+	importing to blender...Done in 1.0350
+
+FIT 014/14_03 peak 29.73: 29.50-30.30 s (starts 0.23 s before the strike, ends 0.57 s after), guard distance 0.648 / 0.662
+MOVE cross 014/14_03 0.80s travel 0.16 m turn +36 deg hit [0.067, 0.467] reach 0.669 floor offset -0.028
+	parsing bvh '/home/runner/.hollowpine/mocap/data/014/14_01.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.1327
+	importing to blender...Done in 1.0382
+
+FIT 014/14_01 peak 6.68: 6.18-7.18 s (starts 0.50 s before the strike, ends 0.50 s after), guard distance 0.285 / 0.714
+MOVE straight 014/14_01 1.00s travel 0.24 m turn +54 deg hit [0.267, 0.667] reach 0.566 floor offset -0.027
+	parsing bvh '/home/runner/.hollowpine/mocap/data/014/14_02.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.1199
+	importing to blender...Done in 1.0042
+
+FIT 014/14_02 peak 37.15: 36.72-37.65 s (starts 0.43 s before the strike, ends 0.50 s after), guard distance 0.283 / 0.204
+MOVE heavy 014/14_02 0.93s travel 0.09 m turn +24 deg hit [0.233, 0.6] reach 0.706 floor offset -0.038
+	parsing bvh '/home/runner/.hollowpine/mocap/data/086/86_06.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.2232
+	importing to blender...Done in 1.8621
+
+FIT 086/86_06 peak 27.02: 26.72-27.42 s (starts 0.30 s before the strike, ends 0.40 s after), guard distance 0.778 / 0.576
+MOVE kick 086/86_06 0.70s travel 0.13 m turn -13 deg hit [0.0, 0.367] reach 1.004 floor offset -0.020
+	parsing bvh '/home/runner/.hollowpine/mocap/data/090/90_18.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0073
+	importing to blender...Done in 0.0770
+
+MOVE knockdown 090/90_18 2.82s travel 0.02 m turn +170 deg hit None reach None floor offset -0.128
+	parsing bvh '/home/runner/.hollowpine/mocap/data/077/77_18.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0179
+	importing to blender...Done in 0.1630
+
+MOVE getup 077/77_18 3.50s travel 0.46 m turn -19 deg hit None reach None floor offset +0.050
+STANCE turned -4.1 degrees (strikes: [-34.3, 10.6, 23.4, -43.5, -4.1] )
+ERROR Draco is not available because library could not be found at /home/runner/.hollowpine/venv/lib/python3.13/site-packages/bpy/lib/libbf_intern_draco_bridge.so
+ERROR MeshOptimizer is not available because library could not be found at /home/runner/.hollowpine/venv/lib/python3.13/site-packages/bpy/lib/libbf_intern_meshopt_bridge.so
+19:30:12 | INFO: Starting glTF 2.0 export
+19:30:12 | INFO: Extracting primitive: base
+19:30:12 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:12 | INFO: Primitives created: 1
+19:30:12 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+19:30:12 | INFO: Extracting primitive: male_casualsuit05
+19:30:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:13 | INFO: Primitives created: 1
+19:30:13 | INFO: Extracting primitive: eyebrow012
+19:30:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:13 | INFO: Primitives created: 1
+19:30:13 | INFO: Extracting primitive: eyelashes01
+19:30:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:13 | INFO: Primitives created: 1
+19:30:13 | INFO: Extracting primitive: low-poly
+19:30:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:13 | INFO: Primitives created: 1
+19:30:13 | INFO: Extracting primitive: base.001
+19:30:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:13 | INFO: Primitives created: 3
+19:30:13 | INFO: Extracting primitive: shoes02
+19:30:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:13 | INFO: Primitives created: 1
+19:30:13 | INFO: Extracting primitive: teeth_base
+19:30:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:13 | INFO: Primitives created: 1
+19:30:13 | INFO: Extracting primitive: tongue01
+19:30:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:30:13 | INFO: Primitives created: 1
+19:30:14 | INFO: Finished glTF 2.0 export in 2.341646432876587 s
+00:30.164  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/front.png'
+00:36.285  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/quarter.png'
+00:42.335  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/back.png'
+00:50.896  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/face.png'
+00:57.338  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/face2.png'
+01:02.873  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/side.png'
+01:09.432  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/crown.png'
+01:16.275  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/hand.png'
+01:18.061  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/walk0.png'
+01:19.771  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/walk1.png'
+01:21.468  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/walk2.png'
+01:23.162  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/walk3.png'
+01:24.865  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/walk4.png'
+01:26.572  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/walk5.png'
+01:28.344  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/jog0.png'
+01:30.060  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/jog1.png'
+01:31.780  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/jog2.png'
+01:33.500  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/jog3.png'
+01:35.204  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/jog4.png'
+01:36.923  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/jog5.png'
+01:38.682  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/sprint0.png'
+01:40.390  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/sprint1.png'
+01:42.100  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/sprint2.png'
+01:43.825  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/sprint3.png'
+01:45.543  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/sprint4.png'
+01:47.272  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/sprint5.png'
+01:49.000  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/idle0.png'
+01:50.690  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/idle1.png'
+01:52.372  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/idle2.png'
+01:54.067  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/idle3.png'
+01:55.759  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/idle4.png'
+01:57.463  render           | Saved: '/home/runner/work/Hollowpine/Hollowpine/build/previews/character/idle5.png'
+
+EXPORT OK /home/runner/work/Hollowpine/Hollowpine/game/assets/character/hero.glb 30563504 bytes dressed
+PREVIEWS OK build/previews/character
+OBJ import of 'base.obj' took 12.67 ms
+OBJ import of 'low-poly.obj' took 0.29 ms
+OBJ import of 'eyebrow012.obj' took 0.35 ms
+OBJ import of 'eyelashes01.obj' took 0.39 ms
+OBJ import of 'teeth_base.obj' took 2.45 ms
+OBJ import of 'tongue01.obj' took 0.43 ms
+OBJ import of 'male_casualsuit05.obj' took 2.20 ms
+OBJ import of 'shoes02.obj' took 1.41 ms

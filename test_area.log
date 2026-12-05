@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  the night yard is the one that was built
+PASS  the player starts at the gate, on the ground
+PASS  the lane is about 3.4 m wide along its length (3.39 to 3.43 m)
+PASS  nothing blocks the middle of the lane for 14 m (free 100%)
+PASS  the opponent stands still at the dark end of the lane while the player is far off
+PASS  no footsteps are heard while the player stands still
+PASS  the night yard plays every bed of sound it has a recording for (0 of 3)
+PASS  the beds are playing and loop without an end
+PASS  the player can walk from the gate to the cleaned patch
+PASS  and across the yard to the floodlit mast in front of the lane
+PASS  walking about 25 m made footsteps, one per stride (21 heard)
+PASS  the opponent has not moved yet (the player is still 17.6 m away)
+PASS  and up into the lane
+PASS  the camera is not inside a container in the lane
+PASS  the opponent wakes when the player is close
+PASS  and walks out of the dark towards the player
+PASS  he stays in the lane
+17 checks, 0 failed
+TESTS OK

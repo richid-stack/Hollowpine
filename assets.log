@@ -1,0 +1,13 @@
+have makehuman_system
+have texture asphalt = asphalt_02 tile [3.0, 3.0] m
+have texture concrete = concrete_floor_worn_001 tile [3.0, 3.0] m
+have texture plaster = concrete_wall_003 tile [3.0, 3.0] m
+have texture brick = red_brick_03 tile [1.0, 1.0] m
+have texture cladding = corrugated_iron_03 tile [2.0, 2.0] m
+have texture rusty = rusty_corrugated_iron tile [2.0, 2.0] m
+have texture paint = green_metal_rust tile [1.0, 1.0] m
+have texture rust = rust_coarse_01 tile [2.2, 2.2] m
+have texture wood = weathered_brown_planks tile [1.8, 1.8] m
+have texture shutter = worn_shutter tile [1.37, 1.37] m
+have sky sky = industrial_sunset_puresky
+ASSETS OK
