@@ -49,8 +49,10 @@ const RETREAT := 0.5
 ## A button pressed during another move or a stagger is remembered this long (seconds).
 const QUEUE_TIME := 0.6
 ## When a move says how far its fist or foot gets from where the fighter started ("reach_world"), the comfortable gap is
-## that plus this: the fist ends up this far from the middle of the body it hits (which is 0.25 m thick on each side).
-const RANGE_MARGIN := 0.35
+## that plus this: the hand ends up this far from the middle of the body it hits. The hand's bone sits a hand's length
+## behind the knuckles and a chest is about 0.18 m deep on each side of its middle, so 0.22 puts the knuckles on the chest.
+## (0.35 left the fist a hand's width short of the body; the owner saw it in the first fight video.)
+const RANGE_MARGIN := 0.22
 ## How fast a recorded flinch (a hit reaction) is played; the strongest part of one is in its first half second.
 const FLINCH_RATE := 1.25
 ## How near a fist or foot must get to the middle of a body to hit it: the body's own radius, the thickness of the
