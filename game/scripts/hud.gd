@@ -2,7 +2,7 @@ class_name Hud
 extends CanvasLayer
 ## On-screen controls hint, pause menu, graphics setting and frame counter.
 
-const LEVELS: Array[String] = ["high", "medium", "low"]
+const LEVELS: Array[String] = ["high", "medium", "low", "lowest"]
 
 var main: Node
 var _hint := Label.new()

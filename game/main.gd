@@ -35,8 +35,10 @@ func _ready() -> void:
 	var capture := OS.get_environment("HOLLOWPINE_CAPTURE")
 	var automated := capture != "" or OS.get_environment("HOLLOWPINE_TEST") != ""
 	var settings := ConfigFile.new()
-	if not automated and settings.load(SETTINGS) == OK:
-		quality = settings.get_value("graphics", "quality", quality)
+	if not automated:
+		quality = _default_quality()  # the first time, a level that suits the graphics chip
+		if settings.load(SETTINGS) == OK:
+			quality = settings.get_value("graphics", "quality", quality)
 	if OS.get_environment("HOLLOWPINE_QUALITY") != "":
 		quality = OS.get_environment("HOLLOWPINE_QUALITY")
 	atmosphere.apply_quality(quality, get_viewport())
@@ -69,6 +71,17 @@ func _ready() -> void:
 		if not OS.has_feature("editor"):
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## An integrated chip starts on "low" and a computer with no graphics chip on "lowest"; anything else on "high".
+## The menu changes it, and a level chosen there is remembered.
+func _default_quality() -> String:
+	match RenderingServer.get_video_adapter_type():
+		RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
+			return "low"
+		RenderingDevice.DEVICE_TYPE_CPU:
+			return "lowest"
+	return "high"
 
 
 func set_quality(level: String) -> void:

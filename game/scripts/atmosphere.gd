@@ -97,16 +97,31 @@ func _build_effects() -> void:
 	e.adjustment_saturation = 1.04
 
 
-## "high" turns everything on; "low" is for weak graphics chips.
+## "high" turns everything on; "low" is for weak graphics chips; "lowest" is for integrated chips that "low" is still too heavy for:
+## it also draws at half size, drops the glow and keeps one cheap shadow (the distance haze stays: it costs little and
+## without it the far buildings look painted on).
 func apply_quality(level: String, viewport: Viewport) -> void:
 	var high := level == "high"
-	var low := level == "low"
+	var lowest := level == "lowest"
+	var low := level == "low" or lowest
 	environment.ssao_enabled = not low
 	environment.ssil_enabled = high
 	environment.ssr_enabled = not low
 	environment.sdfgi_enabled = not low
 	environment.volumetric_fog_enabled = not low
+	environment.glow_enabled = not lowest
 	viewport.msaa_3d = Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
 	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if low else Viewport.SCALING_3D_MODE_BILINEAR
-	viewport.scaling_3d_scale = 0.75 if low else 1.0
-	RenderingServer.directional_shadow_atlas_set_size(4096 if high else 2048, true)
+	viewport.scaling_3d_scale = 0.5 if lowest else (0.75 if low else 1.0)
+	sun.directional_shadow_mode = (DirectionalLight3D.SHADOW_ORTHOGONAL if lowest
+			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS)
+	sun.directional_shadow_max_distance = 30.0 if lowest else 80.0
+	RenderingServer.directional_shadow_atlas_set_size(4096 if high else (1024 if lowest else 2048), true)
+	_lamp_shadows.call_deferred(not lowest)  # the yard's lamps may not exist yet
+
+
+func _lamp_shadows(on: bool) -> void:
+	for lamp: Node in get_tree().root.find_children("*", "SpotLight3D", true, false):
+		if not lamp.has_meta("shadows"):
+			lamp.set_meta("shadows", (lamp as SpotLight3D).shadow_enabled)
+		(lamp as SpotLight3D).shadow_enabled = bool(lamp.get_meta("shadows")) and on
