@@ -46,6 +46,7 @@ In plain words, that means:
 ## Known improvements to movement
 - Feet slide a little (about 0.24 m/s walking and jogging, 0.45 sprinting): add foot locking.
 - Footstep sounds play whenever a foot lands (found from where the ankle bone is, so every stride has one); the recordings are only in private builds.
+- Low edges (a pallet, a kerb, up to 30 cm) are stepped onto instead of stopping the body like a wall; taller things stay walls (`Fighter._step_up`, tested in `test_area.gd`). The body is lifted in one tick and the camera smooths it; there is no climbing animation yet.
 - Only one take per movement: add starts, stops and turns on the spot.
 - Frame rate has not been measured on real hardware.
 
@@ -59,7 +60,7 @@ Known to be rough, in the order they will be worked on:
 - The body movement is cut from the CMU motion-capture library and looks like shadow boxing: long stepping
   strides, feet slide during dodges and sideways steps, no clips for being hit (the body only springs back).
 - Both men are the same body and face, the enemy only wears other colours. A second model is needed.
-- No breathing or grunts yet (footsteps exist now); the knockdown is one fixed clip, not a ragdoll.
+- Breathing, grunts and cloth now exist (see Sound under the area), but the voices are few and borrowed (one man's breathing for the player, another's for the enemy; eight grunts shared by both); the knockdown is one fixed clip, not a ragdoll.
 - Sounds were picked by file name and loudness, not by ear. They need listening to and adjusting.
 
 ## The night yard (5 December 2026, milestone 4)
@@ -72,14 +73,17 @@ open yard at dusk is kept for the tests, the tours and the recorded fight video.
   haze so that the floodlights show their beams, a cool light that rides on each fighter so they never go black, and
   lit and dark windows in the skyline.
 - **Sound.** Harbour, night insects and a low town hum loop for as long as you are there; a ship's horn and a far dog
-  sound now and then from a long way off; footsteps come from the feet. All of it is cut from the private library by
-  `hollowpine/make_area_sounds.py` in the private repository (silent in public builds).
+  sound now and then from a long way off; footsteps come from the feet. A man who is struck grunts, a heavy swing carries
+  a breath, every swing rustles cloth, and a worn-out man (under 40% stamina) is heard breathing harder and quicker as it
+  drops, the player and the enemy in different voices. All of it is cut from the private library by
+  `hollowpine/make_area_sounds.py` and `hollowpine/make_body_sounds.py` in the private repository (silent in public builds).
 - **Choosing the yard.** `HOLLOWPINE_AREA=night` or `dusk`. Pictures of the night yard:
   `HOLLOWPINE_ONLY=a1,a5 bash tools/preview.sh area` (shot names are in `Director._area_shots`). The build workflow
   publishes four of them to the `ci-previews` branch.
-- **Tests.** `game/tests/test_area.gd` (17 checks): the lane width and clear run, the gate to the lane is walkable,
+- **Tests.** `game/tests/test_area.gd` (23 checks): the lane width and clear run, the gate to the lane is walkable,
   the camera is not inside a container, the opponent waits until you are close, footsteps happen only when moving,
-  and the beds play and loop.
+  the beds play and loop, a pallet is stepped over, a stack of four pallets and a container are walls.
+  `test_fight.gd` also checks that swings rustle, blows draw a grunt and a worn-out man breathes.
 
 Still to do for this milestone: look at the real-texture pictures from the build and fix what is wrong, listen to
 the sounds and adjust their levels, evidence to examine at the cleaned patch (milestone 6), weather (rain), more

@@ -4,7 +4,7 @@ A grounded third-person action thriller (working title), built with Godot 4.7.2 
 
 **Status:** first fight, in the first area. You start at the gate of a night-time container yard in Port Meridian,
 walk across it to a floodlit lane, and meet a man who waits in the dark at the far end of it. Punches, a kick, a
-guard, a dodge, stamina and a knockout. No story yet. The sound (fight, footsteps, harbour and night ambience) is
+guard, a dodge, stamina and a knockout. No story yet. The sound (fight, footsteps, breathing, grunts, harbour and night ambience) is
 only in builds made with the owner's private sound library; the public build is silent.
 
 ## Play the latest build (Windows)

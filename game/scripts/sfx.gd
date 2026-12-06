@@ -25,6 +25,10 @@ const LEVEL := {
 	"step_puddle": -7.0,
 	"far_horn": -3.0,
 	"far_dog": -5.0,
+	"grunt_hit": -4.0,
+	"cloth": -13.0,
+	"breath_player": -5.0,
+	"breath_enemy": -5.0,
 }
 
 var _banks := {}

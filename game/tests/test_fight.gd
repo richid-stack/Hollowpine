@@ -110,6 +110,8 @@ func _run() -> void:
 	_check(Sfx.history.has("swing"), "a thrown punch is heard")
 	_check(Sfx.history.has("hit_face") or Sfx.history.has("hit_light") or Sfx.history.has("hit_heavy"), "a landed blow is heard")
 	_check(Sfx.history.has("hit_kick"), "a kick sounds like a kick")
+	_check(Sfx.history.has("cloth"), "a swing rustles the sleeve")
+	_check(Sfx.history.has("grunt_hit"), "a man who is struck grunts")
 
 	# --- hands: fists when there is a fight to be had, loose when there is not
 	await _face_off(0.95)
@@ -127,6 +129,22 @@ func _run() -> void:
 	await _strike(_player, "cross")
 	_check(_blows.is_empty(), "a punch three metres short hits nothing")
 	_check(_player.stamina < stamina_before - 5.0, "throwing a punch costs stamina (%.0f to %.0f)" % [stamina_before, _player.stamina])
+
+	# --- a worn-out man is heard breathing hard, in his own voice; a fresh one is not heard at all
+	Sfx.history.clear()
+	await _seconds(1.5)
+	_check(not Sfx.history.has("breath_player") and not Sfx.history.has("breath_enemy"), "men with wind left in them are not heard breathing")
+	_enemy.stamina = _enemy.max_stamina
+	_player.stamina = 4.0
+	Sfx.history.clear()
+	await _seconds(1.6)
+	_check(Sfx.history.has("breath_player") and not Sfx.history.has("breath_enemy"), "the player, out of breath, is heard breathing hard (and only him)")
+	_player.stamina = _player.max_stamina
+	_enemy.stamina = 4.0
+	Sfx.history.clear()
+	await _seconds(1.6)
+	_check(Sfx.history.has("breath_enemy") and not Sfx.history.has("breath_player"), "the opponent, out of breath, is heard in his own voice")
+	_enemy.stamina = _enemy.max_stamina
 
 	# --- aim assist: a punch thrown while not quite facing him turns the body to him
 	await _face_off(1.0)
