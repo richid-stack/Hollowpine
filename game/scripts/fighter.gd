@@ -411,7 +411,9 @@ func _physics_process(delta: float) -> void:
 	velocity.x += _push.x
 	velocity.z += _push.z
 	_push = _push.move_toward(Vector3.ZERO, (3.2 if mode == Mode.DOWN else FLOOR_FRICTION) * delta)
-	velocity.y = 0.0 if is_on_floor() else velocity.y - 9.81 * delta
+	_step_up(delta)
+	velocity.y = 0.0 if (is_on_floor() or _climb_hold > 0.0) else velocity.y - 9.81 * delta
+	floor_snap_length = 0.0 if _climb_hold > 0.0 else 0.3
 	move_and_slide()
 	_finish_move(delta)
 	_set_fists()
@@ -833,6 +835,45 @@ func _listen_for_steps() -> void:
 			_planted[i] = true
 			if speed > 0.6:
 				stepped.emit(self, speed)
+
+
+const CLIMB_HEIGHT := 0.3  ## the tallest edge a body steps onto without a thought (a pallet, a kerb); anything taller is a wall
+const CLIMB_HOLD := 0.8  ## the longest a body is carried over a step before gravity takes it again, seconds
+
+var _climb_hold := 0.0  ## while above zero the body is carried over a step: no gravity until it stands on the top
+
+
+## A capsule stops dead at anything taller than its rounded foot, a flat pallet included. When a low edge is in the way
+## and its top is flat and has headroom, the body is lifted onto it, so that it walks over it the way a person does.
+func _step_up(delta: float) -> void:
+	if _climb_hold > 0.0:
+		_climb_hold -= delta
+		var landed := KinematicCollision3D.new()
+		if test_move(global_transform, Vector3(0.0, -0.03, 0.0), landed) and landed.get_normal().y > 0.9:
+			_climb_hold = 0.0  # standing flat on the top
+	if not is_on_floor() or mode == Mode.DOWN:
+		return
+	var reach := Vector3(velocity.x, 0.0, velocity.z) * delta
+	if reach.length() < 0.004 or not test_move(global_transform, reach):
+		return
+	var dir := reach.normalized()
+	var side := Vector3(-dir.z, 0.0, dir.x)
+	var space := get_world_3d().direct_space_state
+	var top := -1.0
+	for lateral: float in [-0.2, 0.0, 0.2]:
+		var at := global_position + dir * 0.38 + side * lateral
+		var query := PhysicsRayQueryParameters3D.create(at + Vector3(0.0, CLIMB_HEIGHT + 0.6, 0.0), at - Vector3(0.0, 0.05, 0.0))
+		query.exclude = [get_rid()]
+		var hit: Dictionary = space.intersect_ray(query)
+		if not hit.is_empty() and float(hit.normal.y) > 0.9:
+			top = maxf(top, float(hit.position.y) - global_position.y)
+	if top < 0.03 or top > CLIMB_HEIGHT:
+		return  # level ground or a wall, not a step
+	var lift := Vector3(0.0, top + 0.005, 0.0)
+	if test_move(global_transform, lift) or test_move(global_transform.translated(lift), reach):
+		return  # no headroom, or the top is still walled off at that height
+	global_position += lift
+	_climb_hold = CLIMB_HOLD
 
 
 func _finish_move(delta: float) -> void:

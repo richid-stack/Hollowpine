@@ -10,6 +10,7 @@ var _player: Player
 var _enemy: Enemy
 var _rig: CameraRig
 var _yard: Yard
+var _peak_y := 0.0  ## the highest the player's feet got during the last walk
 
 
 func _initialize() -> void:
@@ -35,7 +36,9 @@ func _seconds(duration: float) -> void:
 ## Walks towards a point until close to it or out of time. Returns true if it got there.
 func _walk_to(goal: Vector3, limit := 12.0) -> bool:
 	var waited := 0.0
+	_peak_y = 0.0
 	while waited < limit:
+		_peak_y = maxf(_peak_y, _player.global_position.y)
 		var to := goal - _player.global_position
 		to.y = 0.0
 		if to.length() < 0.5:
@@ -130,9 +133,47 @@ func _run() -> void:
 	_check(_enemy.global_position.x > Yard.LANE_X - 2.0 and _enemy.global_position.x < Yard.LANE_X + 2.0,
 		"he stays in the lane")
 
+	await _steps_and_walls()
+
 	print("%d checks, %d failed" % [_checks, _failures])
 	print("TESTS OK" if _failures == 0 else "TESTS FAILED")
 	quit(0 if _failures == 0 else 1)
+
+
+## A low edge is stepped onto, not walked into like a wall: the flat pallet that lies in the lane and a single pallet
+## in the open can be crossed, a stack of four (0.58 m) cannot, and the container beside the lane cannot be climbed.
+func _steps_and_walls() -> void:
+	_enemy.process_mode = Node.PROCESS_MODE_DISABLED  # asleep, and out of the way
+	_enemy.global_position = Vector3(-14.0, 0.0, 14.0)
+	_yard.place("pallet", Vector3(-6.0, 0.0, 4.0), 0.0)
+	for i in 4:
+		_yard.place("pallet", Vector3(-9.0, 0.145 * i, 4.0), 0.0)
+	await _seconds(0.3)
+
+	_player.teleport(Vector3(Yard.LANE_X - 0.4, 0.0, 1.5), PI)
+	await _seconds(0.4)
+	var over_lane := await _walk_to(Vector3(Yard.LANE_X - 0.4, 0.0, -3.5))
+	_check(over_lane, "the player walks over the flat pallet lying in the lane instead of stopping at it")
+	_check(_peak_y > 0.1 and _peak_y < 0.25, "and is lifted by about the height of the pallet while on it (%.2f m)" % _peak_y)
+	await _seconds(0.5)
+	_check(_player.global_position.y < 0.02 and _player.is_on_floor(), "and stands on the ground again on the far side (%.3f m)" % _player.global_position.y)
+
+	_player.teleport(Vector3(-6.0, 0.0, 6.0), PI)
+	await _seconds(0.4)
+	var over_open := await _walk_to(Vector3(-6.0, 0.0, 2.0))
+	_check(over_open and _peak_y > 0.1, "a single pallet in the open is crossed too (reached it: %s, peak %.2f m)" % [over_open, _peak_y])
+
+	_player.teleport(Vector3(-9.0, 0.0, 6.0), PI)
+	await _seconds(0.4)
+	var through_stack := await _walk_to(Vector3(-9.0, 0.0, 2.0), 5.0)
+	_check(not through_stack and _player.global_position.z > 3.0 and _peak_y < 0.05,
+		"a stack of four pallets (0.58 m) is a wall: the player stops at it (z %.2f, peak %.2f m)" % [_player.global_position.z, _peak_y])
+
+	_player.teleport(Vector3(Yard.LANE_X - 0.6, 0.0, -4.0), -PI / 2.0)
+	await _seconds(0.4)
+	var through_container := await _walk_to(Vector3(Yard.LANE_X - 6.0, 0.0, -4.0), 5.0)
+	_check(not through_container and _peak_y < 0.05 and _player.global_position.y < 0.05,
+		"the container beside the lane cannot be climbed (x %.2f, peak %.2f m)" % [_player.global_position.x, _peak_y])
 
 
 ## How many footsteps are in the recent sound history (the history keeps the last 64 events of any kind).
