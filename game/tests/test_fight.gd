@@ -111,6 +111,7 @@ func _run() -> void:
 	_check(Sfx.history.has("hit_face") or Sfx.history.has("hit_light") or Sfx.history.has("hit_heavy"), "a landed blow is heard")
 	_check(Sfx.history.has("hit_kick"), "a kick sounds like a kick")
 	_check(Sfx.history.has("cloth"), "a swing rustles the sleeve")
+	_check(Sfx.limited(), "the main output has a limiter, so layered sounds cannot clip")
 	_check(Sfx.history.has("grunt_hit"), "a man who is struck grunts")
 
 	# --- hands: fists when there is a fight to be had, loose when there is not

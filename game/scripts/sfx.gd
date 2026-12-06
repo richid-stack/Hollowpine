@@ -39,6 +39,7 @@ var _next := 0
 
 func _ready() -> void:
 	instance = self
+	protect_output()
 	for i in VOICES:
 		var voice := AudioStreamPlayer3D.new()
 		voice.unit_size = 12.0  # close combat is heard at full strength
@@ -46,6 +47,25 @@ func _ready() -> void:
 		voice.attenuation_filter_cutoff_hz = 20500.0
 		add_child(voice)
 		_voices.append(voice)
+
+
+## A blow, a grunt, a rustle, footsteps and the night can add up past the loudest level a recording can hold, which is
+## heard as a crackle (the fight video reached 0 dB). A limiter on the main output keeps the sum under it, once.
+static func protect_output() -> void:
+	for i in AudioServer.get_bus_effect_count(0):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectLimiter:
+			return
+	var limiter := AudioEffectLimiter.new()
+	limiter.threshold_db = -6.0
+	limiter.ceiling_db = -1.0
+	AudioServer.add_bus_effect(0, limiter)
+
+
+static func limited() -> bool:
+	for i in AudioServer.get_bus_effect_count(0):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectLimiter:
+			return true
+	return false
 
 
 func _exit_tree() -> void:
