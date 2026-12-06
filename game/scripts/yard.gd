@@ -257,28 +257,25 @@ func _distance() -> void:
 			_cable(tops[i] + side, tops[i + 1] + side, 0.35 + _rng.randf() * 0.12)
 
 
-## A sagging wire between two points, built as a thin three-sided tube.
+## A sagging wire between two points. It is drawn as a line, which is always one pixel wide: a real 3 cm wire is much thinner
+## than a pixel at that distance, and a thin tube of triangles then breaks up into flickering dashes.
 func _cable(from: Vector3, to: Vector3, sag: float) -> void:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var steps := 18
-	var rings: Array = []
+	var points := PackedVector3Array()
+	var steps := 20
 	for i in steps + 1:
 		var t := float(i) / steps
-		var centre := from.lerp(to, t) + Vector3.DOWN * sag * 4.0 * t * (1.0 - t)
-		var ring: Array[Vector3] = []
-		for k in 3:
-			var a := k * TAU / 3.0
-			ring.append(centre + Vector3(0.0, cos(a), sin(a)) * 0.024)  # about 5 cm across: thinner than a pixel at 40 m shows as dashes
-		rings.append(ring)
+		points.append(from.lerp(to, t) + Vector3.DOWN * sag * 4.0 * t * (1.0 - t))
+	var vertices := PackedVector3Array()
 	for i in steps:
-		for k in 3:
-			var n := (k + 1) % 3
-			for v: Vector3 in [rings[i][k], rings[i + 1][k], rings[i + 1][n], rings[i][k], rings[i + 1][n], rings[i][n]]:
-				tool.add_vertex(v)
-	tool.generate_normals()
+		vertices.append(points[i])
+		vertices.append(points[i + 1])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	var wire := ArrayMesh.new()
+	wire.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, arrays)
 	var node := MeshInstance3D.new()
-	node.mesh = tool.commit()
+	node.mesh = wire
 	node.material_override = Materials.named("cable")
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)

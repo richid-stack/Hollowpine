@@ -27,7 +27,10 @@ PREVIEW_COLOURS = {
     "town_cream": (0.5, 0.43, 0.3), "town_ochre": (0.42, 0.22, 0.1), "town_grey": (0.26, 0.26, 0.28),
     "town_blue": (0.16, 0.24, 0.3), "town_brick": (0.28, 0.11, 0.08), "town_trim": (0.34, 0.32, 0.29),
     "town_glass": (0.02, 0.025, 0.035), "lamp_cold": (0.8, 0.9, 1.0),
+    "glass_lit_cool": (0.5, 0.65, 0.9), "glass_lit_dim": (0.6, 0.3, 0.12),
 }
+for _wall in ("town_cream", "town_ochre", "town_grey", "town_blue", "town_brick"):  # the same walls for the night skyline, darker
+    PREVIEW_COLOURS[_wall + "_n"] = tuple(c * 0.4 for c in PREVIEW_COLOURS[_wall])
 
 
 def move(x=0.0, y=0.0, z=0.0, rx=0.0, ry=0.0, rz=0.0):
@@ -711,7 +714,9 @@ def town_block(p, x, y, w, d, h, wall, detail):
             wx = start + column * 1.75
             if rng.random() < 0.07:
                 continue
-            pane = "glass_lit" if rng.random() < WINDOW_LIT else "town_glass"
+            pane = "town_glass"
+            if rng.random() < WINDOW_LIT:  # at night the lit windows are not all the same: mostly warm, some cool, some dim
+                pane = rng.choice(("glass_lit", "glass_lit", "glass_lit_dim", "glass_lit_cool")) if WINDOW_LIT > 0.1 else "glass_lit"
             if not detail:
                 p.box(pane, (0.9, 0.05, 1.15), (wx, front - 0.02, z + 0.05), 0.0)
                 continue
@@ -748,7 +753,8 @@ def skyline(name="skyline", lit=0.06):
     WINDOW_LIT = lit
     p = Prop(name, 18)
     rng = p.rng
-    walls = ("town_cream", "town_ochre", "town_grey", "town_blue", "town_brick", "town_cream")
+    night = "_n" if lit > 0.1 else ""
+    walls = tuple(w + night for w in ("town_cream", "town_ochre", "town_grey", "town_blue", "town_brick", "town_cream"))
     x = -34.0
     while x < 34:  # the near row
         w, h, d = rng.uniform(5, 11), rng.uniform(4.5, 13), rng.uniform(5, 9)

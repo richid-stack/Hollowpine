@@ -96,6 +96,12 @@ static func _glow(colour: Color, energy: float) -> StandardMaterial3D:
 
 
 static func _build(label: String) -> Material:
+	# the far town at night: the same walls, but little but moonlight and haze reaches them, so they are dark and the
+	# lit windows stand out (a wall name with "_n" after it)
+	if label.begins_with("town_") and label.ends_with("_n"):
+		var wall: StandardMaterial3D = _build(label.trim_suffix("_n")).duplicate()
+		wall.albedo_color = wall.albedo_color * Color(0.34, 0.38, 0.5)
+		return wall
 	match label:
 		"brick":
 			return _scanned("brick", Color(0.9, 0.84, 0.8))
@@ -125,12 +131,17 @@ static func _build(label: String) -> Material:
 			return _plain(Color(0.011, 0.011, 0.012), 0.82, 0.0, 0.2)
 		"cable":  # overhead wires: matte black, and haze may not brighten them (a wire thinner than a pixel would flicker)
 			var wire := _plain(Color(0.008, 0.008, 0.01), 0.9)
+			wire.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			wire.disable_fog = true
 			return wire
 		"glass":
 			return _plain(Color(0.015, 0.02, 0.028), 0.06, 0.55)
 		"glass_lit":
 			return _glow(Color(1.0, 0.62, 0.25), 1.6)
+		"glass_lit_cool":  # a television or a tube light
+			return _glow(Color(0.62, 0.78, 1.0), 1.3)
+		"glass_lit_dim":  # a lamp behind a curtain
+			return _glow(Color(1.0, 0.5, 0.18), 0.7)
 		"lamp":
 			return _glow(Color(1.0, 0.76, 0.45), 7.0)
 		"lamp_cold":  # LED floodlights

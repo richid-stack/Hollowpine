@@ -114,6 +114,7 @@ func _night_effects() -> void:
 	e.fog_aerial_perspective = 0.4
 	e.fog_sun_scatter = 0.0
 	e.volumetric_fog_density = 0.012
+	e.volumetric_fog_length = 36.0
 	e.volumetric_fog_albedo = Color(0.58, 0.66, 0.8)
 	e.volumetric_fog_anisotropy = 0.7
 	e.volumetric_fog_gi_inject = 1.0
