@@ -50,6 +50,12 @@ jobs:
           FIGHT_STILL_SIZE: 960x540
           HOLLOWPINE_ONLY: fists,game,heavy
         run: bash tools/preview.sh fightstills
+      - name: Record gun and gear pictures
+        continue-on-error: true
+        env:
+          GUN_STILL_SIZE: 960x540
+          HOLLOWPINE_ONLY: gear,aim,fire,hit,reload
+        run: bash tools/preview.sh fightgun
       - name: Record night yard pictures
         continue-on-error: true
         env:

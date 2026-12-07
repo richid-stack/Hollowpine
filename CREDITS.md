@@ -61,10 +61,12 @@ A second library, kept in a **private** repository because some of its files mus
 Nothing from it is stored in this repository, its Releases or its public builds; the game looks for the files at
 `game/assets/` on the machine that builds it and stays silent where they are missing. Today that is the fight sounds
 (punch and kick impacts, swings, guard hits, falls), the night yard's sounds (footsteps on concrete and in puddles,
-harbour, insects and town hum that play in a loop, a far-off ship's horn and dog) and the men's bodies (breathing,
-grunts, the rustle of cloth), cut from sound-effect recordings the library lists as CC0 or CC BY. Both are **Ship** tier. Two of the night yard's recordings are CC BY and need a credit in
-the game: "city hum night" by klankbeeld and "Room tone night street dog barking far" by LiquidGravitySound (the private
-build writes them, with the rest, into `SOUND-SOURCES.txt` next to the game). The library's own index names the author of every file and says where it came from;
+harbour, insects and town hum that play in a loop, a far-off ship's horn and dog), the men's bodies (breathing,
+grunts, the rustle of cloth) and the pistol (shots, reload, holster, casings, bullet impacts, a bullet passing, the torch switch),
+cut from sound-effect recordings the library lists as CC0 or CC BY. Both are **Ship** tier. Two of the night yard's recordings are CC BY and need a credit in
+the game: "city hum night" by klankbeeld and "Room tone night street dog barking far" by LiquidGravitySound. So are the
+pistol's: OGsoundFX, paulnorthyorks, EvanBoyerman, EminYILDIRIM, Fr3yr, duckduckpony, Sophia_C, CodyGudmundsen,
+Benboncan, PoundSoundUK, kMoon and CGEffex (the private build writes every title, author, licence and page, with the rest, into `SOUND-SOURCES.txt` next to the game). The library's own index names the author of every file and says where it came from;
 the CC BY authors will be credited in the game's credits screen. That per-file list stays in the private repository.
 
 ## Private library (never in this repository, its builds or its Releases)

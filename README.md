@@ -4,8 +4,9 @@ A grounded third-person action thriller (working title), built with Godot 4.7.2 
 
 **Status:** first fight, in the first area. You start at the gate of a night-time container yard in Port Meridian,
 walk across it to a floodlit lane, and meet a man who waits in the dark at the far end of it. Punches, a kick, a
-guard, a dodge, stamina and a knockout. No story yet. The sound (fight, footsteps, breathing, grunts, harbour and night ambience) is
-only in builds made with the owner's private sound library; the public build is silent.
+guard, a dodge, stamina and a knockout. You also carry a 9 mm pistol (draw, aim, fire, reload, torch), a vest, plates and a
+helmet; the gun and the kit are stand-in models for now. No story yet. The sound (fight, footsteps, breathing, grunts, harbour,
+night ambience and the gun) is only in builds made with the owner's private sound library; the public build is silent.
 
 ## Play the latest build (Windows)
 1. Open the **Actions** tab (sign in to GitHub).
@@ -27,7 +28,12 @@ only in builds made with the owner's private sound library; the public build is 
 | Kick | F | B |
 | Guard (raise just before a blow to parry it) | Right mouse button | Left trigger |
 | Dodge | Space | A |
-| Fight again after a knockout | R | Back |
+| Draw or holster the pistol | 1 | D-pad up |
+| Aim (with the pistol in hand; replaces the guard) | Right mouse button | Left trigger |
+| Fire (with the pistol in hand; punches are off) | Left mouse button | Right trigger |
+| Reload | R | X |
+| Torch | T | D-pad right |
+| Fight again after a knockout (R only once it is over) | Backspace or R | Back |
 | Menu (graphics level, full screen, quit) | Esc | Start |
 | Full screen / frame rate | F11 / F3 | |
 

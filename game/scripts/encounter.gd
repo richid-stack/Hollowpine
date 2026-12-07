@@ -55,7 +55,8 @@ func _process(delta: float) -> void:
 		enemy.thinking = true
 	if state != "fighting":
 		_since_end += delta / maxf(Engine.time_scale, 0.001)
-	if Input.is_action_just_pressed("restart"):
+	# Backspace restarts at any time; R (which reloads while the fight is on) starts it again once it is over
+	if Input.is_action_just_pressed("restart") or (state != "fighting" and Input.is_action_just_pressed("reload")):
 		restart()
 
 

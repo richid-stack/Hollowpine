@@ -14,7 +14,7 @@ var _resume := Button.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_hint.text = "WASD move    Shift sprint    Ctrl walk    Mouse look    Q swap shoulder    Esc menu\nLeft click punch (tap again to chain)    E heavy    F kick    Right click hold to guard    Space dodge    R restart"
+	_hint.text = "WASD move    Shift sprint    Ctrl walk    Mouse look    Q swap shoulder    Esc menu\nLeft click punch (tap again to chain)    E heavy    F kick    Right click hold to guard    Space dodge    Backspace restart\n1 draw or holster the pistol    Right click aim    Left click fire    R reload    T torch"
 	_style(_hint, 22)
 	_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 28)
 	_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN

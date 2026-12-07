@@ -29,6 +29,20 @@ const LEVEL := {
 	"cloth": -13.0,
 	"breath_player": -5.0,
 	"breath_enemy": -5.0,
+	"shot_pistol": -1.0,
+	"gun_draw": -10.0,
+	"gun_holster": -10.0,
+	"gun_dry": -8.0,
+	"gun_mag_out": -8.0,
+	"gun_mag_in": -8.0,
+	"gun_slide": -7.0,
+	"gun_casing": -14.0,
+	"impact_concrete": -4.0,
+	"impact_metal": -3.0,
+	"impact_flesh": -5.0,
+	"impact_armour": -4.0,
+	"bullet_whiz": -3.0,
+	"torch_click": -9.0,
 }
 
 var _banks := {}

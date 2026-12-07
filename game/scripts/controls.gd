@@ -12,13 +12,17 @@ const KEYS := {
 	"attack_heavy": [KEY_E],
 	"kick": [KEY_F],
 	"dodge": [KEY_SPACE],
-	"restart": [KEY_R],
+	"restart": [KEY_BACKSPACE],
+	"draw_weapon": [KEY_1],
+	"reload": [KEY_R],
+	"torch": [KEY_T],
 	"pause": [KEY_ESCAPE],
 	"fullscreen": [KEY_F11],
 	"stats": [KEY_F3],
 }
 const MOUSE := {
 	"attack_light": [MOUSE_BUTTON_LEFT],
+	"fire": [MOUSE_BUTTON_LEFT],
 	"guard": [MOUSE_BUTTON_RIGHT],
 }
 const BUTTONS := {
@@ -29,6 +33,9 @@ const BUTTONS := {
 	"kick": [JOY_BUTTON_B],
 	"dodge": [JOY_BUTTON_A],
 	"restart": [JOY_BUTTON_BACK],
+	"draw_weapon": [JOY_BUTTON_DPAD_UP],
+	"reload": [JOY_BUTTON_X],
+	"torch": [JOY_BUTTON_DPAD_RIGHT],
 	"pause": [JOY_BUTTON_START],
 }
 const AXES := {
@@ -41,6 +48,7 @@ const AXES := {
 	"look_up": [JOY_AXIS_RIGHT_Y, -1.0],
 	"look_down": [JOY_AXIS_RIGHT_Y, 1.0],
 	"guard": [JOY_AXIS_TRIGGER_LEFT, 1.0],
+	"fire": [JOY_AXIS_TRIGGER_RIGHT, 1.0],
 }
 
 
@@ -82,7 +90,9 @@ static func read_movement() -> Dictionary:
 	}
 
 
-## Movement plus the fight: guard held, and a strike or dodge pressed this moment.
+## Movement plus the fight: guard held, and a strike or dodge pressed this moment. With a gun in the hand the same
+## buttons mean something else (guard is aim, the left button is the trigger); the fighter decides which, from `trigger`,
+## `trigger_pressed`, `draw`, `reload` and `torch`.
 static func read_fight() -> Dictionary:
 	var wanted := read_movement()
 	wanted["guard"] = Input.is_action_pressed("guard")
@@ -94,4 +104,8 @@ static func read_fight() -> Dictionary:
 		wanted["attack"] = "light"
 	if Input.is_action_just_pressed("dodge"):
 		wanted["dodge"] = true
+	wanted["trigger"] = Input.is_action_pressed("fire")
+	for press: String in ["fire", "draw_weapon", "reload", "torch"]:
+		if Input.is_action_just_pressed(press):
+			wanted[{"fire": "trigger_pressed", "draw_weapon": "draw"}.get(press, press)] = true
 	return wanted

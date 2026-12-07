@@ -1,0 +1,23 @@
+{
+  "pistol": {
+    "label": "9 mm pistol",
+    "kind": "pistol",
+    "magazine": 15,
+    "reserve": 45,
+    "rate": 0.16,
+    "auto": false,
+    "damage": 20,
+    "zones": {"head": 3.4, "neck": 2.2, "chest": 1.0, "abdomen": 1.0, "pelvis": 0.9, "arm": 0.45, "leg": 0.6},
+    "range": 80,
+    "falloff": [30, 80, 0.5],
+    "spread": {"aim": 0.3, "hip": 2.2, "move": 1.4, "bloom": 0.55, "bloom_max": 2.4, "recover": 2.6},
+    "recoil": {"pitch": 1.15, "yaw": 0.4, "kick": 0.05, "recover": 7.0},
+    "push": 0.22,
+    "stun": 0.32,
+    "penetration": 0.1,
+    "draw": 0.45,
+    "holster": 0.4,
+    "reload": 1.9,
+    "reload_empty": 2.35
+  }
+}

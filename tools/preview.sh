@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Plays the game on a virtual screen and records still pictures and a short tour video.
 # Software rendering (no graphics card): checks appearance only, says nothing about speed.
-#   bash tools/preview.sh [stills|movie|all|fightstills|fight|area|areawalk]
+#   bash tools/preview.sh [stills|movie|all|fightstills|fightgun|fight|area|areawalk]
 #   HOLLOWPINE_ONLY=3_yard bash tools/preview.sh stills     one picture only
 set -euo pipefail
 cd "$(dirname "$0")/.."; source tools/env.sh
@@ -57,6 +57,17 @@ if [ "$WANT" = fightstills ]; then
   done
   ls fists_*.png > /dev/null 2>&1 && montage fists_*.png -tile 4x -geometry 640x360+2+2 -background '#101010' "$OUT/strip_fists.jpg" || true
   ls "$OUT"/*.jpg
+fi
+if [ "$WANT" = fightgun ]; then
+  echo "== the pistol, picture by picture"
+  HOLLOWPINE_LOADOUT="${HOLLOWPINE_LOADOUT:-full}" play fightgun "${GUN_STILL_SIZE:-1280x720}" --fixed-fps 30 || echo "(gun pictures stopped early, using what was taken)"
+  ls "$OUT"/fightgun/*.png > /dev/null 2>&1 || { echo "no gun pictures were taken"; exit 1; }
+  cd "$OUT/fightgun"
+  for f in gun_*.png; do convert "$f" -quality 92 "$OUT/${f%.png}.jpg"; done
+  for group in gun_1_gear gun_2_low gun_3_aim gun_4_fire gun_5_hit gun_6_reload gun_8_heavy; do
+    ls ${group}_*.png > /dev/null 2>&1 && montage ${group}_*.png -tile 2x -geometry 960x540+2+2 -background '#101010' "$OUT/strip_${group}.jpg"
+  done
+  ls "$OUT"/gun_*.jpg "$OUT"/strip_gun_*.jpg 2>/dev/null
 fi
 if [ "$WANT" = fight ]; then
   echo "== recorded fight"

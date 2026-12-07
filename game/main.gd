@@ -7,6 +7,8 @@ extends Node3D
 ##   HOLLOWPINE_FIGHT=1|0              force the yard fight on or off (on in normal play, off in tests and tours)
 ##   HOLLOWPINE_AREA=night|dusk        night is chapter 1's container yard (normal play); dusk is the open test yard
 ##                                     (tests, tours and the recorded fight)
+##   HOLLOWPINE_LOADOUT=none|light|full|heavy   what the player carries (full in normal play, none in tests and tours)
+##   HOLLOWPINE_ENEMY_LOADOUT=none|vest|armed   what the opponent carries (none unless asked)
 
 const SETTINGS := "user://settings.cfg"
 
@@ -49,6 +51,7 @@ func _ready() -> void:
 	if OS.get_environment("HOLLOWPINE_QUALITY") != "":
 		quality = OS.get_environment("HOLLOWPINE_QUALITY")
 	atmosphere.apply_quality(quality, get_viewport())
+	Torch.shadows = quality != "lowest"
 
 	var fight := OS.get_environment("HOLLOWPINE_FIGHT")
 	if fight == "1" or (fight == "" and (not automated or capture.begins_with("fight") or capture.begins_with("area"))):
@@ -65,6 +68,12 @@ func _ready() -> void:
 		add_child(fight_hud)
 		encounter.hud = fight_hud
 
+	var loadout := OS.get_environment("HOLLOWPINE_LOADOUT")
+	if loadout == "":
+		loadout = "none" if automated else "full"
+	Loadout.apply(player, loadout)
+	if encounter != null:
+		Loadout.apply(encounter.enemy, OS.get_environment("HOLLOWPINE_ENEMY_LOADOUT") if OS.get_environment("HOLLOWPINE_ENEMY_LOADOUT") != "" else "none")
 	if area == "night":
 		_fill_light(player)
 		if encounter != null:
@@ -114,6 +123,7 @@ func _default_quality() -> String:
 func set_quality(level: String) -> void:
 	quality = level
 	atmosphere.apply_quality(level, get_viewport())
+	Torch.shadows = level != "lowest"
 	var settings := ConfigFile.new()
 	settings.set_value("graphics", "quality", level)
 	settings.save(SETTINGS)

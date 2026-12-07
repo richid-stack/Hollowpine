@@ -30,6 +30,8 @@ var _clock := 0.0
 var _shake := 0.0  ## metres of shake, dying away
 var _fov_kick := 0.0  ## degrees of zoom punch, dying away
 var _fov := 60.0
+var _recoil_pitch := 0.0  ## radians the view has climbed from a shot and is settling back from
+var _recoil_yaw := 0.0
 
 
 func _ready() -> void:
@@ -67,9 +69,40 @@ func kick(strength: float) -> void:
 	_fov_kick = maxf(_fov_kick, minf(strength, 4.0) * 1.1)
 
 
+## A shot kicks the view up and a little sideways. Half of the climb stays (the player pulls the aim back down, as with
+## a real pistol); the other half is a quick kick that settles by itself.
+func recoil(pitch_degrees: float, yaw_degrees: float) -> void:
+	var p := deg_to_rad(pitch_degrees)
+	var y := deg_to_rad(yaw_degrees)
+	pitch = clampf(pitch + p * 0.5, -1.1, 0.7)
+	yaw = wrapf(yaw - y * 0.5, -PI, PI)
+	_recoil_pitch += p * 0.5
+	_recoil_yaw -= y * 0.5
+	kick(0.45)
+
+
+## The way the camera looks, as a unit vector in the world.
+func view_direction() -> Vector3:
+	return -camera.global_transform.basis.z
+
+
+## The spot in the middle of the picture: the first wall or body the view runs into (or a far point in open air).
+## This is where a gun aimed from this camera sends its rounds.
+func aim_point() -> Vector3:
+	var origin := camera.global_position
+	var dir := view_direction()
+	var found := Ballistics.trace(get_world_3d().direct_space_state, origin, dir, 160.0, [target])
+	return found.point
+
+
+func _aim_strength() -> float:
+	return target.gun.aim_amount if target.gun != null and target.gun.in_hand() else 0.0
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		look(event.relative.x * MOUSE, event.relative.y * MOUSE)
+		var slow := lerpf(1.0, 0.65, _aim_strength())  # a steadier, slower hand when aiming
+		look(event.relative.x * MOUSE * slow, event.relative.y * MOUSE * slow)
 	elif event.is_action_pressed("swap_shoulder"):
 		side = -side
 
@@ -91,19 +124,24 @@ func _follow(delta: float) -> void:
 		foe = opponent.get_global_transform_interpolated().origin
 		gap = Vector2(foe.x - feet.x, foe.z - feet.z).length()
 	combat = lerpf(combat, smoothstep(10.0, 5.0, gap), 1.0 - exp(-3.0 * delta)) if delta > 0.0 else combat
-	if delta > 0.0 and combat > 0.35 and _since_look > 0.8:
+	var armed := target.gun != null and target.gun.in_hand()
+	var aim := _aim_strength()
+	if delta > 0.0 and combat > 0.35 and _since_look > 0.8 and not armed:
 		# Ease the view round towards the opponent unless the player is steering it.
 		yaw = wrapf(lerp_angle(yaw, _fight_yaw(feet, foe), 1.0 - exp(-1.5 * combat * delta)), -PI, PI)
 	var goal := feet + Vector3(0.0, PIVOT_HEIGHT, 0.0)
-	goal += Vector3(foe.x - feet.x, 0.0, foe.z - feet.z) * 0.26 * combat
+	goal += Vector3(foe.x - feet.x, 0.0, foe.z - feet.z) * 0.26 * combat * (0.0 if armed else 1.0)
 	var quick := 1.0 - exp(-18.0 * delta)
 	var calm := 1.0 - exp(-9.0 * delta)
 	_focus = Vector3(lerpf(_focus.x, goal.x, quick), lerpf(_focus.y, goal.y, calm), lerpf(_focus.z, goal.z, quick))
 	_side = lerpf(_side, side, 1.0 - exp(-8.0 * delta))
-	var turn := Basis.from_euler(Vector3(pitch, yaw, 0.0))
-	var offset := turn.x * lerpf(shoulder, shoulder * 1.2, combat) * _side
+	_recoil_pitch *= exp(-7.0 * delta)
+	_recoil_yaw *= exp(-7.0 * delta)
+	var turn := Basis.from_euler(Vector3(pitch + _recoil_pitch, yaw + _recoil_yaw, 0.0))
+	var offset := turn.x * lerpf(shoulder, shoulder * 1.2, combat) * _side * (1.0 + 0.22 * aim)
 	var over := _focus + offset * _clear(_focus, offset)
 	var wanted := lerpf(distance, minf(distance, 2.35), combat)
+	wanted = lerpf(wanted, 1.85, aim)  # aiming brings the camera in close behind the shoulder
 	var back := turn.z * wanted
 	var allowed := wanted * _clear(over, back)
 	# Pull in at once when something is in the way; drift back out gently.
@@ -117,7 +155,7 @@ func _follow(delta: float) -> void:
 	_fov_kick = _fov_kick * exp(-10.0 * delta)
 	camera.global_transform = place
 	var rush := smoothstep(Fighter.JOG, Fighter.SPRINT, target.speed)
-	_fov = lerpf(_fov, 60.0 + 9.0 * rush, 1.0 - exp(-5.0 * delta))
+	_fov = lerpf(_fov, lerpf(60.0 + 9.0 * rush, 46.0, aim), 1.0 - exp(-7.0 * delta))
 	camera.fov = _fov - _fov_kick
 	target.set_body_hidden(current < 0.5)
 

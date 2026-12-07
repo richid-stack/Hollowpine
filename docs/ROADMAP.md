@@ -8,7 +8,7 @@ before building the campaign. Every milestone ends with pictures, a Windows buil
 | 0 | Pipeline | GitHub builds the assets, tests the game, renders pictures and produces a Windows build | Done |
 | 1 | Movement and camera | A realistic character walks, jogs, sprints and turns convincingly in a test yard | **In review** |
 | 2 | One hand-to-hand fight | One encounter that feels heavy and dangerous: strikes, blocks, getting hit, stamina, one enemy who reacts | **In progress** (first version playable; see below) |
-| 3 | Firearm | One weapon with believable handling, reloading, limited ammunition and enemy reactions | |
+| 3 | Firearm | One weapon with believable handling, reloading, limited ammunition and enemy reactions | **In progress** (pistol, armour and gear playable; see below) |
 | 4 | One detailed urban area | A street or compound at final quality, with sound | **In progress** (night yard first version; see below) |
 | 5 | Enemy behaviour | Enemies communicate, take cover, flank, search and retreat | |
 | 6 | Investigation | Examine a scene, collect evidence, connect facts, be able to be wrong | |
@@ -79,7 +79,7 @@ open yard at dusk is kept for the tests, the tours and the recorded fight video.
   `hollowpine/make_area_sounds.py` and `hollowpine/make_body_sounds.py` in the private repository (silent in public builds).
 - **Choosing the yard.** `HOLLOWPINE_AREA=night` or `dusk`. Pictures of the night yard:
   `HOLLOWPINE_ONLY=a1,a5 bash tools/preview.sh area` (shot names are in `Director._area_shots`). The build workflow
-  publishes four of them to the `ci-previews` branch.
+  publishes eight of them to the `ci-previews` branch.
 - **Tests.** `game/tests/test_area.gd` (23 checks): the lane width and clear run, the gate to the lane is walkable,
   the camera is not inside a container, the opponent waits until you are close, footsteps happen only when moving,
   the beds play and loop, a pallet is stepped over, a stack of four pallets and a container are walls.
@@ -88,3 +88,44 @@ open yard at dusk is kept for the tests, the tours and the recorded fight video.
 Still to do for this milestone: look at the real-texture pictures from the build and fix what is wrong, listen to
 the sounds and adjust their levels, evidence to examine at the cleaned patch (milestone 6), weather (rain), more
 variety in the windows and the props, and frame rate on a real graphics chip.
+
+
+## Guns, armour and gear (7 December 2026, milestone 3)
+The player starts with a 9 mm pistol in a hip holster, a belt, a torch and, in normal play, a vest, plates and a helmet.
+It is the first version: the logic, the camera, the posing and the numbers are done and tested; the models are stand-ins.
+- **Controls.** 1 draws or holsters the pistol. With it in hand, the right mouse button aims (the camera comes in over the
+  shoulder, the mouse slows, the view narrows), the left mouse button fires, R reloads, T switches the torch on and off,
+  F still kicks. Punches are off while a gun is in hand. Backspace starts the fight over at any time; R does it only
+  once the fight is over. On a controller: D-pad up draws, left trigger aims, right trigger fires, X reloads, D-pad right is the torch.
+- **The pistol.** Fifteen rounds in the magazine and 45 spare. A reload with a round still in the gun leaves one in the
+  chamber (15 + 1); an empty gun takes longer and the slide is racked. A pull on an empty gun is a click; a second click reloads.
+- **Shooting.** A bullet arrives at once at the spot under the crosshair, thrown a little off by chance: tight when you
+  aim (0.3 degrees), loose from the hip (2.2), worse when you move and when you fire fast. Every shot kicks the camera
+  up and sideways; half of the kick stays until you pull back. Damage depends on where it lands (head 3.4 times, neck 2.2,
+  chest and belly 1, hips 0.9, legs 0.6, arms 0.45 of the base 20) and fades with distance from 30 m to half at 80 m. The
+  bullet looks for the man's real body shapes (head, neck, chest, belly, hips, arms, legs), not one box. A bullet cannot
+  be guarded against or dodged. A man who is hit staggers or falls through the same hit system as a punch.
+- **Armour.** A vest, plates and a helmet each take a share of what lands on the zone they cover (vest 72%, plates 90% of
+  a body shot; helmet 60% of a head shot; less against blows). They wear out: full effect above half their strength, then less, then none.
+  Kit has weight and slows the run. Thin lines above the health bar show the armour that is left. A vest does nothing for the head.
+- **Gear.** The holster and belt, magazine pouches and the torch. The torch rides on the gun's rail when the gun is up
+  and is held out at the chest otherwise; it casts shadows except on the lowest graphics level.
+- **Setting it up.** `HOLLOWPINE_LOADOUT=none|light|full|heavy|vest|armed` and `HOLLOWPINE_ENEMY_LOADOUT` choose what each
+  man wears and carries (normal play: full for you, nothing for him). The numbers are in `game/data/weapons.json` and `game/data/gear.json`.
+- **Look.** The gun is a box-built pistol and the vest and helmet are shapes fitted to the measured body, until real
+  models exist. A private build can use real ones: `res://assets/weapons/<name>.glb` and `res://assets/gear/<item>.glb`.
+  The arms are posed by code (two-bone arm solver) so that the hands hold the gun; there is no recorded gun movement yet.
+- **Sound.** Shot, draw, holster, magazine out and in, slide, dry click, casings, bullet impacts on concrete, metal, flesh and
+  armour, a bullet passing close and the torch switch, cut from recordings in the private library by
+  `hollowpine/make_gun_sounds.py` (silent in public builds).
+- **Tests.** `game/tests/test_firearm.gd` (68 checks): the tables, the ray and body-shape geometry, holstered start, draw and
+  holster, punches off with a gun in hand, accuracy, every body zone and its damage, a miss beside the shoulder, a hit on the
+  ground (mark and sound), distance fall-off, ammunition and reloads, the dry click and automatic reload, a man put down by
+  shots, vest, plates and helmet and their wear, kit weight slowing the run, an armed enemy shooting the player.
+- **Pictures.** `HOLLOWPINE_ONLY=holster,gear,low,aim,fire,hit,reload,away GUN_STILL_SIZE=960x540 bash tools/preview.sh fightgun`
+  (`gun_1_holstered`, `gun_1_gear_*`, `gun_8_heavy_*`, `gun_2_low_*`, `gun_3_aim_*`, `gun_4_fire_*`, `gun_5_hit_*`,
+  `gun_6_reload_*`, `gun_7_holstering`). The build workflow publishes the gear, aim, fire, hit and reload ones.
+
+Still to do for this milestone: the enemy does not use a gun yet (no ranged behaviour in his brain), real models for the
+pistol, vest, plates and helmet, recorded hand and body movement for drawing, reloading and shooting (Mixamo pistol clips,
+private builds only), listening to the gun sounds and adjusting their levels, a rifle or shotgun, taking cover, and frame rate on a real graphics chip.

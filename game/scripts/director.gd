@@ -44,6 +44,9 @@ func _ready() -> void:
 	elif mode == "fightstills":
 		set_physics_process(false)
 		_fight_stills()
+	elif mode == "fightgun":
+		set_physics_process(false)
+		_gun_stills()
 	elif mode == "areastills":
 		set_physics_process(false)
 		_take_shots(_area_shots())
@@ -399,6 +402,102 @@ func _fight_stills() -> void:
 		await _save("game_ko_falling")
 		await _frames(60)
 		await _save("game_ko_down")
+	print("STILLS OK")
+	get_tree().quit()
+
+
+## The pistol, picture by picture: holstered, drawn, raised, fired, hit, reloaded, holstered again. The player's side is
+## +X (he faces north, -Z), so a camera at +X sees the gun side. HOLLOWPINE_ONLY=aim,fire keeps only some of the groups
+## (holster, low, aim, fire, hit, reload, away).
+func _gun_stills() -> void:
+	var player: Player = main.player
+	var enemy: Enemy = main.encounter.enemy
+	var rig: CameraRig = main.rig
+	var only := OS.get_environment("HOLLOWPINE_ONLY").split(",", false)
+	var want := func(group: String) -> bool: return only.is_empty() or group in only
+	enemy.thinking = false
+	var gun := player.gun
+	gun.fired.connect(func(shot: Dictionary) -> void: print("STILLS shot %s, %s, %.1f degrees" % [shot.surface, shot.result.get("zone", shot.result.kind), shot.spread]))
+	var free := Camera3D.new()
+	add_child(free)
+	free.fov = 34.0
+	await _frames(int(OS.get_environment("HOLLOWPINE_SETTLE")) if OS.get_environment("HOLLOWPINE_SETTLE") != "" else 20)
+	await _stage(7.0)
+	var chest := enemy.bone_point("Spine2")
+	var me := player.global_position
+	var side := Vector3(2.5, 1.15, me.z)
+	var front := Vector3(1.7, 1.4, me.z - 2.2)
+	var back := Vector3(-1.5, 1.75, me.z + 1.6)
+	free.make_current()
+	free.look_at_from_position(side, me + Vector3(0.0, 1.0, 0.0))
+	if want.call("holster"):
+		await _save("gun_1_holstered")
+		free.look_at_from_position(Vector3(1.3, 1.5, me.z - 2.0), me + Vector3(0.0, 1.15, 0.0))
+		await _save("gun_1_gear_front")
+		free.look_at_from_position(Vector3(-1.2, 1.5, me.z + 2.1), me + Vector3(0.0, 1.15, 0.0))
+		await _save("gun_1_gear_back")
+		free.look_at_from_position(side, me + Vector3(0.0, 1.0, 0.0))
+	if want.call("gear"):
+		Loadout.apply(player, "heavy")
+		await _frames(6)
+		free.look_at_from_position(Vector3(1.4, 1.5, me.z - 1.9), me + Vector3(0.0, 1.2, 0.0))
+		await _save("gun_8_heavy_front")
+		free.look_at_from_position(Vector3(-1.3, 1.6, me.z + 1.7), me + Vector3(0.0, 1.2, 0.0))
+		await _save("gun_8_heavy_back")
+		free.look_at_from_position(side, me + Vector3(0.0, 1.0, 0.0))
+	player.command = {"draw": true}
+	await _frames(24)
+	if want.call("low"):
+		await _save("gun_2_low_side")
+		free.look_at_from_position(front, me + Vector3(0.0, 1.1, 0.0))
+		await _save("gun_2_low_front")
+	player.command = {"guard": true, "aim_at": chest}
+	await _frames(24)
+	if want.call("aim"):
+		free.look_at_from_position(side, me + Vector3(0.0, 1.35, -0.3))
+		await _save("gun_3_aim_side")
+		free.look_at_from_position(front, me + Vector3(0.0, 1.3, -0.2))
+		await _save("gun_3_aim_front")
+		free.look_at_from_position(back, me + Vector3(0.0, 1.35, -1.5))
+		await _save("gun_3_aim_back")
+		rig.camera.make_current()
+		await _frames(12)
+		await _save("gun_3_aim_game")
+	if want.call("fire"):
+		rig.camera.make_current()
+		player.command = {"guard": true, "aim_at": chest, "trigger_pressed": true}
+		await _frames(1)
+		await _save("gun_4_fire_game")
+		await _frames(20)
+		free.make_current()
+		free.look_at_from_position(side, me + Vector3(0.0, 1.35, -0.3))
+		player.command = {"guard": true, "aim_at": enemy.bone_point("Spine2"), "trigger_pressed": true}
+		await _frames(1)
+		await _save("gun_4_fire_side")
+	if want.call("hit"):
+		await _frames(18)
+		free.make_current()
+		player.command = {"guard": true, "aim_at": enemy.bone_point("Spine2"), "trigger_pressed": true}
+		var foe := enemy.global_position
+		free.look_at_from_position(foe + Vector3(1.4, 1.5, 1.6), enemy.bone_point("Spine2"))
+		await _frames(3)
+		await _save("gun_5_hit_a")
+		await _frames(6)
+		await _save("gun_5_hit_b")
+	if want.call("reload"):
+		await _frames(30)
+		free.make_current()
+		free.look_at_from_position(side, me + Vector3(0.0, 1.2, -0.2))
+		player.command = {"guard": false, "aim_at": enemy.bone_point("Spine2"), "reload": true}
+		for i in 4:
+			await _frames(8 if i > 0 else 10)
+			await _save("gun_6_reload_%d" % i)
+	if want.call("away"):
+		await _frames(70)
+		player.command = {"draw": true}
+		await _frames(7)
+		free.look_at_from_position(side, me + Vector3(0.0, 1.0, 0.0))
+		await _save("gun_7_holstering")
 	print("STILLS OK")
 	get_tree().quit()
 

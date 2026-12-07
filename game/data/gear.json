@@ -1,0 +1,33 @@
+{
+  "vest": {
+    "label": "Soft body armour",
+    "zones": ["chest", "abdomen"],
+    "durability": 60,
+    "ranged": 0.72,
+    "melee": 0.3,
+    "weight": 3.2,
+    "note": "Stops pistol rounds while it is fresh; each stopped round wears it. The blow still shoves the man."
+  },
+  "plates": {
+    "label": "Plate carrier",
+    "zones": ["chest", "abdomen"],
+    "durability": 110,
+    "ranged": 0.9,
+    "melee": 0.45,
+    "weight": 7.5,
+    "note": "Heavier, stops much more, slows the wearer."
+  },
+  "helmet": {
+    "label": "Helmet",
+    "zones": ["head"],
+    "durability": 40,
+    "ranged": 0.6,
+    "melee": 0.4,
+    "weight": 1.4,
+    "cover": 0.3,
+    "note": "Covers the top of the head, not the face."
+  },
+  "holster": {"label": "Belt holster", "weight": 0.4},
+  "torch": {"label": "Torch", "range": 28.0, "angle": 24.0, "energy": 5.0, "weight": 0.3},
+  "pouches": {"label": "Magazine pouches", "weight": 0.5}
+}

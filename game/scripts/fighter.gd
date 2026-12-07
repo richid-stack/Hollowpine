@@ -68,7 +68,27 @@ const HEAD_HEIGHT := 1.42
 const BODY_HEIGHT := 0.8
 const CHAIN_WINDOW := 0.35  ## seconds after a strike in which the next one continues the combination
 
+## Every fighter in the scene, so that a bullet can find the bodies it passes through (see Ballistics).
+static var roster: Array[Fighter] = []
+
+## The part of the body a bullet hit, as the melee code names it ("head", "body", "legs", "arms").
+const ZONE_REGION := {"head": "head", "neck": "head", "chest": "body", "abdomen": "body", "pelvis": "body",
+	"arm": "arms", "leg": "legs"}
+## The parts of a body that a bullet can hit, as capsules along the skeleton: zone, first bone, second bone, radius.
+const BODY_PARTS := [
+	["neck", "Neck", "Head", 0.055],
+	["chest", "Spine1", "Spine2", 0.19],
+	["abdomen", "Hips", "Spine1", 0.165],
+	["arm", "LeftArm", "LeftForeArm", 0.05], ["arm", "LeftForeArm", "LeftHand", 0.042],
+	["arm", "RightArm", "RightForeArm", 0.05], ["arm", "RightForeArm", "RightHand", 0.042],
+	["leg", "LeftUpLeg", "LeftLeg", 0.095], ["leg", "LeftLeg", "LeftFoot", 0.06], ["leg", "LeftFoot", "LeftToeBase", 0.05],
+	["leg", "RightUpLeg", "RightLeg", 0.095], ["leg", "RightLeg", "RightFoot", 0.06], ["leg", "RightFoot", "RightToeBase", 0.05],
+]
+
 var camera: CameraRig
+## The firearm this man carries, if any (see equip_gun), and what he wears and carries besides.
+var gun: Firearm
+var gear := Gear.new()
 ## Set by tests and the preview recorder to drive the character instead of the keyboard.
 var command: Dictionary = {}
 var accepts_input := true
@@ -126,10 +146,16 @@ var _reaction: Reaction
 var _fists: FistPose
 var _dodge_time := 0.0
 var _since_hurt := 10.0
+var _aim_at: Variant = null  ## a world point given by a test, the recorder or the enemy's brain; null means "where the camera looks"
+var _aim_pose: AimPose
+var _torch: Torch
+var _worn: Array[Node3D] = []  ## the visible parts of the gear (see GearModel)
+var _bones := {}  ## bone name -> index, looked up once
 static var _freeze_serial := 0
 
 
 func _ready() -> void:
+	roster.append(self)
 	floor_snap_length = 0.3
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.3
@@ -152,7 +178,128 @@ func _ready() -> void:
 	_skeleton.add_child(_reaction)
 	_fists = FistPose.new()
 	_skeleton.add_child(_fists)
+	_aim_pose = AimPose.new()
+	_aim_pose.fighter = self
+	_skeleton.add_child(_aim_pose)  # last, so it has the final say over arms and spine
+	gear.changed.connect(_wear_gear)
+	_wear_gear()
 	_build_animation_tree()
+
+
+func _exit_tree() -> void:
+	roster.erase(self)
+
+
+## Shows what the man is wearing: armour, helmet, belt and holster on the body, and the torch (a light on the pistol's rail
+## while he has the gun out, in the hand otherwise).
+func _wear_gear() -> void:
+	for node: Node3D in _worn:
+		if is_instance_valid(node):
+			node.queue_free()
+	_worn = GearModel.build(_skeleton, gear)
+	if gear.has("torch") and _torch == null:
+		_torch = Torch.new()
+		_skeleton.add_child(_torch)
+	elif not gear.has("torch") and _torch != null:
+		_torch.queue_free()
+		_torch = null
+	if _torch != null and gun != null:
+		_torch.lens = gun.mount_light()
+
+
+func torch() -> Torch:
+	return _torch
+
+
+## Puts a firearm in this man's holster (it starts holstered, with a full magazine and the gun's own spare rounds).
+func equip_gun(weapon: String) -> Firearm:
+	if gun != null:
+		gun.queue_free()
+	gun = Firearm.new()
+	gun.weapon_name = weapon
+	gun.shooter = self
+	_skeleton.add_child(gun)  # in the skeleton's space, so the gun is placed with the same numbers as the bones
+	if _torch != null:
+		_torch.lens = gun.mount_light()
+	return gun
+
+
+## A shot pushes the man who fired it back a little (the spine answers, as it does to a blow).
+func kick_back(strength: float) -> void:
+	_reaction.hit("chest", Vector3(0.0, 0.0, -1.0), strength)
+
+
+## The skeleton, for the parts that pose the body (the gun and the arms).
+func skeleton() -> Skeleton3D:
+	return _skeleton
+
+
+## A bone's index in the skeleton, looked up once.
+func bone(name: String) -> int:
+	if not _bones.has(name):
+		_bones[name] = _skeleton.find_bone(name)
+	return _bones[name]
+
+
+## Where a bone is in the world right now.
+func bone_point(name: String) -> Vector3:
+	return _skeleton.global_transform * _skeleton.get_bone_global_pose(bone(name)).origin
+
+
+## The capsules a bullet can hit, in the world, as they are this moment: {"zone", "a", "b", "r"}.
+func body_volumes() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var head := bone_point("Head")
+	var up := (head - bone_point("Neck")).normalized()
+	out.append({"zone": "head", "a": head + up * 0.025, "b": head + up * 0.125, "r": 0.09})
+	for part: Array in BODY_PARTS:
+		out.append({"zone": part[0], "a": bone_point(part[1]), "b": bone_point(part[2]), "r": part[3]})
+	var hips := bone_point("Hips")
+	out.append({"zone": "pelvis", "a": hips + Vector3(0.0, -0.07, 0.0), "b": hips + Vector3(0.0, -0.07, 0.0), "r": 0.15})
+	return out
+
+
+## Where a ray meets this body: {"distance", "point", "normal", "zone", "height_fraction"}, or {} if it passes by or
+## the body is further away than `reach`.
+func trace_body(from: Vector3, dir: Vector3, reach: float) -> Dictionary:
+	if _skeleton == null or not is_inside_tree():
+		return {}
+	var best := {}
+	var nearest := reach
+	for volume: Dictionary in body_volumes():
+		var t := Ballistics.ray_capsule(from, dir, volume.a, volume.b, volume.r)
+		if t < 0.0 or t > nearest:
+			continue
+		nearest = t
+		var point := from + dir * t
+		var axis: Vector3 = volume.b - volume.a
+		var along := 0.0
+		if axis.length_squared() > 0.000001:
+			along = clampf((point - volume.a).dot(axis) / axis.length_squared(), 0.0, 1.0)
+		var closest: Vector3 = (volume.a as Vector3).lerp(volume.b, along)
+		var span: float = axis.length() + 2.0 * float(volume.r)
+		var height := clampf(((point - volume.a).dot(axis.normalized() if axis.length() > 0.0 else Vector3.UP) + float(volume.r)) / span, 0.0, 1.0)
+		best = {"distance": t, "point": point, "normal": (point - closest).normalized(), "zone": volume.zone, "height_fraction": height}
+	return best
+
+
+## The world point this man is aiming at: one given to him (tests, the recorder, an enemy's brain), or else the spot in
+## the middle of the camera's picture, or else straight ahead.
+func aim_point() -> Vector3:
+	if _aim_at != null:
+		return _aim_at
+	if camera != null:
+		return camera.aim_point()
+	return bone_point("Head") + Vector3(sin(heading), 0.0, cos(heading)) * 30.0
+
+
+## The unit vector from the middle of the shoulders to the aim point.
+func aim_direction() -> Vector3:
+	var shoulders := (bone_point("LeftArm") + bone_point("RightArm")) * 0.5
+	var way := aim_point() - shoulders
+	if way.length() < 1.0:  # a wall an arm's length away: the camera's own direction is the steadier guide
+		return camera.view_direction() if camera != null else Vector3(sin(heading), 0.0, cos(heading))
+	return way.normalized()
 
 
 ## Moves the character somewhere at once, standing still.
@@ -182,6 +329,10 @@ func recover_fully() -> void:
 	_dodge_time = 0.0
 	guard_amount = 0.0
 	collision_layer = 1
+	if gun != null:
+		gun.refill()
+	for item: String in gear.items.keys():
+		gear.equip(item)  # fresh armour
 	_enter("move")
 
 
@@ -363,13 +514,18 @@ func _enter(state: String) -> void:
 ## What this fighter wants to do this moment. Player and Enemy replace it.
 ## Keys: move (Vector2, relative to the camera), dir (Vector3 in the world, wins over move), walk, sprint,
 ## guard (held), attack (a strike name, once), dodge (once).
+## With a gun: draw (once: draws or holsters), guard (held: aims), trigger (held), trigger_pressed (once), reload (once),
+## torch (once: light on or off), aim_at (a world point to aim at, instead of where the camera looks).
 func _intent() -> Dictionary:
 	var wanted := command.duplicate()
-	# strikes and dodges are single presses: once read they are cleared
+	# strikes, dodges and the gun's buttons are single presses: once read they are cleared
 	if command.has("attack"):
 		command["attack"] = ""
 	if command.has("dodge"):
 		command["dodge"] = false
+	for press: String in ["draw", "reload", "torch", "trigger_pressed"]:
+		if command.has(press):
+			command[press] = false
 	return wanted
 
 
@@ -394,6 +550,14 @@ func _physics_process(delta: float) -> void:
 	_queued_age += delta
 	if _queued_age > QUEUE_TIME:
 		_queued = ""
+	_aim_at = wanted.get("aim_at", null)
+	if wanted.get("torch", false) and _torch != null:
+		_torch.on = not _torch.on
+		Sfx.play("torch_click", global_position)
+	if gun != null:
+		gun.update(delta, wanted)
+		if gun.in_hand() and wanted.get("attack", "") in ["light", "heavy"]:
+			wanted["attack"] = ""  # with a gun in the hand the left button is the trigger, not a punch
 	var wish: String = wanted.get("attack", "")
 	if wish != "" and mode != Mode.FREE:
 		_ask(wish)
@@ -428,6 +592,15 @@ func _set_fists() -> void:
 	var closed := 1.0 if (mode == Mode.ACTION or mode == Mode.REACT or guarding or (close and mode == Mode.FREE)) else 0.0
 	_fists.want["Left"] = closed
 	_fists.want["Right"] = closed
+	if gun != null and gun.in_hand():
+		# a hand on a gun is wrapped round it, not clenched; the other hand takes hold when both are needed
+		_fists.want["Right"] = 0.8 * gun.ready_amount
+		_fists.want["Left"] = maxf(closed * 0.6, 0.8 * _aim_pose.left_hand_on_gun())
+
+
+## How much heavy kit slows a run: 1 for a man with nothing on, down to 0.93 for one in plates.
+func burden() -> float:
+	return 1.0 - clampf(gear.weight() * 0.0085, 0.0, 0.1)
 
 
 ## How closed a hand is, 0 to 1 (for tests). `side` is "Left" or "Right".
@@ -444,7 +617,8 @@ func _stamina(delta: float) -> void:
 
 
 func _free(delta: float, wanted: Dictionary) -> void:
-	guarding = wanted.get("guard", false) and exhausted <= 0.0
+	var armed := gun != null and gun.in_hand()
+	guarding = wanted.get("guard", false) and exhausted <= 0.0 and not armed  # with a gun, the same button aims
 	if guarding:
 		guard_time += delta
 	else:
@@ -473,20 +647,26 @@ func _free(delta: float, wanted: Dictionary) -> void:
 	elif push > 0.1:
 		var view := camera.yaw if camera else 0.0
 		direction = Basis(Vector3.UP, view) * Vector3(stick.x, 0.0, -stick.y)
-	var locked := guarding and is_instance_valid(target) and target.is_alive()
+	# a man with his gun up (aiming, or just fired) faces where it points and shuffles in any direction
+	var gun_up := armed and gun.state == Firearm.State.READY and (gun.aiming or gun.since_shot < 0.8)
+	var locked := (guarding and is_instance_valid(target) and target.is_alive()) or gun_up
 	var goal := 0.0
 	var turn := 0.0
 	if locked:
 		# in guard a fighter keeps facing the opponent and shuffles in any direction; the body is turned by the stance
 		# (hips angled away, fists, shoulders and head on the opponent) as a boxer stands
-		var to := target.global_position - global_position
-		var off := wrapf(atan2(to.x, to.z) - deg_to_rad(_stance_turn) - heading, -PI, PI)
-		turn = clampf(off * 8.0, -7.0, 7.0)
+		var to := target.global_position - global_position if not gun_up else aim_direction()
+		var stance := 0.0 if gun_up else deg_to_rad(_stance_turn)
+		var quickness := 16.0 if gun_up else 8.0
+		var off := wrapf(atan2(to.x, to.z) - stance - heading, -PI, PI)
+		turn = clampf(off * quickness, -quickness * 0.9, quickness * 0.9)
 		if absf(turn * delta) > absf(off):
 			turn = off / delta
 		heading = wrapf(heading + turn * delta, -PI, PI)
 		if push > 0.1:
 			goal = WALK * 0.95 * clampf(push, 0.4, 1.0)
+			if gun_up:
+				goal = (WALK * 1.1 if gun.aiming else JOG * 0.6) * clampf(push, 0.4, 1.0)
 			_move_dir = direction
 	elif push > 0.1:
 		goal = JOG
@@ -496,6 +676,8 @@ func _free(delta: float, wanted: Dictionary) -> void:
 			goal = WALK
 		if guarding:
 			goal = minf(goal, WALK * 1.15)
+		if goal > WALK * 1.1:
+			goal *= burden()  # heavy armour slows a run, not a walk
 		# Turn towards where the player points; quicker when slow, wider arcs at speed.
 		var off := wrapf(atan2(direction.x, direction.z) - heading, -PI, PI)
 		var limit := lerpf(11.0, 4.0, clampf(speed / SPRINT, 0.0, 1.0))
@@ -650,13 +832,14 @@ func _try_hit(info: Dictionary, spec: Dictionary) -> void:
 func receive(attacker: Fighter, hit: Dictionary) -> void:
 	if mode == Mode.DOWN or not is_alive():
 		return
-	if _dodge_time > 0.0:
-		return  # the blow found nobody there
+	var ranged: bool = hit.get("ranged", false)
+	if _dodge_time > 0.0 and not ranged:
+		return  # the blow found nobody there (a bullet has already left the barrel, so it does not wait for a dodge)
 	var to_attacker := attacker.global_position - global_position
 	to_attacker.y = 0.0
 	var front := Vector3(sin(heading), 0.0, cos(heading))
 	var facing_blow := front.dot(to_attacker.normalized()) > 0.25
-	var guarded := guard_amount > 0.55 and facing_blow and mode == Mode.FREE and exhausted <= 0.0
+	var guarded := not ranged and guard_amount > 0.55 and facing_blow and mode == Mode.FREE and exhausted <= 0.0
 	hit = hit.duplicate()
 	hit["victim"] = self
 	hit["guarded"] = guarded
@@ -683,11 +866,20 @@ func receive(attacker: Fighter, hit: Dictionary) -> void:
 		_freeze(0.045 if not hit.heavy else 0.07)
 		blocked.emit(self, attacker, hit)
 		return
-	var scale := 1.5 if hit.region == "head" else (0.7 if hit.region == "legs" else 1.0)
-	hit["damage_done"] = float(hit.damage) * damage_taken_scale * scale
+	# a punch is scaled by where it landed here; a bullet already was by the gun (its zone table)
+	var scale := 1.0 if ranged else (1.5 if hit.region == "head" else (0.7 if hit.region == "legs" else 1.0))
+	var worn := gear.protect(hit, float(hit.damage) * damage_taken_scale * scale)
+	hit["armour"] = worn.item  # the piece of armour that took part of the blow ("" for none)
+	hit["absorbed"] = worn.absorbed
+	hit["damage_done"] = worn.damage
 	health = maxf(0.0, health - float(hit.damage_done))
-	_freeze(0.06 + float(hit.damage) * 0.0035)
+	if gun != null:
+		gun.on_hit(float(hit.damage_done))
+	if not ranged or hit.region == "head" or health <= 0.0:
+		_freeze(0.06 + float(hit.damage) * 0.0035 if not ranged else 0.05)
 	var power := 2.0 + float(hit.damage) * 0.2
+	if ranged:
+		power = 1.6 + float(hit.damage) * 0.12
 	_reaction.hit("head" if hit.region == "head" else "chest", local_dir, power)
 	if hit.region == "legs":
 		_reaction.hit("hips", local_dir, power * 0.8)
@@ -695,7 +887,7 @@ func receive(attacker: Fighter, hit: Dictionary) -> void:
 		hit["knockdown"] = true
 		_knock_down(hit)
 	else:
-		_stagger(float(hit.stun), hit.direction, float(hit.push))
+		_stagger(float(hit.stun) * (0.7 if worn.item != "" else 1.0), hit.direction, float(hit.push))
 		_flinch(hit)
 	struck.emit(self, attacker, hit)
 
