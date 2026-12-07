@@ -202,8 +202,9 @@ class _Bars:
 		var corner := Vector2(size.x - 54.0, size.y - 50.0)
 		var low := gun.magazine <= 3
 		var colour := Color(0.95, 0.4, 0.3) if low else Color(0.95, 0.94, 0.9, 0.92)
-		draw_string_outline(font, corner, count, HORIZONTAL_ALIGNMENT_RIGHT, 80.0, 34, 6, Color(0, 0, 0, 0.8))
-		draw_string(font, corner, count, HORIZONTAL_ALIGNMENT_RIGHT, 80.0, 34, colour)
+		# the count ends at the corner point (a right-aligned string fills the 80 wide box that starts at the point it is given)
+		draw_string_outline(font, corner - Vector2(80.0, 0.0), count, HORIZONTAL_ALIGNMENT_RIGHT, 80.0, 34, 6, Color(0, 0, 0, 0.8))
+		draw_string(font, corner - Vector2(80.0, 0.0), count, HORIZONTAL_ALIGNMENT_RIGHT, 80.0, 34, colour)
 		var spare := " / %d" % gun.reserve
 		draw_string_outline(font, corner + Vector2(2.0, 0.0), spare, HORIZONTAL_ALIGNMENT_LEFT, 80.0, 20, 5, Color(0, 0, 0, 0.8))
 		draw_string(font, corner + Vector2(2.0, 0.0), spare, HORIZONTAL_ALIGNMENT_LEFT, 80.0, 20, Color(0.8, 0.8, 0.78, 0.8))

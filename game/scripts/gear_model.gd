@@ -125,7 +125,7 @@ static func _band(skeleton: Skeleton3D, spec: Dictionary) -> Node3D:
 				normals.append(Vector3(sin(angle) / ring.y, 0.0, cos(angle) / ring.z).normalized())
 			points.append([column, normals])
 		for j in rows:
-			for corner: Array in [[0, j], [1, j], [1, j + 1], [0, j], [1, j + 1], [0, j + 1]]:
+			for corner: Array in [[0, j], [1, j + 1], [1, j], [0, j], [0, j + 1], [1, j + 1]]:
 				var data: Array = points[corner[0]]
 				tool.set_normal((data[1] as Array[Vector3])[corner[1]])
 				tool.add_vertex((data[0] as Array[Vector3])[corner[1]])
@@ -235,7 +235,7 @@ static func _rim(centre: Vector3, radii: Vector3, steps: int) -> ArrayMesh:
 			var k2 := (k + 1) % around
 			var low: Array = rings[i]
 			var high: Array = rings[i + 1]
-			for corner: Array in [[low, k], [high, k], [high, k2], [low, k], [high, k2], [low, k2]]:
+			for corner: Array in [[low, k], [high, k2], [high, k], [low, k], [low, k2], [high, k2]]:
 				var data: Array = corner[0]
 				tool.set_normal((data[1] as Array[Vector3])[corner[1]])
 				tool.add_vertex((data[0] as Array[Vector3])[corner[1]])
