@@ -69,6 +69,18 @@ pistol's: OGsoundFX, paulnorthyorks, EvanBoyerman, EminYILDIRIM, Fr3yr, duckduck
 Benboncan, PoundSoundUK, kMoon and CGEffex (the private build writes every title, author, licence and page, with the rest, into `SOUND-SOURCES.txt` next to the game). The library's own index names the author of every file and says where it came from;
 the CC BY authors will be credited in the game's credits screen. That per-file list stays in the private repository.
 
+### Gun, vest and helmet models from the private library
+Three 3D models from the private library's Sketchfab folder, all **CC BY 4.0** (**Ship** tier, with the credit below). They are
+fetched and fitted to the character (`tools/gear/fit.py`, numbers in `tools/gear/fit.json`) only by the private build; the
+public repository and public builds use the box-built stand-ins instead. The private build writes the same list into
+`MODEL-SOURCES.txt` next to the game, and the game's credits screen needs it.
+
+| Model | Author | Source |
+|---|---|---|
+| "Springfield XD-MOD2 - Tan" (the pistol) | Orshia 3D | https://sketchfab.com/3d-models/none-0a775c7a54b7484a8d5be57d986cf00d |
+| "Modern Tactical Vest / Plate Carrier" (vest and plates) | Exactly | https://sketchfab.com/3d-models/none-abe8e567ae72431384ee7535845b6f45 |
+| "PBR Tactical Helmet" (helmet, mask and glasses left out) | Simon Coenen | https://sketchfab.com/3d-models/none-ad5de2de22af429cbcaf2a96e3520b80 |
+
 ## Private library (never in this repository, its builds or its Releases)
 The owner's private repository holds material that may not be redistributed. A build made with it is private too.
 

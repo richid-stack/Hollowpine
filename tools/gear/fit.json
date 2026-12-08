@@ -1,0 +1,27 @@
+{
+  "_notes": "Numbers for tools/gear/fit.py. Paths are under the library's weapons/sketchfab-weapons folder. Boxes and markers are in the game's axes: x to the character's left, y up, z forward, metres, resting skeleton (the chest is 0.33 m wide and 0.25 m deep, centred 0.035 m in front of the spine; the head 0.17 m wide).",
+  "weapons/pistol": {
+    "source": "pistols/sf-0a775c7a54b7484a8d5be57d986cf00d/springfield-xd-mod2-tan.glb",
+    "turn": [0, 0, 90],
+    "grip": {"scale": 1.0, "pivot": [0.012, 0.0, -0.002]},
+    "markers": {
+      "Muzzle": [0.0, 0.075, -0.123],
+      "Eject": [0.0135, 0.08, -0.02],
+      "MagWell": [0.0, -0.05, 0.03],
+      "Torch": [0.0, 0.0, -0.09]
+    }
+  },
+  "gear/vest": {
+    "source": "tactical-gear/sf-abe8e567ae72431384ee7535845b6f45/modern-tactical-vest-plate-carrier.glb",
+    "into": {"min": [-0.2, 1.07, -0.115], "max": [0.2, 1.5, 0.19], "keep": "none"}
+  },
+  "gear/plates": {
+    "source": "tactical-gear/sf-abe8e567ae72431384ee7535845b6f45/modern-tactical-vest-plate-carrier.glb",
+    "into": {"min": [-0.2, 1.07, -0.115], "max": [0.2, 1.5, 0.19], "keep": "none"}
+  },
+  "gear/helmet": {
+    "source": "helmets/sf-ad5de2de22af429cbcaf2a96e3520b80/pbr-tactical-helmet.glb",
+    "drop": ["Mask", "Glasses"],
+    "into": {"min": [-0.1175, 1.6, -0.085], "max": [0.1175, 1.885, 0.2], "keep": "uniform_x", "align": {"y": "max"}}
+  }
+}

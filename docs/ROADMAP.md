@@ -112,8 +112,10 @@ It is the first version: the logic, the camera, the posing and the numbers are d
   and is held out at the chest otherwise; it casts shadows except on the lowest graphics level.
 - **Setting it up.** `HOLLOWPINE_LOADOUT=none|light|full|heavy|vest|armed` and `HOLLOWPINE_ENEMY_LOADOUT` choose what each
   man wears and carries (normal play: full for you, nothing for him). The numbers are in `game/data/weapons.json` and `game/data/gear.json`.
-- **Look.** The gun is a box-built pistol and the vest and helmet are shapes fitted to the measured body, until real
-  models exist. A private build can use real ones: `res://assets/weapons/<name>.glb` and `res://assets/gear/<item>.glb`.
+- **Look.** In the public build the gun is a box-built pistol and the vest and helmet are shapes fitted to the measured body.
+  A private build swaps in real models (a Springfield XD pistol, a plate-carrier vest with plates and a tactical helmet; all
+  CC BY, see `CREDITS.md`): `tools/gear/fit.py` scales and turns each one to the character's measured body and writes
+  `res://assets/weapons/<name>.glb` and `res://assets/gear/<item>.glb`, and `GunModel` and `GearModel` use them when present.
   The arms are posed by code (two-bone arm solver) so that the hands hold the gun; there is no recorded gun movement yet.
 - **Sound.** Shot, draw, holster, magazine out and in, slide, dry click, casings, bullet impacts on concrete, metal, flesh and
   armour, a bullet passing close and the torch switch, cut from recordings in the private library by

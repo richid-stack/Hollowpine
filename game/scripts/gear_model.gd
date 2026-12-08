@@ -53,6 +53,7 @@ const BANDS := {
 	},
 }
 const WEAVE := 128
+const BONE_OF := {"vest": "Spine2", "plates": "Spine2", "holster": "Hips", "pouches": "Hips"}
 
 static var _weave_colour: ImageTexture
 static var _weave_normal: ImageTexture
@@ -66,9 +67,7 @@ static func build(skeleton: Skeleton3D, gear: Gear) -> Array[Node3D]:
 			continue
 		var path := FOLDER + item + ".glb"
 		if ResourceLoader.exists(path):
-			var model := (load(path) as PackedScene).instantiate() as Node3D
-			skeleton.add_child(model)
-			made.append(model)
+			made.append(_attach_model(skeleton, load(path) as PackedScene, BONE_OF[item]))
 			continue
 		if item == "vest" or item == "plates":
 			made.append(_band(skeleton, BANDS["vest"]))
@@ -79,12 +78,21 @@ static func build(skeleton: Skeleton3D, gear: Gear) -> Array[Node3D]:
 	if gear.has("helmet"):
 		var path := FOLDER + "helmet.glb"
 		if ResourceLoader.exists(path):
-			var helmet := (load(path) as PackedScene).instantiate() as Node3D
-			skeleton.add_child(helmet)
-			made.append(helmet)
+			made.append(_attach_model(skeleton, load(path) as PackedScene, "Head"))
 		else:
 			made.append(_helmet(skeleton))
 	return made
+
+
+## A real model (made by tools/gear/fit.py in the resting skeleton's own space) fixed to the bone that carries it.
+static func _attach_model(skeleton: Skeleton3D, scene: PackedScene, bone_name: String) -> Node3D:
+	var holder := BoneAttachment3D.new()
+	holder.bone_name = bone_name
+	skeleton.add_child(holder)
+	var model := scene.instantiate() as Node3D
+	model.transform = skeleton.get_bone_global_rest(skeleton.find_bone(bone_name)).affine_inverse()
+	holder.add_child(model)
+	return holder
 
 
 static func _attach(skeleton: Skeleton3D, part: Array) -> Node3D:
