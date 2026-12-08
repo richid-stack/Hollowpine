@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Plays the game on a virtual screen and records still pictures and a short tour video.
 # Software rendering (no graphics card): checks appearance only, says nothing about speed.
-#   bash tools/preview.sh [stills|movie|all|fightstills|fightgun|fight|area|areawalk]
+#   bash tools/preview.sh [stills|movie|all|fightstills|fightgun|fight|area|areawalk|gunplay]
 #   HOLLOWPINE_ONLY=3_yard bash tools/preview.sh stills     one picture only
 set -euo pipefail
 cd "$(dirname "$0")/.."; source tools/env.sh
@@ -100,4 +100,19 @@ if [ "$WANT" = areawalk ]; then
     -pix_fmt yuv420p -movflags +faststart "$OUT/areawalk.mp4"
   rm "$OUT/areawalk/areawalk.avi"
   ls -la "$OUT/areawalk.mp4"
+fi
+
+if [ "$WANT" = gunplay ]; then
+  echo "== gunfight at the night yard"
+  # a bot draws the pistol as the man comes out of the dark, shoots (chest, every third shot the head), reloads when the
+  # magazine runs low and holsters when he is down; he wears a vest so that it takes enough shots to see the reload.
+  # The picture and the sound (shots, casings, impacts) are the game's own. HOLLOWPINE_LOADOUT / HOLLOWPINE_ENEMY_LOADOUT change the kit.
+  HOLLOWPINE_LOADOUT="${HOLLOWPINE_LOADOUT:-full}" HOLLOWPINE_ENEMY_LOADOUT="${HOLLOWPINE_ENEMY_LOADOUT:-vest}" \
+    HOLLOWPINE_FIGHT_SECONDS="${FIGHT_SECONDS:-40}" play gunplay "${MOVIE_SIZE:-960x540}" --write-movie "$OUT/gunplay/gunplay.avi" --fixed-fps "${MOVIE_FPS:-12}"
+  grep -q "^FIGHT OK" build/logs/gunplay.log
+  grep "^GUNPLAY" build/logs/gunplay.log
+  ffmpeg -loglevel error -y -ss 0.5 -i "$OUT/gunplay/gunplay.avi" -c:a aac -b:a 160k -c:v libx264 -preset slow -crf 22 \
+    -pix_fmt yuv420p -movflags +faststart "$OUT/gunplay.mp4"
+  rm "$OUT/gunplay/gunplay.avi"
+  ls -la "$OUT/gunplay.mp4"
 fi

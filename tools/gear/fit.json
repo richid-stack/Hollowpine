@@ -1,5 +1,5 @@
 {
-  "_notes": "Numbers for tools/gear/fit.py. Paths are under the library's weapons/sketchfab-weapons folder. Boxes and markers are in the game's axes: x to the character's left, y up, z forward, metres, resting skeleton (the chest is 0.33 m wide and 0.25 m deep, centred 0.035 m in front of the spine; the head 0.17 m wide).",
+  "_notes": "Numbers for tools/gear/fit.py. Paths are under the library's weapons/sketchfab-weapons folder. Boxes and markers are in the game's axes: x to the character's left, y up, z forward, metres, resting skeleton (the chest is 0.36 m wide and 0.25 m deep, its front at z -0.094 and its back at 0.155; the head 0.17 m wide). The vest box is made so that the cloth panels (not only the pouches) stand 1.5 to 2 cm clear of that chest: the box is wider and deeper than the pouches alone need.",
   "weapons/pistol": {
     "source": "pistols/sf-0a775c7a54b7484a8d5be57d986cf00d/springfield-xd-mod2-tan.glb",
     "turn": [0, 0, 90],
@@ -13,11 +13,11 @@
   },
   "gear/vest": {
     "source": "tactical-gear/sf-abe8e567ae72431384ee7535845b6f45/modern-tactical-vest-plate-carrier.glb",
-    "into": {"min": [-0.2, 1.07, -0.115], "max": [0.2, 1.5, 0.19], "keep": "none"}
+    "into": {"min": [-0.231, 1.07, -0.151], "max": [0.231, 1.5, 0.223], "keep": "none"}
   },
   "gear/plates": {
     "source": "tactical-gear/sf-abe8e567ae72431384ee7535845b6f45/modern-tactical-vest-plate-carrier.glb",
-    "into": {"min": [-0.2, 1.07, -0.115], "max": [0.2, 1.5, 0.19], "keep": "none"}
+    "into": {"min": [-0.231, 1.07, -0.151], "max": [0.231, 1.5, 0.223], "keep": "none"}
   },
   "gear/helmet": {
     "source": "helmets/sf-ad5de2de22af429cbcaf2a96e3520b80/pbr-tactical-helmet.glb",

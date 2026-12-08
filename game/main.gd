@@ -28,7 +28,7 @@ func _ready() -> void:
 	var automated := capture != "" or OS.get_environment("HOLLOWPINE_TEST") != ""
 	area = OS.get_environment("HOLLOWPINE_AREA")
 	if area == "":
-		area = "night" if (not automated or capture.begins_with("area")) else "dusk"
+		area = "night" if (not automated or capture.begins_with("area") or capture == "gunplay") else "dusk"
 	atmosphere = Atmosphere.new()
 	atmosphere.night = area == "night"
 	add_child(atmosphere)
@@ -54,7 +54,7 @@ func _ready() -> void:
 	Torch.shadows = quality != "lowest"
 
 	var fight := OS.get_environment("HOLLOWPINE_FIGHT")
-	if fight == "1" or (fight == "" and (not automated or capture.begins_with("fight") or capture.begins_with("area"))):
+	if fight == "1" or (fight == "" and (not automated or capture.begins_with("fight") or capture.begins_with("area") or capture == "gunplay")):
 		encounter = Encounter.new()
 		encounter.player = player
 		encounter.rig = rig

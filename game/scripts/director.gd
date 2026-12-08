@@ -41,6 +41,8 @@ func _ready() -> void:
 		_start_movie()
 	elif mode == "fight" or mode == "areawalk":
 		_start_fight()
+	elif mode == "gunplay":
+		_start_fight()
 	elif mode == "fightstills":
 		set_physics_process(false)
 		_fight_stills()
@@ -69,6 +71,9 @@ func _start_movie() -> void:
 func _physics_process(delta: float) -> void:
 	if mode == "fight" or mode == "areawalk":
 		_fight_bot(delta)
+		return
+	if mode == "gunplay":
+		_gun_bot(delta)
 		return
 	if mode != "movie":
 		return
@@ -284,6 +289,82 @@ func _fight_bot(delta: float) -> void:
 		set_physics_process(false)
 
 
+## The recorded gunfight: the player's side is played by a bot that waits for the man to come out of the dark, draws, aims
+## at his chest (every third shot at the head), fires one aimed shot at a time, reloads when the magazine is nearly empty,
+## and puts the gun away when the man is down. The man is the real one, thinking for himself (he comes at the player with
+## his fists; HOLLOWPINE_ENEMY_LOADOUT=vest gives him armour, so that it takes more shots and the reload is seen).
+var _gun_phase := "wait"
+var _gun_next := 0.0
+var _gun_shots := 0
+
+
+func _gun_bot(delta: float) -> void:
+	_clock += delta
+	var player: Player = main.player
+	var enemy: Enemy = main.encounter.enemy
+	var rig: CameraRig = main.rig
+	var gun := player.gun
+	var limit := float(OS.get_environment("HOLLOWPINE_FIGHT_SECONDS") if OS.get_environment("HOLLOWPINE_FIGHT_SECONDS") != "" else "40")
+	var to := enemy.global_position - player.global_position
+	to.y = 0.0
+	var gap := to.length()
+	# the camera stays behind the player's shoulder and turns to the man
+	rig.yaw = wrapf(lerp_angle(rig.yaw, atan2(-to.x, -to.z), 1.0 - exp(-3.0 * delta)), -PI, PI)
+	rig.pitch = lerpf(rig.pitch, deg_to_rad(-4.0), 1.0 - exp(-2.0 * delta))
+	var command := {}
+	var over: bool = not enemy.is_alive() or not player.is_alive() or main.encounter.state != "fighting"
+	if over and _over_at < 0.0:
+		_over_at = _clock
+		_gun_phase = "away"
+		print("GUNPLAY the man is down after %d shots at %.1f s, %d rounds left in the gun" % [_gun_shots, _clock, gun.magazine])
+	if _clock < 1.0:
+		command["move"] = Vector2.ZERO
+	elif _gun_phase == "wait":
+		# stand and look at him until he is close enough to be a danger
+		command["move"] = Vector2.ZERO
+		if gap < 9.0 or _clock > 5.0:
+			command["draw"] = true
+			_gun_phase = "draw"
+	elif _gun_phase == "draw":
+		command["move"] = Vector2.ZERO
+		command["guard"] = true
+		command["aim_at"] = enemy.bone_point("Spine2")
+		if gun.ready_amount > 0.95:
+			_gun_phase = "shoot"
+			_gun_next = _clock + 0.35
+	elif _gun_phase == "shoot":
+		var head: bool = _gun_shots % 3 == 2
+		command["guard"] = true
+		command["aim_at"] = enemy.bone_point("Head" if head else "Spine2")
+		if gap < 2.2:  # he is on top of us: step back while shooting
+			command["dir"] = -to.normalized() * 0.6
+		if gun.is_empty() or (gun.magazine <= 2 and gap > 3.0 and gun.reserve > 0):
+			command["reload"] = true
+			_gun_phase = "reload"
+		elif _clock >= _gun_next and gun.can_fire():
+			command["trigger_pressed"] = true
+			_gun_shots += 1
+			_gun_next = _clock + 0.42 + randf() * 0.2
+	elif _gun_phase == "reload":
+		command["guard"] = false
+		command["aim_at"] = enemy.bone_point("Spine2")
+		if gun.state == Firearm.State.READY:
+			_gun_phase = "shoot"
+			_gun_next = _clock + 0.3
+	elif _gun_phase == "away":
+		command["move"] = Vector2.ZERO
+		if gun.in_hand() and _clock > _over_at + 2.0 and not _finishing:
+			command["draw"] = true  # the same key puts it back in the holster
+			_finishing = true
+	player.command = command
+	var done: bool = _over_at >= 0.0 and _clock > _over_at + 5.0
+	if done or _clock > limit:
+		print("GUNPLAY OVER after %d shots, player %.0f enemy %.0f, %s" % [_gun_shots, player.health, enemy.health, "finished" if done else "time up"])
+		print("FIGHT OK")
+		get_tree().quit()
+		set_physics_process(false)
+
+
 ## Every move as a strip of pictures taken from the side, then a few moments through the game's own camera.
 func _fight_stills() -> void:
 	var player: Player = main.player
@@ -425,24 +506,29 @@ func _gun_stills() -> void:
 	await _stage(7.0)
 	var chest := enemy.bone_point("Spine2")
 	var me := player.global_position
-	var side := Vector3(2.5, 1.15, me.z)
+	var side := Vector3(2.5, 1.3, me.z)
 	var front := Vector3(1.7, 1.4, me.z - 2.2)
 	var back := Vector3(-1.5, 1.75, me.z + 1.6)
 	free.make_current()
-	free.look_at_from_position(side, me + Vector3(0.0, 1.0, 0.0))
+	free.look_at_from_position(side, me + Vector3(0.0, 1.1, 0.0))
+	await _frames(3)  # the first picture came out of the old camera without this
 	if want.call("holster"):
 		await _save("gun_1_holstered")
 		free.look_at_from_position(Vector3(1.3, 1.5, me.z - 2.0), me + Vector3(0.0, 1.15, 0.0))
+		await _frames(2)  # a picture taken at once can still show the old camera
 		await _save("gun_1_gear_front")
 		free.look_at_from_position(Vector3(-1.2, 1.5, me.z + 2.1), me + Vector3(0.0, 1.15, 0.0))
+		await _frames(2)  # a picture taken at once can still show the old camera
 		await _save("gun_1_gear_back")
 		free.look_at_from_position(side, me + Vector3(0.0, 1.0, 0.0))
 	if want.call("gear"):
 		Loadout.apply(player, "heavy")
 		await _frames(6)
 		free.look_at_from_position(Vector3(1.4, 1.5, me.z - 1.9), me + Vector3(0.0, 1.2, 0.0))
+		await _frames(2)  # a picture taken at once can still show the old camera
 		await _save("gun_8_heavy_front")
 		free.look_at_from_position(Vector3(-1.3, 1.6, me.z + 1.7), me + Vector3(0.0, 1.2, 0.0))
+		await _frames(2)  # a picture taken at once can still show the old camera
 		await _save("gun_8_heavy_back")
 		free.look_at_from_position(side, me + Vector3(0.0, 1.0, 0.0))
 	player.command = {"draw": true}
