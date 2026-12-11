@@ -4,6 +4,9 @@ name: viewstation
 # "ci-view" branch. It proves that Blender's real window can be seen and driven from here. Nothing from the owner's
 # private libraries is used.
 on:
+  push:   # editing this file runs it once (a push also registers the workflow for manual runs)
+    branches: ["setup/**", "feature/**"]
+    paths: [".github/workflows/viewstation.yml"]
   workflow_dispatch:
 permissions:
   contents: write   # only used to publish the ci-view branch
