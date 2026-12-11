@@ -1,0 +1,55 @@
+name: viewstation
+# A "viewing station": opens the full Blender application (the real window) on a virtual screen on a free GitHub
+# machine, takes screenshots, sends a few key presses, takes more, and publishes the pictures to the generated
+# "ci-view" branch. It proves that Blender's real window can be seen and driven from here. Nothing from the owner's
+# private libraries is used.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write   # only used to publish the ci-view branch
+concurrency:
+  group: viewstation
+  cancel-in-progress: true
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Install a virtual screen, software graphics and input tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xdotool imagemagick x11-utils libgl1 libegl1 libgl1-mesa-dri libxkbcommon-x11-0 libxi6 libxxf86vm1 libxfixes3 libsm6 libxrender1 libxcursor1 libxinerama1 libxrandr2 mesa-vulkan-drivers >/dev/null
+      - name: Get the newest Blender
+        run: |
+          base=https://download.blender.org/release
+          dir=$(curl -s $base/ | grep -o 'Blender[0-9]\+\.[0-9]\+/' | sort -V | uniq | tail -1)
+          file=$(curl -s $base/$dir | grep -o 'blender-[0-9.]*-linux-x64.tar.xz' | sort -V | uniq | tail -1)
+          echo "Blender: $dir$file"
+          curl -sL -o blender.tar.xz "$base/$dir$file"
+          mkdir blender && tar xf blender.tar.xz -C blender --strip-components=1
+          ./blender/blender --version | head -2
+      - name: Open the window and take pictures
+        run: |
+          mkdir -p shots
+          Xvfb :99 -screen 0 1600x900x24 >/dev/null 2>&1 &
+          sleep 3
+          export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.5 MESA_GLSL_VERSION_OVERRIDE=450
+          ./blender/blender --window-geometry 0 0 1600 900 > blender.log 2>&1 &
+          sleep 60
+          import -window root shots/1_start.png
+          xdotool mousemove 800 450 click 1; sleep 1
+          xdotool key ctrl+Next; sleep 12
+          import -window root shots/2_next_workspace.png
+          xdotool key ctrl+Next; sleep 12
+          import -window root shots/3_next_workspace.png
+          tail -5 blender.log
+          ls -la shots
+      - name: Publish the pictures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shots
+          git init -q -b ci-view
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Viewstation pictures for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-view
