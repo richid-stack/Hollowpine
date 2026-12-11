@@ -1,0 +1,181 @@
+# richid-stack/Game-assets-new  assets-animation  thirdperson-shooter-anims.part-001.zip  (9.5M downloaded, 57M unpacked)
+
+## Files (44 in all, first 300 shown)
+    0.00 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/SOURCE.txt
+    1.42 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/DieForward.fbx
+    1.62 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/DieShootIdle.fbx
+    1.48 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/DieShootRun.fbx
+    1.73 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/Falling_S.fbx
+    1.41 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/HitBackDie.fbx
+    1.34 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/HitFrontDie.fbx
+    2.41 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/Idle.fbx
+    1.34 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/IdleToRun.fbx
+    1.68 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/IdleToWalk.fbx
+    1.04 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/JumpFall.fbx
+    1.22 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/Run.fbx
+    1.49 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/RunToIdle.fbx
+    1.18 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/Sprint.fbx
+    1.57 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/Walk.fbx
+    1.41 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/WalkToIdle.fbx
+    0.00 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/_upstream/license.md
+    2.43 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverAimIdle.fbx
+    1.44 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverAimShoot.fbx
+    1.56 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverAimWalk.fbx
+    1.07 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverAimWalkBackTurnAround.fbx
+    1.07 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverAimWalkTurnAround.fbx
+    2.34 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverCrouchAimIdle.fbx
+    1.41 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverCrouchAimReloadEnd.fbx
+    1.27 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverCrouchAimReloadInit.fbx
+    1.50 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverCrouchAimReloadLoop.fbx
+    1.60 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverCrouchAimWalk.fbx
+    1.25 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverIdleL_CC.fbx
+    1.24 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverIdleL_CD.fbx
+    1.24 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverIdleL_CU.fbx
+    1.25 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverIdleL_LC.fbx
+    1.25 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverIdleL_LD.fbx
+    1.25 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverIdleL_LU.fbx
+    1.26 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverIdleL_RC.fbx
+    1.26 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverIdleL_RD.fbx
+    1.25 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverIdleL_RU.fbx
+    1.13 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverReloadEnd.fbx
+    1.51 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverReloadInit.fbx
+    1.51 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverReloadLoop.fbx
+    1.63 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/RevolverSearchAmmo.fbx
+    0.00 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/_upstream/license.md
+    2.12 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/ShotgunAnims/ShotgunAimIdle.fbx
+    1.57 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/ShotgunAnims/ShotgunAimWalk.fbx
+    0.00 MB  ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/ShotgunAnims/_upstream/license.md
+
+## Licence and readme files
+--- ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/ShotgunAnims/_upstream/license.md
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <http://unlicense.org>
+
+--- ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/RevolverAnims/_upstream/license.md
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <http://unlicense.org>
+
+--- ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/ThirdPersonShooter-AnimationSets/DefaultAnims/_upstream/license.md
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <http://unlicense.org>
+
+--- ./thirdperson-shooter-anims.part-001/animation/thirdperson-shooter-anims/SOURCE.txt
+Source: thirdperson-shooter-anims
+Category: animation
+License: public-domain
+Placeholder/stylised: no
+Fetched: 2026-12-02T01:45:05Z
+Originals are stored untouched. Check each item's licence in the manifest before shipping.
+
+
+## fbx files
+40 fbx files, 0 with the Mixamo skeleton (mixamorig)
+DieForward.fbx  1.42 MB  fbx6.0  binary  108 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+DieShootIdle.fbx  1.62 MB  fbx6.0  binary  108 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+DieShootRun.fbx  1.48 MB  fbx6.0  binary  108 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+Falling_S.fbx  1.73 MB  fbx6.0  binary  105 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+HitBackDie.fbx  1.41 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+HitFrontDie.fbx  1.34 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+Idle.fbx  2.41 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+IdleToRun.fbx  1.34 MB  fbx6.0  binary  105 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+IdleToWalk.fbx  1.68 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+JumpFall.fbx  1.04 MB  fbx6.0  binary  106 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+Run.fbx  1.22 MB  fbx6.0  binary  105 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RunToIdle.fbx  1.49 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+Sprint.fbx  1.18 MB  fbx6.0  binary  105 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+Walk.fbx  1.57 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+WalkToIdle.fbx  1.41 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverAimIdle.fbx  2.43 MB  fbx6.0  binary  108 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverAimShoot.fbx  1.44 MB  fbx6.0  binary  108 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverAimWalk.fbx  1.56 MB  fbx6.0  binary  108 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverAimWalkBackTurnAround.fbx  1.07 MB  fbx6.0  binary  105 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverAimWalkTurnAround.fbx  1.07 MB  fbx6.0  binary  105 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverCrouchAimIdle.fbx  2.34 MB  fbx6.0  binary  108 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverCrouchAimReloadEnd.fbx  1.41 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverCrouchAimReloadInit.fbx  1.27 MB  fbx6.0  binary  105 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverCrouchAimReloadLoop.fbx  1.50 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverCrouchAimWalk.fbx  1.60 MB  fbx6.0  binary  108 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverIdleL_CC.fbx  1.25 MB  fbx6.0  binary  106 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverIdleL_CD.fbx  1.24 MB  fbx6.0  binary  106 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverIdleL_CU.fbx  1.24 MB  fbx6.0  binary  106 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverIdleL_LC.fbx  1.25 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverIdleL_LD.fbx  1.25 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverIdleL_LU.fbx  1.25 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverIdleL_RC.fbx  1.26 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverIdleL_RD.fbx  1.26 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverIdleL_RU.fbx  1.25 MB  fbx6.0  binary  106 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverReloadEnd.fbx  1.13 MB  fbx6.0  binary  105 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverReloadInit.fbx  1.51 MB  fbx6.0  binary  108 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverReloadLoop.fbx  1.51 MB  fbx6.0  binary  108 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+RevolverSearchAmmo.fbx  1.63 MB  fbx6.0  binary  105 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+ShotgunAimIdle.fbx  2.12 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+ShotgunAimWalk.fbx  1.57 MB  fbx6.0  binary  107 nodes  mesh=yes  hints=- e.g. Camera Switcher, Chin, Head, Jaw, JawBottom, L_Ankle
+
+## glb contents
+no .glb files found

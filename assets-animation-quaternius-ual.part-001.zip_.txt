@@ -1,0 +1,651 @@
+# richid-stack/Game-assets-new  assets-animation  quaternius-ual.part-001.zip  (150M downloaded, 453M unpacked)
+
+## Files (29 in all, first 300 shown)
+    0.00 MB  ./quaternius-ual.part-001/animation/quaternius-ual/SOURCE.txt
+    0.23 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Export_Settings_Blender.png
+    4.13 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Female Mannequin/Mannequin_F.blend
+    0.00 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Female Mannequin/README.txt
+    0.58 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Female Mannequin/Unity/Mannequin_F.fbx
+    1.44 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Female Mannequin/Unreal-Godot/Mannequin_F.glb
+    0.00 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/License.txt
+    0.00 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/README.txt
+    0.50 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Setup_Godot.png
+    0.24 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Setup_Unity.png
+    0.15 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Setup_UnrealEngine.png
+   68.03 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/UAL2.blend
+   70.39 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Unity/UAL2.fbx
+   70.46 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Unity/UAL2_RM.fbx
+   20.72 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Unreal-Godot/UAL2.glb
+   20.76 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Unreal-Godot/UAL2_RM.glb
+    0.00 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/root_motion_toggle.py
+    0.23 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/Blender_Export_Settings.png
+    0.50 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/Godot_Setup.png
+    0.00 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/License.txt
+    0.00 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/README.txt
+   36.72 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/UAL1.blend
+   67.90 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/Unity/UAL1.fbx
+   67.93 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/Unity/UAL1_RM.fbx
+    0.24 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/Unity_Setup.png
+   21.38 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/Unreal-Godot/UAL1.glb
+   21.41 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/Unreal-Godot/UAL1_RM.glb
+    0.15 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/Unreal_Setup.png
+    0.00 MB  ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/root_motion_toggle.py
+
+## Licence and readme files
+--- ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/README.txt
+The Universal Animation Library comes in two files: the one ending in _RM has root motion baked into every animation, while the other has root motion disabled.
+If you ever need to re-export from Blender, just install the included Blender addon (root_motion_toggle.py), which lets you turn root motion on or off.
+
+
+Explore all the animations in the Animation Viewer!
+https://quaternius.com/animviewer.html
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+
+https://www.patreon.com/quaternius
+
+-------------------------------------------------------
+Join the Discord Server:
+https://discord.gg/vJqnRUYRfT
+
+--- ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Female Mannequin/README.txt
+The female mannequin doesn’t include the animations, as duplicating them wouldn’t make sense. 
+You can easily retarget them from the library files in Blender, or even better, directly in your engine, since both mannequins share the same rig and very similar proportions.
+--- ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/License.txt
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+
+https://www.patreon.com/quaternius
+
+
+--- ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/README.txt
+The Universal Animation Library comes in two files: the one ending in _RM has root motion baked into every animation, while the other has root motion disabled.
+If you ever need to re-export from Blender, just install the included Blender addon (root_motion_toggle.py), which lets you turn root motion on or off.
+
+
+Explore all the animations in the Animation Viewer!
+https://quaternius.com/animviewer.html
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+
+https://www.patreon.com/quaternius
+
+-------------------------------------------------------
+Join the Discord Server:
+https://discord.gg/vJqnRUYRfT
+
+--- ./quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/License.txt
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+
+https://www.patreon.com/quaternius
+
+
+--- ./quaternius-ual.part-001/animation/quaternius-ual/SOURCE.txt
+Source: quaternius-ual
+Category: animation
+License: cc0
+Placeholder/stylised: no
+Fetched: 2026-12-01T21:03:49Z
+Originals are stored untouched. Check each item's licence in the manifest before shipping.
+
+
+## fbx files
+5 fbx files, 0 with the Mixamo skeleton (mixamorig)
+UAL1.fbx  67.90 MB  fbx7.4  binary  67 nodes  mesh=yes  hints=blender e.g. Armature, Head, Mannequin, ball_l, ball_leaf_l, ball_leaf_r
+UAL1_RM.fbx  67.93 MB  fbx7.4  binary  67 nodes  mesh=yes  hints=blender e.g. Armature, Head, Mannequin, ball_l, ball_leaf_l, ball_leaf_r
+Mannequin_F.fbx  0.58 MB  fbx7.4  binary  67 nodes  mesh=yes  hints=blender e.g. Armature, Head, Mannequin_F, ball_l, ball_leaf_l, ball_leaf_r
+UAL2.fbx  70.39 MB  fbx7.4  binary  67 nodes  mesh=yes  hints=blender e.g. Armature, Head, Mannequin, ball_l, ball_leaf_l, ball_leaf_r
+UAL2_RM.fbx  70.46 MB  fbx7.4  binary  67 nodes  mesh=yes  hints=blender e.g. Armature, Head, Mannequin, ball_l, ball_leaf_l, ball_leaf_r
+
+## glb contents
+/tmp/tmp.tNK8yypwJd/x/quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/Unreal-Godot/UAL1.glb  (21.4 MB)  meshes=1 nodes=67 skins=1 clips=120 materials=2 images=0
+  skin 0: 65 bones: root, pelvis, spine_01, spine_02, spine_03, neck_01, Head, clavicle_l, upperarm_l, lowerarm_l, hand_l, index_01_l, index_02_l, index_03_l, index_04_leaf_l, middle_01_l, middle_02_l, middle_03_l, middle_04_leaf_l, pinky_01_l, pinky_02_l, pinky_03_l, pinky_04_leaf_l, ring_01_l, ring_02_l, ring_03_l, ring_04_leaf_l, thumb_01_l, thumb_02_l, thumb_03_l, thumb_04_leaf_l, clavicle_r, upperarm_r, lowerarm_r, hand_r, index_01_r, index_02_r, index_03_r, index_04_leaf_r, middle_01_r, middle_02_r, middle_03_r, middle_04_leaf_r, pinky_01_r, pinky_02_r, pinky_03_r, pinky_04_leaf_r, ring_01_r, ring_02_r, ring_03_r, ring_04_leaf_r, thumb_01_r, thumb_02_r, thumb_03_r, thumb_04_leaf_r, thigh_l, calf_l, foot_l, ball_l, ball_leaf_l, thigh_r, calf_r, foot_r, ball_r, ball_leaf_r
+  clips: 120, 204 s in all, shortest 0.17 s, longest 5.20 s
+    A_TPose  2.50s
+    BackFlip  1.93s
+    Celebration  4.00s
+    Climb_Down_Loop  1.27s
+    Climb_Enter  1.47s
+    Climb_Exit  1.47s
+    Climb_Idle_Loop  2.93s
+    Climb_Left_Loop  0.87s
+    Climb_Right_Loop  0.87s
+    Climb_Up_Loop  1.27s
+    ClimbLedge  0.63s
+    Counter_Angry  2.00s
+    Counter_Enter  1.17s
+    Counter_Exit  1.17s
+    Counter_Give  4.37s
+    Counter_Idle_Loop  2.67s
+    Counter_Show  4.67s
+    Crawl_Bwd_Loop  2.50s
+    Crawl_Enter  2.13s
+    Crawl_Exit  2.00s
+    Crawl_Fwd_Loop  2.17s
+    Crawl_Idle_Loop  2.33s
+    Crawl_Left_Loop  1.27s
+    Crawl_Right_Loop  1.27s
+    Crouch_Bwd_L_Loop  2.00s
+    Crouch_Bwd_Loop  2.00s
+    Crouch_Bwd_R_Loop  2.40s
+    Crouch_Enter  0.83s
+    Crouch_Exit  0.83s
+    Crouch_Fwd_L_Loop  2.00s
+    Crouch_Fwd_Loop  2.00s
+    Crouch_Fwd_R_Loop  2.00s
+    Crouch_Idle_Loop  2.93s
+    Crouch_Left_Loop  2.00s
+    Crouch_Right_Loop  2.00s
+    Crying  4.83s
+    Dance_Loop  1.00s
+    Death01  2.40s
+    Death02  2.47s
+    Dodge_Left  1.30s
+    Dodge_Right  1.30s
+    Drink  3.00s
+    Driving_Loop  1.67s
+    Fixing_Kneeling  5.20s
+    GroundSit_Enter  2.50s
+    GroundSit_Exit  2.17s
+    GroundSit_Idle_Loop  1.33s
+    Hit_Chest  0.33s
+    Hit_Head  0.43s
+    Hit_Shoulder_L  0.53s
+    Hit_Shoulder_R  0.50s
+    Hit_Stomach  0.67s
+    Idle_LookAround_Loop  4.60s
+    Idle_Loop  2.50s
+    Idle_Paper  3.13s
+    Idle_Rock  3.13s
+    Idle_Scissors  3.13s
+    Idle_Talking_Loop  2.93s
+    Idle_Tired_Loop  2.30s
+    Idle_Torch_Loop  1.27s
+    Interact  2.00s
+    Jog_Bwd_L_Loop  0.93s
+    Jog_Bwd_Loop  0.93s
+    Jog_Bwd_R_Loop  0.93s
+    Jog_Fwd_L_Loop  0.93s
+    Jog_Fwd_LeanL_Loop  0.93s
+    Jog_Fwd_LeanR_Loop  0.93s
+    Jog_Fwd_Loop  0.93s
+    Jog_Fwd_R_Loop  0.93s
+    Jog_Left_Loop  0.93s
+    Jog_Right_Loop  0.93s
+    Jump_Land  1.27s
+    Jump_Loop  2.50s
+    Jump_Start  1.33s
+    Kick  1.10s
+    PickUp_Kneeling  1.93s
+    PickUp_Table  0.83s
+    Pistol_Aim_Down  0.17s
+    Pistol_Aim_Neutral  0.17s
+    Pistol_Aim_Up  0.17s
+    Pistol_Idle_Loop  1.67s
+    Pistol_Reload  1.67s
+    Pistol_Shoot  0.63s
+    Punch_Cross  1.00s
+    Punch_Jab  0.87s
+    PunchKick_Enter  0.67s
+    PunchKick_Exit  0.67s
+    Push_Enter  0.67s
+    Push_Exit  1.20s
+    Push_Loop  2.67s
+    Roll  1.47s
+    Sitting_Enter  1.30s
+    Sitting_Exit  1.03s
+    Sitting_Idle02_Loop  2.50s
+    Sitting_Idle03_Loop  4.17s
+    Sitting_Idle_Loop  1.67s
+    Sitting_Nodding_Loop  2.93s
+    Sitting_Talking_Loop  2.93s
+    Spell_Double_Enter  0.63s
+    Spell_Double_Exit  0.63s
+    Spell_Double_Idle_Loop  2.10s
+    Spell_Double_Shoot_Loop  0.27s
+    Spell_Simple_Enter  0.53s
+    Spell_Simple_Exit  0.43s
+    Spell_Simple_Idle_Loop  2.10s
+    Spell_Simple_Shoot  0.50s
+    Sprint_Enter  0.87s
+    Sprint_Exit  1.67s
+    Sprint_Loop  0.67s
+    Swim_Fwd_Loop  1.33s
+    Swim_Idle_Loop  3.33s
+    Sword_Attack  1.53s
+    Sword_Attack_Standing  1.53s
+    Sword_Enter  1.30s
+    Sword_Exit  1.30s
+    Sword_Idle  1.67s
+    Turn90_L  2.00s
+    Turn90_R  2.00s
+    Walk_Formal_Loop  1.33s
+    Walk_Loop  1.33s
+/tmp/tmp.tNK8yypwJd/x/quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library/Unreal-Godot/UAL1_RM.glb  (21.4 MB)  meshes=1 nodes=67 skins=1 clips=120 materials=2 images=0
+  skin 0: 65 bones: root, pelvis, spine_01, spine_02, spine_03, neck_01, Head, clavicle_l, upperarm_l, lowerarm_l, hand_l, index_01_l, index_02_l, index_03_l, index_04_leaf_l, middle_01_l, middle_02_l, middle_03_l, middle_04_leaf_l, pinky_01_l, pinky_02_l, pinky_03_l, pinky_04_leaf_l, ring_01_l, ring_02_l, ring_03_l, ring_04_leaf_l, thumb_01_l, thumb_02_l, thumb_03_l, thumb_04_leaf_l, clavicle_r, upperarm_r, lowerarm_r, hand_r, index_01_r, index_02_r, index_03_r, index_04_leaf_r, middle_01_r, middle_02_r, middle_03_r, middle_04_leaf_r, pinky_01_r, pinky_02_r, pinky_03_r, pinky_04_leaf_r, ring_01_r, ring_02_r, ring_03_r, ring_04_leaf_r, thumb_01_r, thumb_02_r, thumb_03_r, thumb_04_leaf_r, thigh_l, calf_l, foot_l, ball_l, ball_leaf_l, thigh_r, calf_r, foot_r, ball_r, ball_leaf_r
+  clips: 120, 204 s in all, shortest 0.17 s, longest 5.20 s
+    A_TPose  2.50s
+    BackFlip  1.93s
+    Celebration  4.00s
+    Climb_Down_Loop  1.27s
+    Climb_Enter  1.47s
+    Climb_Exit  1.47s
+    Climb_Idle_Loop  2.93s
+    Climb_Left_Loop  0.87s
+    Climb_Right_Loop  0.87s
+    Climb_Up_Loop  1.27s
+    ClimbLedge  0.63s
+    Counter_Angry  2.00s
+    Counter_Enter  1.17s
+    Counter_Exit  1.17s
+    Counter_Give  4.37s
+    Counter_Idle_Loop  2.67s
+    Counter_Show  4.67s
+    Crawl_Bwd_Loop  2.50s
+    Crawl_Enter  2.13s
+    Crawl_Exit  2.00s
+    Crawl_Fwd_Loop  2.17s
+    Crawl_Idle_Loop  2.33s
+    Crawl_Left_Loop  1.27s
+    Crawl_Right_Loop  1.27s
+    Crouch_Bwd_L_Loop  2.00s
+    Crouch_Bwd_Loop  2.00s
+    Crouch_Bwd_R_Loop  2.40s
+    Crouch_Enter  0.83s
+    Crouch_Exit  0.83s
+    Crouch_Fwd_L_Loop  2.00s
+    Crouch_Fwd_Loop  2.00s
+    Crouch_Fwd_R_Loop  2.00s
+    Crouch_Idle_Loop  2.93s
+    Crouch_Left_Loop  2.00s
+    Crouch_Right_Loop  2.00s
+    Crying  4.83s
+    Dance_Loop  1.00s
+    Death01  2.40s
+    Death02  2.47s
+    Dodge_Left  1.30s
+    Dodge_Right  1.30s
+    Drink  3.00s
+    Driving_Loop  1.67s
+    Fixing_Kneeling  5.20s
+    GroundSit_Enter  2.50s
+    GroundSit_Exit  2.17s
+    GroundSit_Idle_Loop  1.33s
+    Hit_Chest  0.33s
+    Hit_Head  0.43s
+    Hit_Shoulder_L  0.53s
+    Hit_Shoulder_R  0.50s
+    Hit_Stomach  0.67s
+    Idle_LookAround_Loop  4.60s
+    Idle_Loop  2.50s
+    Idle_Paper  3.13s
+    Idle_Rock  3.13s
+    Idle_Scissors  3.13s
+    Idle_Talking_Loop  2.93s
+    Idle_Tired_Loop  2.30s
+    Idle_Torch_Loop  1.27s
+    Interact  2.00s
+    Jog_Bwd_L_Loop  0.93s
+    Jog_Bwd_Loop  0.93s
+    Jog_Bwd_R_Loop  0.93s
+    Jog_Fwd_L_Loop  0.93s
+    Jog_Fwd_LeanL_Loop  0.93s
+    Jog_Fwd_LeanR_Loop  0.93s
+    Jog_Fwd_Loop  0.93s
+    Jog_Fwd_R_Loop  0.93s
+    Jog_Left_Loop  0.93s
+    Jog_Right_Loop  0.93s
+    Jump_Land  1.27s
+    Jump_Loop  2.50s
+    Jump_Start  1.33s
+    Kick  1.10s
+    PickUp_Kneeling  1.93s
+    PickUp_Table  0.83s
+    Pistol_Aim_Down  0.17s
+    Pistol_Aim_Neutral  0.17s
+    Pistol_Aim_Up  0.17s
+    Pistol_Idle_Loop  1.67s
+    Pistol_Reload  1.67s
+    Pistol_Shoot  0.63s
+    Punch_Cross  1.00s
+    Punch_Jab  0.87s
+    PunchKick_Enter  0.67s
+    PunchKick_Exit  0.67s
+    Push_Enter  0.67s
+    Push_Exit  1.20s
+    Push_Loop  2.67s
+    Roll  1.47s
+    Sitting_Enter  1.30s
+    Sitting_Exit  1.03s
+    Sitting_Idle02_Loop  2.50s
+    Sitting_Idle03_Loop  4.17s
+    Sitting_Idle_Loop  1.67s
+    Sitting_Nodding_Loop  2.93s
+    Sitting_Talking_Loop  2.93s
+    Spell_Double_Enter  0.63s
+    Spell_Double_Exit  0.63s
+    Spell_Double_Idle_Loop  2.10s
+    Spell_Double_Shoot_Loop  0.27s
+    Spell_Simple_Enter  0.53s
+    Spell_Simple_Exit  0.43s
+    Spell_Simple_Idle_Loop  2.10s
+    Spell_Simple_Shoot  0.50s
+    Sprint_Enter  0.87s
+    Sprint_Exit  1.67s
+    Sprint_Loop  0.67s
+    Swim_Fwd_Loop  1.33s
+    Swim_Idle_Loop  3.33s
+    Sword_Attack  1.53s
+    Sword_Attack_Standing  1.53s
+    Sword_Enter  1.30s
+    Sword_Exit  1.30s
+    Sword_Idle  1.67s
+    Turn90_L  2.00s
+    Turn90_R  2.00s
+    Walk_Formal_Loop  1.33s
+    Walk_Loop  1.33s
+/tmp/tmp.tNK8yypwJd/x/quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Female Mannequin/Unreal-Godot/Mannequin_F.glb  (1.4 MB)  meshes=1 nodes=67 skins=1 clips=0 materials=2 images=0
+  skin 0: 65 bones: root, pelvis, spine_01, spine_02, spine_03, neck_01, Head, clavicle_l, upperarm_l, lowerarm_l, hand_l, index_01_l, index_02_l, index_03_l, index_04_leaf_l, middle_01_l, middle_02_l, middle_03_l, middle_04_leaf_l, pinky_01_l, pinky_02_l, pinky_03_l, pinky_04_leaf_l, ring_01_l, ring_02_l, ring_03_l, ring_04_leaf_l, thumb_01_l, thumb_02_l, thumb_03_l, thumb_04_leaf_l, clavicle_r, upperarm_r, lowerarm_r, hand_r, index_01_r, index_02_r, index_03_r, index_04_leaf_r, middle_01_r, middle_02_r, middle_03_r, middle_04_leaf_r, pinky_01_r, pinky_02_r, pinky_03_r, pinky_04_leaf_r, ring_01_r, ring_02_r, ring_03_r, ring_04_leaf_r, thumb_01_r, thumb_02_r, thumb_03_r, thumb_04_leaf_r, thigh_l, calf_l, foot_l, ball_l, ball_leaf_l, thigh_r, calf_r, foot_r, ball_r, ball_leaf_r
+/tmp/tmp.tNK8yypwJd/x/quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Unreal-Godot/UAL2.glb  (20.7 MB)  meshes=1 nodes=67 skins=1 clips=134 materials=2 images=0
+  skin 0: 65 bones: root, pelvis, spine_01, spine_02, spine_03, neck_01, Head, clavicle_l, upperarm_l, lowerarm_l, hand_l, index_01_l, index_02_l, index_03_l, index_04_leaf_l, middle_01_l, middle_02_l, middle_03_l, middle_04_leaf_l, pinky_01_l, pinky_02_l, pinky_03_l, pinky_04_leaf_l, ring_01_l, ring_02_l, ring_03_l, ring_04_leaf_l, thumb_01_l, thumb_02_l, thumb_03_l, thumb_04_leaf_l, clavicle_r, upperarm_r, lowerarm_r, hand_r, index_01_r, index_02_r, index_03_r, index_04_leaf_r, middle_01_r, middle_02_r, middle_03_r, middle_04_leaf_r, pinky_01_r, pinky_02_r, pinky_03_r, pinky_04_leaf_r, ring_01_r, ring_02_r, ring_03_r, ring_04_leaf_r, thumb_01_r, thumb_02_r, thumb_03_r, thumb_04_leaf_r, thigh_l, calf_l, foot_l, ball_l, ball_leaf_l, thigh_r, calf_r, foot_r, ball_r, ball_leaf_r
+  clips: 134, 182 s in all, shortest 0.23 s, longest 4.33 s
+    A_TPose  2.50s
+    Bandage_Loop  0.67s
+    Bow_Aim_Down  1.33s
+    Bow_Aim_Neutral  2.50s
+    Bow_Aim_Up  1.33s
+    Bow_Notch  2.50s
+    Bow_RapidShoot_Loop  0.43s
+    Bow_Shoot  0.67s
+    Chest_Open  1.37s
+    ClimbUp_1m  0.67s
+    ClimbUp_2m  1.30s
+    Consume  1.33s
+    DoubleJump  0.90s
+    Farm_Harvest  2.50s
+    Farm_PickingTree  2.23s
+    Farm_PlantSeed  2.77s
+    Farm_ScatteringSeeds  1.57s
+    Farm_Watering  3.80s
+    Fish_Cast  1.83s
+    Fish_Cast_Idle_Loop  2.33s
+    Fish_OH_Idle_Loop  2.33s
+    Fish_Reel  2.30s
+    Fish_Reel_Failed  2.77s
+    GetOffWall_2m  0.63s
+    Hit_Knockback  0.83s
+    Idle_FoldArms_Loop  2.50s
+    Idle_Lantern_Loop  2.50s
+    Idle_No_Loop  2.50s
+    Idle_Rail_Call  2.50s
+    Idle_Rail_Loop  2.50s
+    Idle_Shield_Break  1.07s
+    Idle_Shield_Loop  2.50s
+    Idle_TalkingPhone_Loop  2.93s
+    IdleToLay  3.00s
+    JogToFlip  1.20s
+    KipUp  1.17s
+    LayToIdle  1.53s
+    LiftAir  0.47s
+    LiftAir_Fall  0.93s
+    LiftAir_Fall_Air_Loop  1.30s
+    LiftAir_Fall_Impact  0.67s
+    LiftAir_Hit_L  0.50s
+    LiftAir_Hit_R  0.50s
+    LiftAir_Idle_Loop  2.00s
+    Melee_Combo  2.27s
+    Melee_Hook  0.47s
+    Melee_Hook_Rec  0.60s
+    Melee_Knee  0.87s
+    Melee_Knee_Rec  0.23s
+    Melee_Uppercut  1.07s
+    Mining_Loop  0.90s
+    MonsterTransformation  2.23s
+    NinjaJump_Double  0.90s
+    NinjaJump_Idle_Loop  2.00s
+    NinjaJump_Land  1.27s
+    NinjaJump_Start  0.97s
+    OverhandThrow  1.33s
+    SafetyVault  0.73s
+    Shield_Dash  1.10s
+    Shield_OneShot  0.83s
+    Slide_Exit  0.50s
+    Slide_Loop  2.00s
+    Slide_Start  0.83s
+    Sprint_Shield_Loop  0.67s
+    StepUp  0.67s
+    Surprise  2.47s
+    Sword_Aerial_A  0.40s
+    Sword_Aerial_A_Rec  0.43s
+    Sword_Aerial_B  0.57s
+    Sword_Aerial_Combo_Loop  1.00s
+    Sword_Aerial_Idle_Loop  1.07s
+    Sword_Block  1.23s
+    Sword_Dash  1.57s
+    Sword_GroundPound  1.17s
+    Sword_Heavy_A  0.73s
+    Sword_Heavy_A_Rec  1.00s
+    Sword_Heavy_B  0.50s
+    Sword_Heavy_B_Rec  0.77s
+    Sword_Heavy_C  0.70s
+    Sword_Heavy_C_Rec  0.57s
+    Sword_Heavy_Combo  4.33s
+    Sword_Heavy_D  2.33s
+    Sword_Light_A  0.37s
+    Sword_Light_A_Rec  0.50s
+    Sword_Light_B  0.43s
+    Sword_Light_B_Rec  0.57s
+    Sword_Light_C  0.87s
+    Sword_Light_C_Rec  0.70s
+    Sword_Light_Combo  3.40s
+    Sword_Light_D  1.67s
+    Sword_Regular_A  0.43s
+    Sword_Regular_A_Rec  0.97s
+    Sword_Regular_B  0.53s
+    Sword_Regular_B_Rec  1.03s
+    Sword_Regular_C  2.00s
+    Sword_Regular_Combo  3.00s
+    Sword_UpperCut  0.70s
+    TreeChopping_Loop  0.97s
+    Turn180_L  1.67s
+    Turn180_R  1.67s
+    Walk_Bwd_L_Loop  1.33s
+    Walk_Bwd_Loop  1.33s
+    Walk_Bwd_R_Loop  1.33s
+    Walk_Carry_Loop  2.00s
+    Walk_Fwd_L_Loop  1.33s
+    Walk_Fwd_Loop  1.33s
+    Walk_Fwd_R_Loop  1.33s
+    Walk_L_Loop  1.33s
+    Walk_R_Loop  1.33s
+    WallRun_Jump_L  0.73s
+    WallRun_Jump_R  0.73s
+    WallRun_L_Loop  0.73s
+    WallRun_R_Loop  0.73s
+    Yes  2.50s
+    Zombie_Bite  1.50s
+    Zombie_Idle_Loop  1.33s
+    Zombie_Run_Bwd_L_Loop  0.73s
+    Zombie_Run_Bwd_Loop  0.73s
+    Zombie_Run_Bwd_R_Loop  0.73s
+    Zombie_Run_Fwd_L_Loop  0.73s
+    Zombie_Run_Fwd_Loop  0.73s
+    Zombie_Run_Fwd_R_Loop  0.73s
+    Zombie_Run_L_Loop  0.73s
+    Zombie_Run_R_Loop  0.73s
+    Zombie_Scratch  1.80s
+    Zombie_Spawn  2.83s
+    Zombie_Walk_Bwd_L_Loop  1.33s
+    Zombie_Walk_Bwd_Loop  1.33s
+    Zombie_Walk_Bwd_R_Loop  1.33s
+    Zombie_Walk_Fwd_L_Loop  1.33s
+    Zombie_Walk_Fwd_Loop  1.33s
+    Zombie_Walk_Fwd_R_Loop  1.33s
+    Zombie_Walk_L_Loop  1.33s
+    Zombie_Walk_R_Loop  1.33s
+/tmp/tmp.tNK8yypwJd/x/quaternius-ual.part-001/animation/quaternius-ual/tilakverse-assets/quaternius/universal-animation-library-2/Unreal-Godot/UAL2_RM.glb  (20.8 MB)  meshes=1 nodes=67 skins=1 clips=134 materials=2 images=0
+  skin 0: 65 bones: root, pelvis, spine_01, spine_02, spine_03, neck_01, Head, clavicle_l, upperarm_l, lowerarm_l, hand_l, index_01_l, index_02_l, index_03_l, index_04_leaf_l, middle_01_l, middle_02_l, middle_03_l, middle_04_leaf_l, pinky_01_l, pinky_02_l, pinky_03_l, pinky_04_leaf_l, ring_01_l, ring_02_l, ring_03_l, ring_04_leaf_l, thumb_01_l, thumb_02_l, thumb_03_l, thumb_04_leaf_l, clavicle_r, upperarm_r, lowerarm_r, hand_r, index_01_r, index_02_r, index_03_r, index_04_leaf_r, middle_01_r, middle_02_r, middle_03_r, middle_04_leaf_r, pinky_01_r, pinky_02_r, pinky_03_r, pinky_04_leaf_r, ring_01_r, ring_02_r, ring_03_r, ring_04_leaf_r, thumb_01_r, thumb_02_r, thumb_03_r, thumb_04_leaf_r, thigh_l, calf_l, foot_l, ball_l, ball_leaf_l, thigh_r, calf_r, foot_r, ball_r, ball_leaf_r
+  clips: 134, 182 s in all, shortest 0.23 s, longest 4.33 s
+    A_TPose  2.50s
+    Bandage_Loop  0.67s
+    Bow_Aim_Down  1.33s
+    Bow_Aim_Neutral  2.50s
+    Bow_Aim_Up  1.33s
+    Bow_Notch  2.50s
+    Bow_RapidShoot_Loop  0.43s
+    Bow_Shoot  0.67s
+    Chest_Open  1.37s
+    ClimbUp_1m  0.67s
+    ClimbUp_2m  1.30s
+    Consume  1.33s
+    DoubleJump  0.90s
+    Farm_Harvest  2.50s
+    Farm_PickingTree  2.23s
+    Farm_PlantSeed  2.77s
+    Farm_ScatteringSeeds  1.57s
+    Farm_Watering  3.80s
+    Fish_Cast  1.83s
+    Fish_Cast_Idle_Loop  2.33s
+    Fish_OH_Idle_Loop  2.33s
+    Fish_Reel  2.30s
+    Fish_Reel_Failed  2.77s
+    GetOffWall_2m  0.63s
+    Hit_Knockback  0.83s
+    Idle_FoldArms_Loop  2.50s
+    Idle_Lantern_Loop  2.50s
+    Idle_No_Loop  2.50s
+    Idle_Rail_Call  2.50s
+    Idle_Rail_Loop  2.50s
+    Idle_Shield_Break  1.07s
+    Idle_Shield_Loop  2.50s
+    Idle_TalkingPhone_Loop  2.93s
+    IdleToLay  3.00s
+    JogToFlip  1.20s
+    KipUp  1.17s
+    LayToIdle  1.53s
+    LiftAir  0.47s
+    LiftAir_Fall  0.93s
+    LiftAir_Fall_Air_Loop  1.30s
+    LiftAir_Fall_Impact  0.67s
+    LiftAir_Hit_L  0.50s
+    LiftAir_Hit_R  0.50s
+    LiftAir_Idle_Loop  2.00s
+    Melee_Combo  2.27s
+    Melee_Hook  0.47s
+    Melee_Hook_Rec  0.60s
+    Melee_Knee  0.87s
+    Melee_Knee_Rec  0.23s
+    Melee_Uppercut  1.07s
+    Mining_Loop  0.90s
+    MonsterTransformation  2.23s
+    NinjaJump_Double  0.90s
+    NinjaJump_Idle_Loop  2.00s
+    NinjaJump_Land  1.27s
+    NinjaJump_Start  0.97s
+    OverhandThrow  1.33s
+    SafetyVault  0.73s
+    Shield_Dash  1.10s
+    Shield_OneShot  0.83s
+    Slide_Exit  0.50s
+    Slide_Loop  2.00s
+    Slide_Start  0.83s
+    Sprint_Shield_Loop  0.67s
+    StepUp  0.67s
+    Surprise  2.47s
+    Sword_Aerial_A  0.40s
+    Sword_Aerial_A_Rec  0.43s
+    Sword_Aerial_B  0.57s
+    Sword_Aerial_Combo_Loop  1.00s
+    Sword_Aerial_Idle_Loop  1.07s
+    Sword_Block  1.23s
+    Sword_Dash  1.57s
+    Sword_GroundPound  1.17s
+    Sword_Heavy_A  0.73s
+    Sword_Heavy_A_Rec  1.00s
+    Sword_Heavy_B  0.50s
+    Sword_Heavy_B_Rec  0.77s
+    Sword_Heavy_C  0.70s
+    Sword_Heavy_C_Rec  0.57s
+    Sword_Heavy_Combo  4.33s
+    Sword_Heavy_D  2.33s
+    Sword_Light_A  0.37s
+    Sword_Light_A_Rec  0.50s
+    Sword_Light_B  0.43s
+    Sword_Light_B_Rec  0.57s
+    Sword_Light_C  0.87s
+    Sword_Light_C_Rec  0.70s
+    Sword_Light_Combo  3.40s
+    Sword_Light_D  1.67s
+    Sword_Regular_A  0.43s
+    Sword_Regular_A_Rec  0.97s
+    Sword_Regular_B  0.53s
+    Sword_Regular_B_Rec  1.03s
+    Sword_Regular_C  2.00s
+    Sword_Regular_Combo  3.00s
+    Sword_UpperCut  0.70s
+    TreeChopping_Loop  0.97s
+    Turn180_L  1.67s
+    Turn180_R  1.67s
+    Walk_Bwd_L_Loop  1.33s
+    Walk_Bwd_Loop  1.33s
+    Walk_Bwd_R_Loop  1.33s
+    Walk_Carry_Loop  2.00s
+    Walk_Fwd_L_Loop  1.33s
+    Walk_Fwd_Loop  1.33s
+    Walk_Fwd_R_Loop  1.33s
+    Walk_L_Loop  1.33s
+    Walk_R_Loop  1.33s
+    WallRun_Jump_L  0.73s
+    WallRun_Jump_R  0.73s
+    WallRun_L_Loop  0.73s
+    WallRun_R_Loop  0.73s
+    Yes  2.50s
+    Zombie_Bite  1.50s
+    Zombie_Idle_Loop  1.33s
+    Zombie_Run_Bwd_L_Loop  0.73s
+    Zombie_Run_Bwd_Loop  0.73s
+    Zombie_Run_Bwd_R_Loop  0.73s
+    Zombie_Run_Fwd_L_Loop  0.73s
+    Zombie_Run_Fwd_Loop  0.73s
+    Zombie_Run_Fwd_R_Loop  0.73s
+    Zombie_Run_L_Loop  0.73s
+    Zombie_Run_R_Loop  0.73s
+    Zombie_Scratch  1.80s
+    Zombie_Spawn  2.83s
+    Zombie_Walk_Bwd_L_Loop  1.33s
+    Zombie_Walk_Bwd_Loop  1.33s
+    Zombie_Walk_Bwd_R_Loop  1.33s
+    Zombie_Walk_Fwd_L_Loop  1.33s
+    Zombie_Walk_Fwd_Loop  1.33s
+    Zombie_Walk_Fwd_R_Loop  1.33s
+    Zombie_Walk_L_Loop  1.33s
+    Zombie_Walk_R_Loop  1.33s
