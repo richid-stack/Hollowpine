@@ -1,0 +1,121 @@
+# Realism plan: what we found (11–12 December 2026)
+
+Written after the owner said the game looks stiff and "below the belt", and asked for everything to be checked
+and put down before any more building. **Nothing in this file has been built yet.** The owner gives the go-ahead.
+
+Labels: **Checked** = I ran it or read the source myself. **Not checked** = believed, needs a test first.
+
+## 1. Honest verdict
+- The mechanics work (strikes, guard, dodge, stamina, gun, reload, armour, 28/69/23/68 automated checks pass).
+- The look and the feel are a technical prototype, not a good game yet. People look like mannequins, the gun hold is
+  a calculated pose, the enemy has no gun behaviour, and the public build uses box stand-ins for gear.
+- I cannot judge feel (timing, weight, how a hit "lands") from still pictures. The owner's eyes and hands are the
+  real test, so we need the owner's 20-second screen recordings (Win+Alt+R in Windows) as the feel check.
+
+## 2. Why it looks stiff (the real causes)
+1. **The gun hold, the fist pose and the hit reactions are calculated by code** (`aim_pose.gd`, `FistPose`,
+   `Reaction`), not recorded or hand-animated. Code poses have no weight shifts, no breathing, no overlap.
+2. **The whole game is built by code.** `main.tscn` holds one empty node; `main.gd` builds everything. Nothing can
+   be opened and edited in the Godot editor, so nobody (not even the owner later) can tune it by eye.
+3. **Real gun clips were available and never used.** `docs/TOOLS.md` (3 Dec) and `docs/ROADMAP.md` (5 Dec) already
+   said to use Quaternius and Rokoko clips for guns. I built a calculated pose instead. That was the wrong call.
+4. **The review loop was too slow**: 1–4 minutes per Godot picture, so I looked at too little. Fixed below.
+5. Not the main cause: "Claude can't see the screen". I can look at still pictures; what I cannot do is watch
+   continuous video or feel timing.
+
+## 3. Seeing the real tools (Checked)
+| Way to look | Result | Speed |
+|---|---|---|
+| Blender clip sheet (`tools/view/clipsheet.py`) | Any animation on the real character, 8 frames in a row | about 4 s |
+| Stick-figure sheet (`tools/view/sticksheet.py`) | Any FBX or GLB skeleton, front and side, no mesh needed | a few s |
+| Godot editor on a virtual screen in the workspace | Opens, screenshot works. Shows one empty "Main" scene | about 75 s to start |
+| **Real Blender 5.3.1 window on a free GitHub machine** (`viewstation.yml`, branch `ci-view`) | **Works.** Whole window seen (menus, outliner, properties, timeline) and driven with key presses (switched to the Sculpting workspace). Run 48855163189, 2 min 16 s, free (public repo) | about 2 min per round |
+| Interactive relay (not built) | A long job on the free public machine that polls a branch for commands and pushes screenshots back; would give about 10–20 s per round and a real Blender/Godot window to work in | needs trust controls (only the owner's commits run) |
+| Continuous video | Not possible. I only receive still pictures | – |
+| Computer control / browser control / scheduled tasks | **Not included in the owner's free Claude plan**; no setting turns them on. A paid plan would | – |
+| Codespaces | I cannot join one (no inbound access to the cloud workspace; network is allowlisted). It would also use the same billing. Not useful for me | – |
+
+Software rendering shows how things *look*, never how fast they run. Frame rate only from the owner's PC.
+
+## 4. Animation sources found (all Checked by listing and by pictures unless noted)
+| Source | Licence | Useful clips | Notes |
+|---|---|---|---|
+| **Quaternius Universal Animation Library 1 and 2** (`UAL1.glb`, 65-bone mannequin skeleton, Godot-ready) | CC0, Ship | `Pistol_Idle_Loop` (40 f), `Pistol_Shoot` (15), `Pistol_Reload` (40), `Pistol_Aim_Neutral/Up/Down` (aim poses), Idle/Walk/Jog/Sprint (+ Crouch, Crawl), Hit_Chest/Head/Shoulder/Stomach/Knockback, Death01/02, Dodge, Roll, Melee and Punch sets | No pistol walk, run, draw or holster. Two-hand pistol hold and real reload confirmed by picture. Needs retargeting onto our skeleton (Not checked) |
+| **ZenXChaos / Montray Davis shooter sets** (40 FBX) | Unlicense, Ship | Revolver aim idle, shoot, walk, turn, crouch-aim idle/walk, reload (start/loop/end), search ammo; shotgun aim idle/walk; shooter locomotion; deaths and hit-deaths | Different skeleton (`L_Ankle` names), needs retargeting |
+| **Rokoko free mocap** (769 MB, `Guns/`, `Pistol_01/02`, `Pistol_BehindCover`, `DrinkingCoffee_PullingGun` = a draw) | Rokoko free licence: commercial use in games allowed; **redistribution not stated**, so private builds only until read in full | Pistol light/medium/heavy, behind-cover crouch and peek, a draw | Long acted takes (up to 1,600 frames, start in T-pose); must be cut into short clips; quality moderate |
+| Mixamo rifle and gun clips in the public `Annimate` release | Mixamo terms: use in games allowed, **raw files may not be redistributed** | Firing rifle, aiming idle, cover | The raw files must come out of the public release (owner already asked) |
+| Mixamo "Guns" pack and ERJA `MotionLibrary_Weapons` | Guns: Mixamo terms; ERJA: no licence file, so private only | Pistol light/medium/heavy, gun fu, rifle, shotgun | Private use only until a licence is found |
+| Private Game-Asset Mixamo set (293 clips) | Mixamo terms, private only | Fists, swords, hits, deaths, injured movement | **No pistol or rifle clips in it** |
+
+Recommended gun set (first pass): Quaternius `Pistol_Idle/Aim/Shoot/Reload` + a standing draw cut from Rokoko
+(private builds) + Quaternius hits/deaths for the armed enemy. Everything CC0 can also go into the public build.
+
+## 5. What Godot 4.7.2 gives us (Checked: asked the engine itself which classes exist)
+Present: `AnimationTree` (BlendSpace2D, StateMachine, BlendTree, OneShot, TimeScale), `RetargetModifier3D` and
+`BoneMap`, `TwoBoneIK3D` (hands on the gun, feet on the ground), `LookAtModifier3D` (head and eyes follow),
+`AimModifier3D`, `SpringBoneSimulator3D` (straps, hair, cloth ends), `PhysicalBoneSimulator3D` (ragdoll, partial
+ragdoll), `SoftBody3D`, `VoxelGI`, `LightmapGI`, `ReflectionProbe`, `FogVolume`, `Decal` (bullet holes),
+`GPUParticles3D` (muzzle flash, dust, sparks), `CameraAttributesPhysical`, `Compositor` effects, `OccluderInstance3D`.
+Not present: Cloth3D, a motion-matching system. (SDFGI, SSR, SSIL and volumetric fog are engine settings; Not
+checked which of them the game already turns on.)
+
+## 6. Restructure into real Godot scenes (agreed direction)
+Today: one empty scene and ~1,100 lines of code that build a fighter. Target:
+- `fighter.tscn`: skeleton + mesh + `AnimationTree` + IK and look-at modifiers + marker points, all visible and
+  editable in the Godot editor.
+- `pistol.tscn`: the real pistol with `Marker3D` for grip (right and left hand) and muzzle.
+- `camera_rig.tscn`, `hud.tscn`, `encounter.tscn`, `yard.tscn` as separate scenes.
+- Code keeps only the *rules* (hit detection, stamina, AI); it stops drawing poses.
+- Animation comes from recorded clips (section 4), blended by the `AnimationTree`; code adds only the small things
+  clips cannot: hands snapped to the grip (`TwoBoneIK3D`), feet on the ground, head look-at, breathing, weight
+  shift, camera and hit-stop feel.
+- The generated assets (`tools/build_assets.sh`) stay; they now produce files a scene loads, not nodes code assembles.
+
+## 7. Building without the private repo's credit (Checked from GitHub's pricing page, copy dated 8 Dec)
+- Free plan gets a monthly **dollar** allowance ($12) on **private** repos (Windows 2-core is $0.010/min,
+  Linux 2-core $0.006/min). Once used up, builds are blocked until the next month or a payment method is added.
+- **Public repos on standard machines are free** and do not use the allowance (public: 4 CPUs, 16 GB; private:
+  2 CPUs, 8 GB). GPU machines need a paid Team/Enterprise plan. Longest job is normally 6 hours (Not checked).
+- Plan: build in the public Hollowpine repo, then push the finished private build straight into the private
+  Game-Asset repo. **Needs a token from the owner** (fine-grained, only the Game-Asset repository, Contents
+  read and write, 90-day expiry), saved in the Hollowpine repo's Settings > Secrets as `GAME_ASSET_TOKEN`.
+  **The owner never pastes it into chat.** I will not create any token.
+- Safety rules for that plan (the repo is public, so logs and artifacts are public):
+  1. Never `upload-artifact` or release anything made from private files; push only to the private repo.
+  2. Never print private file names, sizes or contents in the log; mask the token.
+  3. Run the private job only for the owner's own pushes; pull requests from forks get no secrets.
+  4. The public build and the private build stay two separate jobs with two separate outputs.
+  5. Do not change `private-game-build.yml` in Game-Asset (another game's); only `hollowpine-private-build.yml`.
+- Other ways to build: self-hosted runner on the owner's PC (free, real fps, but it runs code on the owner's
+  computer, so owner-only triggers are essential); Kaggle free GPU (not reachable from my workspace); a local build
+  in my workspace delivered via the `local-builds` branch (works today; build 2 is made and not yet delivered).
+
+## 8. REA (`richid-stack/rea`, Checked)
+- Runs headless. `rea inspect-artifact build/win/Hollowpine.exe` took 6.8 s: Godot 4.7.2 package, 658 files, all
+  658 hashes verified. It did not open scenes or scripts inside the package.
+- Good for: **auditing our own builds** (prove the public build has no private files, as a CI check), inspecting
+  an add-on or pack before using it, checking websites and tools.
+- Not a way to learn "how popular games feel": feel is in motion, not in files. Commercial games' files are
+  usually packed or encrypted, and pulling assets or animation out of them is "ripped from other games" (**Never**
+  in `CLAUDE.md`) and probably breaks their licence. To study good games, use open-source games' source code, making-of
+  talks, and the owner's own recordings instead.
+- I did not run `rea setup` (it edits agent configuration). Needs the owner's approval first.
+
+## 9. Order of work after the go-ahead
+1. Put the Quaternius pistol clips on our character and review them with the clip sheet (in a few seconds) next to
+   the real pistol. Fix retargeting here before touching the game.
+2. Restructure into real scenes (section 6), tests stay green after every step.
+3. Replace the calculated gun pose with the clips in the `AnimationTree`; add `TwoBoneIK3D` hand lock, foot IK,
+   head look-at, breathing and weight shift; armed enemy with the same clips.
+4. Hit reactions, ragdoll blend, camera and hit-stop feel.
+5. Lighting pass (probes, fog, decals), then gun feel (flash, shell, recoil clips).
+6. After each step: picture sheets (and a short video) for the owner. The owner downloads only when it looks right,
+   and sends a 20-second recording of the real feel.
+
+## 10. Decisions needed from the owner
+1. Go-ahead for sections 6 and 9.
+2. Build route: token and public-then-private (section 7) now, or keep local builds delivered through
+   `local-builds` until the token is ready.
+3. Remove the Mixamo and weapon raw files from the public `Annimate` and `weapons` releases (still there).
+4. Whether I may run REA's `setup` (default: no) and add a CI check that the public build holds no private files.
+5. Whether to build the interactive relay for real Blender/Godot windows (free, needs the owner-only trust rule).
