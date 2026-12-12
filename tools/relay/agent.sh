@@ -18,6 +18,8 @@ Xvfb :99 -screen 0 1600x900x24 >/dev/null 2>&1 &
 sleep 3
 "$BLENDER" --window-geometry 0 0 1600 900 --python tools/relay/blender_agent.py > "$WORK/blender.log" 2>&1 &
 sleep 45
+xdotool mousemove 798 657 click 1 2>/dev/null   # closes the first-start splash screen
+sleep 2
 
 publish() {
   import -window root "$WORK/out/$1.png" 2>/dev/null

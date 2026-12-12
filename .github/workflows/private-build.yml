@@ -1,0 +1,193 @@
+name: private-build
+# Builds the game WITH the restricted material from the private repo (richid-stack/Game-Asset): Mixamo moves, real
+# sound recordings, the licensed pistol/vest/helmet models. It runs here, in the public repository, because public
+# repositories get free build machines; the finished build is pushed straight into the PRIVATE repo as a private release.
+#
+# Rules this file keeps (the repository is public, so its logs and artifacts are public):
+#   1. Nothing made from private files is ever uploaded as an artifact or a public release. It only goes to the private repo.
+#   2. Steps that touch private files write their output to a log file; the screen shows only pass/fail and counts.
+#      The full logs are sent to the private release too.
+#   3. The token (secret GAME_ASSET_TOKEN) is given only to the steps that fetch from or publish to the private repo.
+#   4. It runs only for pushes by the owner, never for pull requests or forks.
+#
+# Start it with a push whose commit message contains [private-build]. Add [videos] to also record the walk-in video.
+on:
+  push:
+    branches: ["setup/**", "feature/**"]
+  workflow_dispatch:
+    inputs:
+      videos:
+        description: "Also record the walk-in video (much longer)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: private-build
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.repository == 'richid-stack/Hollowpine' && github.actor == github.repository_owner && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[private-build]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      PRIVATE_REPO: richid-stack/Game-Asset
+      WANT_VIDEOS: ${{ (inputs.videos || contains(github.event.head_commit.message, '[videos]')) && '1' || '' }}
+    steps:
+      - name: Check the token (prints only yes or no)
+        env:
+          GH_TOKEN: ${{ secrets.GAME_ASSET_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "token present: no (secret GAME_ASSET_TOKEN is not set)"; exit 1; fi
+          if gh api "repos/$PRIVATE_REPO" --jq .private > /tmp/vis.txt 2>/dev/null; then
+            echo "token present: yes; reaches the private repo: yes; it is private: $(cat /tmp/vis.txt)"
+          else
+            echo "token present: yes; reaches the private repo: NO (check the token's repository access and Contents permission)"; exit 1
+          fi
+          gh release list --repo "$PRIVATE_REPO" --limit 1 > /dev/null 2>&1 && echo "can read releases: yes" || { echo "can read releases: NO (needs Contents: read)"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          path: hollowpine
+          persist-credentials: false
+
+      - name: Check out the private repo's scripts (sound cutters)
+        uses: actions/checkout@v4
+        with:
+          repository: richid-stack/Game-Asset
+          token: ${{ secrets.GAME_ASSET_TOKEN }}
+          path: lib
+          persist-credentials: false
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.hollowpine
+            ~/.local/share/godot/export_templates
+          key: hollowpine-tools-${{ runner.os }}-${{ hashFiles('hollowpine/tools/setup.sh', 'hollowpine/tools/env.sh', 'hollowpine/tools/fetch_mocap.sh') }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.hollowpine-assets
+          key: hollowpine-assets-${{ hashFiles('hollowpine/tools/assets/sources.json', 'hollowpine/tools/assets/fetch.py') }}
+
+      - name: Tools for cutting the sounds
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy zip unzip >/dev/null
+
+      - name: Install the game's tools
+        working-directory: hollowpine
+        run: bash tools/setup.sh --extras > "$RUNNER_TEMP/setup.log" 2>&1 || { tail -15 "$RUNNER_TEMP/setup.log"; exit 1; }
+
+      - name: Fetch the restricted material from the private repo
+        env:
+          GH_TOKEN: ${{ secrets.GAME_ASSET_TOKEN }}
+        run: |
+          set -e
+          mkdir -p zips mixamo sounds models
+          {
+            gh release download animations-ready --repo "$PRIVATE_REPO" -p 'mixamo-combat.zip' -p 'mixamo-reactions.zip' -D zips
+            gh release download assets-audio --repo "$PRIVATE_REPO" \
+              -p 'freesound-combat.part-001.zip' -p 'freesound-combat-extra.part-001.zip' -p 'freesound-world.part-001.zip' -p 'freesound-foley-extra.part-001.zip' \
+              -p 'freesound-ghana-world.part-001.zip' -p 'freesound-foley.part-001.zip' -p 'freesound-creatures.part-001.zip' -D zips
+            gh release download assets-weapons --repo "$PRIVATE_REPO" -p 'sketchfab-weapons.part-001.zip' -D zips
+            unzip -q -o zips/sketchfab-weapons.part-001.zip 'weapons/sketchfab-weapons/pistols/sf-0a775c7a54b7484a8d5be57d986cf00d/*' \
+              'weapons/sketchfab-weapons/tactical-gear/sf-abe8e567ae72431384ee7535845b6f45/*' 'weapons/sketchfab-weapons/helmets/sf-ad5de2de22af429cbcaf2a96e3520b80/*' -d models
+            for z in zips/mixamo-*.zip; do unzip -q -o "$z" -d mixamo; done
+            find mixamo -mindepth 2 -name '*.fbx' -exec mv -n {} mixamo/ \;
+            unzip -q -o zips/freesound-combat.part-001.zip 'audio/freesound-combat/melee/*' 'audio/freesound-combat/SOURCE.txt' -d sounds
+            unzip -q -o zips/freesound-combat.part-001.zip 'audio/freesound-combat/gunshots/*' 'audio/freesound-combat/reloads/*' -d sounds
+            unzip -q -o zips/freesound-combat-extra.part-001.zip 'audio/freesound-combat-extra/gunshots/*' 'audio/freesound-combat-extra/reloads/*' 'audio/freesound-combat-extra/bullets/*' -d sounds
+            unzip -q -o zips/freesound-world.part-001.zip '*/346658_*' '*/208714_*' '*/456721_*' -d sounds
+            unzip -q -o zips/freesound-foley-extra.part-001.zip '*/459964_*' '*/249911_*' '*/249930_*' '*/531566_*' '*/553238_*' '*/347544_*' -d sounds
+            unzip -q -o zips/freesound-ghana-world.part-001.zip '*/254125_*' '*/253664_*' -d sounds
+            unzip -q -o zips/freesound-foley.part-001.zip '*/554907_*' '*/163383_*' '*/624478_*' -d sounds
+            unzip -q -o zips/freesound-creatures.part-001.zip '*/211536_*' '*/370036_*' -d sounds
+          } > "$RUNNER_TEMP/fetch.log" 2>&1 || { echo "fetching failed (details are in the private logs, not here)"; cp "$RUNNER_TEMP/fetch.log" fetch-failed.log; exit 1; }
+          echo "Mixamo clips: $(ls mixamo/*.fbx | wc -l)"
+
+      - name: Cut the sounds (fight, night yard, bodies, gun)
+        run: |
+          set -e
+          out=hollowpine/game/assets/audio
+          {
+            python3 lib/hollowpine/make_fight_sounds.py sounds/audio/freesound-combat/melee $out
+            python3 lib/hollowpine/make_area_sounds.py sounds $out --credits="$PWD/area-sound-credits.txt"
+            python3 lib/hollowpine/make_body_sounds.py sounds $out --credits="$PWD/body-sound-credits.txt"
+            python3 lib/hollowpine/make_gun_sounds.py sounds $out --credits="$PWD/gun-sound-credits.txt"
+          } > "$RUNNER_TEMP/sounds.log" 2>&1 || { echo "cutting sounds failed (see the private logs)"; exit 1; }
+          echo "sound files: $(find $out -name '*.ogg' | wc -l)"
+
+      - name: Build the character (with the Mixamo moves) and the assets
+        working-directory: hollowpine
+        env:
+          REQUIRE_ASSETS: "1"
+          MIXAMO_DIR: ${{ github.workspace }}/mixamo
+        run: bash tools/build_assets.sh > "$RUNNER_TEMP/assets.log" 2>&1 && echo "assets built" || { echo "asset build failed (see the private logs)"; exit 1; }
+
+      - name: Fit the pistol, vest and helmet to the character
+        working-directory: hollowpine
+        run: |
+          set -e
+          source tools/env.sh
+          "$PY" -I tools/gear/fit.py -- tools/gear/fit.json "${{ github.workspace }}/models/weapons/sketchfab-weapons" game/assets > "$RUNNER_TEMP/fit.log" 2>&1 || { echo "fitting failed (see the private logs)"; exit 1; }
+          "$GODOT" --headless --path game --import > "$RUNNER_TEMP/import.log" 2>&1 || true
+          for f in game/assets/weapons/pistol.glb game/assets/gear/vest.glb game/assets/gear/plates.glb game/assets/gear/helmet.glb; do [ -s "$f" ] || { echo "a gear model is missing"; exit 1; }; done
+          echo "gear fitted"
+
+      - name: Test movement, camera and fight
+        working-directory: hollowpine
+        run: |
+          bash tools/test.sh > "$RUNNER_TEMP/test.log" 2>&1 && echo "tests passed" || { echo "tests FAILED (see the private logs)"; exit 1; }
+
+      - name: Export the Windows game
+        working-directory: hollowpine
+        run: bash tools/export_windows.sh > "$RUNNER_TEMP/export.log" 2>&1 && echo "exported" || { echo "export failed (see the private logs)"; exit 1; }
+
+      - name: Zip the game
+        run: |
+          set -e
+          cd hollowpine/build/win
+          cp ../../../sounds/audio/freesound-combat/SOURCE.txt SOUND-SOURCES.txt
+          for f in area body gun; do printf '\n' >> SOUND-SOURCES.txt; cat "../../../$f-sound-credits.txt" >> SOUND-SOURCES.txt; done
+          echo "3D models (CC BY, from Sketchfab; fitted to the character by tools/gear/fit.py):" > MODEL-SOURCES.txt
+          cat ../../../models/weapons/sketchfab-weapons/*/*/ATTRIBUTION.txt >> MODEL-SOURCES.txt
+          printf '%s\n' "PRIVATE BUILD. Contains Mixamo (Adobe) animations and Freesound recordings." \
+            "Do not share or publish it. Sound licences and authors: SOUND-SOURCES.txt; 3D models: MODEL-SOURCES.txt." > PRIVATE-README.txt
+          zip -q -9 -r ../Hollowpine-private-windows.zip .
+          echo "zip made: $(stat -c %s ../Hollowpine-private-windows.zip) bytes"
+
+      - name: Record the walk-in video (only with [videos])
+        if: ${{ env.WANT_VIDEOS != '' }}
+        continue-on-error: true
+        working-directory: hollowpine
+        env:
+          FIGHT_SECONDS: "56"
+          MOVIE_SIZE: 960x540
+          MOVIE_FPS: "12"
+          HOLLOWPINE_FIGHT_FINISH: "34"
+          RENDER_LIMIT: "4800"
+        run: bash tools/preview.sh areawalk > "$RUNNER_TEMP/video.log" 2>&1 && echo "video recorded" || echo "video failed (see the private logs)"
+
+      - name: Publish to the private release hollowpine-builds-private (private repo only)
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ secrets.GAME_ASSET_TOKEN }}
+          RUN: ${{ github.run_number }}
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/send"
+          ( cd "$RUNNER_TEMP" && zip -q -9 "send/Hollowpine-private-logs-run$RUN.zip" *.log 2>/dev/null ) || true
+          [ -f fetch-failed.log ] && cp fetch-failed.log "$RUNNER_TEMP/send/" || true
+          if [ -f hollowpine/build/Hollowpine-private-windows.zip ]; then
+            cp hollowpine/build/Hollowpine-private-windows.zip "$RUNNER_TEMP/send/Hollowpine-private-windows-run$RUN.zip"
+            cp hollowpine/build/Hollowpine-private-windows.zip "$RUNNER_TEMP/send/Hollowpine-private-windows-latest.zip"
+          fi
+          if [ -f hollowpine/build/previews/areawalk.mp4 ]; then
+            cp hollowpine/build/previews/areawalk.mp4 "$RUNNER_TEMP/send/Hollowpine-private-walkin-video-run$RUN.mp4"
+            cp hollowpine/build/previews/areawalk.mp4 "$RUNNER_TEMP/send/Hollowpine-private-walkin-video-latest.mp4"
+          fi
+          gh release view hollowpine-builds-private --repo "$PRIVATE_REPO" > /dev/null 2>&1 || gh release create hollowpine-builds-private --repo "$PRIVATE_REPO" \
+            --title "hollowpine-builds-private" --notes "PRIVATE Windows builds of Hollowpine with restricted assets. Do not share." > /dev/null
+          gh release upload hollowpine-builds-private --repo "$PRIVATE_REPO" "$RUNNER_TEMP"/send/* --clobber > /dev/null
+          echo "published to the private release: $(ls "$RUNNER_TEMP/send" | wc -l) files"
