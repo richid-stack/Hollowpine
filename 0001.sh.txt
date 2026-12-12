@@ -1,0 +1,7 @@
+hello from the relay
+Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          11           0           3          14
+Godot_v4.7.2-stable_linux.x86_64
+4.7.2.stable.official.ed1daf0bf

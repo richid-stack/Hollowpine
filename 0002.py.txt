@@ -1,0 +1,2 @@
+Blender 5.3.1 objects: ['Camera', 'Cube', 'Light']
+added monkey, objects now: ['Camera', 'Cube', 'Light', 'Suzanne']
