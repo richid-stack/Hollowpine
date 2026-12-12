@@ -24,6 +24,8 @@ const THUMB := [28.0, 36.0, 28.0]
 
 ## How closed each hand wants to be, 0 to 1. Set by whoever owns the body.
 var want := {"Left": 0.0, "Right": 0.0}
+## 0 to 1: how much the fingers come from recorded motion that already has them (the pistol hold). At 1 nothing is added.
+var recorded := 0.0
 
 var _amount := {"Left": RELAXED, "Right": RELAXED}
 var _chains := {}  ## "Left"/"Right" -> Array of {bone, axis, degrees}
@@ -48,7 +50,7 @@ func _process_modification() -> void:
 		var amount: float = _amount[side]
 		for link: Dictionary in _chains.get(side, []):
 			var q := skeleton.get_bone_pose_rotation(link.bone)
-			var turn := Quaternion(link.axis, deg_to_rad(float(link.degrees)) * amount)
+			var turn := Quaternion(link.axis, deg_to_rad(float(link.degrees)) * amount * (1.0 - recorded))
 			skeleton.set_bone_pose_rotation(link.bone, (turn * q).normalized())
 
 

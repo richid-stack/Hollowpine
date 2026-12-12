@@ -489,7 +489,7 @@ func _fight_stills() -> void:
 
 ## The pistol, picture by picture: holstered, drawn, raised, fired, hit, reloaded, holstered again. The player's side is
 ## +X (he faces north, -Z), so a camera at +X sees the gun side. HOLLOWPINE_ONLY=aim,fire keeps only some of the groups
-## (holster, low, aim, fire, hit, reload, away).
+## (holster, low, aim, pitch, fire, hit, reload, away).
 func _gun_stills() -> void:
 	var player: Player = main.player
 	var enemy: Enemy = main.encounter.enemy
@@ -549,6 +549,20 @@ func _gun_stills() -> void:
 		rig.camera.make_current()
 		await _frames(12)
 		await _save("gun_3_aim_game")
+	if want.call("pitch"):
+		# the aim well above and well below level, where the recorded aim-up and aim-down clips take over
+		for entry: Array in [["up", Vector3(0.0, me.y + 8.5, me.z - 5.0)], ["down", Vector3(0.0, 0.0, me.z - 1.8)]]:
+			player.command = {"guard": true, "aim_at": entry[1]}
+			await _frames(30)
+			free.make_current()
+			free.look_at_from_position(side, me + Vector3(0.0, 1.35, -0.3))
+			await _frames(2)
+			await _save("gun_3_%s_side" % entry[0])
+			free.look_at_from_position(front, me + Vector3(0.0, 1.3, -0.2))
+			await _frames(2)
+			await _save("gun_3_%s_front" % entry[0])
+		player.command = {"guard": true, "aim_at": chest}
+		await _frames(20)
 	if want.call("fire"):
 		rig.camera.make_current()
 		player.command = {"guard": true, "aim_at": chest, "trigger_pressed": true}

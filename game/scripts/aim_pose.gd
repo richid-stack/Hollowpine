@@ -5,6 +5,11 @@ extends SkeletonModifier3D
 ## the gun's grips, shoulder to elbow to wrist, like a real arm. The spine leans and turns to follow the aim, and the
 ## head looks where the gun points.
 ##
+## When the character has the recorded pistol clips (Fighter.gun_clips) the arms of a raised gun come from real motion
+## and the gun is simply held by the right hand. What is left for this script is small: it turns the spine a little so that
+## the barrel points exactly at the aim, nudges the other hand onto its grip, and kicks the arms back for a shot. The
+## calculated pose below is used for everything the clips do not cover (holster, draw, carried low) and as a fallback.
+##
 ## It runs last on the skeleton, after the recorded motion, the hit reactions and the fists. All the numbers here are in
 ## the skeleton's own space: +Z is the way the body faces, +Y up, and the man's right is -X.
 
@@ -18,6 +23,20 @@ const BELT_POUCH := Vector3(0.17, 0.02, 0.11)  ## from the hips: where the spare
 const TILT := {"Spine": 0.12, "Spine1": 0.18, "Spine2": 0.22, "Neck": 0.14, "Head": 0.2}
 const TURN := {"Spine": 0.1, "Spine1": 0.2, "Spine2": 0.25, "Neck": 0.1, "Head": 0.15}
 
+## Where the gun sits in the right hand while the recorded pistol clips play: the gun's frame in the hand bone's frame
+## (gun level, barrel along the forearm, the palm on the grip). Measured on the character from the level aim clip by
+## tools/view/grip_probe.gd, which prints it again if the character or the clips change.
+const GUN_IN_HAND := Transform3D(
+	Basis(Vector3(0.9972, -0.0294, -0.0690), Vector3(0.0712, 0.0795, 0.9943), Vector3(-0.0237, -0.9964, 0.0814)),
+	Vector3(0.0069, 0.0770, -0.0279))
+## How the turn that points the barrel at the aim is shared among the spine bones (the shares add up to one).
+const FIX_SHARE := {"Spine": 0.2, "Spine1": 0.35, "Spine2": 0.45}
+## The kick of a shot on the arms, in radians at full recoil: shoulders, then wrists. Together they flip the muzzle up.
+const KICK_ARM := 0.035
+const KICK_WRIST := 0.06
+## How far from the wrist to the middle of the palm, as a fraction of the way to the knuckle of the middle finger.
+const PALM := 0.55
+
 var fighter: Fighter
 
 var _prepared := false
@@ -27,6 +46,9 @@ var _raise := 0.0  ## how far the gun is lifted to the aim (0 carried low, 1 up 
 var _right_w := 0.0
 var _left_w := 0.0
 var _reload := 0.0  ## how far the gun is brought to the chest for a reload
+var _gun_in_hand := Transform3D(GUN_IN_HAND.basis.orthonormalized(), GUN_IN_HAND.origin)
+var _fix := Quaternion.IDENTITY  ## the turn that points the barrel at the aim, smoothed so that a shot's kick still shows
+var _clip := 0.0  ## how much the recorded pistol hold is in charge (the fighter's gun_layer, 0 without clips)
 
 
 ## 0 to 1: how much the other hand is on the gun (for closing its fingers).
@@ -72,25 +94,39 @@ func _process_modification() -> void:
 	# --- the aim, in skeleton space, steadied
 	var wanted := (skeleton.global_transform.basis.inverse() * fighter.aim_direction()).normalized()
 	_dir = _dir.slerp(wanted, 1.0 - exp(-22.0 * delta)).normalized() if _dir.dot(wanted) > -0.99 else wanted
-	# --- the body follows the aim
+	_clip = fighter.gun_layer if fighter.gun_clips and not down else 0.0
+	# --- the body follows the aim (the spine only as far as the recorded hold does not already do it)
 	if _raise > 0.001 and not down:
-		_lean_to_aim(skeleton, _raise)
+		_lean_to_aim(skeleton, _raise, 1.0 - _clip)
+	# --- the recorded hold: the barrel is turned exactly onto the aim, the shot kicks the arms back
+	var held := Transform3D.IDENTITY
+	if _clip > 0.001:
+		_point_the_barrel(skeleton, gun, delta)
+		_kick(skeleton, gun.recoil_pose * _clip)
+		held = skeleton.get_bone_global_pose(skeleton.find_bone("RightHand")) * _gun_in_hand
 	# --- the gun
 	var placed := _gun_transform(skeleton, gun, down)
+	if _clip > 0.001:
+		placed = placed.interpolate_with(held, _clip)
 	gun.transform = placed
 	_place_torch(skeleton, gun, placed)
+	if _clip > 0.001 and _left_w > 0.001:
+		# the other hand is where the recording put it, a few centimetres off the grip: it is brought the rest of the way
+		# (not during the reload, when the recording sends it for the magazine)
+		_snap_hand(skeleton, "Left", placed * gun.marker("GripL").origin, _clip * (1.0 - _reload))
 	if down or (_right_w <= 0.001 and _left_w <= 0.001):
 		return
-	# --- the hands
+	# --- the hands, by calculation, for whatever part of the pose the recorded hold does not cover
+	var by_calculation := 1.0 - _clip
 	var right_grip := placed * gun.marker("GripR")
 	var left_grip := placed * gun.marker("GripL")
-	if _right_w > 0.001:
-		_reach(skeleton, "Right", right_grip, _right_w, Vector3(-0.55, -1.0, -0.35))
-	if _left_w > 0.001:
+	if _right_w * by_calculation > 0.001:
+		_reach(skeleton, "Right", right_grip, _right_w * by_calculation, Vector3(-0.55, -1.0, -0.35))
+	if _left_w * by_calculation > 0.001:
 		var target := left_grip
 		if _reload > 0.01:
 			target.origin = _reload_hand(skeleton, gun, placed, left_grip.origin)
-		_reach(skeleton, "Left", target, _left_w, Vector3(0.55, -1.0, -0.35))
+		_reach(skeleton, "Left", target, _left_w * by_calculation, Vector3(0.55, -1.0, -0.35))
 
 
 ## The torch sits on the gun's rail while the gun is up, and is otherwise held at the chest, pointing where the man looks.
@@ -172,20 +208,96 @@ func _reload_hand(skeleton: Skeleton3D, gun: Firearm, placed: Transform3D, grip:
 
 
 ## The spine and head turn and tilt to point along the aim.
-func _lean_to_aim(skeleton: Skeleton3D, weight: float) -> void:
+func _lean_to_aim(skeleton: Skeleton3D, weight: float, spine_share := 1.0) -> void:
 	var yaw := atan2(_dir.x, _dir.z)
 	var pitch := asin(clampf(_dir.y, -1.0, 1.0))
 	for label: String in TILT:
 		var bone := skeleton.find_bone(label)
 		if bone < 0:
 			continue
-		var turn := Quaternion(Vector3.UP, yaw * float(TURN[label]) * weight)
-		var tilt := Quaternion(Vector3.RIGHT, -pitch * float(TILT[label]) * weight)
+		var share := spine_share if FIX_SHARE.has(label) else 1.0  # the neck and head always look where the gun points
+		var turn := Quaternion(Vector3.UP, yaw * float(TURN[label]) * weight * share)
+		var tilt := Quaternion(Vector3.RIGHT, -pitch * float(TILT[label]) * weight * share)
 		var parent := skeleton.get_bone_parent(bone)
 		var parent_basis := skeleton.get_bone_global_pose(parent).basis.get_rotation_quaternion() if parent >= 0 else Quaternion.IDENTITY
 		var offset := turn * tilt
 		var pose := skeleton.get_bone_pose_rotation(bone)
 		skeleton.set_bone_pose_rotation(bone, (parent_basis.inverse() * offset * parent_basis * pose).normalized())
+
+
+# ------------------------------------------------------------------------------------------ the recorded hold
+## Turns the spine so that the barrel, as the right hand now holds the gun, points at what the man aims at: the spot he
+## aims at, seen from the muzzle (or the aim's own direction when that is very close). The recording is a man aiming
+## level or steeply up or down; this takes up the rest. The turn follows with a short lag, so the kick of a shot is not
+## wiped away at once, and it is not made during a reload, when the gun is brought in to the chest.
+func _point_the_barrel(skeleton: Skeleton3D, gun: Firearm, delta: float) -> void:
+	var hand := skeleton.get_bone_global_pose(skeleton.find_bone("RightHand"))
+	var held := hand * _gun_in_hand
+	var bore := (held.basis * Vector3(0.0, 0.0, -1.0)).normalized()
+	var muzzle: Vector3 = held * gun.marker("Muzzle").origin
+	var way := skeleton.global_transform.affine_inverse() * fighter.aim_point() - muzzle
+	var want := way.normalized() if way.length() > 1.5 else _dir
+	var needed := Quaternion(bore, want) if bore.dot(want) > -0.99 else Quaternion.IDENTITY
+	_fix = _fix.slerp(needed, 1.0 - exp(-12.0 * delta)).normalized()
+	var amount := Quaternion.IDENTITY.slerp(_fix, _clip * (1.0 - _reload))
+	for label: String in FIX_SHARE:
+		_turn_in_space(skeleton, label, Quaternion.IDENTITY.slerp(amount, float(FIX_SHARE[label])))
+
+
+## A turn of the whole gun-holding body by the kick of a shot: the muzzle flips up, the shoulders and wrists give.
+func _kick(skeleton: Skeleton3D, kick: float) -> void:
+	if kick < 0.001:
+		return
+	for label: String in ["RightArm", "LeftArm"]:
+		_turn_in_space(skeleton, label, Quaternion(Vector3.RIGHT, -KICK_ARM * kick))
+	for label: String in ["RightHand", "LeftHand"]:
+		_turn_in_space(skeleton, label, Quaternion(Vector3.RIGHT, -KICK_WRIST * kick))
+
+
+## Turns a bone, and everything below it, by `turn` in the skeleton's space (about the bone's own joint).
+func _turn_in_space(skeleton: Skeleton3D, label: String, turn: Quaternion) -> void:
+	var bone := skeleton.find_bone(label)
+	if bone < 0:
+		return
+	var parent := skeleton.get_bone_parent(bone)
+	var parent_basis := skeleton.get_bone_global_pose(parent).basis.get_rotation_quaternion() if parent >= 0 else Quaternion.IDENTITY
+	var pose := skeleton.get_bone_pose_rotation(bone)
+	skeleton.set_bone_pose_rotation(bone, (parent_basis.inverse() * turn * parent_basis * pose).normalized())
+
+
+## Brings the palm of a hand that is already nearly in place the rest of the way to `palm`, by a two-bone solution that
+## keeps the elbow where it is bent now (so the arm does not swing about) and the hand's own turn as the recording has it.
+func _snap_hand(skeleton: Skeleton3D, side: String, palm: Vector3, weight: float) -> void:
+	if not _arm.has(side) or weight < 0.001:
+		return
+	var info: Dictionary = _arm[side]
+	var upper := skeleton.find_bone(side + "Arm")
+	var fore := skeleton.find_bone(side + "ForeArm")
+	var hand := skeleton.find_bone(side + "Hand")
+	var middle := skeleton.find_bone(side + "HandMiddle1")
+	var hand_pose := skeleton.get_bone_global_pose(hand)
+	var palm_now := hand_pose.origin + PALM * (skeleton.get_bone_global_pose(middle).origin - hand_pose.origin)
+	var shift := palm - palm_now
+	if shift.length() > 0.15:
+		shift = shift.normalized() * 0.15
+	var wrist := hand_pose.origin + shift
+	var p0 := skeleton.get_bone_global_pose(upper).origin
+	var elbow_now := skeleton.get_bone_global_pose(fore).origin
+	var l1: float = info.l1
+	var l2: float = info.l2
+	var to := wrist - p0
+	var d := clampf(to.length(), 0.08, (l1 + l2) * 0.998)
+	var u := to.normalized()
+	var a := (l1 * l1 - l2 * l2 + d * d) / (2.0 * d)
+	var h := sqrt(maxf(l1 * l1 - a * a, 0.0))
+	var bend := (elbow_now - p0) - u * (elbow_now - p0).dot(u)
+	bend = bend.normalized() if bend.length() > 0.001 else Vector3.DOWN
+	var hand_before := hand_pose.basis
+	_aim_bone(skeleton, upper, fore, p0 + u * a + bend * h, weight)
+	_aim_bone(skeleton, fore, hand, p0 + u * d, weight)
+	var fore_basis := skeleton.get_bone_global_pose(fore).basis
+	var local := (fore_basis.inverse() * hand_before).get_rotation_quaternion()
+	skeleton.set_bone_pose_rotation(hand, skeleton.get_bone_pose_rotation(hand).slerp(local, weight))
 
 
 # ------------------------------------------------------------------------------------------ the arms

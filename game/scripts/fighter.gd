@@ -28,6 +28,12 @@ const MODEL := "res://assets/character/hero.glb"
 const MODEL_INFO := "res://assets/character/hero.json"
 const GAITS: Array[String] = ["walk", "jog", "sprint"]
 const LOWER_BODY := ["Hips", "UpLeg", "Leg", "Foot", "ToeBase"]
+## The recorded pistol clips (cut onto the character by tools/character/ual_clips.py). With all of them present the
+## arms hold the gun from real motion; without them AimPose works the pose out by calculation, as it always did.
+const GUN_CLIPS := ["pistol_idle", "pistol_aim", "pistol_aim_up", "pistol_aim_down", "pistol_shoot", "pistol_reload"]
+## How steeply the recorded aim-up and aim-down clips point the barrel (degrees from level, measured on the character).
+const GUN_CLIP_PITCH := 80.0
+const MOVE_GRAPH := "parameters/machine/move/"
 const FLOOR_FRICTION := 5.0
 
 ## What each strike does. The recorded motion decides how it looks; these numbers decide what it costs and does.
@@ -105,6 +111,9 @@ var max_health := 100.0
 var stamina := 100.0
 var max_stamina := 100.0
 var guard_amount := 0.0  ## 0 hands down, 1 full guard
+var gun_layer := 0.0  ## 0 to 1: how much the recorded pistol hold is in charge of the arms (0 when the gun is low or away)
+var gun_pitch := 0.0  ## where the aim sits between the recorded aim-down clip (-1), the level hold (0) and aim-up (+1)
+var gun_clips := false  ## the character has the recorded pistol clips and the animation tree has a layer for them
 var guarding := false
 var guard_time := 0.0  ## seconds since the guard went up
 var exhausted := 0.0  ## seconds left in which the fighter cannot guard or strike
@@ -219,6 +228,8 @@ func equip_gun(weapon: String) -> Firearm:
 	gun.weapon_name = weapon
 	gun.shooter = self
 	_skeleton.add_child(gun)  # in the skeleton's space, so the gun is placed with the same numbers as the bones
+	gun.reload_started.connect(_on_reload_started)
+	gun.state_changed.connect(_on_gun_state)
 	if _torch != null:
 		_torch.lens = gun.mount_light()
 	return gun
@@ -466,6 +477,7 @@ func _movement_graph() -> AnimationNodeBlendTree:
 	graph.connect_node("pace", 0, "gaits")
 	graph.connect_node("move", 0, "idle")
 	graph.connect_node("move", 1, "pace")
+	var tail := "move"  # the node the layers are stacked on; the last one is the graph's output
 	# the guard: hands, arms, shoulders and spine from the boxing stance over the walk (upper), and the whole
 	# stance when standing still (full)
 	if animations.has_animation("guard"):
@@ -476,17 +488,7 @@ func _movement_graph() -> AnimationNodeBlendTree:
 		var guard_again := AnimationNodeAnimation.new()
 		guard_again.animation = "guard"
 		var upper := AnimationNodeBlend2.new()
-		upper.filter_enabled = true
-		var tracks: Animation = animations.get_animation("walk")
-		for i in tracks.get_track_count():
-			var path := tracks.track_get_path(i)
-			var bone := String(path.get_concatenated_subnames())
-			var lower := false
-			for part in LOWER_BODY:
-				if bone == part or bone.ends_with(part):
-					lower = true
-			if not lower:
-				upper.set_filter_path(path, true)
+		_filter_upper_body(upper)
 		var full := AnimationNodeBlend2.new()
 		graph.add_node("guard", guard)
 		graph.add_node("guard_again", guard_again)
@@ -496,10 +498,74 @@ func _movement_graph() -> AnimationNodeBlendTree:
 		graph.connect_node("upper", 1, "guard")
 		graph.connect_node("stance", 0, "upper")
 		graph.connect_node("stance", 1, "guard_again")
-		graph.connect_node("output", 0, "stance")
-	else:
-		graph.connect_node("output", 0, "move")
+		tail = "stance"
+	# the gun: the recorded pistol hold over whatever the body is doing (see _add_gun_layer)
+	gun_clips = GUN_CLIPS.all(func(label: String) -> bool: return animations.has_animation(label))
+	if gun_clips:
+		tail = _add_gun_layer(graph, tail)
+	graph.connect_node("output", 0, tail)
 	return graph
+
+
+## Makes a blend or one-shot node touch only the upper body (spine, arms, hands, neck, head), leaving hips and legs to
+## whatever is underneath. The tracks to list are taken from the walk, which has one for every bone.
+func _filter_upper_body(node: AnimationNode) -> void:
+	node.filter_enabled = true
+	var tracks: Animation = animations.get_animation("walk")
+	for i in tracks.get_track_count():
+		var path := tracks.track_get_path(i)
+		var bone := String(path.get_concatenated_subnames())
+		var lower := false
+		for part in LOWER_BODY:
+			if bone == part or bone.ends_with(part):
+				lower = true
+		if not lower:
+			node.set_filter_path(path, true)
+
+
+## The recorded pistol hold, in layers over `base` (the walk, jog or boxing stance):
+##   hold_up    the upper body only, so he can walk with the gun up (weight = gun_layer)
+##   hold_full  the whole body, for when he stands still: the pistol stance with its own feet (weight = gun_layer * not moving)
+##   reload_shot  the reload clip over the upper body, slowed or quickened to last as long as the reload does
+## The hold itself is a line from "aim down" (-1) through "level" (0) to "aim up" (+1); the fighter sets where on it.
+## A recorded shot clip exists too, but it would drag the aim back to level at every shot, so the kick of a shot is
+## put on the arms by AimPose instead.
+func _add_gun_layer(graph: AnimationNodeBlendTree, base: String) -> String:
+	for label: String in ["pistol_idle", "pistol_aim", "pistol_aim_up", "pistol_aim_down"]:
+		animations.get_animation(label).loop_mode = Animation.LOOP_LINEAR
+	animations.get_animation("pistol_reload").loop_mode = Animation.LOOP_NONE
+	# one node's output cannot feed two inputs, so the hold is made twice
+	for label: String in ["hold_up", "hold_full"]:
+		var line := AnimationNodeBlendSpace1D.new()
+		line.min_space = -1.0
+		line.max_space = 1.0
+		line.sync_mode = AnimationNodeBlendSpace1D.SYNC_MODE_INDEPENDENT
+		for entry: Array in [["pistol_aim_down", -1.0], ["pistol_idle", 0.0], ["pistol_aim_up", 1.0]]:
+			var clip := AnimationNodeAnimation.new()
+			clip.animation = entry[0]
+			line.add_blend_point(clip, float(entry[1]), -1, entry[0])
+		graph.add_node(label, line)
+	var over := AnimationNodeBlend2.new()
+	_filter_upper_body(over)
+	graph.add_node("gun_upper", over)
+	graph.add_node("gun_full", AnimationNodeBlend2.new())
+	graph.connect_node("gun_upper", 0, base)
+	graph.connect_node("gun_upper", 1, "hold_up")
+	graph.connect_node("gun_full", 0, "gun_upper")
+	graph.connect_node("gun_full", 1, "hold_full")
+	var reload_clip := AnimationNodeAnimation.new()
+	reload_clip.animation = "pistol_reload"
+	graph.add_node("reload_clip", reload_clip)
+	graph.add_node("reload_scale", AnimationNodeTimeScale.new())
+	graph.connect_node("reload_scale", 0, "reload_clip")
+	var reload := AnimationNodeOneShot.new()
+	_filter_upper_body(reload)
+	reload.fadein_time = 0.12
+	reload.fadeout_time = 0.2
+	graph.add_node("reload_shot", reload)
+	graph.connect_node("reload_shot", 0, "gun_full")
+	graph.connect_node("reload_shot", 1, "reload_scale")
+	return "reload_shot"
 
 
 ## Goes to a state of the animation machine, restarting it if it is already the current one.
@@ -596,6 +662,7 @@ func _set_fists() -> void:
 		# a hand on a gun is wrapped round it, not clenched; the other hand takes hold when both are needed
 		_fists.want["Right"] = 0.8 * gun.ready_amount
 		_fists.want["Left"] = maxf(closed * 0.6, 0.8 * _aim_pose.left_hand_on_gun())
+	_fists.recorded = gun_layer  # the recorded pistol hold has its own fingers round the grip
 
 
 ## How much heavy kit slows a run: 1 for a man with nothing on, down to 0.93 for one in plates.
@@ -1089,6 +1156,38 @@ func _lean(delta: float, acceleration: float) -> void:
 	_model.rotation = Vector3(lerpf(_model.rotation.x, tip, k), face, lerpf(_model.rotation.z, bank, k))
 
 
+## How much the recorded pistol hold is in charge of the arms, and where on its aim-down / level / aim-up line the aim is.
+## The hold is in charge whenever the gun is up at the eye (aiming, or for a moment after a shot) or being reloaded; with
+## the gun carried low or in the holster the arms are left to the calculated pose (see AimPose).
+func _steer_gun_layer(delta: float) -> void:
+	var goal := 0.0
+	if gun != null and gun.model != null and gun.ready_amount > 0.99:
+		if gun.state == Firearm.State.RELOADING:
+			goal = 1.0
+		elif gun.state == Firearm.State.READY:
+			goal = maxf(gun.aim_amount, 1.0 if gun.since_shot < 0.8 else 0.0)
+	gun_layer = move_toward(gun_layer, goal, 9.0 * delta)
+	if gun_layer < 0.001:
+		return
+	var pitch := rad_to_deg(asin(clampf(aim_direction().y, -1.0, 1.0)))
+	gun_pitch = lerpf(gun_pitch, clampf(pitch / GUN_CLIP_PITCH, -1.0, 1.0), 1.0 - exp(-18.0 * delta))
+
+
+## The gun began a reload: the recorded reload plays over the upper body for as long as the reload takes.
+func _on_reload_started() -> void:
+	if not gun_clips or _tree == null:
+		return
+	var length := animations.get_animation("pistol_reload").length
+	_tree.set(MOVE_GRAPH + "reload_scale/scale", length / maxf(gun.reload_time(), 0.1))
+	_tree.set(MOVE_GRAPH + "reload_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+
+## The gun left the reload without finishing it (holstered in the middle of it): the recorded reload stops.
+func _on_gun_state(state: int) -> void:
+	if gun_clips and _tree != null and state != Firearm.State.RELOADING and state != Firearm.State.READY:
+		_tree.set(MOVE_GRAPH + "reload_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+
+
 ## Chooses the mix of walk, jog and sprint, and plays it at the rate that keeps the feet planted.
 func _animate(delta: float, ground_speed: float) -> void:
 	anim_speed = lerpf(anim_speed, ground_speed, 1.0 - exp(-14.0 * delta))
@@ -1124,3 +1223,9 @@ func _animate(delta: float, ground_speed: float) -> void:
 	if _tree.get(base + "upper/blend_amount") != null:
 		_tree.set(base + "upper/blend_amount", guard_amount)
 		_tree.set(base + "stance/blend_amount", guard_amount * (1.0 - move_amount))
+	if gun_clips:
+		_steer_gun_layer(delta)
+		_tree.set(base + "gun_upper/blend_amount", gun_layer)
+		_tree.set(base + "gun_full/blend_amount", gun_layer * (1.0 - move_amount))
+		_tree.set(base + "hold_up/blend_position", gun_pitch)
+		_tree.set(base + "hold_full/blend_position", gun_pitch)

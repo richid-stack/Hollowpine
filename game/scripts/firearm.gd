@@ -90,6 +90,11 @@ func muzzle_point() -> Vector3:
 	return (model.get_node("Muzzle") as Node3D).global_position
 
 
+## How many seconds the current (or the last) reload takes.
+func reload_time() -> float:
+	return _reload_total
+
+
 ## How far through the reload it is, 0 to 1 (0 when not reloading).
 func reload_progress() -> float:
 	return clampf(state_time / _reload_total, 0.0, 1.0) if state == State.RELOADING else 0.0
