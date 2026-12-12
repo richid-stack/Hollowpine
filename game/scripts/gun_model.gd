@@ -12,6 +12,8 @@ extends RefCounted
 ## The model is drawn with its muzzle towards -Z and its top towards +Y, the middle of the grip at the origin.
 
 const FOLDER := "res://assets/weapons/"
+## The stand-in pistol as a scene: open it in the Godot editor to see the shape, the markers and the size.
+const STAND_IN := "res://scenes/pistol.tscn"
 
 
 static func build(weapon: String) -> Node3D:
@@ -19,8 +21,10 @@ static func build(weapon: String) -> Node3D:
 	var path := FOLDER + weapon + ".glb"
 	if ResourceLoader.exists(path):
 		root = (load(path) as PackedScene).instantiate() as Node3D
+	elif ResourceLoader.exists(STAND_IN):
+		root = (load(STAND_IN) as PackedScene).instantiate() as Node3D
 	else:
-		root = _pistol()
+		root = stand_in()
 	root.name = "Model"
 	_add_missing_markers(root, weapon)
 	for part: Node in root.find_children("*", "MeshInstance3D", true, false):
@@ -42,7 +46,7 @@ static func _add_missing_markers(root: Node3D, _weapon: String) -> void:
 	}
 	for label: String in points:
 		if root.get_node_or_null(label) == null:
-			var node := Node3D.new()
+			var node := Marker3D.new()
 			node.name = label
 			node.transform = points[label]
 			root.add_child(node)
@@ -54,6 +58,14 @@ static func _hand(at: Vector3, fingers: Vector3, palm: Vector3) -> Transform3D:
 	var y := (palm - z * palm.dot(z)).normalized()
 	var x := y.cross(z)
 	return Transform3D(Basis(x, y, z), at)
+
+
+## The stand-in pistol made in code, with its markers. game/tools/bake_scenes.gd writes it out as scenes/pistol.tscn.
+static func stand_in() -> Node3D:
+	var root := _pistol()
+	root.name = "Pistol"
+	_add_missing_markers(root, "pistol")
+	return root
 
 
 static func _pistol() -> Node3D:

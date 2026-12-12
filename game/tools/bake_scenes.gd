@@ -1,5 +1,6 @@
 extends SceneTree
-## Writes the character scene files that the game then loads: scenes/fighter.tscn (the body: a collider, the model, the
+## Writes the scene files that the game then loads. The pistol: scenes/pistol.tscn, the stand-in gun with its markers
+## (the real model of the private build replaces the shapes but keeps the markers). The characters: scenes/fighter.tscn (the body: a collider, the model, the
 ## three skeleton modifiers that pose the arms, hands and spine, and the animation tree's node) and the two scenes built
 ## on it, scenes/player.tscn and scenes/enemy.tscn.
 ##
@@ -48,8 +49,21 @@ func _initialize() -> void:
 	_write(FIGHTER, text)
 	_write("res://scenes/player.tscn", _derived("Player", "res://scripts/player.gd"))
 	_write("res://scenes/enemy.tscn", _derived("Enemy", "res://scripts/enemy.gd"))
-	print("BAKED fighter, player and enemy scenes")
+	var pistol := GunModel.stand_in()
+	_own(pistol, pistol)
+	var packed := PackedScene.new()
+	packed.pack(pistol)
+	ResourceSaver.save(packed, "res://scenes/pistol.tscn")
+	pistol.free()
+	print("BAKED pistol, fighter, player and enemy scenes")
 	quit()
+
+
+## Every node made in code gets the scene's root as its owner, which is what makes it part of the saved file.
+func _own(node: Node, scene_root: Node) -> void:
+	for child in node.get_children():
+		child.owner = scene_root
+		_own(child, scene_root)
 
 
 ## A scene that is the fighter scene with a different script on the root.
