@@ -161,38 +161,59 @@ var _torch: Torch
 var _worn: Array[Node3D] = []  ## the visible parts of the gear (see GearModel)
 var _bones := {}  ## bone name -> index, looked up once
 static var _freeze_serial := 0
+## True while game/tools/bake_scenes.gd writes the character scene files: only what belongs in the file is built.
+static var baking := false
 
 
 func _ready() -> void:
 	roster.append(self)
 	floor_snap_length = 0.3
-	var capsule := CapsuleShape3D.new()
-	capsule.radius = 0.3
-	capsule.height = 1.8
-	_collider = CollisionShape3D.new()
-	_collider.shape = capsule
-	_collider.position.y = 0.9
-	add_child(_collider)
+	# The body is a scene (scenes/fighter.tscn, with Player and Enemy built on it). Whatever the scene does not have,
+	# for instance a bare Fighter made in code by a test, is made here, so both ways give the same man.
+	_collider = get_node_or_null("Collider") as CollisionShape3D
+	if _collider == null:
+		var capsule := CapsuleShape3D.new()
+		capsule.radius = 0.3
+		capsule.height = 1.8
+		_collider = CollisionShape3D.new()
+		_collider.name = "Collider"
+		_collider.shape = capsule
+		_collider.position.y = 0.9
+		add_child(_collider)
 	_move_dir = Vector3(sin(heading), 0.0, cos(heading))
 	var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MODEL_INFO))
 	_gait = info.animations
 	_moves = info.get("combat", {})
 	_stance_turn = float(_moves.get("guard", {}).get("aim", 0.0))
-	_model = (load(MODEL) as PackedScene).instantiate()
-	add_child(_model)
+	_model = get_node_or_null("Model") as Node3D
+	if _model == null:
+		_model = (load(MODEL) as PackedScene).instantiate()
+		_model.name = "Model"
+		add_child(_model)
 	_model.rotation.y = heading
 	_skeleton = _model.find_children("*", "Skeleton3D", true, false)[0]
-	_dress()
-	_reaction = Reaction.new()
-	_skeleton.add_child(_reaction)
-	_fists = FistPose.new()
-	_skeleton.add_child(_fists)
-	_aim_pose = AimPose.new()
+	if not baking:
+		_dress()
+	_reaction = _modifier("Reaction", Reaction) as Reaction
+	_fists = _modifier("FistPose", FistPose) as FistPose
+	_aim_pose = _modifier("AimPose", AimPose) as AimPose  # last, so it has the final say over arms and spine
 	_aim_pose.fighter = self
-	_skeleton.add_child(_aim_pose)  # last, so it has the final say over arms and spine
+	_build_animation_tree()
+	if baking:
+		set_physics_process(false)  # the scene is only being written down, not played
+		return
 	gear.changed.connect(_wear_gear)
 	_wear_gear()
-	_build_animation_tree()
+
+
+## The modifier of this name on the skeleton: the one the scene has, or else a new one added after the others.
+func _modifier(label: String, kind: GDScript) -> SkeletonModifier3D:
+	var found := _skeleton.get_node_or_null(label) as SkeletonModifier3D
+	if found == null:
+		found = kind.new()
+		found.name = label
+		_skeleton.add_child(found)
+	return found
 
 
 func _exit_tree() -> void:
@@ -413,6 +434,14 @@ func _dress() -> void:
 ## that the machine can switch to, with a short blend so nothing snaps.
 func _build_animation_tree() -> void:
 	animations = _model.find_children("*", "AnimationPlayer", true, false)[0]
+	_tree = _model.get_node_or_null("AnimationTree") as AnimationTree
+	if _tree == null:
+		_tree = AnimationTree.new()
+		_tree.name = "AnimationTree"
+		_model.add_child(_tree)
+	_tree.anim_player = _tree.get_path_to(animations)
+	if baking:
+		return  # the strikes in the tree come from the character's data file (hero.json), so the tree is made when it starts
 	var machine := AnimationNodeStateMachine.new()
 	machine.add_node("move", _movement_graph(), Vector2(0, 0))
 	for label: String in _moves:
@@ -448,10 +477,7 @@ func _build_animation_tree() -> void:
 	root.add_node("world", AnimationNodeTimeScale.new())
 	root.connect_node("world", 0, "machine")
 	root.connect_node("output", 0, "world")
-	_tree = AnimationTree.new()
 	_tree.tree_root = root
-	_model.add_child(_tree)
-	_tree.anim_player = _tree.get_path_to(animations)
 	_tree.active = true
 	_playback = _tree.get("parameters/machine/playback")
 

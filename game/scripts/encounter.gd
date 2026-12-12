@@ -20,7 +20,7 @@ var _since_end := 0.0
 
 
 func _ready() -> void:
-	enemy = Enemy.new()
+	enemy = Enemy.make()
 	enemy.heading = 0.0  # facing south, towards the player
 	enemy.position = yard.enemy_at
 	get_parent().add_child(enemy)

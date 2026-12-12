@@ -3,9 +3,18 @@ extends Fighter
 ## An opponent: a Fighter whose decisions come from a Brain instead of a keyboard. It has the same body, the same
 ## strikes, the same stamina and the same ways of being hurt as the player, so nothing it does is a trick.
 
+const SCENE := "res://scenes/enemy.tscn"
+
 var brain := Brain.new()
 ## False leaves it standing still (for tests and for looking at it).
 var thinking := true
+
+
+## A new opponent: from its scene, or, if the scene files have not been written, put together in code.
+static func make() -> Enemy:
+	if ResourceLoader.exists(SCENE):
+		return (load(SCENE) as PackedScene).instantiate() as Enemy
+	return Enemy.new()
 
 
 func _ready() -> void:

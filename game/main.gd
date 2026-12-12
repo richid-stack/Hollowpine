@@ -34,7 +34,7 @@ func _ready() -> void:
 	add_child(atmosphere)
 	yard = Yard.new("night" if area == "night" else "test")
 	add_child(yard)
-	player = Player.new()
+	player = Player.make()
 	player.position = yard.spawn
 	add_child(player)
 	rig = CameraRig.new()
