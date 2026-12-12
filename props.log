@@ -1,0 +1,149 @@
+/home/runner/work/Hollowpine/Hollowpine/tools/assets/props.py:192: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+ERROR Draco is not available because library could not be found at /home/runner/.hollowpine/venv/lib/python3.13/site-packages/bpy/lib/libbf_intern_draco_bridge.so
+ERROR MeshOptimizer is not available because library could not be found at /home/runner/.hollowpine/venv/lib/python3.13/site-packages/bpy/lib/libbf_intern_meshopt_bridge.so
+08:15:19 | INFO: Starting glTF 2.0 export
+08:15:19 | INFO: Extracting primitive: container
+08:15:19 | INFO: Primitives created: 4
+08:15:19 | INFO: Finished glTF 2.0 export in 0.029175281524658203 s
+
+PROP container: 8368 triangles, materials ['paint', 'dark', 'steel', 'wood']
+08:15:19 | INFO: Starting glTF 2.0 export
+08:15:19 | INFO: Extracting primitive: drum
+08:15:19 | INFO: Primitives created: 2
+08:15:19 | INFO: Finished glTF 2.0 export in 0.006709098815917969 s
+
+PROP drum: 1904 triangles, materials ['paint', 'steel']
+08:15:19 | INFO: Starting glTF 2.0 export
+08:15:19 | INFO: Extracting primitive: pallet
+08:15:19 | INFO: Primitives created: 2
+08:15:19 | INFO: Finished glTF 2.0 export in 0.008465051651000977 s
+
+PROP pallet: 2664 triangles, materials ['wood', 'rust']
+08:15:19 | INFO: Starting glTF 2.0 export
+08:15:19 | INFO: Extracting primitive: crate
+08:15:19 | INFO: Primitives created: 2
+08:15:19 | INFO: Finished glTF 2.0 export in 0.01247715950012207 s
+
+PROP crate: 5524 triangles, materials ['wood', 'rust']
+08:15:19 | INFO: Starting glTF 2.0 export
+08:15:19 | INFO: Extracting primitive: barrier
+08:15:19 | INFO: Primitives created: 3
+08:15:19 | INFO: Finished glTF 2.0 export in 0.007445335388183594 s
+
+PROP barrier: 820 triangles, materials ['concrete', 'dark', 'rust']
+08:15:19 | INFO: Starting glTF 2.0 export
+08:15:19 | INFO: Extracting primitive: lamp_post
+08:15:19 | INFO: Primitives created: 4
+08:15:19 | INFO: Finished glTF 2.0 export in 0.00760960578918457 s
+
+PROP lamp_post: 908 triangles, materials ['steel', 'rust', 'dark', 'lamp']
+08:15:19 | INFO: Starting glTF 2.0 export
+08:15:19 | INFO: Extracting primitive: wall
+08:15:19 | INFO: Primitives created: 4
+08:15:19 | INFO: Finished glTF 2.0 export in 0.012650489807128906 s
+
+PROP wall: 3408 triangles, materials ['brick', 'concrete', 'rust', 'steel']
+08:15:19 | INFO: Starting glTF 2.0 export
+08:15:19 | INFO: Extracting primitive: gate
+08:15:19 | INFO: Primitives created: 3
+08:15:19 | INFO: Finished glTF 2.0 export in 0.011258125305175781 s
+
+PROP gate: 3332 triangles, materials ['dark', 'brick', 'concrete']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: warehouse
+08:15:20 | INFO: Primitives created: 11
+08:15:20 | INFO: Finished glTF 2.0 export in 0.04035687446594238 s
+
+PROP warehouse: 16216 triangles, materials ['cladding', 'concrete', 'steel', 'shutter', 'dark', 'yellow', 'paint', 'lamp', 'glass', 'glass_lit', 'rusty']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: tyre
+08:15:20 | INFO: Primitives created: 1
+08:15:20 | INFO: Finished glTF 2.0 export in 0.01265716552734375 s
+
+PROP tyre: 6704 triangles, materials ['rubber']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: pipes
+08:15:20 | INFO: Primitives created: 2
+08:15:20 | INFO: Finished glTF 2.0 export in 0.008133888244628906 s
+
+PROP pipes: 2376 triangles, materials ['rust', 'wood']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: spool
+08:15:20 | INFO: Primitives created: 3
+08:15:20 | INFO: Finished glTF 2.0 export in 0.015683889389038086 s
+
+PROP spool: 7260 triangles, materials ['wood', 'rust', 'dark']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: skip
+08:15:20 | INFO: Primitives created: 5
+08:15:20 | INFO: Finished glTF 2.0 export in 0.01181650161743164 s
+
+PROP skip: 2508 triangles, materials ['paint', 'rust', 'dark', 'steel', 'wood']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: bollard
+08:15:20 | INFO: Primitives created: 2
+08:15:20 | INFO: Finished glTF 2.0 export in 0.005538463592529297 s
+
+PROP bollard: 432 triangles, materials ['dark', 'yellow']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: pole
+08:15:20 | INFO: Primitives created: 3
+08:15:20 | INFO: Finished glTF 2.0 export in 0.00761103630065918 s
+
+PROP pole: 1688 triangles, materials ['wood', 'steel', 'glass']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: mast
+08:15:20 | INFO: Primitives created: 5
+08:15:20 | INFO: Finished glTF 2.0 export in 0.021885156631469727 s
+
+PROP mast: 9736 triangles, materials ['concrete', 'steel', 'rust', 'dark', 'lamp_cold']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: hut
+08:15:20 | INFO: Primitives created: 7
+08:15:20 | INFO: Finished glTF 2.0 export in 0.015147686004638672 s
+
+PROP hut: 3336 triangles, materials ['concrete', 'paint', 'steel', 'dark', 'glass', 'glass_lit', 'lamp']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: marker
+08:15:20 | INFO: Primitives created: 2
+08:15:20 | INFO: Finished glTF 2.0 export in 0.005673885345458984 s
+
+PROP marker: 540 triangles, materials ['yellow', 'dark']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: skyline
+08:15:20 | INFO: Primitives created: 9
+08:15:20 | INFO: Finished glTF 2.0 export in 0.027427196502685547 s
+
+PROP skyline: 10288 triangles, materials ['town_blue', 'town_trim', 'town_glass', 'dark', 'town_cream', 'glass_lit', 'town_ochre', 'town_brick', 'town_grey']
+08:15:20 | INFO: Starting glTF 2.0 export
+08:15:20 | INFO: Extracting primitive: skyline_night
+08:15:20 | INFO: Primitives created: 11
+08:15:20 | INFO: Finished glTF 2.0 export in 0.031752824783325195 s
+
+PROP skyline_night: 10744 triangles, materials ['town_blue_n', 'town_trim', 'glass_lit_dim', 'glass_lit', 'town_glass', 'town_brick_n', 'dark', 'glass_lit_cool', 'town_cream_n', 'town_grey_n', 'town_ochre_n']
+08:15:21 | INFO: Starting glTF 2.0 export
+08:15:21 | INFO: Extracting primitive: crane
+08:15:21 | INFO: Primitives created: 1
+08:15:21 | INFO: Finished glTF 2.0 export in 0.008895158767700195 s
+
+PROP crane: 3552 triangles, materials ['far']
+08:15:21 | INFO: Starting glTF 2.0 export
+08:15:21 | INFO: Extracting primitive: weed
+08:15:21 | INFO: Primitives created: 1
+08:15:21 | INFO: Finished glTF 2.0 export in 0.0027306079864501953 s
+
+PROP weed: 204 triangles, materials ['grass']
+08:15:21 | INFO: Starting glTF 2.0 export
+08:15:21 | INFO: Extracting primitive: rubble
+08:15:21 | INFO: Primitives created: 1
+08:15:21 | INFO: Finished glTF 2.0 export in 0.003920078277587891 s
+
+PROP rubble: 80 triangles, materials ['grit']
+08:15:21 | INFO: Starting glTF 2.0 export
+08:15:21 | INFO: Extracting primitive: plank
+08:15:21 | INFO: Primitives created: 1
+08:15:21 | INFO: Finished glTF 2.0 export in 0.00270843505859375 s
+
+PROP plank: 108 triangles, materials ['wood']
+PROPS OK

@@ -1,0 +1,73 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  the pistol is in the weapons table (9 mm pistol)
+PASS  a head shot hurts more than a chest shot, and a chest shot more than an arm
+PASS  the gear table lists vest, helmet and torch
+PASS  a ray at a capsule's middle hits its side 4.80 m along
+PASS  a ray beside it misses
+PASS  a ray down onto its end hits the rounded cap 0.70 m along
+PASS  a ray pointing away misses
+PASS  a capsule of no length is a ball
+PASS  the player starts with the pistol in its holster
+PASS  fifteen in the magazine, one in the chamber, forty-five spare (16, 45)
+PASS  both men are known to the bullets
+PASS  with the gun holstered the left button is still a punch
+PASS  pressing 1 draws the pistol
+PASS  the draw is heard
+PASS  and it is in the hand a moment later
+PASS  fully drawn
+PASS  with the gun in the hand the left button no longer punches
+PASS  the right button raises the gun to the eye
+PASS  the gun points at what he aims at (0.5 degrees off)
+PASS  an aimed, steady shot is tight (0.30 degrees)
+PASS  one pull, one round fired (15 left)
+PASS  an aimed shot at his chest finds his body
+PASS  in the chest (chest)
+PASS  a chest shot does the table's damage (20.0 of 20)
+PASS  and takes it off his health (65)
+PASS  the blow is marked as a bullet, so no guard stops it
+PASS  the shot and the hit are heard
+PASS  an empty case flies out
+PASS  the view climbs with the recoil (pitch -0.080)
+PASS  the shot was a tight one (0.30 degrees)
+PASS  a shot throws the next one off a little (bloom 0.46 degrees)
+PASS  so a second shot straight after is looser (0.76 degrees)
+PASS  a shot at his head finds it
+PASS  and does far more than a body shot (68)
+PASS  a shot at the knee finds a leg
+PASS  and does less than a body shot (12.0)
+PASS  a shot at his forearm finds an arm
+PASS  and does little (9.0)
+PASS  a round passing half a metre beside him does him no harm
+PASS  a shot at the ground hits the ground
+PASS  and leaves a mark
+PASS  that is heard
+PASS  inside thirty metres a round keeps all its force
+PASS  then it fades: three quarters at 55 m, half at 80 m
+PASS  three shots leave thirteen (13)
+PASS  R starts a reload
+PASS  a reload with a round in the chamber leaves sixteen (16)
+PASS  and costs three of the spare rounds (42 left)
+PASS  the magazine is heard coming out and going in
+PASS  the last round goes
+PASS  a pull on an empty gun is only a click
+PASS  a second click reloads it
+PASS  an empty gun takes fifteen (no round was chambered): 15, 27 spare
+PASS  and the slide is heard
+PASS  five or six body shots put him down (1 falls, 0 health)
+PASS  a round into the chest of a man in a vest is taken by the vest
+PASS  most of the damage is stopped, not all of it (7.0)
+PASS  and the vest is worn by it (46.5 of 60 left)
+PASS  a vest does nothing for the head
+PASS  a worn-out vest stops nothing (20.0, was 7.0 fresh)
+PASS  plates stop more than a vest (3.8 against 7.0)
+PASS  a helmet takes much of a head shot (31 against 68)
+PASS  a man with no kit runs at full speed
+PASS  plates slow a run (0.936)
+PASS  a man with a gun can shoot the player (93 of 100 left)
+    the player was hit in the chest
+PASS  and the vest takes its share
+PASS  pressing 1 again lowers the gun
+PASS  and it is back in the holster
+68 checks, 0 failed
+TESTS OK
