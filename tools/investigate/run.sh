@@ -29,9 +29,9 @@ fi
   echo
   echo "## Contents"
   echo '```'
-  if unzip -tq "$TARGET" >/dev/null 2>&1; then unzip -l "$TARGET" | head -600
-  elif tar tf "$TARGET" >/dev/null 2>&1; then tar tf "$TARGET" | head -600
-  elif command -v 7z >/dev/null && 7z l "$TARGET" >/dev/null 2>&1; then 7z l "$TARGET" | head -600
+  if unzip -tq "$TARGET" >/dev/null 2>&1; then unzip -l "$TARGET" | head -600 | cut -c1-300
+  elif tar tf "$TARGET" >/dev/null 2>&1; then tar tf "$TARGET" | head -600 | cut -c1-300
+  elif command -v 7z >/dev/null && 7z l "$TARGET" >/dev/null 2>&1; then 7z l "$TARGET" | head -600 | cut -c1-300
   else echo "(not an archive)"; fi
   echo '```'
 } >> "$REPORT"
@@ -40,16 +40,16 @@ fi
   echo
   echo "## REA summary"
   echo '```'
-  if npx --prefix "${REA_DIR:-$HOME/rea}" rea inspect-artifact "$TARGET" --detail summary --evidence_output "$OUT/evidence.json" 2>&1 | head -200; then :; fi
+  if npx --prefix "${REA_DIR:-$HOME/rea}" rea inspect-artifact "$TARGET" --detail summary --evidence_output "$OUT/evidence.json" 2>&1 | head -200 | cut -c1-600; then :; fi
   echo '```'
   echo
   echo "## Readable strings (first 150 longer ones)"
   echo '```'
-  strings -n 16 "$TARGET" 2>/dev/null | head -150
+  if unzip -tq "$TARGET" >/dev/null 2>&1; then echo "(skipped: archive)"; else strings -n 16 "$TARGET" 2>/dev/null | head -150 | cut -c1-300; fi
   echo '```'
 } >> "$REPORT"
 
 # Keep the report small: nothing over 2 MB is published.
-find "$OUT" -type f -size +2M -delete
+find "$OUT" -type f -size +2M -exec sh -c 'head -c 1500000 "$1" > "$1.cut" && mv "$1.cut" "$1"' _ {} \;
 rm -rf "$WORK"
 echo "Report written to $REPORT"
