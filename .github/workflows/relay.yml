@@ -1,0 +1,51 @@
+name: relay
+# A short working session on a free GitHub machine: the real Blender window on a virtual screen, driven by command
+# files pushed to the branch "relay-cmd", with a screenshot and the printed output published to "relay-out" after each
+# command. Only the repository owner can start it. It is started by a push whose message contains [relay], or by hand.
+# No secrets are available here; the job can only publish to the two relay branches.
+on:
+  push:
+    branches: ["setup/**", "feature/**"]
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to stay open (5 to 40)"
+        default: "25"
+permissions:
+  contents: write
+concurrency:
+  group: relay
+  cancel-in-progress: true
+jobs:
+  relay:
+    if: github.actor == github.repository_owner && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[relay]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install a virtual screen, software graphics and input tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xdotool imagemagick x11-utils libgl1 libegl1 libgl1-mesa-dri libxkbcommon-x11-0 libxi6 libxxf86vm1 libxfixes3 libsm6 libxrender1 libxcursor1 libxinerama1 libxrandr2 mesa-vulkan-drivers unzip >/dev/null
+      - name: Get the newest Blender
+        run: |
+          base=https://download.blender.org/release
+          dir=$(curl -s $base/ | grep -o 'Blender[0-9]\+\.[0-9]\+/' | sort -V | uniq | tail -1)
+          file=$(curl -s $base/$dir | grep -o 'blender-[0-9.]*-linux-x64.tar.xz' | sort -V | uniq | tail -1)
+          curl -sL -o blender.tar.xz "$base/$dir$file"
+          mkdir blender && tar xf blender.tar.xz -C blender --strip-components=1
+          ./blender/blender --version | head -1
+      - name: Get Godot
+        run: |
+          mkdir -p "$HOME/godot" && cd "$HOME/godot"
+          curl -sL -o g.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -oq g.zip && rm g.zip && ls
+      - name: Work
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINUTES: ${{ inputs.minutes || '25' }}
+        run: |
+          export GODOT="$HOME/godot/Godot_v4.7.2-stable_linux.x86_64"
+          bash tools/relay/agent.sh "$MINUTES"
