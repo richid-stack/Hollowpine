@@ -1,0 +1,52 @@
+name: investigate
+# Opens one public link (a game, a tool, a pack, an add-on) on a GitHub machine, which can reach most of the
+# internet, runs REA on it, and publishes ONLY a plain-text report to the generated "ci-investigate" branch.
+# The downloaded file is never stored in this repository. No secrets are used.
+on:
+  push:   # editing this file runs the default link once (a push also registers the workflow for manual runs)
+    branches: ["setup/**", "feature/**"]
+    paths: [".github/workflows/investigate.yml", "tools/investigate/**"]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "https:// link to open"
+        default: "https://github.com/richid-stack/Game-assets-new/releases/download/assets-animation/quaternius-ual.part-001.zip"
+permissions:
+  contents: write   # only used to add reports to the ci-investigate branch
+concurrency:
+  group: investigate
+  cancel-in-progress: false
+jobs:
+  investigate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Install REA
+        run: |
+          mkdir -p "$HOME/rea" && cd "$HOME/rea"
+          npm init -y >/dev/null
+          npm install rea-agents --no-audit --no-fund || npm install rea-agents --ignore-scripts --no-audit --no-fund
+      - name: Open the link
+        env:
+          TARGET_URL: ${{ inputs.url || 'https://github.com/richid-stack/Game-assets-new/releases/download/assets-animation/quaternius-ual.part-001.zip' }}
+        run: |
+          STAMP="$(date -u +%Y%m%d-%H%M%S)"
+          bash tools/investigate/run.sh "$TARGET_URL" "$RUNNER_TEMP/new/$STAMP"
+      - name: Publish the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 --branch ci-investigate "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/pub" 2>/dev/null \
+            || { mkdir -p "$RUNNER_TEMP/pub" && git -C "$RUNNER_TEMP/pub" init -q -b ci-investigate && git -C "$RUNNER_TEMP/pub" remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"; }
+          mkdir -p "$RUNNER_TEMP/pub/reports"
+          cp -r "$RUNNER_TEMP/new/." "$RUNNER_TEMP/pub/reports/"
+          cd "$RUNNER_TEMP/pub"
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Report from run $GITHUB_RUN_ID"
+          git push -q origin ci-investigate
