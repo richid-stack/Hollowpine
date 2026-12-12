@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "rea": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "rea-agents@7.1.0", "mcp"],
+      "env": { "REA_MCP_INPUT_SCHEMA_PROFILE": "full" }
+    }
+  }
+}
