@@ -37,12 +37,9 @@ jobs:
       - name: Check the token (prints only yes or no)
         env:
           GH_TOKEN: ${{ secrets.GAME_ASSET_TOKEN || secrets.PRIVATE_ASSET_TOKEN }}
-          ALL_SECRETS: ${{ toJSON(secrets) }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "token present: no (neither GAME_ASSET_TOKEN nor PRIVATE_ASSET_TOKEN is set)"
-            echo "secret NAMES this repository gives to workflows (values are never printed):"
-            printf '%s' "$ALL_SECRETS" | python3 -c "import json,sys; print(sorted(json.load(sys.stdin).keys()))"
             exit 1
           fi
           if gh api "repos/$PRIVATE_REPO" --jq .private > /tmp/vis.txt 2>/dev/null; then
