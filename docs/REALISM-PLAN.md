@@ -119,3 +119,26 @@ Today: one empty scene and ~1,100 lines of code that build a fighter. Target:
 3. Remove the Mixamo and weapon raw files from the public `Annimate` and `weapons` releases (still there).
 4. Whether I may run REA's `setup` (default: no) and add a CI check that the public build holds no private files.
 5. Whether to build the interactive relay for real Blender/Godot windows (free, needs the owner-only trust rule).
+
+## 11. Status, 12 December (what is done, what is not)
+Done and checked:
+- Step 1 of section 9. The recorded Quaternius pistol clips (CC0) are retargeted onto our character by
+  `tools/character/ual_clips.py` and stored in `hero.glb` (hold, aim up, aim down, shoot, reload).
+- Step 3, gun part. The animation tree has a gun layer (`Fighter._add_gun_layer`): an aim-down / level / aim-up line,
+  an upper-body blend (walk with the gun up), a full-body blend (stand with the gun up) and the recorded reload timed to
+  the reload. `AimPose` holds the gun in the right hand by a measured offset (`GUN_IN_HAND`, printed by
+  `tools/view/grip_probe.gd`), turns the spine so the barrel points exactly at the aim, nudges the other hand onto its
+  grip and kicks the arms for a shot. The calculated pose is still used for holster, draw, carried low, and as the
+  fallback when the clips are missing. All tests pass (68 firearm checks, the barrel is 0.8 degrees off the aim).
+- Pictures reviewed in the game: aim level, about 60 degrees up, about 45 degrees down, a reload in four steps.
+- Section 7: a private build from the public repo works end to end (run 48950865045).
+- The relay (live Blender window, shell and Python from here) and the REA investigation workflow work.
+
+Seen in the pictures, not yet right:
+- Aim steeply down bends the body a lot (the recorded aim-down clip is a bow). Fine for rare moments, to be softened.
+- The reaching hand of the reload goes to where the recorded actor kept his magazines, not to our vest pouches.
+- Walking with the gun up has not been looked at yet (the upper-body blend is built and the tests pass).
+- No recorded draw, holster or walk-with-pistol clips in the free packs: those stay calculated for now.
+- The recorded shot clip is not used (it would drag the aim to level at every shot); the kick is put on by code.
+
+Not started: section 6 (real scenes and real `.blend` files), foot IK, ragdoll blend, armed enemy with the clips.
