@@ -25,6 +25,7 @@ import eyes as eye_colour  # noqa: E402  (our own modules next to this file)
 import combat  # noqa: E402
 import hair  # noqa: E402
 import motion  # noqa: E402
+import ual_clips  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--mpfb", required=True)
@@ -36,6 +37,7 @@ ap.add_argument("--combat", default=os.path.join(HERE, "combat.json"), help="lis
 ap.add_argument("--mixamo", default="", help="folder of Mixamo .fbx clips (private: never in the public repository)")
 ap.add_argument("--combat-mixamo", default=os.path.join(HERE, "combat_mixamo.json"), help="moves cut from the Mixamo clips")
 ap.add_argument("--move-previews", default="", help="folder for pictures of every fighting move")
+ap.add_argument("--ual", default="", help="Quaternius UAL1.glb (default: looked for in --assets/quaternius_ual)")
 ap.add_argument("--require-assets", action="store_true")
 args = ap.parse_args()
 hero = json.load(open(os.path.join(HERE, "hero.json")))
@@ -267,6 +269,16 @@ stance = [e["aim"] for k, e in combat_info.items()
 if stance:
     combat_info["guard"]["aim"] = round(sorted(stance)[len(stance) // 2], 1)
     print("STANCE turned", combat_info["guard"]["aim"], "degrees (strikes:", stance, ")")
+
+# ---------------------------------------------------------------- recorded pistol clips (Quaternius, CC0)
+ual = args.ual
+if not ual:
+    found = [os.path.join(r, f) for r, _, fs in os.walk(os.path.join(args.assets, "quaternius_ual")) for f in fs if f == "UAL1.glb"]
+    ual = found[0] if found else ""
+if ual and os.path.isfile(ual):
+    ual_clips.add_to_character(rig, ual, actions)
+else:
+    print("ANIMATION pistol clips skipped: Quaternius library not found")
 
 os.makedirs(args.out, exist_ok=True)
 rig.animation_data.action = None

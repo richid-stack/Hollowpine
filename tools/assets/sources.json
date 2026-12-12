@@ -8,21 +8,74 @@
       "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
       "licence": "CC0",
       "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+    },
+    {
+      "name": "quaternius_ual",
+      "url": "https://github.com/richid-stack/Game-assets-new/releases/download/assets-animation/quaternius-ual.part-001.zip",
+      "bytes": 156253584,
+      "sha256": "6fe2e9eb10cc3dab2466ed21e7fc0627e3a66dfef95a45066964b452018b6e90",
+      "licence": "CC0",
+      "page": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "note": "Quaternius Universal Animation Library 1 and 2 (CC0). Mirror of the original in the owner's library; the pistol clips are cut onto the hero by tools/character/ual_clips.py"
     }
   ],
   "textures": [
-    { "name": "asphalt", "id": "asphalt_02", "res": "2k" },
-    { "name": "concrete", "id": "concrete_floor_worn_001", "res": "2k" },
-    { "name": "plaster", "id": "concrete_wall_003", "res": "2k" },
-    { "name": "brick", "id": "red_brick_03", "res": "2k" },
-    { "name": "cladding", "id": "corrugated_iron_03", "res": "2k" },
-    { "name": "rusty", "id": "rusty_corrugated_iron", "res": "2k" },
-    { "name": "paint", "id": "green_metal_rust", "res": "2k" },
-    { "name": "rust", "id": "rust_coarse_01", "res": "2k" },
-    { "name": "wood", "id": "weathered_brown_planks", "res": "2k" },
-    { "name": "shutter", "id": "worn_shutter", "res": "2k" }
+    {
+      "name": "asphalt",
+      "id": "asphalt_02",
+      "res": "2k"
+    },
+    {
+      "name": "concrete",
+      "id": "concrete_floor_worn_001",
+      "res": "2k"
+    },
+    {
+      "name": "plaster",
+      "id": "concrete_wall_003",
+      "res": "2k"
+    },
+    {
+      "name": "brick",
+      "id": "red_brick_03",
+      "res": "2k"
+    },
+    {
+      "name": "cladding",
+      "id": "corrugated_iron_03",
+      "res": "2k"
+    },
+    {
+      "name": "rusty",
+      "id": "rusty_corrugated_iron",
+      "res": "2k"
+    },
+    {
+      "name": "paint",
+      "id": "green_metal_rust",
+      "res": "2k"
+    },
+    {
+      "name": "rust",
+      "id": "rust_coarse_01",
+      "res": "2k"
+    },
+    {
+      "name": "wood",
+      "id": "weathered_brown_planks",
+      "res": "2k"
+    },
+    {
+      "name": "shutter",
+      "id": "worn_shutter",
+      "res": "2k"
+    }
   ],
   "skies": [
-    { "name": "sky", "id": "industrial_sunset_puresky", "res": "2k" }
+    {
+      "name": "sky",
+      "id": "industrial_sunset_puresky",
+      "res": "2k"
+    }
   ]
 }
