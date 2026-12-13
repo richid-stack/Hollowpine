@@ -53,6 +53,8 @@ var _right_w := 0.0
 var _left_w := 0.0
 var _reload := 0.0  ## how far the gun is brought to the chest for a reload
 var _gun_in_hand := Transform3D(GUN_IN_HAND.basis.orthonormalized(), GUN_IN_HAND.origin)
+var _left_in_gun: Variant = null  ## where the other hand lies on the gun (a Transform3D), once the gun's grip is known
+var _right_in_gun: Variant = null  ## the same for the shooting hand
 var _fix := Quaternion.IDENTITY  ## the turn that points the barrel at the aim, smoothed so that a shot's kick still shows
 var _clip := 0.0  ## how much the recorded pistol hold is in charge (the fighter's gun_layer, 0 without clips)
 ## How far the spine is bowed or leant, in degrees (hips against upper chest), as the pose code left it this frame. The
@@ -64,6 +66,21 @@ var _spine_level: Dictionary = {}  ## the spine's turns in the level hold (the f
 ## 0 to 1: how much the other hand is on the gun (for closing its fingers).
 func left_hand_on_gun() -> float:
 	return _left_w
+
+
+## 0 to 1: how much the other hand is held to the gun's grip (not during the reload, when it fetches the magazine).
+func left_hand_held() -> float:
+	return _left_w * (1.0 - _reload)
+
+
+## The gun's grip, as worked out by tools/grip_fit.gd: the shooting hand takes its place on the gun, and the other
+## hand is put on the gun in the same way.
+func set_grip(grip: Grip) -> void:
+	if grip == null:
+		return
+	_gun_in_hand = grip.right_hand.affine_inverse()
+	_right_in_gun = grip.right_hand
+	_left_in_gun = grip.left_hand
 
 
 func _process_modification() -> void:
@@ -124,7 +141,10 @@ func _process_modification() -> void:
 	if _clip > 0.001 and _left_w > 0.001:
 		# the other hand is where the recording put it, a few centimetres off the grip: it is brought the rest of the way
 		# (not during the reload, when the recording sends it for the magazine)
-		_snap_hand(skeleton, "Left", placed * gun.marker("GripL").origin, _clip * (1.0 - _reload))
+		if _left_in_gun != null:
+			_place_hand(skeleton, "Left", placed * (_left_in_gun as Transform3D), _clip * (1.0 - _reload))
+		else:
+			_snap_hand(skeleton, "Left", placed * gun.marker("GripL").origin, _clip * (1.0 - _reload))
 	spine_bow = rad_to_deg((skeleton.get_bone_global_pose(skeleton.find_bone("Hips")).basis * Vector3.UP).angle_to(
 		skeleton.get_bone_global_pose(skeleton.find_bone("Spine2")).basis * Vector3.UP))
 	if down or (_right_w <= 0.001 and _left_w <= 0.001):
@@ -133,6 +153,9 @@ func _process_modification() -> void:
 	var by_calculation := 1.0 - _clip
 	var right_grip := placed * gun.marker("GripR")
 	var left_grip := placed * gun.marker("GripL")
+	if _right_in_gun != null:  # the hands lie on the gun as its worked-out grip says (the fingers are bent to match)
+		right_grip = _palm_frame("Right", placed * (_right_in_gun as Transform3D))
+		left_grip = _palm_frame("Left", placed * (_left_in_gun as Transform3D))
 	if _right_w * by_calculation > 0.001:
 		_reach(skeleton, "Right", right_grip, _right_w * by_calculation, Vector3(-0.55, -1.0, -0.35))
 	if _left_w * by_calculation > 0.001:
@@ -347,6 +370,47 @@ func _snap_hand(skeleton: Skeleton3D, side: String, palm: Vector3, weight: float
 	skeleton.set_bone_pose_rotation(hand, skeleton.get_bone_pose_rotation(hand).slerp(local, weight))
 
 
+## Puts a hand where `target` says (the hand bone's frame in the skeleton's space): the arm reaches for it as `_snap_hand`
+## does, and the hand takes the turn. Half of a turn about the forearm is given to the forearm, so that the skin of the
+## wrist is not wrung like a cloth.
+func _place_hand(skeleton: Skeleton3D, side: String, target: Transform3D, weight: float) -> void:
+	if not _arm.has(side) or weight < 0.001:
+		return
+	var info: Dictionary = _arm[side]
+	var upper := skeleton.find_bone(side + "Arm")
+	var fore := skeleton.find_bone(side + "ForeArm")
+	var hand := skeleton.find_bone(side + "Hand")
+	var hand_now := skeleton.get_bone_global_pose(hand).origin
+	var shift := target.origin - hand_now
+	if shift.length() > 0.15:
+		shift = shift.normalized() * 0.15
+	var wrist := hand_now + shift
+	var p0 := skeleton.get_bone_global_pose(upper).origin
+	var elbow_now := skeleton.get_bone_global_pose(fore).origin
+	var l1: float = info.l1
+	var l2: float = info.l2
+	var to := wrist - p0
+	var d := clampf(to.length(), 0.08, (l1 + l2) * 0.998)
+	var u := to.normalized()
+	var a := (l1 * l1 - l2 * l2 + d * d) / (2.0 * d)
+	var h := sqrt(maxf(l1 * l1 - a * a, 0.0))
+	var bend := (elbow_now - p0) - u * (elbow_now - p0).dot(u)
+	bend = bend.normalized() if bend.length() > 0.001 else Vector3.DOWN
+	_aim_bone(skeleton, upper, fore, p0 + u * a + bend * h, weight)
+	_aim_bone(skeleton, fore, hand, p0 + u * d, weight)
+	# the hand's turn: first the share the forearm takes (about its own length), then the hand takes the rest
+	var fore_now := skeleton.get_bone_global_pose(fore).basis
+	var hand_now_basis := fore_now * Basis(skeleton.get_bone_pose_rotation(hand))
+	var wanted := target.basis.orthonormalized()
+	var roll := (wanted * hand_now_basis.inverse()).get_rotation_quaternion()
+	var forearm_axis := (skeleton.get_bone_global_pose(hand).origin - skeleton.get_bone_global_pose(fore).origin).normalized()
+	var along := roll.get_axis().dot(forearm_axis) * roll.get_angle()  # the part of the turn that is a twist of the forearm
+	_turn_in_space(skeleton, side + "ForeArm", Quaternion(forearm_axis, along * 0.5 * weight))
+	var fore_basis := skeleton.get_bone_global_pose(fore).basis
+	var local := (fore_basis.inverse() * wanted).get_rotation_quaternion()
+	skeleton.set_bone_pose_rotation(hand, skeleton.get_bone_pose_rotation(hand).slerp(local, weight))
+
+
 # ------------------------------------------------------------------------------------------ the arms
 ## Measures each arm and hand in the resting pose, once: bone lengths, which way the fingers point, which way the palm faces.
 func _prepare(skeleton: Skeleton3D) -> void:
@@ -386,6 +450,21 @@ func _frame(fingers: Vector3, palm: Vector3) -> Basis:
 	var x := fingers.normalized()
 	var y := (palm - x * palm.dot(x)).normalized()
 	return Basis(x, y, x.cross(y))
+
+
+## The grip frame that `_reach` wants (fingers along -Z, palm facing +Y, origin in the middle of the palm) for a hand bone
+## that is to lie at `hand` (the bone's own frame, in the skeleton's space).
+func _palm_frame(side: String, hand: Transform3D) -> Transform3D:
+	if not _arm.has(side):
+		return hand
+	var info: Dictionary = _arm[side]
+	var rest: Basis = info.rest
+	var fingers := (hand.basis * (rest.inverse() * (info.a0 as Vector3))).normalized()
+	var palm_normal := hand.basis * (rest.inverse() * (info.n0 as Vector3))
+	var middle := hand.origin + hand.basis * (rest.inverse() * (info.palm as Vector3))
+	var z := -fingers
+	var y := (palm_normal - z * palm_normal.dot(z)).normalized()
+	return Transform3D(Basis(y.cross(z), y, z), middle)
 
 
 ## Brings a hand to a grip: the palm's middle on the grip's origin, the fingers and palm lying as the grip says.

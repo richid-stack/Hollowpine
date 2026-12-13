@@ -142,3 +142,25 @@ Seen in the pictures, not yet right:
 - The recorded shot clip is not used (it would drag the aim to level at every shot); the kick is put on by code.
 
 Not started: section 6 (real scenes and real `.blend` files), foot IK, ragdoll blend, armed enemy with the clips.
+
+## 12. Hands on the gun: no more fingers through it (13 December)
+The owner saw fingers and hands inside the pistol and the trigger finger off the trigger. Measured against the real pistol
+and the character's real skin, the fingers sank 9 to 43 mm into it. What is in the game now:
+- `game/tools/grip_solid.gd` turns the gun's own triangles (and the rail light) into a solid: a grid of distances to its surface,
+  negative inside, with the other hand's fingers and palm as extra solid shapes.
+- `game/tools/grip_fit.gd` (run by `bash tools/fit_grip.sh`, about 7 minutes) uses the character's real skin points of every hand
+  and finger bone. For a hand placed on the gun, each finger takes the bend of its three joints that puts its skin on the gun
+  with none inside it. The hand's own place is searched from several starting places: palm on the grip on its own side, a firm wrap
+  of the three wrapping fingers, thumbs pointing forward along the slide, the shooting hand's index fingertip on the trigger
+  (the trigger blade is found in the gun's solid). The supporting hand starts as the mirror image of the shooting hand and
+  has to find room around its fingers.
+- Result: `res://assets/weapons/<gun>.grip.json` for a real model (written by the private build, after the gear is fitted) and
+  `game/data/grip_pistol.json` (committed) for the plain stand-in. `Grip` reads them; `AimPose` places the gun in the right hand and
+  the left hand on the gun by two-bone arm IK, and `FistPose` bends the fingers by the fitted numbers (the fingers also close
+  towards the middle finger, so the hand does not look like a claw).
+- Checked: the deepest any skin sinks is 0.9 mm (real pistol) and 1.4 mm (stand-in) at level aim and 40 degrees up and down, with a
+  test in `test_firearm.gd` that fails above 3 mm. The right index fingertip rests within 2 mm of the trigger (7.8 mm for the stand-in).
+- The rail light used to float 25 mm below the real pistol; the torch marker in `tools/gear/fit.json` moved it up under the slide.
+Not yet right: the wrist twist of the supporting arm and the shooting hand's recorded recoil have not been judged in motion (only the owner can
+feel that); the reload still sends the left hand to the recorded magazine place; the thumb of the supporting hand lies over the
+slide side rather than against the frame; the stand-in's trigger finger is 8 mm off.

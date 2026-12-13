@@ -116,11 +116,12 @@ It is the first version: the logic, the camera, the posing and the numbers are d
   A private build swaps in real models (a Springfield XD pistol, a plate-carrier vest with plates and a tactical helmet; all
   CC BY, see `CREDITS.md`): `tools/gear/fit.py` scales and turns each one to the character's measured body and writes
   `res://assets/weapons/<name>.glb` and `res://assets/gear/<item>.glb`, and `GunModel` and `GearModel` use them when present.
-  The arms are posed by code (two-bone arm solver) so that the hands hold the gun; there is no recorded gun movement yet.
+  The hands are fitted to the gun's actual shape (`bash tools/fit_grip.sh`, see `docs/REALISM-PLAN.md` section 12): no skin goes into
+  the pistol, the shooting hand's index finger rests on the trigger, the other hand wraps over it.
 - **Sound.** Shot, draw, holster, magazine out and in, slide, dry click, casings, bullet impacts on concrete, metal, flesh and
   armour, a bullet passing close and the torch switch, cut from recordings in the private library by
   `hollowpine/make_gun_sounds.py` (silent in public builds).
-- **Tests.** `game/tests/test_firearm.gd` (68 checks): the tables, the ray and body-shape geometry, holstered start, draw and
+- **Tests.** `game/tests/test_firearm.gd` (81 checks): the tables, the ray and body-shape geometry, holstered start, draw and
   holster, punches off with a gun in hand, accuracy, every body zone and its damage, a miss beside the shoulder, a hit on the
   ground (mark and sound), distance fall-off, ammunition and reloads, the dry click and automatic reload, a man put down by
   shots, vest, plates and helmet and their wear, kit weight slowing the run, an armed enemy shooting the player.

@@ -138,6 +138,14 @@ jobs:
           for f in game/assets/weapons/pistol.glb game/assets/gear/vest.glb game/assets/gear/plates.glb game/assets/gear/helmet.glb; do [ -s "$f" ] || { echo "a gear model is missing"; exit 1; }; done
           echo "gear fitted"
 
+      - name: Fit both hands to the real pistol (where each lies, how each finger bends)
+        working-directory: hollowpine
+        run: |
+          set -e
+          bash tools/fit_grip.sh > "$RUNNER_TEMP/grip.log" 2>&1 || { echo "hand fitting failed (see the private logs)"; exit 1; }
+          [ -s game/assets/weapons/pistol.grip.json ] || { echo "the grip file is missing"; exit 1; }
+          echo "hands fitted"
+
       - name: Test movement, camera and fight
         working-directory: hollowpine
         run: |

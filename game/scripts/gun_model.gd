@@ -12,14 +12,19 @@ extends RefCounted
 ## The model is drawn with its muzzle towards -Z and its top towards +Y, the middle of the grip at the origin.
 
 const FOLDER := "res://assets/weapons/"
+## True if this build has a real model for the gun (and not only the stand-in).
+static func has_real_model(weapon: String) -> bool:
+	return ResourceLoader.exists(FOLDER + weapon + ".glb")
+
+
 ## The stand-in pistol as a scene: open it in the Godot editor to see the shape, the markers and the size.
 const STAND_IN := "res://scenes/pistol.tscn"
 
 
-static func build(weapon: String) -> Node3D:
+static func build(weapon: String, stand_in_only := false) -> Node3D:
 	var root: Node3D
 	var path := FOLDER + weapon + ".glb"
-	if ResourceLoader.exists(path):
+	if ResourceLoader.exists(path) and not stand_in_only:
 		root = (load(path) as PackedScene).instantiate() as Node3D
 	elif ResourceLoader.exists(STAND_IN):
 		root = (load(STAND_IN) as PackedScene).instantiate() as Node3D

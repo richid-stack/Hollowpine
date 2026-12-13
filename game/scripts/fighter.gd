@@ -157,6 +157,7 @@ var _dodge_time := 0.0
 var _since_hurt := 10.0
 var _aim_at: Variant = null  ## a world point given by a test, the recorder or the enemy's brain; null means "where the camera looks"
 var _aim_pose: AimPose
+var _grip: Grip  ## how the hands lie on the gun in hand (null without a worked-out grip)
 var _torch: Torch
 var _worn: Array[Node3D] = []  ## the visible parts of the gear (see GearModel)
 var _bones := {}  ## bone name -> index, looked up once
@@ -253,6 +254,8 @@ func equip_gun(weapon: String) -> Firearm:
 	gun.state_changed.connect(_on_gun_state)
 	if _torch != null:
 		_torch.lens = gun.mount_light()
+	_grip = Grip.load_for(weapon)
+	_aim_pose.set_grip(_grip)
 	return gun
 
 
@@ -689,6 +692,15 @@ func _set_fists() -> void:
 		_fists.want["Right"] = 0.8 * gun.ready_amount
 		_fists.want["Left"] = maxf(closed * 0.6, 0.8 * _aim_pose.left_hand_on_gun())
 	_fists.recorded = gun_layer  # the recorded pistol hold has its own fingers round the grip
+	if _grip != null and gun != null:
+		# with the gun's grip worked out, the fingers close on the gun itself, none of them inside it
+		_fists.grip_bends["Right"] = _grip.right_fingers
+		_fists.grip_bends["Left"] = _grip.left_fingers
+		_fists.grip_weight["Right"] = gun.ready_amount if gun.in_hand() else 0.0
+		_fists.grip_weight["Left"] = _aim_pose.left_hand_held()
+	else:
+		_fists.grip_weight["Right"] = 0.0
+		_fists.grip_weight["Left"] = 0.0
 
 
 ## How much heavy kit slows a run: 1 for a man with nothing on, down to 0.93 for one in plates.

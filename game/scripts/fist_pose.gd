@@ -9,6 +9,8 @@ extends SkeletonModifier3D
 
 ## How curled a hand is when nobody is making a fist (people's hands are never quite flat).
 const RELAXED := 0.3
+## How much of the turn that brings a finger alongside the middle finger is made when the hand holds a gun.
+const ADDUCT := 0.85
 ## Seconds a hand takes to go from open to closed and back.
 const CLOSE_TIME := 0.07
 
@@ -26,6 +28,10 @@ const THUMB := [28.0, 36.0, 28.0]
 var want := {"Left": 0.0, "Right": 0.0}
 ## 0 to 1: how much the fingers come from recorded motion that already has them (the pistol hold). At 1 nothing is added.
 var recorded := 0.0
+## How much each hand takes the bends worked out for the gun it holds (see Grip), 0 to 1, and the 15 bends in degrees.
+## They are laid over whatever the recording does with the fingers, so that no finger is inside the gun.
+var grip_weight := {"Left": 0.0, "Right": 0.0}
+var grip_bends := {"Left": PackedFloat32Array(), "Right": PackedFloat32Array()}
 
 var _amount := {"Left": RELAXED, "Right": RELAXED}
 var _chains := {}  ## "Left"/"Right" -> Array of {bone, axis, degrees}
@@ -48,10 +54,18 @@ func _process_modification() -> void:
 		var goal := lerpf(RELAXED, 1.0, clampf(float(want[side]), 0.0, 1.0))
 		_amount[side] = move_toward(float(_amount[side]), goal, delta / CLOSE_TIME * (1.0 - RELAXED))
 		var amount: float = _amount[side]
+		var hold: float = grip_weight[side]
+		var bends: PackedFloat32Array = grip_bends[side]
+		var number := 0
 		for link: Dictionary in _chains.get(side, []):
 			var q := skeleton.get_bone_pose_rotation(link.bone)
 			var turn := Quaternion(link.axis, deg_to_rad(float(link.degrees)) * amount * (1.0 - recorded))
-			skeleton.set_bone_pose_rotation(link.bone, (turn * q).normalized())
+			q = (turn * q).normalized()
+			if hold > 0.001 and number < bends.size():
+				var holding: Quaternion = (Quaternion(link.axis, deg_to_rad(bends[number])) * (link.adduct as Quaternion) * (link.rest as Quaternion)).normalized()
+				q = q.slerp(holding, hold)
+			skeleton.set_bone_pose_rotation(link.bone, q)
+			number += 1
 
 
 ## Works out, for every finger joint, the axis it bends about (in its parent's frame) from the resting shape.
@@ -85,6 +99,7 @@ func _prepare(skeleton: Skeleton3D) -> void:
 		var handed := 1.0 if natural.dot(across) >= 0.0 else -1.0
 		var chain: Array[Dictionary] = []
 		var palm_sum := Vector3.ZERO
+		var directions := {}  ## finger -> the way its first bone points at rest
 		for finger: String in FINGERS:
 			var bones: Array = joints[finger]
 			var angles: Array = FINGERS[finger]
@@ -95,9 +110,22 @@ func _prepare(skeleton: Skeleton3D) -> void:
 				var axis: Vector3 = (across - along * across.dot(along)).normalized() * handed
 				if j == 0:
 					palm_sum += axis.cross(along)
+					directions[finger] = along
 				chain.append(_link(skeleton, bones[j], axis, angles[j]))
 		# the thumb bends towards the palm, about the line that is across both its own direction and the palm's
 		var palm := palm_sum.normalized()
+		# a hand at rest has its fingers fanned out; round a grip they lie together: each finger's knuckle can turn it
+		# towards the middle finger, about the palm's normal (used by the gun grip, see Grip)
+		var flat := func(v: Vector3) -> Vector3: return (v - palm * palm.dot(v)).normalized()
+		var middle_way: Vector3 = flat.call(directions["Middle"])
+		for link: Dictionary in chain:
+			for finger: String in ["Index", "Ring", "Pinky"]:
+				if link.bone == joints[finger][0]:
+					var f: Vector3 = flat.call(directions[finger])
+					var angle := atan2(palm.dot(f.cross(middle_way)), f.dot(middle_way))
+					var parent := skeleton.get_bone_parent(link.bone)
+					var parent_basis := skeleton.get_bone_global_rest(parent).basis if parent >= 0 else Basis.IDENTITY
+					link["adduct"] = Quaternion((parent_basis.inverse() * palm).normalized(), angle * ADDUCT)
 		var tp: Array = [rest.call(joints["Thumb"][0]), rest.call(joints["Thumb"][1]), rest.call(joints["Thumb"][2])]
 		for j in 3:
 			var along: Vector3 = ((tp[j + 1] - tp[j]) as Vector3) if j < 2 else ((tp[2] - tp[1]) as Vector3)
@@ -110,4 +138,5 @@ func _prepare(skeleton: Skeleton3D) -> void:
 func _link(skeleton: Skeleton3D, bone: int, axis: Vector3, degrees: float) -> Dictionary:
 	var parent := skeleton.get_bone_parent(bone)
 	var parent_basis := skeleton.get_bone_global_rest(parent).basis if parent >= 0 else Basis.IDENTITY
-	return {"bone": bone, "axis": (parent_basis.inverse() * axis).normalized(), "degrees": degrees}
+	return {"bone": bone, "axis": (parent_basis.inverse() * axis).normalized(), "degrees": degrees,
+		"rest": skeleton.get_bone_rest(bone).basis.get_rotation_quaternion(), "adduct": Quaternion.IDENTITY}

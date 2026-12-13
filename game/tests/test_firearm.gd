@@ -15,6 +15,25 @@ var _foe_shots := 0
 var _foe_reloads := 0
 
 
+## Runs as the last modifier on the skeleton, so the bones are as they are drawn: how deep each hand and finger bone's own
+## skin sits inside the gun, in millimetres (the worst point of each bone).
+class HandProbe extends SkeletonModifier3D:
+	var solid: GripSolid
+	var skin: Dictionary
+	var gun: Node3D
+	var depth := {}
+
+	func _process_modification() -> void:
+		var skeleton := get_skeleton()
+		var to_gun := gun.global_transform.affine_inverse() * skeleton.global_transform
+		for key: String in skin:
+			var xf := to_gun * skeleton.get_bone_global_pose(skeleton.find_bone(key))
+			var deepest := 0.0
+			for p: Vector3 in skin[key]:
+				deepest = minf(deepest, solid.at(xf * p))
+			depth[key] = -deepest * 1000.0
+
+
 func _initialize() -> void:
 	OS.set_environment("HOLLOWPINE_TEST", "1")
 	OS.set_environment("HOLLOWPINE_FIGHT", "1")
@@ -325,6 +344,34 @@ func _run() -> void:
 	_enemy.thinking = false
 	_player.max_health = tough
 	_player.recover_fully()
+
+	# --- the hands hold the gun and do not go through it
+	await _stage(8.0)
+	if not _player.gun.in_hand():
+		_player.command = {"draw": true}
+		await _seconds(1.2)
+	_check(_player.gun.in_hand(), "the gun is in the hand for the hold test")
+	var probe := HandProbe.new()
+	probe.solid = GripSolid.from_triangles(GripSolid.gun_triangles(_player.gun.model), 0.0025, 0.04)
+	probe.skin = GripSolid.hand_points(_player.get_node("Model"))
+	probe.gun = _player.gun.model
+	_player.skeleton().add_child(probe)
+	for deg in [0, 40, -40]:
+		var eye := _player.bone_point("Head")
+		var aim := eye + Vector3(0.0, sin(deg_to_rad(deg)), -cos(deg_to_rad(deg))) * 6.0
+		_player.command = {"guard": true, "aim_at": aim, "move": Vector2.ZERO}
+		await _seconds(1.0)
+		var worst := 0.0
+		var where := ""
+		for key: String in probe.depth:
+			if probe.depth[key] > worst:
+				worst = probe.depth[key]
+				where = key
+		_check(worst < 3.0, "aiming %+d degrees, no skin of either hand sinks more than 3 mm into the gun (deepest %.1f mm, %s)" % [deg, worst, where])
+	_check(probe.depth.size() >= 30, "the probe watched every hand and finger bone (%d)" % probe.depth.size())
+	probe.queue_free()
+	_player.command = {}
+	await _seconds(0.3)
 
 	# --- holstering
 	await _stage(8.0)

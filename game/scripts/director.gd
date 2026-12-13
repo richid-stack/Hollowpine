@@ -489,7 +489,7 @@ func _fight_stills() -> void:
 
 ## The pistol, picture by picture: holstered, drawn, raised, fired, hit, reloaded, holstered again. The player's side is
 ## +X (he faces north, -Z), so a camera at +X sees the gun side. HOLLOWPINE_ONLY=aim,fire keeps only some of the groups
-## (holster, low, aim, pitch, walk, fire, hit, reload, away).
+## (holster, low, aim, hands, pitch, walk, fire, hit, reload, away).
 func _gun_stills() -> void:
 	var player: Player = main.player
 	var enemy: Enemy = main.encounter.enemy
@@ -549,6 +549,24 @@ func _gun_stills() -> void:
 		rig.camera.make_current()
 		await _frames(12)
 		await _save("gun_3_aim_game")
+	if want.call("hands"):
+		# close-ups of both hands on the gun from every side, to see whether fingers meet the gun or go through it
+		var at := gun.model.global_position
+		var basis := gun.model.global_transform.basis
+		var views := {
+			"fr_up": Vector3(0.42, 0.3, -0.42), "fl_up": Vector3(-0.42, 0.3, -0.42),
+			"br_up": Vector3(0.42, 0.3, 0.5), "bl_up": Vector3(-0.42, 0.3, 0.5),
+			"right": Vector3(0.5, 0.04, 0.1), "left": Vector3(-0.5, 0.04, 0.1),
+		}
+		free.fov = 24.0
+		var hands_only := OS.get_environment("HANDS_VIEWS")  # e.g. "right,left" to draw just those
+		for view: String in views:
+			if hands_only != "" and not hands_only.split(",").has(view):
+				continue
+			free.look_at_from_position(at + basis * (views[view] as Vector3), at + basis * Vector3(0.0, 0.0, 0.0), basis.y)
+			await _frames(2)
+			await _save("gun_h_" + view)
+		free.fov = 34.0
 	if want.call("pitch"):
 		# the aim well above and well below level, where the recorded aim-up and aim-down clips take over
 		for entry: Array in [["up", Vector3(0.0, me.y + 8.5, me.z - 5.0)], ["down", Vector3(0.0, 0.0, me.z - 1.8)]]:
