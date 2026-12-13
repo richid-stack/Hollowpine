@@ -39,6 +39,7 @@ ap.add_argument("--combat-mixamo", default=os.path.join(HERE, "combat_mixamo.jso
 ap.add_argument("--move-previews", default="", help="folder for pictures of every fighting move")
 ap.add_argument("--ual", default="", help="Quaternius UAL1.glb (default: looked for in --assets/quaternius_ual)")
 ap.add_argument("--require-assets", action="store_true")
+ap.add_argument("--blend", default="", help="folder for hero.blend: the finished character as a real Blender file (rig, skin, clothes, every clip)")
 args = ap.parse_args()
 hero = json.load(open(os.path.join(HERE, "hero.json")))
 gaits = json.load(open(os.path.join(HERE, "locomotion.json")))
@@ -302,6 +303,15 @@ bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", use_selection=True,
 with open(os.path.join(args.out, "hero.json"), "w") as f:
     json.dump({"dressed": dressed, "height": round(height, 3), "animations": info, "combat": combat_info}, f)
 print("EXPORT OK", glb, os.path.getsize(glb), "bytes", "dressed" if dressed else "stand-in")
+
+if args.blend:
+    # The same character as a Blender file to open and work in. Textures are packed into it so it opens anywhere; the
+    # clips are on the rig's NLA tracks (one muted track per clip, named as in the game).
+    os.makedirs(args.blend, exist_ok=True)
+    blend = os.path.abspath(os.path.join(args.blend, "hero.blend"))
+    bpy.ops.file.pack_all()
+    bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True, copy=True)
+    print("BLEND OK", blend, os.path.getsize(blend), "bytes")
 
 if args.previews:
     import preview

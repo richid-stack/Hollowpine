@@ -18,10 +18,11 @@ extra=()
 [ -z "${REQUIRE_ASSETS:-}" ] || extra+=(--require-assets)
 [ -n "${SKIP_PREVIEWS:-}" ] || extra+=(--previews build/previews/character)
 [ -z "${MIXAMO_DIR:-}" ] || extra+=(--mixamo "$MIXAMO_DIR")
+extra+=(--blend build/blend)  # the character as a real Blender file (build/blend/hero.blend)
 "$PY" -I tools/character/build.py --mpfb "$HOLLOWPINE_TOOLS/mpfb2" --mocap "$HOLLOWPINE_TOOLS/mocap" \
   --assets "$HOLLOWPINE_ASSETS" --out game/assets/character ${extra[@]+"${extra[@]}"} \
   > build/logs/character.log 2>&1 || { tail -40 build/logs/character.log; exit 1; }
-grep -E "^(ATTACHED|CHARACTER|IDLE|ANIMATION|EXPORT|PREVIEWS)" build/logs/character.log
+grep -E "^(ATTACHED|CHARACTER|IDLE|ANIMATION|EXPORT|BLEND|PREVIEWS)" build/logs/character.log
 grep -q "^EXPORT OK" build/logs/character.log
 
 echo "== surfaces and sky"

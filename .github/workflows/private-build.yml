@@ -186,6 +186,10 @@ jobs:
             cp hollowpine/build/Hollowpine-private-windows.zip "$RUNNER_TEMP/send/Hollowpine-private-windows-run$RUN.zip"
             cp hollowpine/build/Hollowpine-private-windows.zip "$RUNNER_TEMP/send/Hollowpine-private-windows-latest.zip"
           fi
+          if [ -f hollowpine/build/blend/hero.blend ]; then
+            # the character as a real Blender file (rig, skin, clothes, every clip incl. Mixamo's): private release only
+            cp hollowpine/build/blend/hero.blend "$RUNNER_TEMP/send/Hollowpine-hero-latest.blend"
+          fi
           if [ -f hollowpine/build/previews/areawalk.mp4 ]; then
             cp hollowpine/build/previews/areawalk.mp4 "$RUNNER_TEMP/send/Hollowpine-private-walkin-video-run$RUN.mp4"
             cp hollowpine/build/previews/areawalk.mp4 "$RUNNER_TEMP/send/Hollowpine-private-walkin-video-latest.mp4"
