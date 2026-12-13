@@ -31,6 +31,12 @@ const GUN_IN_HAND := Transform3D(
 	Vector3(0.0069, 0.0770, -0.0279))
 ## How the turn that points the barrel at the aim is shared among the spine bones (the shares add up to one).
 const FIX_SHARE := {"Spine": 0.2, "Spine1": 0.35, "Spine2": 0.45}
+## The recorded aim-up and aim-down clips lean the whole body back or bow it. A man holding a pistol steeply up or down
+## mostly swings his arms: this much (0 to 1) of that lean is taken out of the spine, and the arms do the rest.
+const RELIEF := 0.7
+## Of the turn that raises or lowers the barrel to the aim, this share is made at the shoulders (the arms swing) and the
+## rest in the spine. Turning to the side is always made in the spine.
+const ARM_SHARE := 0.75
 ## The kick of a shot on the arms, in radians at full recoil: shoulders, then wrists. Together they flip the muzzle up.
 const KICK_ARM := 0.035
 const KICK_WRIST := 0.06
@@ -49,6 +55,10 @@ var _reload := 0.0  ## how far the gun is brought to the chest for a reload
 var _gun_in_hand := Transform3D(GUN_IN_HAND.basis.orthonormalized(), GUN_IN_HAND.origin)
 var _fix := Quaternion.IDENTITY  ## the turn that points the barrel at the aim, smoothed so that a shot's kick still shows
 var _clip := 0.0  ## how much the recorded pistol hold is in charge (the fighter's gun_layer, 0 without clips)
+## How far the spine is bowed or leant, in degrees (hips against upper chest), as the pose code left it this frame. The
+## skeleton reads back the plain recorded pose from outside, so tests and probes read this instead.
+var spine_bow := 0.0
+var _spine_level: Dictionary = {}  ## the spine's turns in the level hold (the first frame of pistol_idle), by bone name
 
 
 ## 0 to 1: how much the other hand is on the gun (for closing its fingers).
@@ -101,6 +111,7 @@ func _process_modification() -> void:
 	# --- the recorded hold: the barrel is turned exactly onto the aim, the shot kicks the arms back
 	var held := Transform3D.IDENTITY
 	if _clip > 0.001:
+		_relieve_spine(skeleton)
 		_point_the_barrel(skeleton, gun, delta)
 		_kick(skeleton, gun.recoil_pose * _clip)
 		held = skeleton.get_bone_global_pose(skeleton.find_bone("RightHand")) * _gun_in_hand
@@ -114,6 +125,8 @@ func _process_modification() -> void:
 		# the other hand is where the recording put it, a few centimetres off the grip: it is brought the rest of the way
 		# (not during the reload, when the recording sends it for the magazine)
 		_snap_hand(skeleton, "Left", placed * gun.marker("GripL").origin, _clip * (1.0 - _reload))
+	spine_bow = rad_to_deg((skeleton.get_bone_global_pose(skeleton.find_bone("Hips")).basis * Vector3.UP).angle_to(
+		skeleton.get_bone_global_pose(skeleton.find_bone("Spine2")).basis * Vector3.UP))
 	if down or (_right_w <= 0.001 and _left_w <= 0.001):
 		return
 	# --- the hands, by calculation, for whatever part of the pose the recorded hold does not cover
@@ -240,8 +253,42 @@ func _point_the_barrel(skeleton: Skeleton3D, gun: Firearm, delta: float) -> void
 	var needed := Quaternion(bore, want) if bore.dot(want) > -0.99 else Quaternion.IDENTITY
 	_fix = _fix.slerp(needed, 1.0 - exp(-12.0 * delta)).normalized()
 	var amount := Quaternion.IDENTITY.slerp(_fix, _clip * (1.0 - _reload))
+	# first the turn to the side, in the spine...
+	var turned: Vector3 = amount * bore
+	var side := 0.0
+	if absf(bore.y) < 0.97 and absf(turned.y) < 0.97:
+		side = wrapf(atan2(turned.x, turned.z) - atan2(bore.x, bore.z), -PI, PI)
+	var yaw := Quaternion(Vector3.UP, side)
 	for label: String in FIX_SHARE:
-		_turn_in_space(skeleton, label, Quaternion.IDENTITY.slerp(amount, float(FIX_SHARE[label])))
+		_turn_in_space(skeleton, label, Quaternion.IDENTITY.slerp(yaw, float(FIX_SHARE[label])))
+	# ...then the raising or lowering: the arms swing at the shoulders, and the spine takes up what they should not
+	var rest := amount * yaw.inverse()
+	for label: String in ["RightArm", "LeftArm"]:
+		_turn_in_space(skeleton, label, Quaternion.IDENTITY.slerp(rest, ARM_SHARE))
+	var spine_part := Quaternion.IDENTITY.slerp(rest, 1.0 - ARM_SHARE)
+	for label: String in FIX_SHARE:
+		_turn_in_space(skeleton, label, Quaternion.IDENTITY.slerp(spine_part, float(FIX_SHARE[label])))
+
+
+## Takes part of the lean or bow of the recorded aim-up and aim-down clips out of the spine (see RELIEF), by turning each
+## spine bone back towards how it is in the level hold.
+func _relieve_spine(skeleton: Skeleton3D) -> void:
+	if _spine_level.is_empty():
+		var clip: Animation = fighter.animations.get_animation("pistol_idle")
+		for i in clip.get_track_count():
+			if clip.track_get_type(i) != Animation.TYPE_ROTATION_3D:
+				continue
+			var label := String(clip.track_get_path(i).get_concatenated_subnames())
+			if FIX_SHARE.has(label):
+				_spine_level[label] = clip.rotation_track_interpolate(i, 0.0)
+		if _spine_level.is_empty():
+			_spine_level["none"] = Quaternion.IDENTITY  # no spine tracks: nothing to do, and do not look again
+	for label: String in _spine_level:
+		var bone := skeleton.find_bone(label)
+		if bone < 0:
+			continue
+		var now := skeleton.get_bone_pose_rotation(bone)
+		skeleton.set_bone_pose_rotation(bone, now.slerp(_spine_level[label], RELIEF * _clip).normalized())
 
 
 ## A turn of the whole gun-holding body by the kick of a shot: the muzzle flips up, the shoulders and wrists give.
