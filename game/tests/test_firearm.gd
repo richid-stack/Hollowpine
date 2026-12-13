@@ -11,6 +11,8 @@ var _enemy: Enemy
 var _rig: CameraRig
 var _shots: Array[Dictionary] = []
 var _falls := 0
+var _foe_shots := 0
+var _foe_reloads := 0
 
 
 func _initialize() -> void:
@@ -284,6 +286,45 @@ func _run() -> void:
 	_check(_player.health < player_health, "a man with a gun can shoot the player (%.0f of %.0f left)" % [_player.health, _player.max_health])
 	print("    the player was hit in the %s" % _player.last_hit.get("zone", "?"))
 	_check(_player.last_hit.get("armour", "") == "vest", "and the vest takes its share")
+
+	# --- and he fights with it on his own: draws, shoots, rests, reloads, spares a man who is down, puts it away when empty
+	await _stage(8.0)
+	Loadout.apply(_enemy, "armed")
+	_enemy.command = {}
+	_enemy.brain.skill = 1.0
+	_enemy.brain.aggression = 1.0
+	_enemy.gun.fired.connect(func(_s: Dictionary) -> void: _foe_shots += 1)
+	_enemy.gun.reload_started.connect(func() -> void: _foe_reloads += 1)
+	var tough := _player.max_health
+	_player.max_health = 900.0
+	_player.health = 900.0
+	_player.gear.equip("vest")
+	_foe_shots = 0
+	_enemy.thinking = true
+	await _seconds(1.0)
+	_check(_enemy.gun.in_hand(), "an armed enemy draws his gun when the fight starts")
+	await _seconds(7.0)
+	_check(_foe_shots >= 2, "and fires it at the player (%d shots in 8 seconds)" % _foe_shots)
+	_check(_foe_shots <= 14, "not like a machine gun (%d shots in 8 seconds)" % _foe_shots)
+	_check(_player.health < 900.0, "and some of the rounds find him (%.0f of 900 left)" % _player.health)
+	var distance := _enemy.global_position.distance_to(_player.global_position)
+	_check(distance > 3.0 and distance < 12.0, "while he keeps his distance (%.1f m)" % distance)
+	var before := _foe_shots
+	_player.mode = Fighter.Mode.DOWN
+	await _seconds(3.0)
+	_check(_foe_shots == before, "he does not shoot a man who is lying down")
+	_player.mode = Fighter.Mode.FREE
+	_enemy.gun.magazine = 1
+	_foe_reloads = 0
+	await _seconds(6.0)
+	_check(_foe_reloads >= 1, "he changes the magazine when it runs low")
+	_enemy.gun.magazine = 0
+	_enemy.gun.reserve = 0
+	await _seconds(2.0)
+	_check(not _enemy.gun.in_hand(), "with no rounds left he puts the gun away")
+	_enemy.thinking = false
+	_player.max_health = tough
+	_player.recover_fully()
 
 	# --- holstering
 	await _stage(8.0)

@@ -24,6 +24,14 @@ var _guard_until := 0.0
 var _react_at := 0.0
 var _react_kind := ""
 var _side := 1.0
+# --- with a gun
+var _shot_wait := 1.0  ## seconds until the next shot may go
+var _burst_left := 0  ## shots still to fire in this burst
+var _settle := 0.0  ## how long the gun has been up and on the target
+var _wobble := Vector3.ZERO  ## how far his aim is off the spot he means to hit, in metres
+var _wobble_goal := Vector3.ZERO
+var _wobble_age := 0.0
+var _turn_side_at := 0.0
 
 
 ## The opponent has started a strike. Decide, after a human delay, whether to guard it, step out of it or ignore it.
@@ -45,6 +53,9 @@ func on_struck(victim: Fighter, _attacker: Fighter, _hit: Dictionary) -> void:
 		_opening = ""
 		_react_kind = ""
 		_cooldown = maxf(_cooldown, lerpf(0.9, 0.3, aggression))
+		_shot_wait = maxf(_shot_wait, lerpf(1.0, 0.4, aggression))  # a man who has been hit needs a moment to find his aim again
+		_settle = 0.0
+		_burst_left = 0
 
 
 func decide(delta: float) -> Dictionary:
@@ -59,6 +70,13 @@ func decide(delta: float) -> Dictionary:
 	var distance := to.length()
 	var toward := to / maxf(distance, 0.001)
 	var around := toward.cross(Vector3.UP) * _side
+	var gun := fighter.gun
+	if gun != null:
+		if gun.magazine + gun.reserve > 0:
+			return _decide_gun(delta, foe, distance, toward, around)
+		if gun.state == Firearm.State.READY:
+			out["draw"] = true  # nothing left to shoot: the gun goes away and he fights with his fists
+			return out
 	if _react_kind != "" and _clock >= _react_at:
 		if _react_kind == "guard":
 			_guard_until = _clock + 0.6
@@ -124,3 +142,57 @@ func _choose(distance: float, foe: Fighter) -> void:
 		_side = -_side if randf() < 0.5 else _side
 		_plan = "circle" if randf() < 0.6 else "hold"
 		_plan_until = _clock + 0.35 + randf() * 0.4
+
+
+## A man with a gun and rounds in it fights from a distance. He draws, keeps four to ten metres away and moves across the
+## line of fire, aims at the middle of the chest (never quite steadily: skill makes the unsteadiness smaller), waits
+## until the gun has settled on him, then fires a burst of one to three single shots, rests, and reloads when the
+## magazine is nearly empty. He does not shoot a man who is down. Like the player he cannot fire while staggering.
+func _decide_gun(delta: float, foe: Fighter, distance: float, toward: Vector3, around: Vector3) -> Dictionary:
+	var gun := fighter.gun
+	var out := {}
+	if gun.state == Firearm.State.HOLSTERED:
+		if fighter.mode == Fighter.Mode.FREE:
+			out["draw"] = true
+		return out
+	if gun.state == Firearm.State.HOLSTERING:
+		return out
+	_shot_wait = maxf(0.0, _shot_wait - delta)
+	# where he goes: away if the other man is close, nearer if far, otherwise sideways
+	if distance < 3.5:
+		out["dir"] = -toward * 0.8 + around * 0.3
+	elif distance > 10.0:
+		out["dir"] = toward * 0.7
+	else:
+		if _clock >= _turn_side_at:
+			_side = -_side
+			_turn_side_at = _clock + 1.2 + randf() * 1.8
+		out["dir"] = around * 0.45
+	# the aim: the middle of the chest, wandering a little
+	_wobble_age -= delta
+	var size := lerpf(0.55, 0.12, skill)
+	if _wobble_age <= 0.0:
+		_wobble_age = 0.35 + randf() * 0.3
+		_wobble_goal = Vector3(randf_range(-1.0, 1.0), randf_range(-0.6, 0.6), randf_range(-1.0, 1.0)) * size
+	_wobble = _wobble.move_toward(_wobble_goal, delta * size * 2.0)
+	out["guard"] = true
+	out["aim_at"] = foe.bone_point("Spine2") + _wobble
+	var up := gun.state == Firearm.State.READY and fighter.mode == Fighter.Mode.FREE and gun.aim_amount > 0.8
+	_settle = _settle + delta if up else 0.0
+	if gun.state != Firearm.State.READY or fighter.mode != Fighter.Mode.FREE:
+		return out
+	# a nearly empty magazine is changed between bursts
+	if _burst_left <= 0 and gun.magazine <= 3 and gun.reserve > 0:
+		out["reload"] = true
+		_shot_wait = maxf(_shot_wait, 0.4)
+		return out
+	if up and _settle > lerpf(0.9, 0.45, skill) and _shot_wait <= 0.0 and foe.mode != Fighter.Mode.DOWN and gun.magazine > 0:
+		out["trigger_pressed"] = true
+		if _burst_left <= 0:
+			_burst_left = 1 + int(randf() * 2.5)  # one, two or three
+		_burst_left -= 1
+		if _burst_left > 0:
+			_shot_wait = lerpf(0.6, 0.3, aggression) + randf() * 0.15
+		else:
+			_shot_wait = lerpf(1.8, 0.8, aggression) + randf() * 0.6
+	return out
