@@ -185,11 +185,26 @@ clips (worst frame 46%), the helmet 5%.
 5. *In the game* (`gear_model.gd`): the skinned mesh is added next to the body mesh with the body's own bind poses, so one skeleton
    moves both. Public builds have no such files and keep the stand-ins.
 
-**Measured after** (same probe, frames the training did not use): vest 0.0% inside at rest, 1.0% on average over the 16 clips;
-plates 1.2%; helmet 0.0%. The worst frames are the clips left out of the training (getting up: vest 12.8%, plates 10.2%).
-`tools/gear/gear_check.py` fails the private build if any piece goes above 0.5% at rest, 3% on average (helmet 1%) or 20% in a
-single frame (helmet 3%).
+**What the first online run taught.** The numbers above came from a stale local copy of the character (body and hair only). The
+online build's character also has the jacket and trousers as separate meshes, and against that body the same fit gave a vest 1.2%
+inside at rest (49 mm deep) and 3.4% on average, so the new check failed the build, as it should. Two causes, both fixed in
+`skin_fit.py`: (a) to get out of arms raised across the chest the pose step pushed the vest *into the torso*, so now the standing
+shape always wins (whatever sank into the resting body is lifted out after every round); (b) the standing shape was fitted around
+the spread arms of the skeleton's standing pose, which made the vest too wide for an arm hanging at the side, so now the standing
+shape is fitted to the torso only (`Surface.without(arms)`) and the arms are left to the poses.
+**Measured after, on the build's own character** (`gear_probe.py`, 16 clips x 6 frames): vest 0.5% inside at rest, 2.7% on average,
+worst frame 13%; plates 0.5% / 2.9% / 12%; helmet 0.0% / 0.0% / 0.0%; belt 0.0% / 2.6% / 26% (heavy hit reaction); pouches
+0.0% / 4.1% / 83% (heavy hit reaction: the arm goes into them). `tools/gear/gear_check.py` fails the private build above the
+limits written in that file, which were set from these numbers a little high so they catch a regression, not to call it perfect.
 
-**Not done yet.** The belt, holster and magazine pouches are still stand-in boxes (the library has no belt holster; they are to be
-modelled from the real pistol's shape and fitted and skinned the same way). The vest's side pouches swell out around the arms in
-poses with the arms down. Plates are not yet stiffer than the vest. Penetration of the vest by the arms in the hit and fall clips.
+**Belt, holster and pouches** (`tools/gear/belt_kit.py`, run by the private build before `skin_fit.py`): the library has no belt
+holster, so they are built from the body and from the real pistol: the belt is swept round the waist of the torso (not the hanging
+hands) at the waist height with a buckle and keepers; the holster cup is the pistol's own outline cut in 4 mm slices, with 1.6 mm
+of play, leather, a flared mouth, a retention strap with a snap and a paddle on the belt; two magazine pouches sit at the left
+front with flaps, snaps and pull tabs. All are skinned to the hips and spine; the game wears them in place of the stand-ins.
+
+**Open.** The holster is the weak one: it hangs where the hand rests in the unarmed idle and in the boxing clips, so the hand and
+forearm pass through it (idle about 15%, jab up to 80% of its points; its limits in the check are wide on purpose and only stop it
+getting worse). Fixing that needs the hand kept off the holster (a small hand offset in the clips) or the holster moved back, and
+a look at the real play. The vest's side pouches still swell out beside the arms; plates are not yet stiffer than the vest; the
+arms go through the vest in the hit and fall clips.

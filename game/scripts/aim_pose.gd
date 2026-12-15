@@ -15,7 +15,7 @@ extends SkeletonModifier3D
 
 ## Where the gun sits when it is low and carried, the holster, and raised (offsets from hips or shoulders).
 const LOW_AT := Vector3(-0.2, 0.09, 0.3)
-const HOLSTER_AT := Vector3(-0.19, -0.03, 0.0)
+const HOLSTER_AT := Vector3(-0.205, -0.03, 0.0)
 const RAISED_AHEAD := 0.47  ## metres from the shoulders to the middle of the grip with the gun up
 const RAISED_RIGHT := 0.055
 const BELT_POUCH := Vector3(0.17, 0.02, 0.11)  ## from the hips: where the spare magazine comes from

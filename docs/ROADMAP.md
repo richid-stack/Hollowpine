@@ -115,7 +115,7 @@ It is the first version: the logic, the camera, the posing and the numbers are d
 - **Look.** In the public build the gun is a box-built pistol and the vest and helmet are shapes fitted to the measured body.
 - **Worn gear (15 December).** In the private build the real vest, plates and helmet are reshaped to the body and skinned to
   the skeleton (`tools/gear/skin_fit.py`), and a check fails the build if they sink into the body again (`tools/gear/gear_check.py`;
-  vest 24% inside the body before, 1% now). Belt, holster and pouches are still stand-ins. See `docs/REALISM-PLAN.md` section 13.
+  vest 24% inside the body before, 0.5% at rest and 2.7% on average now, measured on the build's own character). The belt, a pistol-shaped holster and magazine pouches are built from the body and the real pistol (`tools/gear/belt_kit.py`). The holster still clips with the hand in the unarmed clips. See `docs/REALISM-PLAN.md` section 13.
   A private build swaps in real models (a Springfield XD pistol, a plate-carrier vest with plates and a tactical helmet; all
   CC BY, see `CREDITS.md`): `tools/gear/fit.py` scales and turns each one to the character's measured body and writes
   `res://assets/weapons/<name>.glb` and `res://assets/gear/<item>.glb`, and `GunModel` and `GearModel` use them when present.

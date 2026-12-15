@@ -37,12 +37,17 @@ SPEC = {
     # ignore: body parts left out of the fit (hair is hidden under a helmet in the game);
     # drop_parts: boxes (game axes); a loose piece of the model whose centre lies in one is left out
     "vest": {"margin": 0.004, "bands": 6, "follow": ["Hips", "Spine", "Spine1", "Spine2", "Neck", "LeftShoulder", "RightShoulder"], "ignore": [],
-             "arm_to": "Spine2"},
-    "plates": {"margin": 0.004, "bands": 6, "follow": ["Spine", "Spine1", "Spine2", "Neck"], "ignore": [], "arm_to": "Spine2"},
+             "arm_to": "Spine2", "torso_rest": True},
+    "plates": {"margin": 0.004, "bands": 6, "follow": ["Spine", "Spine1", "Spine2", "Neck"], "ignore": [], "arm_to": "Spine2",
+               "torso_rest": True},
     "helmet": {"margin": 0.003, "bands": 4, "follow": ["Neck", "Head"], "ignore": ["Hair"],
                # the goggles, their strap and the microphone boom: separate loose pieces whose centre lies in front of the face
                # (game axes: x sideways, y up, z forward), below the helmet's front rail
                "drop_parts": [{"min": [-0.3, 1.5, 0.115], "max": [0.3, 1.8, 0.4]}]},
+    # the belt kit is modelled to the body by belt_kit.py, so it is not reshaped here: only pushed clear of the body and skinned
+    "belt": {"margin": 0.003, "bands": 4, "follow": ["Hips", "Spine"], "ignore": [], "shape": False, "arm_to": "Spine"},
+    "holster": {"margin": 0.002, "bands": 4, "follow": ["Hips"], "ignore": [], "shape": False, "poses": False},
+    "pouches": {"margin": 0.003, "bands": 4, "follow": ["Hips", "Spine"], "ignore": [], "shape": False, "arm_to": "Spine"},
 }
 HUG = 0.02          # gear closer than this to the body is pulled towards it (the rest is left alone)
 SAMPLES = 1500      # vertices used in the search for the shaping
@@ -97,9 +102,13 @@ class Piece:
         self.mesh.update()
 
 
+SCALE_RANGE = (0.5, 2.0)      # wide on purpose: a tight cap made the search lift the whole vest 43 cm off the body to escape it
+
+
 def bands_transform(p, v, lo, hi, centre, k):
     """Width, depth and shift per height band, interpolated by height; p = sx[k], sz[k], tx[k], ty[k], then a lift."""
-    sx, sy, tx, ty = p[0:k], p[k:2 * k], p[2 * k:3 * k], p[3 * k:4 * k]
+    sx, sy, tx, ty = np.clip(p[0:k], SCALE_RANGE[0], SCALE_RANGE[1]), np.clip(p[k:2 * k], SCALE_RANGE[0], SCALE_RANGE[1]), \
+        p[2 * k:3 * k], p[3 * k:4 * k]      # a band may not be stretched into a distortion (the shoulder edge once tore at 1.5 x)
     u = np.clip((v[:, 2] - lo) / max(hi - lo, 1e-6), 0.0, 1.0) * (k - 1)
     i = np.minimum(u.astype(int), k - 2)
     f = u - i
@@ -199,11 +208,15 @@ def smooth_solve(adj, target, hold, smooth):
     return np.stack([lu.solve(hold * target[:, k]) for k in range(3)], axis=1)
 
 
-def resolve_in_poses(piece, verts, weights, poses, margin, rounds=30, reach=0.05, smooth=2.0):
+def resolve_in_poses(piece, verts, weights, poses, margin, surface=None, rest_margin=0.003, thin=False, rounds=30, reach=0.05, smooth=2.0):
     """Step 4: the shape is only right if it is clear of the body in every pose. For each pose the gear is skinned, what is inside the
     body is found, and the push needed is taken back to the resting shape (through the skin's own blend of rotations). The strongest
     demand over the poses wins for each vertex; the moves are made as smooth as possible over the cloth (so it is pushed out in broad
-    swells, not torn into spikes) and capped (`reach`: how far a vertex may end up from where the rest fit put it)."""
+    swells, not torn into spikes) and capped (`reach`: how far a vertex may end up from where the rest fit put it).
+
+    The resting body comes first: a pose may squeeze the gear towards the body (it frees the arms), but after every round whatever
+    sank into the resting body is lifted out again to its clearance. A pose the gear cannot clear then stays partly unsolved (an
+    arm through a vest in a guard) and is left to be measured, not bought with a vest that sinks into the man at rest."""
     idx, wt = G.top_influences(weights)
     shift = np.zeros_like(verts)
     for r in range(rounds):
@@ -228,6 +241,12 @@ def resolve_in_poses(piece, verts, weights, poses, margin, rounds=30, reach=0.05
         print("SKINFIT   poses round %2d: %.2f%% of the vertices inside in some pose, deepest %.1f mm (%s)" % (r, share, 1000.0 * worst[1], worst[0]))
         if share < 0.25 and worst[1] < 0.006:
             break
+        if surface is not None and thin:
+            # gear worn on the torso is cleared of an arm by being made thinner there, towards the torso, not by being pushed out
+            # along the arm's surface (which, for a pouch the arm has swung through, can mean out and further over the arm)
+            d_rest, _, n_rest, _ = surface.query(cur)
+            amount = np.minimum(best, np.maximum(d_rest - rest_margin, 0.0))
+            move = np.where((best > 0.0)[:, None], -n_rest * amount[:, None], 0.0)
         length = np.linalg.norm(move, axis=1, keepdims=True)
         move = move * np.minimum(1.0, 0.015 / np.maximum(length, 1e-9))              # at most 1.5 cm a round
         wanted = shift + 1.3 * move
@@ -235,7 +254,48 @@ def resolve_in_poses(piece, verts, weights, poses, margin, rounds=30, reach=0.05
         shift = smooth_solve(piece.adj, wanted, hold, smooth)
         length = np.linalg.norm(shift, axis=1, keepdims=True)
         shift = shift * np.minimum(1.0, reach / np.maximum(length, 1e-9))
+        if surface is not None:
+            for _ in range(3):                                                         # what sank into the resting body is lifted out
+                d_rest, _, n_rest, _ = surface.query(verts + shift)
+                lift = np.maximum(rest_margin - d_rest, 0.0)
+                if lift.max() < 0.0005:
+                    break
+                shift = shift + lift[:, None] * n_rest
     return verts + shift
+
+
+def relax_spikes(piece, orig, verts, surface, margin, ratio=3.0, slack=0.012, rounds=30):
+    """Step 5: the fit may leave thin pieces (a shoulder strap an arm has swung through) torn into a spike: a few vertices pushed
+    far while their neighbours stay. Wherever an edge has become more than `ratio` times its old length (plus `slack`), the move of
+    the vertices round it is blended with the average move of their neighbours, round after round, and what sank into the resting
+    body in doing so is lifted out again. The cloth keeps its shape, the spike goes."""
+    ends = np.empty(len(piece.mesh.edges) * 2, dtype=np.int64)
+    piece.mesh.edges.foreach_get("vertices", ends)
+    ends = ends.reshape(-1, 2)
+    old = np.linalg.norm(orig[ends[:, 0]] - orig[ends[:, 1]], axis=1)
+    shift = verts - orig
+    out = verts
+    for r in range(rounds):
+        new = np.linalg.norm(out[ends[:, 0]] - out[ends[:, 1]], axis=1)
+        torn = new > ratio * old + slack
+        if not torn.any():
+            break
+        hit = np.zeros(len(out))
+        hit[ends[torn].ravel()] = 1.0
+        hit = np.minimum(hit + piece.adj @ hit, 1.0)[:, None]                     # the torn vertices and their neighbours
+        shift = (1.0 - 0.6 * hit) * shift + 0.6 * hit * (piece.adj @ shift)
+        out = orig + shift
+        for _ in range(3):
+            d, _, n, _ = surface.query(out)
+            lift = np.maximum(margin - d, 0.0)
+            if lift.max() < 0.0005:
+                break
+            out = out + lift[:, None] * n
+            shift = out - orig
+    print("SKINFIT   spikes: %d torn edges left after %d relaxing rounds (longest %.1f mm, was %.1f mm before the fit)"
+          % (int(np.sum(np.linalg.norm(out[ends[:, 0]] - out[ends[:, 1]], axis=1) > ratio * old + slack)), r + 1,
+             1000.0 * np.linalg.norm(out[ends[:, 0]] - out[ends[:, 1]], axis=1).max(), 1000.0 * old.max()))
+    return out
 
 
 def skin(surface, piece, follow, rig, arm_to=None):
@@ -309,6 +369,12 @@ def main():
         dg = bpy.context.evaluated_depsgraph_get()
         target = [o for o in body if o.name not in spec["ignore"]]
         surface = G.Surface(target, rig, dg)
+        shape_on = surface
+        if spec.get("arm_to") and spec.get("torso_rest"):
+            arms = [b.name for b in rig.data.bones if any(a.name.endswith("Shoulder") for a in b.parent_recursive)]
+            shape_on = surface.without(arms)
+            print("SKINFIT   standing shape taken against the torso only (%d of %d triangles; the arms are left to the poses)"
+                  % (len(shape_on.tris), len(surface.tris)))
         piece = Piece(drop_parts(gear[name], spec["drop_parts"]) if spec.get("drop_parts") else gear[name], name)
         orig = piece.verts.copy()
         print("SKINFIT %s: %d vertices" % (name, len(piece.verts)))
@@ -319,24 +385,26 @@ def main():
                   % (label, 100.0 * np.mean(d < -0.002), -1000.0 * min(d.min(), 0.0), 100.0 * np.mean((d >= 0) & (d < 0.01)),
                      100.0 * np.mean(d > 0.03)))
 
-        key = (piece.verts.tobytes(), spec["margin"], spec["bands"], tuple(spec["ignore"]))
+        key = (piece.verts.tobytes(), spec["margin"], spec["bands"], tuple(spec["ignore"]), bool(spec.get("torso_rest")))
         report("as boxed", piece.verts)
         if key in CACHE:
             shaped = CACHE[key]
             print("SKINFIT   (same mesh as an earlier piece: shaping reused)")
         else:
-            shaped = shape_to_body(surface, piece, spec["margin"], spec["bands"])
+            shaped = shape_to_body(shape_on, piece, spec["margin"], spec["bands"]) if spec.get("shape", True) else piece.verts.copy()
             report("after shaping", shaped)
-            shaped = push_out(surface, piece, shaped, spec["margin"])
+            shaped = push_out(shape_on, piece, shaped, spec["margin"])
             CACHE[key] = shaped
         report("after pushing out", shaped)
         piece.set_verts(shaped)
         weights, names = skin(surface, piece, spec["follow"], rig, spec.get("arm_to"))
-        if os.environ.get("GEAR_POSES", "1") != "0":
+        if os.environ.get("GEAR_POSES", "1") != "0" and spec.get("poses", True):
             poses = collect_poses(rig, target, TRAIN_CLIPS, TRAIN_AT)
             print("SKINFIT   %d training poses" % len(poses))
-            shaped = resolve_in_poses(piece, shaped, weights, poses, spec.get("pose_margin", 0.003))
+            shaped = resolve_in_poses(piece, shaped, weights, poses, spec.get("pose_margin", 0.003), shape_on, spec["margin"], spec.get("thin", False))
             report("after the poses", shaped)
+            shaped = relax_spikes(piece, orig, shaped, shape_on, spec["margin"])
+            report("after relaxing spikes", shaped)
             piece.set_verts(shaped)
         edge = np.empty(len(piece.mesh.edges) * 2, dtype=np.int64)
         piece.mesh.edges.foreach_get("vertices", edge)

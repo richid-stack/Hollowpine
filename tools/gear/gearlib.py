@@ -8,7 +8,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-BONE_OF = {"vest": "Spine2", "plates": "Spine2", "helmet": "Head"}
+BONE_OF = {"vest": "Spine2", "plates": "Spine2", "helmet": "Head", "belt": "Hips", "holster": "Hips", "pouches": "Hips"}
 
 
 def import_glb(path):
@@ -144,6 +144,24 @@ class Surface:
     def depth(self, points):
         """Signed distance of each point to the body: negative inside."""
         return depth_of(self.tree, points)
+
+    def without(self, bone_names):
+        """The same body with the skin that belongs to the given bones cut away (a triangle goes when two of its corners are mostly
+        weighted to those bones). For a vest this is the body without the arms: the vest is worn on the torso, and where the arms
+        hang is the business of the poses, not of the standing shape."""
+        cut = np.zeros(len(self.bone_names), dtype=bool)
+        for n in bone_names:
+            if n in self.bone_names:
+                cut[self.bone_names.index(n)] = True
+        arm_vertex = cut[np.argmax(self.weights, axis=1)]
+        keep = arm_vertex[self.tris].sum(axis=1) < 2
+        other = object.__new__(Surface)
+        other.bone_names = self.bone_names
+        other.verts = self.verts
+        other.weights = self.weights
+        other.tris = self.tris[keep]
+        other.tree = BVHTree.FromPolygons([tuple(x) for x in other.verts], [tuple(x) for x in other.tris])
+        return other
 
     def query(self, points):
         """For each point: signed depth (negative inside), the nearest surface point, the surface normal there, and the weights there."""

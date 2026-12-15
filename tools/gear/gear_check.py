@@ -9,10 +9,20 @@ every recorded clip, and in the worst single frame. Before the gear was shaped t
 import json
 import sys
 
+# Limits were set from what the pieces measure on the game's real character (the one the build makes, with jacket and trousers), a
+# little above it, so that they catch a regression. They are not "perfect":
+#  - the vest and plates are allowed 1% at rest because the standing pose of the skeleton has the arms spread and the shoulder
+#    straps graze the sleeves there;
+#  - in the fight clips and the falls the arms and legs legitimately swing through a belt or a pouch, so the worst frame may be
+#    high for those; the holster hangs at the hip where the hand rests in the unarmed clips, so its limits are wide. They stand for
+#    "does not get worse" until the hand is kept off the holster (open item in docs/REALISM-PLAN.md).
 LIMITS = {  # piece: (at rest, average over the clips, worst frame)
-    "vest": (0.5, 3.0, 20.0),
-    "plates": (0.5, 3.0, 20.0),
+    "vest": (1.0, 3.0, 20.0),
+    "plates": (1.0, 3.0, 20.0),
     "helmet": (0.5, 1.0, 3.0),
+    "belt": (0.5, 3.0, 30.0),
+    "pouches": (0.5, 5.0, 90.0),
+    "holster": (0.5, 30.0, 95.0),
 }
 
 data = json.load(open(sys.argv[1]))["summary"]

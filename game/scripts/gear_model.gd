@@ -72,6 +72,9 @@ static func build(skeleton: Skeleton3D, gear: Gear) -> Array[Node3D]:
 		var worn := _attach_skinned(skeleton, FOLDER + item + ".skin.glb")
 		if worn != null:
 			made.append(worn)
+			if item == "holster":  # the belt it hangs on comes with it
+				var belt := _attach_skinned(skeleton, FOLDER + "belt.skin.glb")
+				made.append(belt if belt != null else _band(skeleton, BANDS["belt"]))
 			continue
 		if ResourceLoader.exists(path):
 			made.append(_attach_model(skeleton, load(path) as PackedScene, BONE_OF[item]))

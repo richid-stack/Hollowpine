@@ -138,13 +138,17 @@ jobs:
           for f in game/assets/weapons/pistol.glb game/assets/gear/vest.glb game/assets/gear/plates.glb game/assets/gear/helmet.glb; do [ -s "$f" ] || { echo "a gear model is missing"; exit 1; }; done
           echo "gear fitted"
 
-      - name: Shape the vest, plates and helmet to the body, skin them to the skeleton, and measure them through every animation
+      - name: Shape the vest, plates and helmet to the body, build the belt, holster and pouches for it, skin them all to the skeleton, and measure them through every animation
         working-directory: hollowpine
         run: |
           set -e
           source tools/env.sh
-          "$PY" -I tools/gear/skin_fit.py game/assets/character/hero.glb game/assets/gear game/assets/gear > "$RUNNER_TEMP/skin_fit.log" 2>&1 || { echo "skinning the gear failed (see the private logs)"; exit 1; }
-          for f in game/assets/gear/vest.skin.glb game/assets/gear/plates.skin.glb game/assets/gear/helmet.skin.glb; do [ -s "$f" ] || { echo "a skinned gear model is missing"; exit 1; }; done
+          GEAR_ITEMS=vest,plates,helmet "$PY" -I tools/gear/skin_fit.py game/assets/character/hero.glb game/assets/gear game/assets/gear > "$RUNNER_TEMP/skin_fit.log" 2>&1 || { echo "skinning the gear failed (see the private logs)"; exit 1; }
+          # the belt, the pistol holster and the magazine pouches are modelled from the body and from the real pistol's outline
+          mkdir -p build/belt_raw
+          "$PY" -I tools/gear/belt_kit.py game/assets/character/hero.glb game/assets/weapons/pistol.glb build/belt_raw > "$RUNNER_TEMP/belt_kit.log" 2>&1 || { echo "building the belt kit failed (see the private logs)"; exit 1; }
+          GEAR_ITEMS=belt,holster,pouches "$PY" -I tools/gear/skin_fit.py game/assets/character/hero.glb build/belt_raw game/assets/gear > "$RUNNER_TEMP/skin_fit_belt.log" 2>&1 || { echo "skinning the belt kit failed (see the private logs)"; exit 1; }
+          for f in vest plates helmet belt holster pouches; do [ -s "game/assets/gear/$f.skin.glb" ] || { echo "a skinned gear model is missing: $f"; exit 1; }; done
           "$GODOT" --headless --path game --import > "$RUNNER_TEMP/import_skin.log" 2>&1 || true
           GEAR_SUFFIX=.skin "$PY" -I tools/gear/gear_probe.py game/assets/character/hero.glb game/assets/gear "$RUNNER_TEMP/gear_probe.json" > "$RUNNER_TEMP/gear_probe.log" 2>&1 || { echo "measuring the gear failed (see the private logs)"; exit 1; }
           python3 tools/gear/gear_check.py "$RUNNER_TEMP/gear_probe.json" > "$RUNNER_TEMP/gear_check.log" 2>&1 && echo "gear shaped and skinned: $(grep -c ' ok:' "$RUNNER_TEMP/gear_check.log") pieces within the limits" || { cat "$RUNNER_TEMP/gear_check.log"; echo "gear sinks into the body too much"; exit 1; }
