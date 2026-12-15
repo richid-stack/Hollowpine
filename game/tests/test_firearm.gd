@@ -285,6 +285,24 @@ func _run() -> void:
 	_enemy.gear.equip("helmet")
 	var helmet_shot := await _aimed_shot(_head(_enemy))
 	_check(helmet_shot.get("hit", {}).get("armour", "") == "helmet" and float(helmet_shot.get("hit", {}).get("damage_done", 999.0)) < head_done * 0.7, "a helmet takes much of a head shot (%.0f against %.0f)" % [float(helmet_shot.get("hit", {}).get("damage_done", 0.0)), head_done])
+	if ResourceLoader.exists("res://assets/gear/vest.skin.glb"):
+		_enemy.gear.equip("vest")
+		await _seconds(0.1)
+		var skinned := 0
+		for node: Node3D in _enemy._worn:
+			var piece := node as MeshInstance3D
+			var rig := piece.get_node_or_null(piece.skeleton) as Skeleton3D if piece != null and piece.skin != null else null
+			if rig == null:
+				continue
+			var found := piece.skin.get_bind_count() > 0
+			for i in piece.skin.get_bind_count():
+				found = found and rig.find_bone(piece.skin.get_bind_name(i)) >= 0
+			skinned += 1 if found else 0
+		_check(skinned >= 2, "the vest and the helmet are skinned to the character's own skeleton (%d worn pieces)" % skinned)
+		var hair_shown := false
+		for node: Node in _enemy.find_children("Hair", "MeshInstance3D", true, false):
+			hair_shown = hair_shown or (node as MeshInstance3D).visible
+		_check(not hair_shown, "the hair is not drawn under the helmet")
 	var bare := Fighter.new()
 	_check(bare.burden() == 1.0, "a man with no kit runs at full speed")
 	bare.gear.equip("plates")

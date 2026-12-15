@@ -2,7 +2,10 @@ class_name GearModel
 extends RefCounted
 ## What the gear looks like on a man's body: body armour, a helmet, a belt with a holster and magazine pouches. Each piece
 ## is a stand-in made of rounded boxes, fixed to a bone so that it moves with the body. A build with real models
-## (res://assets/gear/<item>.glb, made by the private build) uses those instead, placed the same way.
+## (res://assets/gear/<item>.glb, made by the private build) uses those instead, placed the same way. When the build also
+## made <item>.skin.glb (tools/gear/skin_fit.py: the model reshaped to this body and skinned to this skeleton) that is worn
+## like clothing: its mesh is skinned to the character's own skeleton, so it bends with the spine and neck instead of being a
+## stiff shell fixed to one bone.
 ## Positions are metres in the skeleton's rest pose: +Z is the way the body faces, +Y up, the man's right is -X.
 
 const FOLDER := "res://assets/gear/"
@@ -66,6 +69,10 @@ static func build(skeleton: Skeleton3D, gear: Gear) -> Array[Node3D]:
 		if not gear.has(item) or (item == "vest" and gear.has("plates")):
 			continue
 		var path := FOLDER + item + ".glb"
+		var worn := _attach_skinned(skeleton, FOLDER + item + ".skin.glb")
+		if worn != null:
+			made.append(worn)
+			continue
 		if ResourceLoader.exists(path):
 			made.append(_attach_model(skeleton, load(path) as PackedScene, BONE_OF[item]))
 			continue
@@ -75,13 +82,70 @@ static func build(skeleton: Skeleton3D, gear: Gear) -> Array[Node3D]:
 			made.append(_band(skeleton, BANDS["belt"]))
 		for part: Array in PARTS[item]:
 			made.append(_attach(skeleton, part))
+	var hair_hidden := false
 	if gear.has("helmet"):
 		var path := FOLDER + "helmet.glb"
-		if ResourceLoader.exists(path):
+		var worn := _attach_skinned(skeleton, FOLDER + "helmet.skin.glb")
+		if worn != null:
+			made.append(worn)
+			hair_hidden = true  # the helmet is shaped to the skull, not to the hair, so the hair is not drawn under it
+		elif ResourceLoader.exists(path):
 			made.append(_attach_model(skeleton, load(path) as PackedScene, "Head"))
 		else:
 			made.append(_helmet(skeleton))
+	for node: Node in skeleton.get_parent().find_children("Hair", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).visible = not hair_hidden
 	return made
+
+
+## The body mesh of the character: the gear is made in the same space as it and shares its bind poses.
+static func _body_mesh(skeleton: Skeleton3D) -> MeshInstance3D:
+	for node: Node in skeleton.get_parent().find_children("Body", "MeshInstance3D", true, false):
+		return node as MeshInstance3D
+	return null
+
+
+## A model made by tools/gear/skin_fit.py: a mesh skinned to the hero's bones (by name), added next to the body so it is moved by the
+## same skeleton. Its bind poses are the body's own (the two were made in the same resting pose), so it bends where the body bends.
+## Returns null when there is no such file or the body cannot be found (then the caller wears the plain model or a stand-in).
+static func _attach_skinned(skeleton: Skeleton3D, path: String) -> Node3D:
+	if not ResourceLoader.exists(path):
+		return null
+	var body := _body_mesh(skeleton)
+	if body == null or body.skin == null:
+		return null
+	var scene := load(path) as PackedScene
+	var inst := scene.instantiate()
+	var source: MeshInstance3D = null
+	for node: Node in inst.find_children("*", "MeshInstance3D", true, false):
+		source = node as MeshInstance3D
+		break
+	if source == null or source.skin == null:
+		inst.free()
+		return null
+	var mine := {}  # the body's bind pose of each bone, by name
+	for i in body.skin.get_bind_count():
+		var label := body.skin.get_bind_name(i)
+		if label == "":
+			label = skeleton.get_bone_name(body.skin.get_bind_bone(i))
+		mine[label] = body.skin.get_bind_pose(i)
+	var own_skeleton := inst.find_children("*", "Skeleton3D", true, false)
+	var skin := Skin.new()
+	for i in source.skin.get_bind_count():
+		var label := source.skin.get_bind_name(i)
+		if label == "" and not own_skeleton.is_empty():
+			label = (own_skeleton[0] as Skeleton3D).get_bone_name(source.skin.get_bind_bone(i))
+		skin.add_named_bind(label, mine.get(label, source.skin.get_bind_pose(i)))
+	var worn := MeshInstance3D.new()
+	worn.name = path.get_file().get_basename()
+	worn.mesh = source.mesh
+	worn.skin = skin
+	worn.transform = body.transform
+	worn.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	body.get_parent().add_child(worn)
+	worn.skeleton = worn.get_path_to(skeleton)
+	inst.free()
+	return worn
 
 
 ## A real model (made by tools/gear/fit.py in the resting skeleton's own space) fixed to the bone that carries it.

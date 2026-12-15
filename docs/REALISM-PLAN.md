@@ -164,3 +164,32 @@ and the character's real skin, the fingers sank 9 to 43 mm into it. What is in t
 Not yet right: the wrist twist of the supporting arm and the shooting hand's recorded recoil have not been judged in motion (only the owner can
 feel that); the reload still sends the left hand to the recorded magazine place; the thumb of the supporting hand lies over the
 slide side rather than against the frame; the stand-in's trigger finger is 8 mm off.
+
+## 13. Gear that sits on the body, not in it (14 to 15 December)
+
+**What was wrong.** The vest, plates and helmet were the real models stretched into a box and then glued to one bone. Nothing made
+them fit the body, and a glued piece cannot follow a bending spine. Measured (`tools/gear/gear_probe.py`, every frame of 16
+clips, "inside" = more than 2 mm into the body): 23% of the vest's points were inside the body at rest and 24% on average over the
+clips (worst frame 46%), the helmet 5%.
+
+**What is done now (`tools/gear/skin_fit.py`, run by the private build after `fit.py`).**
+1. *Shape to the body.* A smooth width, depth and shift per height band is searched so that nothing is inside and the cloth hugs the
+   body (4 mm clearance); what is still inside is pushed out along the body's surface, spread over the neighbours so the shape stays.
+2. *Skin.* Each vertex takes the bone weights of the nearest point of the body, moved onto the bones that piece may follow (the vest
+   the spine, neck and collarbones, never the swinging arm; the helmet the head and neck), smoothed over the cloth.
+3. *Pose training.* The skinned piece is checked against the body in about 30 poses (3 frames of each of 10 main clips). Whatever
+   is inside the body in any pose is pushed out in the resting shape through the skin's own blend of rotations. The push is made
+   as smooth as possible and capped at 5 cm, so the cloth swells around an arm instead of tearing. The clips where a limb really
+   goes through the gear (the hand into a magazine pouch, falls, heavy hit reactions) are left out of the training on purpose.
+4. *Left out.* The goggles, their strap and the microphone boom of the helmet model, and the hair under the helmet (hidden in game).
+5. *In the game* (`gear_model.gd`): the skinned mesh is added next to the body mesh with the body's own bind poses, so one skeleton
+   moves both. Public builds have no such files and keep the stand-ins.
+
+**Measured after** (same probe, frames the training did not use): vest 0.0% inside at rest, 1.0% on average over the 16 clips;
+plates 1.2%; helmet 0.0%. The worst frames are the clips left out of the training (getting up: vest 12.8%, plates 10.2%).
+`tools/gear/gear_check.py` fails the private build if any piece goes above 0.5% at rest, 3% on average (helmet 1%) or 20% in a
+single frame (helmet 3%).
+
+**Not done yet.** The belt, holster and magazine pouches are still stand-in boxes (the library has no belt holster; they are to be
+modelled from the real pistol's shape and fitted and skinned the same way). The vest's side pouches swell out around the arms in
+poses with the arms down. Plates are not yet stiffer than the vest. Penetration of the vest by the arms in the hit and fall clips.
