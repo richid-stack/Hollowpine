@@ -1,0 +1,1325 @@
+19:36:39 | INFO: Data are loaded, start creating Blender stuff
+19:36:39 | INFO: Blender create Mesh node Mesh
+19:36:39 | INFO: glTF import finished in 0.01s
+PARTS drum: ['Barrel_01 [Barrel_01]']
+ERROR Draco is not available because library could not be found at /home/runner/work/_temp/venv/lib/python3.13/site-packages/bpy/lib/libbf_intern_draco_bridge.so
+ERROR MeshOptimizer is not available because library could not be found at /home/runner/work/_temp/venv/lib/python3.13/site-packages/bpy/lib/libbf_intern_meshopt_bridge.so
+19:36:39 | INFO: Starting glTF 2.0 export
+19:36:39 | INFO: Extracting primitive: drum
+19:36:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:39 | INFO: Primitives created: 1
+19:36:39 | INFO: Finished glTF 2.0 export in 0.1293787956237793 s
+
+MODEL drum = Barrel_01: 2682 -> 2682 triangles, size 0.563 x 0.563 x 0.88 m, x -0.28..0.28, y -0.28..0.28 (Blender axes), 2367 KB, materials ['photo_Barrel_01']
+19:36:39 | INFO: Data are loaded, start creating Blender stuff
+19:36:39 | INFO: Blender create Mesh node Circle.002
+19:36:39 | INFO: glTF import finished in 0.01s
+PARTS drum_blue: ['barrel_03 [barrel_03]']
+19:36:39 | INFO: Starting glTF 2.0 export
+19:36:39 | INFO: Extracting primitive: drum_blue
+19:36:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:40 | INFO: Primitives created: 1
+19:36:40 | INFO: Finished glTF 2.0 export in 0.08334469795227051 s
+
+MODEL drum_blue = barrel_03: 1473 -> 1473 triangles, size 0.634 x 0.639 x 0.93 m, x -0.32..0.32, y -0.32..0.32 (Blender axes), 2049 KB, materials ['photo_barrel_03']
+19:36:40 | INFO: Data are loaded, start creating Blender stuff
+19:36:40 | INFO: Blender create Mesh node Mesh
+19:36:40 | INFO: glTF import finished in 0.01s
+PARTS drum_poly: ['Barrel_02 [Barrel_02]']
+19:36:40 | INFO: Starting glTF 2.0 export
+19:36:40 | INFO: Extracting primitive: drum_poly
+19:36:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:40 | INFO: Primitives created: 1
+19:36:40 | INFO: Finished glTF 2.0 export in 0.05920100212097168 s
+
+MODEL drum_poly = Barrel_02: 2688 -> 2688 triangles, size 0.488 x 0.485 x 0.88 m, x -0.24..0.24, y -0.24..0.24 (Blender axes), 1189 KB, materials ['photo_Barrel_02']
+19:36:40 | INFO: Data are loaded, start creating Blender stuff
+19:36:40 | INFO: Blender create Mesh node RetopoFlow.006
+19:36:40 | INFO: glTF import finished in 0.11s
+PARTS barrier: ['concrete_road_barrier [concrete_road_barrier]']
+19:36:40 | INFO: Starting glTF 2.0 export
+19:36:40 | INFO: Extracting primitive: barrier
+19:36:41 | INFO: Primitives created: 1
+19:36:41 | INFO: Finished glTF 2.0 export in 0.5040826797485352 s
+
+MODEL barrier = concrete_road_barrier: 60928 -> 13999 triangles, size 1.545 x 0.639 x 0.831 m, x -0.77..0.77, y -0.34..0.29 (Blender axes), 10648 KB, materials ['photo_concrete_road_barrier']
+19:36:41 | INFO: Data are loaded, start creating Blender stuff
+19:36:41 | INFO: Blender create Mesh node Concrete_Road_Barrier_02_LOD00
+19:36:41 | INFO: glTF import finished in 0.04s
+PARTS slab: ['concrete_road_barrier_02 [concrete_road_barrier_02]']
+19:36:41 | INFO: Starting glTF 2.0 export
+19:36:41 | INFO: Extracting primitive: slab
+19:36:41 | INFO: Primitives created: 1
+19:36:41 | INFO: Finished glTF 2.0 export in 0.45577335357666016 s
+
+MODEL slab = concrete_road_barrier_02: 23822 -> 13999 triangles, size 1.565 x 0.442 x 1.111 m, x -0.78..0.79, y -0.19..0.25 (Blender axes), 10257 KB, materials ['photo_concrete_road_barrier_02']
+19:36:41 | INFO: Data are loaded, start creating Blender stuff
+19:36:41 | INFO: Blender create Mesh node tire_lo
+19:36:41 | INFO: glTF import finished in 0.01s
+PARTS tyre: ['old_tyre [old_tyre]']
+19:36:41 | INFO: Starting glTF 2.0 export
+19:36:41 | INFO: Extracting primitive: tyre
+19:36:42 | INFO: Primitives created: 1
+19:36:42 | INFO: Finished glTF 2.0 export in 0.11668014526367188 s
+
+MODEL tyre = old_tyre: 2880 -> 2880 triangles, size 0.6 x 0.6 x 0.165 m, x -0.30..0.30, y -0.30..0.30 (Blender axes), 2354 KB, materials ['photo_old_tyre']
+19:36:42 | INFO: Data are loaded, start creating Blender stuff
+19:36:42 | INFO: Blender create Mesh node steel_wheel_01_1
+19:36:42 | INFO: glTF import finished in 0.03s
+PARTS rim: ['rusted_wheel_rim_01 [rusted_wheel_rim_01]']
+19:36:42 | INFO: Starting glTF 2.0 export
+19:36:42 | INFO: Extracting primitive: rim
+19:36:42 | INFO: Primitives created: 1
+19:36:42 | INFO: Finished glTF 2.0 export in 0.12073588371276855 s
+
+MODEL rim = rusted_wheel_rim_01: 16440 -> 5999 triangles, size 0.405 x 0.405 x 0.151 m, x -0.20..0.20, y -0.20..0.20 (Blender axes), 2320 KB, materials ['photo_rusted_wheel_rim_01']
+19:36:42 | INFO: Data are loaded, start creating Blender stuff
+19:36:42 | INFO: Blender create Mesh node Cylinder.001
+19:36:42 | INFO: Blender create Mesh node Cylinder.024
+19:36:42 | INFO: Blender create Mesh node Cylinder.026
+19:36:42 | INFO: Blender create Mesh node Cylinder.025
+19:36:42 | INFO: Blender create Mesh node BezierCurve.040
+19:36:42 | INFO: Blender create Mesh node Cylinder.006
+19:36:42 | INFO: Blender create Mesh node Cylinder.007
+19:36:42 | INFO: Blender create Mesh node Cylinder.009
+19:36:42 | INFO: Blender create Mesh node Cylinder.008
+19:36:42 | INFO: Blender create Mesh node BezierCurve.002
+19:36:42 | INFO: glTF import finished in 0.17s
+PARTS hydrant: ['fire_hydrant [fire_hydrant]', 'fire_hydrant_cap_01 [fire_hydrant]', 'fire_hydrant_cap_02 [fire_hydrant]', 'fire_hydrant_cap_03 [fire_hydrant]', 'fire_hydrant_chain [fire_hydrant]', 'fire_hydrant_aged [fire_hydrant_aged]', 'fire_hydrant_cap_01_aged [fire_hydrant_aged]', 'fire_hydrant_cap_02_aged [fire_hydrant_aged]', 'fire_hydrant_cap_03_aged [fire_hydrant_aged]', 'fire_hydrant_chain_aged [fire_hydrant_aged]']
+19:36:42 | INFO: Starting glTF 2.0 export
+19:36:42 | INFO: Extracting primitive: hydrant
+19:36:42 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:42 | INFO: Primitives created: 1
+19:36:42 | INFO: Finished glTF 2.0 export in 0.05771160125732422 s
+
+MODEL hydrant = fire_hydrant: 43158 -> 14000 triangles, size 0.274 x 0.318 x 0.8 m, x -0.44..-0.17, y -0.19..0.13 (Blender axes), 2287 KB, materials ['photo_fire_hydrant']
+19:36:42 | INFO: Data are loaded, start creating Blender stuff
+19:36:42 | INFO: Blender create Mesh node Cylinder.003
+19:36:42 | INFO: Blender create Mesh node Cylinder.002
+19:36:42 | INFO: Blender create Mesh node Cylinder
+19:36:42 | INFO: Blender create Mesh node Cylinder.001
+19:36:42 | INFO: Blender create Mesh node Cylinder.005
+19:36:42 | INFO: Blender create Mesh node Cylinder.007
+19:36:42 | INFO: Blender create Mesh node Cylinder.008
+19:36:42 | INFO: Blender create Mesh node Cylinder.006
+19:36:42 | INFO: glTF import finished in 0.04s
+PARTS bin: ['metal_trash_can_handle_left [metal_trash_can]', 'metal_trash_can_lid [metal_trash_can]', 'metal_trash_can [metal_trash_can]', 'metal_trash_can_handle_right [metal_trash_can]', 'metal_trash_can_rust [metal_trash_can_rust]', 'metal_trash_can_rust_handle_left [metal_trash_can_rust.001]', 'metal_trash_can_rust_handle_right [metal_trash_can_rust.001]', 'metal_trash_can_rust_lid [metal_trash_can_rust.001]']
+19:36:42 | INFO: Starting glTF 2.0 export
+19:36:42 | INFO: Extracting primitive: bin
+19:36:42 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:42 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:42 | INFO: Primitives created: 2
+19:36:42 | INFO: Finished glTF 2.0 export in 0.06045341491699219 s
+
+MODEL bin = metal_trash_can: 7532 -> 7532 triangles, size 0.773 x 0.549 x 0.906 m, x -0.95..-0.18, y -0.27..0.27 (Blender axes), 2704 KB, materials ['photo_metal_trash_can_rust', 'photo_metal_trash_can_rust.001']
+19:36:42 | INFO: Data are loaded, start creating Blender stuff
+19:36:42 | INFO: Blender create Mesh node Cube.016
+19:36:42 | INFO: glTF import finished in 0.02s
+PARTS utility_box: ['utility_box_02 [utility_box_02]']
+19:36:42 | INFO: Starting glTF 2.0 export
+19:36:42 | INFO: Extracting primitive: utility_box
+19:36:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:43 | INFO: Primitives created: 1
+19:36:43 | INFO: Finished glTF 2.0 export in 0.04877662658691406 s
+
+MODEL utility_box = utility_box_02: 6268 -> 6268 triangles, size 0.92 x 0.432 x 1.12 m, x -0.46..0.46, y -0.22..0.21 (Blender axes), 2072 KB, materials ['photo_utility_box_02']
+19:36:43 | INFO: Data are loaded, start creating Blender stuff
+19:36:43 | INFO: Blender create Mesh node Cube.023
+19:36:43 | INFO: Blender create Mesh node Cylinder.061
+19:36:43 | INFO: Blender create Mesh node Cube.050
+19:36:43 | INFO: Blender create Mesh node Cube.057
+19:36:43 | INFO: glTF import finished in 0.07s
+PARTS generator: ['portable_generator [portable_generator, portable_generator_glass]', 'portable_generator_dial [portable_generator]', 'portable_generator_switch [portable_generator]', 'portable_generator_toggle [portable_generator]']
+19:36:43 | INFO: Starting glTF 2.0 export
+19:36:43 | INFO: Extracting primitive: generator
+19:36:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:43 | INFO: Primitives created: 2
+19:36:43 | INFO: Finished glTF 2.0 export in 0.16871356964111328 s
+
+MODEL generator = portable_generator: 26419 -> 14000 triangles, size 0.818 x 0.564 x 0.577 m, x -0.41..0.40, y -0.28..0.28 (Blender axes), 5101 KB, materials ['photo_portable_generator', 'photo_portable_generator_glass']
+19:36:43 | INFO: Data are loaded, start creating Blender stuff
+19:36:43 | INFO: Blender create Mesh node Sphere.003
+19:36:43 | INFO: glTF import finished in 0.03s
+PARTS gas_tank: ['small_lpg_tank [small_lpg_tank]']
+19:36:43 | INFO: Starting glTF 2.0 export
+19:36:43 | INFO: Extracting primitive: gas_tank
+19:36:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:43 | INFO: Primitives created: 1
+19:36:43 | INFO: Finished glTF 2.0 export in 0.05927848815917969 s
+
+MODEL gas_tank = small_lpg_tank: 15042 -> 7999 triangles, size 0.41 x 0.409 x 0.642 m, x -0.20..0.21, y -0.20..0.20 (Blender axes), 2654 KB, materials ['photo_small_lpg_tank']
+19:36:43 | INFO: Data are loaded, start creating Blender stuff
+19:36:43 | INFO: Blender create Mesh node Cube.011
+19:36:43 | INFO: Blender create Mesh node Cube.024
+19:36:43 | INFO: Blender create Mesh node Cube.040
+19:36:43 | INFO: Blender create Mesh node Plane.038
+19:36:43 | INFO: glTF import finished in 0.07s
+PARTS ladder: ['ladder_section_01 [ladder_sectioned_01]', 'ladder_section_02 [ladder_sectioned_01]', 'ladder_section_03 [ladder_sectioned_01]', 'ladder_ribbon [ladder_sectioned_01]']
+19:36:43 | INFO: Starting glTF 2.0 export
+19:36:43 | INFO: Extracting primitive: ladder
+19:36:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:43 | INFO: Primitives created: 1
+19:36:43 | INFO: Finished glTF 2.0 export in 0.05617380142211914 s
+
+MODEL ladder = ladder_sectioned_01: 29140 -> 12000 triangles, size 0.662 x 0.178 x 2.135 m, x -0.30..0.36, y -0.08..0.10 (Blender axes), 2434 KB, materials ['photo_ladder_sectioned_01']
+19:36:43 | INFO: Data are loaded, start creating Blender stuff
+19:36:43 | INFO: Blender create Mesh node cardboard_box_01
+19:36:44 | INFO: glTF import finished in 0.04s
+PARTS cardboard_box: ['cardboard_box_01 [cardboard_box_01]']
+19:36:44 | INFO: Starting glTF 2.0 export
+19:36:44 | INFO: Extracting primitive: cardboard_box
+19:36:44 | INFO: Primitives created: 1
+19:36:44 | INFO: Finished glTF 2.0 export in 0.11631417274475098 s
+
+MODEL cardboard_box = cardboard_box_01: 16952 -> 2999 triangles, size 0.387 x 0.516 x 0.341 m, x -0.19..0.19, y -0.29..0.23 (Blender axes), 2119 KB, materials ['photo_cardboard_box_01']
+19:36:44 | INFO: Data are loaded, start creating Blender stuff
+19:36:44 | INFO: Blender create Mesh node security_camera.001
+19:36:44 | INFO: glTF import finished in 0.03s
+PARTS camera: ['security_camera_01 [security_camera_01, security_camera_01_glass]']
+19:36:44 | INFO: Starting glTF 2.0 export
+19:36:44 | INFO: Extracting primitive: camera
+19:36:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:44 | INFO: Primitives created: 2
+19:36:44 | INFO: Finished glTF 2.0 export in 0.13860058784484863 s
+
+MODEL camera = security_camera_01: 13571 -> 8000 triangles, size 0.17 x 0.554 x 0.286 m, x -0.08..0.08, y -0.25..0.30 (Blender axes), 2918 KB, materials ['photo_security_camera_01', 'photo_security_camera_01_glass']
+19:36:44 | INFO: Data are loaded, start creating Blender stuff
+19:36:44 | INFO: Blender create Mesh node exterior_aircon_unit
+19:36:44 | INFO: Blender create Mesh node exterior_aircon_unit_rusted
+19:36:44 | INFO: glTF import finished in 0.05s
+PARTS aircon: ['exterior_aircon_unit [exterior_aircon_unit_01, exterior_aircon_unit_02]', 'exterior_aircon_unit_rusted [exterior_aircon_unit_rusted_01, exterior_aircon_unit_rusted_02]']
+19:36:44 | INFO: Starting glTF 2.0 export
+19:36:44 | INFO: Extracting primitive: aircon
+19:36:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:44 | INFO: Primitives created: 2
+19:36:44 | INFO: Finished glTF 2.0 export in 0.11062169075012207 s
+
+MODEL aircon = exterior_aircon_unit: 9493 -> 9493 triangles, size 0.8 x 0.374 x 0.928 m, x 0.11..0.91, y -0.16..0.22 (Blender axes), 3898 KB, materials ['photo_exterior_aircon_unit_rusted_01', 'photo_exterior_aircon_unit_rusted_02']
+19:36:44 | INFO: Data are loaded, start creating Blender stuff
+19:36:44 | INFO: Blender create Mesh node Cylinder.008
+19:36:44 | INFO: Blender create Mesh node Cylinder.001
+19:36:44 | INFO: glTF import finished in 0.02s
+PARTS manhole: ['water_manhole_cover_frame [water_manhole_cover]', 'water_manhole_cover [water_manhole_cover]']
+19:36:44 | INFO: Starting glTF 2.0 export
+19:36:44 | INFO: Extracting primitive: manhole
+19:36:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:44 | INFO: Primitives created: 1
+19:36:44 | INFO: Finished glTF 2.0 export in 0.04594898223876953 s
+
+MODEL manhole = water_manhole_cover: 6301 -> 2999 triangles, size 0.691 x 0.691 x 0.068 m, x -0.35..0.35, y -0.35..0.35 (Blender axes), 2275 KB, materials ['photo_water_manhole_cover']
+19:36:44 | INFO: Data are loaded, start creating Blender stuff
+19:36:44 | INFO: Blender create Mesh node street_lamp_01_post_mesh
+19:36:44 | INFO: glTF import finished in 0.06s
+PARTS street_lamp: ['street_lamp_01 [street_lamp_01, street_lamp_01_glass, street_lamp_01_bulb]']
+19:36:45 | INFO: Starting glTF 2.0 export
+19:36:45 | INFO: Extracting primitive: street_lamp
+19:36:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:45 | INFO: Primitives created: 3
+19:36:45 | INFO: Finished glTF 2.0 export in 0.4116859436035156 s
+
+MODEL street_lamp = street_lamp_01: 30610 -> 13999 triangles, size 0.704 x 0.387 x 3.871 m, x -0.35..0.35, y -0.19..0.19 (Blender axes), 8115 KB, materials ['photo_street_lamp_01', 'photo_street_lamp_01_glass', 'photo_street_lamp_01_bulb']
+19:36:45 | INFO: Data are loaded, start creating Blender stuff
+19:36:45 | INFO: Blender create Mesh node wheel_01
+19:36:45 | INFO: Blender create Mesh node wheel_02
+19:36:45 | INFO: Blender create Mesh node wheel_03
+19:36:45 | INFO: Blender create Mesh node wheel_04
+19:36:45 | INFO: Blender create Mesh node car_cover
+19:36:45 | INFO: glTF import finished in 0.04s
+PARTS car: ['covered_car_wheel_01 [covered_car]', 'covered_car_wheel_02 [covered_car.001]', 'covered_car_wheel_03 [covered_car.001]', 'covered_car_wheel_04 [covered_car]', 'covered_car [covered_car.001]']
+19:36:45 | INFO: Starting glTF 2.0 export
+19:36:45 | INFO: Extracting primitive: car
+19:36:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:45 | INFO: Primitives created: 2
+19:36:45 | INFO: Finished glTF 2.0 export in 0.1509406566619873 s
+
+MODEL car = covered_car: 12592 -> 12000 triangles, size 1.789 x 4.38 x 1.411 m, x -0.85..0.94, y -2.21..2.17 (Blender axes), 8051 KB, materials ['photo_covered_car', 'photo_covered_car.001']
+19:36:45 | INFO: Data are loaded, start creating Blender stuff
+19:36:45 | INFO: Blender create Mesh node Cube.026
+19:36:45 | INFO: Blender create Mesh node Cube.029
+19:36:45 | INFO: Blender create Mesh node Cube.001
+19:36:45 | INFO: glTF import finished in 0.05s
+PARTS ammo_crate: ['wooden_military_crate [wooden_military_crate]', 'wooden_military_crate_lid [wooden_military_crate]', 'wooden_military_crate_latch [wooden_military_crate]']
+19:36:45 | INFO: Starting glTF 2.0 export
+19:36:45 | INFO: Extracting primitive: ammo_crate
+19:36:46 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:46 | INFO: Primitives created: 1
+19:36:46 | INFO: Finished glTF 2.0 export in 0.05701470375061035 s
+
+MODEL ammo_crate = wooden_military_crate: 22986 -> 8000 triangles, size 1.242 x 0.52 x 0.465 m, x -0.62..0.62, y -0.26..0.26 (Blender axes), 2738 KB, materials ['photo_wooden_military_crate']
+19:36:46 | INFO: Data are loaded, start creating Blender stuff
+19:36:46 | INFO: Blender create Mesh node cement_bag
+19:36:46 | INFO: glTF import finished in 0.01s
+PARTS cement_bag: ['cement_bag [cement_bag]']
+19:36:46 | INFO: Starting glTF 2.0 export
+19:36:46 | INFO: Extracting primitive: cement_bag
+19:36:46 | INFO: Primitives created: 1
+19:36:46 | INFO: Finished glTF 2.0 export in 0.10667562484741211 s
+
+MODEL cement_bag = cement_bag: 844 -> 844 triangles, size 0.462 x 0.7 x 0.18 m, x -0.23..0.23, y -0.35..0.35 (Blender axes), 1709 KB, materials ['photo_cement_bag']
+19:36:46 | INFO: Data are loaded, start creating Blender stuff
+19:36:46 | INFO: Blender create Mesh node Plane.006
+19:36:46 | INFO: glTF import finished in 0.01s
+PARTS trash_bag: ['trashbag [trashbag]']
+19:36:46 | INFO: Starting glTF 2.0 export
+19:36:46 | INFO: Extracting primitive: trash_bag
+19:36:46 | INFO: Primitives created: 1
+19:36:46 | INFO: Finished glTF 2.0 export in 0.11987566947937012 s
+
+MODEL trash_bag = trashbag: 4482 -> 4482 triangles, size 0.528 x 0.463 x 0.575 m, x -0.26..0.27, y -0.22..0.24 (Blender axes), 1823 KB, materials ['photo_trashbag']
+19:36:46 | INFO: Data are loaded, start creating Blender stuff
+19:36:46 | INFO: Blender create Mesh node Plane.038
+19:36:46 | INFO: Blender create Mesh node Circle.002
+19:36:46 | INFO: Blender create Mesh node Plane.044
+19:36:46 | INFO: Blender create Mesh node Plane.031
+19:36:46 | INFO: Blender create Mesh node Plane.001
+19:36:46 | INFO: glTF import finished in 0.03s
+PARTS jerrycan: ['metal_jerrycan_green_pin [metal_jerrycan_green]', 'metal_jerrycan_green_cap [metal_jerrycan_green]', 'metal_jerrycan_green_body [metal_jerrycan_green]', 'metal_jerrycan_green_latch [metal_jerrycan_green]', 'metal_jerrycan_green_fastener [metal_jerrycan_green]']
+19:36:46 | INFO: Starting glTF 2.0 export
+19:36:46 | INFO: Extracting primitive: jerrycan
+19:36:46 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:46 | INFO: Primitives created: 1
+19:36:46 | INFO: Finished glTF 2.0 export in 0.05551600456237793 s
+
+MODEL jerrycan = metal_jerrycan_green: 9636 -> 4999 triangles, size 0.36 x 0.171 x 0.5 m, x -0.19..0.17, y -0.09..0.09 (Blender axes), 2551 KB, materials ['photo_metal_jerrycan_green']
+19:36:46 | INFO: Data are loaded, start creating Blender stuff
+19:36:46 | INFO: Blender create Mesh node hand_truck
+19:36:46 | INFO: glTF import finished in 0.04s
+PARTS hand_truck: ['hand_truck [hand_truck]']
+19:36:46 | INFO: Starting glTF 2.0 export
+19:36:46 | INFO: Extracting primitive: hand_truck
+19:36:46 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:46 | INFO: Primitives created: 1
+19:36:46 | INFO: Finished glTF 2.0 export in 0.06182670593261719 s
+
+MODEL hand_truck = hand_truck: 13220 -> 9000 triangles, size 0.593 x 0.692 x 1.402 m, x -0.30..0.30, y -0.60..0.10 (Blender axes), 3239 KB, materials ['photo_hand_truck']
+19:36:46 | INFO: Data are loaded, start creating Blender stuff
+19:36:46 | INFO: Blender create Mesh node Plane.016
+19:36:46 | INFO: glTF import finished in 0.02s
+PARTS rack: ['worn_metal_rack [worn_metal_rack]']
+19:36:46 | INFO: Starting glTF 2.0 export
+19:36:46 | INFO: Extracting primitive: rack
+19:36:46 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:46 | INFO: Primitives created: 1
+19:36:46 | INFO: Finished glTF 2.0 export in 0.050071001052856445 s
+
+MODEL rack = worn_metal_rack: 6372 -> 6372 triangles, size 0.915 x 0.6 x 1.9 m, x -0.46..0.46, y -0.30..0.30 (Blender axes), 2109 KB, materials ['photo_worn_metal_rack']
+19:36:46 | INFO: Data are loaded, start creating Blender stuff
+19:36:46 | INFO: Blender create Mesh node Cube.002
+19:36:46 | INFO: glTF import finished in 0.02s
+PARTS plastic_crate: ['plastic_crate_02 [plastic_crate_02]']
+19:36:46 | INFO: Starting glTF 2.0 export
+19:36:46 | INFO: Extracting primitive: plastic_crate
+19:36:47 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:47 | INFO: Primitives created: 1
+19:36:47 | INFO: Finished glTF 2.0 export in 0.19705653190612793 s
+
+MODEL plastic_crate = plastic_crate_02: 5840 -> 5840 triangles, size 0.506 x 0.406 x 0.254 m, x -0.25..0.25, y -0.20..0.20 (Blender axes), 2594 KB, materials ['photo_plastic_crate_02']
+19:36:47 | INFO: Data are loaded, start creating Blender stuff
+19:36:47 | INFO: Blender create Mesh node Circle
+19:36:47 | INFO: glTF import finished in 0.02s
+PARTS propane: ['propane_tank [propane_tank]']
+19:36:47 | INFO: Starting glTF 2.0 export
+19:36:47 | INFO: Extracting primitive: propane
+19:36:47 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:47 | INFO: Primitives created: 1
+19:36:47 | INFO: Finished glTF 2.0 export in 0.0503077507019043 s
+
+MODEL propane = propane_tank: 5238 -> 5238 triangles, size 0.337 x 0.337 x 0.554 m, x -0.17..0.17, y -0.17..0.17 (Blender axes), 2263 KB, materials ['photo_propane_tank']
+19:36:47 | INFO: Data are loaded, start creating Blender stuff
+19:36:47 | INFO: Blender create Mesh node Mesh
+19:36:47 | INFO: glTF import finished in 0.00s
+PARTS wet_sign: ['WetFloorSign_01 [WetFloorSign_01]']
+19:36:47 | INFO: Starting glTF 2.0 export
+19:36:47 | INFO: Extracting primitive: wet_sign
+19:36:47 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:47 | INFO: Primitives created: 1
+19:36:47 | INFO: Finished glTF 2.0 export in 0.023546695709228516 s
+
+MODEL wet_sign = WetFloorSign_01: 228 -> 228 triangles, size 0.3 x 0.359 x 0.63 m, x -0.15..0.15, y -0.17..0.19 (Blender axes), 263 KB, materials ['photo_WetFloorSign_01']
+19:36:47 | INFO: Data are loaded, start creating Blender stuff
+19:36:47 | INFO: Blender create Mesh node Sphere.004
+19:36:47 | INFO: glTF import finished in 0.02s
+PARTS wall_lamp: ['industrial_wall_lamp [industrial_wall_lamp, industrial_wall_lamp_glass]']
+19:36:47 | INFO: Starting glTF 2.0 export
+19:36:47 | INFO: Extracting primitive: wall_lamp
+19:36:47 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:47 | INFO: Primitives created: 2
+19:36:47 | INFO: Finished glTF 2.0 export in 0.3182029724121094 s
+
+MODEL wall_lamp = industrial_wall_lamp: 4446 -> 4446 triangles, size 0.273 x 0.14 x 0.43 m, x -0.14..0.14, y -0.14..-0.00 (Blender axes), 4658 KB, materials ['photo_industrial_wall_lamp', 'photo_industrial_wall_lamp_glass']
+19:36:47 | INFO: Data are loaded, start creating Blender stuff
+19:36:47 | INFO: Blender create Mesh node Plane.010
+19:36:47 | INFO: Blender create Mesh node Plane.002
+19:36:47 | INFO: glTF import finished in 0.01s
+PARTS shutter_door: ['rollershutter_door [rollershutter_door]', 'rollershutter_door_graffiti [rollershutter_door_graffiti]']
+19:36:47 | INFO: Starting glTF 2.0 export
+19:36:47 | INFO: Extracting primitive: shutter_door
+19:36:47 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:36:47 | INFO: Primitives created: 1
+19:36:47 | INFO: Finished glTF 2.0 export in 0.10880589485168457 s
+
+MODEL shutter_door = rollershutter_door: 552 -> 552 triangles, size 1.08 x 0.3 x 2.4 m, x -0.54..0.54, y -0.30..0.00 (Blender axes), 5973 KB, materials ['photo_rollershutter_door']
+19:36:47 | INFO: Data are loaded, start creating Blender stuff
+19:36:47 | INFO: Blender create Mesh node Cube.012
+19:36:47 | INFO: Blender create Mesh node Cylinder.140
+19:36:47 | INFO: Blender create Mesh node Cylinder.141
+19:36:47 | INFO: Blender create Mesh node Cylinder.146
+19:36:48 | INFO: Blender create Mesh node Cylinder.160
+19:36:48 | INFO: Blender create Mesh node Cylinder.182
+19:36:48 | INFO: Blender create Mesh node Cylinder.183
+19:36:48 | INFO: Blender create Mesh node Cylinder.184
+19:36:48 | INFO: Blender create Mesh node Cylinder.197
+19:36:48 | INFO: Blender create Mesh node Cylinder.198
+19:36:48 | INFO: Blender create Mesh node Cylinder.199
+19:36:48 | INFO: Blender create Mesh node Cylinder.200
+19:36:48 | INFO: Blender create Mesh node Plane.020
+19:36:48 | INFO: Blender create Mesh node Plane.021
+19:36:48 | INFO: Blender create Mesh node Cylinder.202
+19:36:48 | INFO: Blender create Mesh node Cylinder.203
+19:36:48 | INFO: Blender create Mesh node Cylinder.204
+19:36:48 | INFO: Blender create Mesh node Cylinder.238
+19:36:48 | INFO: Blender create Mesh node Cylinder.288
+19:36:48 | INFO: Blender create Mesh node Cylinder.002
+19:36:48 | INFO: glTF import finished in 0.23s
+PARTS kit_fence: ['modular_chainlink_fence_door_latch [modular_chainlink_fence_posts]', 'modular_chainlink_fence_door_gate [modular_chainlink_fence_posts, modular_chainlink_fence_wire]', 'modular_chainlink_fence_corner_outer [modular_chainlink_fence_posts, modular_chainlink_fence_wire]', 'modular_chainlink_fence_start_01_corner_01 [modular_chainlink_fence_posts]', 'modular_chainlink_post_middle [modular_chainlink_fence_posts]', 'modular_chainlink_fence_end_01 [modular_chainlink_fence_posts]', 'modular_chainlink_fence_end_02 [modular_chainlink_fence_posts]', 'modular_chainlink_fence_door_frame [modular_chainlink_fence_posts, modular_chainlink_fence_wire]', 'modular_chainlink_fence_bar_bracket_01 [modular_chainlink_fence_posts]', 'modular_chainlink_fence_post_bracket_02 [modular_chainlink_fence_posts]', 'modular_chainlink_fence_bar_bracket_02 [modular_chainlink_fence_posts]', 'modular_chainlink_fence_post_bracket_01 [modular_chainlink_fence_posts]', 'modular_chainlink_fence_double [modular_chainlink_fence_wire, modular_chainlink_fence_posts]', 'modular_chainlink_fence [modular_chainlink_fence_wire, modular_chainlink_fence_posts]', 'modular_chainlink_fence_post_bracket_03 [modular_chainlink_fence_posts]', 'modular_chainlink_fence_bar_bracket_03 [modular_chainlink_fence_posts]', 'modular_chainlink_fence_post [modular_chainlink_fence_posts]', 'modular_chainlink_fence_corner_support [modular_chainlink_fence_posts]', 'modular_chainlink_fence_corner_inner [modular_chainlink_fence_posts, modular_chainlink_fence_wire]', 'modular_chainlink_fence_start_01_corner_02 [modular_chainlink_fence_posts]']
+  PART kit_fence/modular_chainlink_fence_door_latch: 680 tris, from (1.24, -0.04, 1.13) to (1.49, 0.04, 1.15)
+  PART kit_fence/modular_chainlink_fence_door_gate: 4554 tris, from (0.52, -0.03, 0.13) to (1.48, 0.03, 1.95)
+  PART kit_fence/modular_chainlink_fence_corner_outer: 14598 tris, from (-4.07, -0.07, 0.00) to (-2.96, 1.04, 2.52)
+  PART kit_fence/modular_chainlink_fence_start_01_corner_01: 5110 tris, from (1.93, 0.93, 0.00) to (2.07, 1.08, 2.52)
+  PART kit_fence/modular_chainlink_post_middle: 5062 tris, from (0.92, 0.93, 0.00) to (1.07, 1.07, 2.52)
+  PART kit_fence/modular_chainlink_fence_end_01: 4010 tris, from (-0.08, 0.93, 0.00) to (0.07, 1.07, 2.52)
+  PART kit_fence/modular_chainlink_fence_end_02: 4010 tris, from (-0.07, 1.93, 0.00) to (0.07, 2.07, 2.52)
+  PART kit_fence/modular_chainlink_fence_door_frame: 19940 tris, from (0.04, -0.07, 0.00) to (1.95, 0.07, 2.52)
+  PART kit_fence/modular_chainlink_fence_bar_bracket_01: 352 tris, from (-2.08, 1.96, 1.39) to (-1.96, 2.04, 1.41)
+  PART kit_fence/modular_chainlink_fence_post_bracket_02: 496 tris, from (-2.07, 1.96, 0.09) to (-1.93, 2.04, 0.11)
+  PART kit_fence/modular_chainlink_fence_bar_bracket_02: 488 tris, from (-2.08, 1.96, 1.19) to (-1.92, 2.04, 1.21)
+  PART kit_fence/modular_chainlink_fence_post_bracket_01: 372 tris, from (-2.07, 1.96, 0.29) to (-1.96, 2.04, 0.31)
+  PART kit_fence/modular_chainlink_fence_double: 3054 tris, from (-1.95, -0.02, 0.06) to (-0.04, 0.02, 2.43)
+  PART kit_fence/modular_chainlink_fence: 3028 tris, from (-2.96, -0.02, 0.06) to (-2.03, 0.02, 2.43)
+  PART kit_fence/modular_chainlink_fence_post_bracket_03: 492 tris, from (-2.04, 1.96, 0.49) to (-1.93, 2.07, 0.51)
+  PART kit_fence/modular_chainlink_fence_bar_bracket_03: 500 tris, from (-2.04, 1.96, 1.59) to (-1.92, 2.08, 1.61)
+  PART kit_fence/modular_chainlink_fence_post: 1134 tris, from (-1.07, 0.93, 0.00) to (-0.93, 1.07, 2.52)
+  PART kit_fence/modular_chainlink_fence_corner_support: 1716 tris, from (-2.04, 1.96, 0.14) to (-0.96, 2.04, 1.03)
+  PART kit_fence/modular_chainlink_fence_corner_inner: 14562 tris, from (-6.04, -0.07, 0.00) to (-4.93, 1.04, 2.52)
+  PART kit_fence/modular_chainlink_fence_start_01_corner_02: 5074 tris, from (1.92, 1.93, 0.00) to (2.07, 2.08, 2.52)
+19:36:48 | INFO: Data are loaded, start creating Blender stuff
+19:36:48 | INFO: Blender create Mesh node Cylinder.459
+19:36:48 | INFO: Blender create Mesh node Cylinder.458
+19:36:48 | INFO: Blender create Mesh node Cube.091
+19:36:48 | INFO: Blender create Mesh node Cylinder.515
+19:36:48 | INFO: Blender create Mesh node Cylinder.509
+19:36:48 | INFO: Blender create Mesh node Cylinder.619
+19:36:48 | INFO: Blender create Mesh node Cylinder.664
+19:36:48 | INFO: Blender create Mesh node Cylinder.560
+19:36:48 | INFO: Blender create Mesh node Cylinder.028
+19:36:48 | INFO: Blender create Mesh node Cylinder.464
+19:36:48 | INFO: Blender create Mesh node Cylinder.547
+19:36:48 | INFO: Blender create Mesh node Cylinder.533
+19:36:48 | INFO: Blender create Mesh node Cylinder.364
+19:36:48 | INFO: Blender create Mesh node Cylinder.457
+19:36:48 | INFO: Blender create Mesh node Cylinder.451
+19:36:48 | INFO: Blender create Mesh node Cylinder.449
+19:36:48 | INFO: Blender create Mesh node Cylinder.035
+19:36:48 | INFO: Blender create Mesh node BezierCurve.068
+19:36:48 | INFO: Blender create Mesh node Cylinder.599
+19:36:48 | INFO: Blender create Mesh node Cylinder.686
+19:36:48 | INFO: Blender create Mesh node Cylinder.683
+19:36:48 | INFO: Blender create Mesh node Cylinder.675
+19:36:48 | INFO: Blender create Mesh node Cylinder.698
+19:36:48 | INFO: Blender create Mesh node Cylinder.697
+19:36:48 | INFO: Blender create Mesh node Cylinder.696
+19:36:48 | INFO: Blender create Mesh node Cylinder.363
+19:36:48 | INFO: Blender create Mesh node Cylinder.734
+19:36:48 | INFO: Blender create Mesh node Cylinder.366
+19:36:48 | INFO: Blender create Mesh node Cylinder.314
+19:36:48 | INFO: Blender create Mesh node Cylinder.471
+19:36:48 | INFO: Blender create Mesh node Cylinder.477
+19:36:48 | INFO: Blender create Mesh node Cylinder.479
+19:36:48 | INFO: Blender create Mesh node Cylinder.478
+19:36:48 | INFO: Blender create Mesh node Cylinder.323
+19:36:48 | INFO: Blender create Mesh node Cylinder.455
+19:36:48 | INFO: Blender create Mesh node Cylinder.587
+19:36:48 | INFO: Blender create Mesh node Cylinder.576
+19:36:48 | INFO: Blender create Mesh node Cylinder.694
+19:36:48 | INFO: Blender create Mesh node Cylinder.712
+19:36:48 | INFO: Blender create Mesh node Cylinder.564
+19:36:48 | INFO: Blender create Mesh node Cylinder.573
+19:36:48 | INFO: Blender create Mesh node BezierCurve.047
+19:36:48 | INFO: Blender create Mesh node Cylinder.463
+19:36:48 | INFO: Blender create Mesh node Cylinder.062
+19:36:48 | INFO: Blender create Mesh node Cylinder.063
+19:36:48 | INFO: Blender create Mesh node Cylinder.064
+19:36:48 | INFO: Blender create Mesh node Cylinder.065
+19:36:48 | INFO: Blender create Mesh node Cylinder.066
+19:36:48 | INFO: Blender create Mesh node Cylinder.067
+19:36:48 | INFO: Blender create Mesh node Cube.003
+19:36:48 | INFO: Blender create Mesh node Cylinder.075
+19:36:48 | INFO: Blender create Mesh node Cylinder.051
+19:36:49 | INFO: Blender create Mesh node Cylinder.076
+19:36:49 | INFO: Blender create Mesh node BezierCurve.008
+19:36:49 | INFO: Blender create Mesh node Cylinder.061
+19:36:49 | INFO: Blender create Mesh node Cylinder.058
+19:36:49 | INFO: Blender create Mesh node Cylinder.055
+19:36:49 | INFO: Blender create Mesh node Cylinder.077
+19:36:49 | INFO: Blender create Mesh node Cylinder.057
+19:36:49 | INFO: Blender create Mesh node Cylinder.056
+19:36:49 | INFO: Blender create Mesh node Cylinder.059
+19:36:49 | INFO: Blender create Mesh node Cylinder.060
+19:36:49 | INFO: Blender create Mesh node BezierCurve.007
+19:36:49 | INFO: Blender create Mesh node Cube.002
+19:36:49 | INFO: Blender create Mesh node Cylinder.019
+19:36:49 | INFO: Blender create Mesh node Cylinder.022
+19:36:49 | INFO: Blender create Mesh node Cylinder.027
+19:36:49 | INFO: Blender create Mesh node Cylinder.021
+19:36:49 | INFO: Blender create Mesh node Cylinder.018
+19:36:49 | INFO: Blender create Mesh node Cylinder.023
+19:36:49 | INFO: Blender create Mesh node Cylinder.030
+19:36:49 | INFO: Blender create Mesh node Cylinder.025
+19:36:49 | INFO: Blender create Mesh node Cylinder.024
+19:36:49 | INFO: Blender create Mesh node Cylinder.026
+19:36:49 | INFO: Blender create Mesh node Cylinder.031
+19:36:49 | INFO: Blender create Mesh node Cylinder.029
+19:36:49 | INFO: Blender create Mesh node Cylinder.038
+19:36:49 | INFO: Blender create Mesh node Cylinder.039
+19:36:49 | INFO: Blender create Mesh node Cylinder.040
+19:36:49 | INFO: Blender create Mesh node Cylinder.041
+19:36:49 | INFO: Blender create Mesh node Cylinder.042
+19:36:49 | INFO: Blender create Mesh node Cylinder.043
+19:36:49 | INFO: Blender create Mesh node Cylinder.044
+19:36:49 | INFO: Blender create Mesh node Cylinder.045
+19:36:49 | INFO: Blender create Mesh node Cylinder.046
+19:36:49 | INFO: Blender create Mesh node Cube.001
+19:36:49 | INFO: Blender create Mesh node Cylinder.002
+19:36:49 | INFO: Blender create Mesh node Cylinder.006
+19:36:49 | INFO: Blender create Mesh node Cylinder.003
+19:36:49 | INFO: Blender create Mesh node Cylinder.009
+19:36:49 | INFO: Blender create Mesh node Cylinder.007
+19:36:49 | INFO: Blender create Mesh node Cylinder.010
+19:36:49 | INFO: Blender create Mesh node BezierCurve.002
+19:36:49 | INFO: Blender create Mesh node Cylinder.004
+19:36:49 | INFO: Blender create Mesh node Cylinder.033
+19:36:49 | INFO: Blender create Mesh node Cylinder.015
+19:36:49 | INFO: Blender create Mesh node Cylinder.011
+19:36:49 | INFO: Blender create Mesh node Cylinder.012
+19:36:49 | INFO: Blender create Mesh node Cylinder.013
+19:36:49 | INFO: Blender create Mesh node Cylinder.016
+19:36:49 | INFO: Blender create Mesh node Cylinder.017
+19:36:49 | INFO: Blender create Mesh node BezierCurve.001
+19:36:49 | INFO: Blender create Mesh node Cylinder.005
+19:36:49 | INFO: glTF import finished in 0.62s
+PARTS kit_poles: ['bolt_large [modular_electricity_poles_pieces]', 'bolt_small [modular_electricity_poles_pieces]', 'cap [modular_electricity_poles_pieces]', 'connection_large_01 [modular_electricity_poles_pieces]', 'connection_large_02 [modular_electricity_poles_pieces]', 'connection_large_offset_01 [modular_electricity_poles_pieces]', 'connection_large_offset_02 [modular_electricity_poles_pieces]', 'connection_single_01 [modular_electricity_poles_pieces]', 'connection_single_02 [modular_electricity_poles_pieces]', 'connection_single_03 [modular_electricity_poles_pieces]', 'connection_small_01 [modular_electricity_poles_pieces]', 'connection_small_02 [modular_electricity_poles_pieces]', 'fastener [modular_electricity_poles_pieces]', 'fastener_bolt [modular_electricity_poles_pieces]', 'fastener_connection [modular_electricity_poles_pieces]', 'fastener_loop [modular_electricity_poles_pieces]', 'fastener_nut [modular_electricity_poles_pieces]', 'fuse_01 [modular_electricity_poles_pieces]', 'fuse_02 [modular_electricity_poles_pieces]', 'insulator_01 [modular_electricity_poles_pieces]', 'insulator_02 [modular_electricity_poles_pieces]', 'insulator_03 [modular_electricity_poles_pieces]', 'insulator_cable_01 [modular_electricity_poles_pieces]', 'insulator_cable_02 [modular_electricity_poles_pieces]', 'insulator_cable_03 [modular_electricity_poles_pieces]', 'insulators_large [modular_electricity_poles_pieces]', 'insulators_small [modular_electricity_poles_pieces]', 'nail [modular_electricity_poles_pieces]', 'nail_bent [modular_electricity_poles_pieces]', 'nut [modular_electricity_poles_pieces]', 'pole [modular_electricity_poles]', 'pole_large [modular_electricity_poles]', 'pole_small [modular_electricity_poles]', 'ring_large [modular_electricity_poles_pieces]', 'ring_small [modular_electricity_poles_pieces]', 'support_large_01 [modular_electricity_poles_pieces]', 'support_large_02 [modular_electricity_poles_pieces]', 'support_large_offset_01 [modular_electricity_poles_pieces]', 'support_large_offset_02 [modular_electricity_poles_pieces]', 'support_small_01 [modular_electricity_poles_pieces]', 'support_small_02 [modular_electricity_poles_pieces]', 'transformer_01 [modular_electricity_poles_pieces]', 'transformer_02 [modular_electricity_poles_pieces]', 'preset_03_bolt_small_01 [modular_electricity_poles_pieces]', 'preset_03_bolt_small_02 [modular_electricity_poles_pieces]', 'preset_03_bolt_small_03 [modular_electricity_poles_pieces]', 'preset_03_bolt_small_04 [modular_electricity_poles_pieces]', 'preset_03_bolt_small_05 [modular_electricity_poles_pieces]', 'preset_03_bolt_small_06 [modular_electricity_poles_pieces]', 'preset_03_cap [modular_electricity_poles_pieces]', 'preset_03_connection_large_offset_01 [modular_electricity_poles_pieces]', 'preset_03_connection_single_01 [modular_electricity_poles_pieces]', 'preset_03_connection_small_01_02 [modular_electricity_poles_pieces]', 'preset_03_fuse_01 [modular_electricity_poles_pieces]', 'preset_03_nail_bent [modular_electricity_poles_pieces]', 'preset_03_pole [modular_electricity_poles]', 'preset_03_ring_large_01 [modular_electricity_poles_pieces]', 'preset_03_ring_large_02 [modular_electricity_poles_pieces]', 'preset_03_ring_small_01 [modular_electricity_poles_pieces]', 'preset_03_ring_small_02 [modular_electricity_poles_pieces]', 'preset_03_ring_small_03 [modular_electricity_poles_pieces]', 'preset_03_ring_small_04 [modular_electricity_poles_pieces]', 'preset_03_transformer_01 [modular_electricity_poles_pieces]', 'preset_02_cap [modular_electricity_poles_pieces]', 'preset_02_connection_large_01 [modular_electricity_poles_pieces]', 'preset_02_connection_single_01 [modular_electricity_poles_pieces]', 'preset_02_connection_single_01_02 [modular_electricity_poles_pieces]', 'preset_02_connection_small_01 [modular_electricity_poles_pieces]', 'preset_02_pole [modular_electricity_poles]', 'preset_02_ring_large [modular_electricity_poles_pieces]', 'preset_02_ring_large_02 [modular_electricity_poles_pieces]', 'preset_02_ring_small_01 [modular_electricity_poles_pieces]', 'preset_02_ring_small_02 [modular_electricity_poles_pieces]', 'preset_02_ring_small_03 [modular_electricity_poles_pieces]', 'preset_02_ring_small_04 [modular_electricity_poles_pieces]', 'preset_02_ring_small_05 [modular_electricity_poles_pieces]', 'preset_01_bolt_small_01 [modular_electricity_poles_pieces]', 'preset_01_bolt_small_02 [modular_electricity_poles_pieces]', 'preset_01_bolt_small_03 [modular_electricity_poles_pieces]', 'preset_01_bolt_small_04 [modular_electricity_poles_pieces]', 'preset_01_bolt_small_05 [modular_electricity_poles_pieces]', 'preset_01_bolt_small_06 [modular_electricity_poles_pieces]', 'preset_01_bolt_small_07 [modular_electricity_poles_pieces]', 'preset_01_bolt_small_08 [modular_electricity_poles_pieces]', 'preset_01_bolt_small_09 [modular_electricity_poles_pieces]', 'preset_01_cap [modular_electricity_poles_pieces]', 'preset_01_connection_large_02 [modular_electricity_poles_pieces]', 'preset_01_connection_single_01 [modular_electricity_poles_pieces]', 'preset_01_connection_small_02 [modular_electricity_poles_pieces]', 'preset_01_fastener [modular_electricity_poles_pieces]', 'preset_01_fastener_connection [modular_electricity_poles_pieces]', 'preset_01_fastener_loop [modular_electricity_poles_pieces]', 'preset_01_fuse_01 [modular_electricity_poles_pieces]', 'preset_01_fuse_02 [modular_electricity_poles_pieces]', 'preset_01_nail_bent [modular_electricity_poles_pieces]', 'preset_01_pole [modular_electricity_poles]', 'preset_01_ring_large [modular_electricity_poles_pieces]', 'preset_01_ring_small [modular_electricity_poles_pieces]', 'preset_01_ring_small_01 [modular_electricity_poles_pieces]', 'preset_01_ring_small_02 [modular_electricity_poles_pieces]', 'preset_01_ring_small_03 [modular_electricity_poles_pieces]', 'preset_01_transformer_01 [modular_electricity_poles_pieces]', 'preset_01_transformer_02 [modular_electricity_poles_pieces]']
+  PART kit_poles/bolt_large: 122 tris, from (-1.01, -0.10, 2.09) to (-0.99, 0.12, 2.11)
+  PART kit_poles/bolt_small: 92 tris, from (-1.01, -0.15, 1.99) to (-0.99, -0.06, 2.01)
+  PART kit_poles/cap: 164 tris, from (-0.10, -0.02, 4.81) to (0.10, 0.02, 5.13)
+  PART kit_poles/connection_large_01: 13376 tris, from (2.10, -0.43, 4.74) to (3.30, 0.43, 5.24)
+  PART kit_poles/connection_large_02: 7736 tris, from (2.10, -0.43, 3.94) to (3.30, 0.09, 4.44)
+  PART kit_poles/connection_large_offset_01: 13778 tris, from (0.55, -0.43, 4.74) to (1.75, 0.43, 5.24)
+  PART kit_poles/connection_large_offset_02: 7736 tris, from (0.55, -0.43, 3.94) to (1.75, 0.09, 4.44)
+  PART kit_poles/connection_single_01: 954 tris, from (-0.08, -0.19, 3.74) to (0.08, 0.08, 3.85)
+  PART kit_poles/connection_single_02: 954 tris, from (-0.08, -0.19, 4.04) to (0.08, 0.08, 4.15)
+  PART kit_poles/connection_single_03: 1158 tris, from (-0.04, -0.12, 3.34) to (0.04, -0.00, 3.46)
+  PART kit_poles/connection_small_01: 9818 tris, from (3.65, -0.43, 4.74) to (4.35, 0.43, 5.24)
+  PART kit_poles/connection_small_02: 5620 tris, from (3.65, -0.43, 3.94) to (4.35, 0.09, 4.44)
+  PART kit_poles/fastener: 1802 tris, from (-1.52, -0.02, 0.04) to (-0.07, 0.02, 3.10)
+  PART kit_poles/fastener_bolt: 164 tris, from (-1.02, -0.08, 1.88) to (-0.98, -0.07, 1.92)
+  PART kit_poles/fastener_connection: 366 tris, from (-0.11, -0.08, 3.06) to (0.08, 0.08, 3.09)
+  PART kit_poles/fastener_loop: 144 tris, from (-1.53, -0.01, 0.00) to (-1.48, 0.01, 0.07)
+  PART kit_poles/fastener_nut: 238 tris, from (-1.02, 0.07, 1.88) to (-0.98, 0.10, 1.92)
+  PART kit_poles/fuse_01: 2392 tris, from (-1.22, -0.42, 3.89) to (-0.78, -0.06, 4.29)
+  PART kit_poles/fuse_02: 3660 tris, from (-1.47, -0.42, 4.62) to (-0.53, -0.06, 5.09)
+  PART kit_poles/insulator_01: 2116 tris, from (1.42, -0.43, 1.69) to (1.48, -0.08, 1.94)
+  PART kit_poles/insulator_02: 2116 tris, from (1.06, -0.43, 1.65) to (1.13, -0.08, 1.94)
+  PART kit_poles/insulator_03: 2116 tris, from (0.67, -0.43, 1.58) to (0.75, -0.08, 1.94)
+  PART kit_poles/insulator_cable_01: 248 tris, from (1.45, -0.11, 1.69) to (1.49, 0.42, 1.91)
+  PART kit_poles/insulator_cable_02: 232 tris, from (1.05, -0.11, 1.58) to (1.12, 0.42, 1.91)
+  PART kit_poles/insulator_cable_03: 248 tris, from (0.69, -0.11, 1.62) to (0.74, 0.42, 1.91)
+  PART kit_poles/insulators_large: 6348 tris, from (2.22, -0.43, 1.58) to (3.18, -0.08, 1.94)
+  PART kit_poles/insulators_small: 4232 tris, from (3.77, -0.43, 1.58) to (4.23, -0.08, 1.94)
+  PART kit_poles/nail: 114 tris, from (-1.01, -0.09, 2.19) to (-0.99, -0.06, 2.21)
+  PART kit_poles/nail_bent: 198 tris, from (-1.00, -0.10, 2.30) to (-0.98, -0.07, 2.35)
+  PART kit_poles/nut: 96 tris, from (-1.01, 0.16, 2.09) to (-0.99, 0.16, 2.11)
+  PART kit_poles/pole: 360 tris, from (5.13, -0.07, 0.00) to (5.27, 0.07, 6.00)
+  PART kit_poles/pole_large: 400 tris, from (5.63, -0.07, 0.00) to (5.77, 0.07, 7.00)
+  PART kit_poles/pole_small: 288 tris, from (4.63, -0.07, 0.00) to (4.77, 0.07, 5.00)
+  PART kit_poles/ring_large: 120 tris, from (-1.08, -0.08, 1.68) to (-0.92, 0.08, 1.72)
+  PART kit_poles/ring_small: 120 tris, from (-1.08, -0.08, 1.79) to (-0.92, 0.08, 1.81)
+  PART kit_poles/support_large_01: 2130 tris, from (2.10, -0.14, 3.04) to (3.30, 0.14, 3.43)
+  PART kit_poles/support_large_02: 1388 tris, from (2.10, -0.15, 2.24) to (3.30, 0.09, 2.63)
+  PART kit_poles/support_large_offset_01: 2130 tris, from (0.55, -0.14, 3.04) to (1.75, 0.14, 3.43)
+  PART kit_poles/support_large_offset_02: 1388 tris, from (0.55, -0.15, 2.24) to (1.75, 0.09, 2.63)
+  PART kit_poles/support_small_01: 2042 tris, from (3.65, -0.14, 3.04) to (4.35, 0.14, 3.43)
+  PART kit_poles/support_small_02: 1388 tris, from (3.65, -0.15, 2.24) to (4.35, 0.09, 2.63)
+  PART kit_poles/transformer_01: 6076 tris, from (-1.44, -0.16, 2.69) to (-0.89, 0.14, 3.31)
+  PART kit_poles/transformer_02: 1032 tris, from (-1.09, -0.14, 3.51) to (-0.91, 0.08, 3.81)
+  PART kit_poles/preset_03_bolt_small_01: 92 tris, from (-6.45, -0.00, 1.58) to (-6.36, 0.02, 1.60)
+  PART kit_poles/preset_03_bolt_small_02: 92 tris, from (-6.46, -0.01, 1.96) to (-6.37, 0.01, 1.98)
+  PART kit_poles/preset_03_bolt_small_03: 92 tris, from (-6.46, -0.05, 2.47) to (-6.37, -0.00, 2.49)
+  PART kit_poles/preset_03_bolt_small_04: 92 tris, from (-6.47, 0.01, 2.86) to (-6.37, 0.04, 2.90)
+  PART kit_poles/preset_03_bolt_small_05: 92 tris, from (-6.45, -0.01, 3.17) to (-6.36, 0.01, 3.19)
+  PART kit_poles/preset_03_bolt_small_06: 92 tris, from (-6.46, -0.01, 3.42) to (-6.37, 0.02, 3.44)
+  PART kit_poles/preset_03_cap: 164 tris, from (-6.60, -0.02, 5.81) to (-6.40, 0.02, 6.13)
+  PART kit_poles/preset_03_connection_large_offset_01: 13778 tris, from (-7.35, -0.43, 5.34) to (-6.15, 0.43, 5.84)
+  PART kit_poles/preset_03_connection_single_01: 954 tris, from (-6.58, -0.19, 3.79) to (-6.42, 0.08, 3.90)
+  PART kit_poles/preset_03_connection_small_01_02: 9818 tris, from (-6.85, -0.43, 4.24) to (-6.15, 0.43, 4.74)
+  PART kit_poles/preset_03_fuse_01: 2392 tris, from (-6.72, 0.06, 4.19) to (-6.28, 0.42, 4.59)
+  PART kit_poles/preset_03_nail_bent: 198 tris, from (-6.50, -0.10, 1.10) to (-6.48, -0.07, 1.15)
+  PART kit_poles/preset_03_pole: 360 tris, from (-6.57, -0.07, 0.00) to (-6.43, 0.07, 6.00)
+  PART kit_poles/preset_03_ring_large_01: 120 tris, from (-6.58, -0.08, -0.00) to (-6.42, 0.08, 0.04)
+  PART kit_poles/preset_03_ring_large_02: 120 tris, from (-6.58, -0.08, 5.20) to (-6.42, 0.08, 5.24)
+  PART kit_poles/preset_03_ring_small_01: 120 tris, from (-6.58, -0.08, 1.69) to (-6.42, 0.08, 1.71)
+  PART kit_poles/preset_03_ring_small_02: 120 tris, from (-6.58, -0.08, 1.79) to (-6.42, 0.08, 1.81)
+  PART kit_poles/preset_03_ring_small_03: 120 tris, from (-6.58, -0.08, 3.59) to (-6.42, 0.08, 3.61)
+  PART kit_poles/preset_03_ring_small_04: 120 tris, from (-6.58, -0.08, 4.73) to (-6.42, 0.08, 4.75)
+  PART kit_poles/preset_03_transformer_01: 6076 tris, from (-6.61, -0.14, 3.61) to (-6.06, 0.16, 4.23)
+  PART kit_poles/preset_02_cap: 164 tris, from (-4.60, -0.02, 5.81) to (-4.40, 0.02, 6.13)
+  PART kit_poles/preset_02_connection_large_01: 13376 tris, from (-5.10, -0.43, 5.34) to (-3.90, 0.43, 5.84)
+  PART kit_poles/preset_02_connection_single_01: 954 tris, from (-4.58, -0.19, 3.78) to (-4.42, 0.08, 3.88)
+  PART kit_poles/preset_02_connection_single_01_02: 954 tris, from (-4.58, -0.08, 3.81) to (-4.42, 0.19, 3.91)
+  PART kit_poles/preset_02_connection_small_01: 9818 tris, from (-4.85, -0.43, 4.24) to (-4.15, 0.43, 4.74)
+  PART kit_poles/preset_02_pole: 360 tris, from (-4.57, -0.07, 0.00) to (-4.43, 0.07, 6.00)
+  PART kit_poles/preset_02_ring_large: 120 tris, from (-4.58, -0.08, -0.00) to (-4.42, 0.08, 0.04)
+  PART kit_poles/preset_02_ring_large_02: 120 tris, from (-4.58, -0.08, 5.20) to (-4.42, 0.08, 5.24)
+  PART kit_poles/preset_02_ring_small_01: 120 tris, from (-4.58, -0.08, 1.68) to (-4.42, 0.08, 1.70)
+  PART kit_poles/preset_02_ring_small_02: 120 tris, from (-4.58, -0.08, 1.81) to (-4.42, 0.08, 1.83)
+  PART kit_poles/preset_02_ring_small_03: 120 tris, from (-4.58, -0.08, 3.67) to (-4.42, 0.08, 3.69)
+  PART kit_poles/preset_02_ring_small_04: 120 tris, from (-4.58, -0.08, 4.17) to (-4.42, 0.08, 4.19)
+  PART kit_poles/preset_02_ring_small_05: 120 tris, from (-4.58, -0.08, 4.73) to (-4.42, 0.08, 4.75)
+  PART kit_poles/preset_01_bolt_small_01: 92 tris, from (-2.45, -0.02, 1.56) to (-2.36, 0.01, 1.59)
+  PART kit_poles/preset_01_bolt_small_02: 92 tris, from (-2.46, 0.00, 2.00) to (-2.37, 0.04, 2.02)
+  PART kit_poles/preset_01_bolt_small_03: 92 tris, from (-2.45, -0.02, 2.45) to (-2.36, 0.01, 2.48)
+  PART kit_poles/preset_01_bolt_small_04: 92 tris, from (-2.46, 0.00, 2.87) to (-2.37, 0.04, 2.89)
+  PART kit_poles/preset_01_bolt_small_05: 92 tris, from (-2.45, -0.03, 3.18) to (-2.36, 0.00, 3.21)
+  PART kit_poles/preset_01_bolt_small_06: 92 tris, from (-2.46, 0.00, 3.47) to (-2.37, 0.03, 3.50)
+  PART kit_poles/preset_01_bolt_small_07: 92 tris, from (-2.46, -0.03, 3.89) to (-2.37, 0.01, 3.91)
+  PART kit_poles/preset_01_bolt_small_08: 92 tris, from (-2.45, 0.00, 4.16) to (-2.36, 0.03, 4.19)
+  PART kit_poles/preset_01_bolt_small_09: 92 tris, from (-2.45, -0.03, 4.78) to (-2.36, 0.00, 4.81)
+  PART kit_poles/preset_01_cap: 164 tris, from (-2.60, -0.02, 5.81) to (-2.40, 0.02, 6.13)
+  PART kit_poles/preset_01_connection_large_02: 7736 tris, from (-3.10, -0.43, 5.34) to (-1.90, 0.09, 5.84)
+  PART kit_poles/preset_01_connection_single_01: 954 tris, from (-2.58, -0.19, 3.79) to (-2.42, 0.08, 3.90)
+  PART kit_poles/preset_01_connection_small_02: 5620 tris, from (-2.85, -0.43, 4.24) to (-2.15, 0.09, 4.74)
+  PART kit_poles/preset_01_fastener: 1802 tris, from (-2.52, 0.07, 0.04) to (-2.48, 1.52, 3.10)
+  PART kit_poles/preset_01_fastener_connection: 366 tris, from (-2.58, -0.08, 3.06) to (-2.42, 0.11, 3.09)
+  PART kit_poles/preset_01_fastener_loop: 144 tris, from (-2.51, 1.48, 0.00) to (-2.49, 1.53, 0.07)
+  PART kit_poles/preset_01_fuse_01: 2392 tris, from (-2.72, -0.42, 4.19) to (-2.28, -0.06, 4.59)
+  PART kit_poles/preset_01_fuse_02: 3660 tris, from (-2.97, -0.42, 5.22) to (-2.03, -0.06, 5.69)
+  PART kit_poles/preset_01_nail_bent: 198 tris, from (-2.50, -0.10, 1.10) to (-2.48, -0.07, 1.15)
+  PART kit_poles/preset_01_pole: 360 tris, from (-2.57, -0.07, 0.00) to (-2.43, 0.07, 6.00)
+  PART kit_poles/preset_01_ring_large: 120 tris, from (-2.58, -0.08, -0.00) to (-2.42, 0.08, 0.04)
+  PART kit_poles/preset_01_ring_small: 120 tris, from (-2.58, -0.08, 1.79) to (-2.42, 0.08, 1.81)
+  PART kit_poles/preset_01_ring_small_01: 120 tris, from (-2.58, -0.08, 1.69) to (-2.42, 0.08, 1.71)
+  PART kit_poles/preset_01_ring_small_02: 120 tris, from (-2.58, -0.08, 3.59) to (-2.42, 0.08, 3.61)
+  PART kit_poles/preset_01_ring_small_03: 120 tris, from (-2.58, -0.08, 4.73) to (-2.42, 0.08, 4.75)
+  PART kit_poles/preset_01_transformer_01: 6076 tris, from (-2.94, -0.16, 3.61) to (-2.39, 0.14, 4.23)
+  PART kit_poles/preset_01_transformer_02: 1032 tris, from (-2.59, -0.14, 4.93) to (-2.41, 0.08, 5.23)
+19:36:50 | INFO: Data are loaded, start creating Blender stuff
+19:36:50 | INFO: Blender create Mesh node Plane.013
+19:36:50 | INFO: Blender create Mesh node Cube.209
+19:36:50 | INFO: Blender create Mesh node Cube.168
+19:36:50 | INFO: Blender create Mesh node Cube.195
+19:36:50 | INFO: Blender create Mesh node Cube.424
+19:36:50 | INFO: Blender create Mesh node Plane.100
+19:36:50 | INFO: Blender create Mesh node Cube.427
+19:36:50 | INFO: glTF import finished in 0.05s
+PARTS kit_fire_escape: ['modular_fire_escape_railing_middle [modular_fire_escape_01]', 'modular_fire_escape_platform_railing [modular_fire_escape_01]', 'modular_fire_escape_platform_middle [modular_fire_escape_02]', 'modular_fire_escape_stairs [modular_fire_escape_01]', 'modular_fire_escape_ladder_bottom [modular_fire_escape_01]', 'modular_fire_escape_railing_bottom [modular_fire_escape_01.001]', 'modular_fire_escape_platform_bottom [modular_fire_escape_02]']
+  PART kit_fire_escape/modular_fire_escape_railing_middle: 932 tris, from (-2.36, -0.60, 5.12) to (2.35, 0.78, 6.11)
+  PART kit_fire_escape/modular_fire_escape_platform_railing: 712 tris, from (-0.84, -0.59, 5.00) to (1.39, 0.14, 5.99)
+  PART kit_fire_escape/modular_fire_escape_platform_middle: 1244 tris, from (-2.40, -0.60, 3.35) to (2.39, 0.77, 4.12)
+  PART kit_fire_escape/modular_fire_escape_stairs: 5810 tris, from (-1.61, -0.60, -0.90) to (1.39, 0.77, 3.11)
+  PART kit_fire_escape/modular_fire_escape_ladder_bottom: 632 tris, from (3.49, -0.64, -2.14) to (4.26, -0.57, 4.33)
+  PART kit_fire_escape/modular_fire_escape_railing_bottom: 1036 tris, from (-2.36, -0.62, -1.88) to (2.35, 0.78, -0.89)
+  PART kit_fire_escape/modular_fire_escape_platform_bottom: 956 tris, from (-2.40, -0.60, -3.65) to (2.39, 0.77, -2.88)
+19:36:50 | INFO: Data are loaded, start creating Blender stuff
+19:36:50 | INFO: Blender create Mesh node Cube.598
+19:36:50 | INFO: Blender create Mesh node Cube.030
+19:36:50 | INFO: Blender create Mesh node Cube.032
+19:36:50 | INFO: Blender create Mesh node Cube.014
+19:36:50 | INFO: Blender create Mesh node Cube.034
+19:36:50 | INFO: Blender create Mesh node Cube.039
+19:36:50 | INFO: Blender create Mesh node Cube.046
+19:36:50 | INFO: Blender create Mesh node Cube.848
+19:36:50 | INFO: Blender create Mesh node Cube.846
+19:36:50 | INFO: Blender create Mesh node Cube.841
+19:36:50 | INFO: Blender create Mesh node Cube.590
+19:36:50 | INFO: Blender create Mesh node Cube.243
+19:36:50 | INFO: Blender create Mesh node Cube.464
+19:36:50 | INFO: Blender create Mesh node Cube.504
+19:36:50 | INFO: Blender create Mesh node Cube.375
+19:36:50 | INFO: Blender create Mesh node Cube.439
+19:36:50 | INFO: Blender create Mesh node Cube.050
+19:36:50 | INFO: Blender create Mesh node Cube.136
+19:36:50 | INFO: Blender create Mesh node Cube.139
+19:36:50 | INFO: Blender create Mesh node Cube.225
+19:36:50 | INFO: Blender create Mesh node Cube.726
+19:36:50 | INFO: Blender create Mesh node Cube.741
+19:36:50 | INFO: Blender create Mesh node Cube.745
+19:36:50 | INFO: Blender create Mesh node Cube.750
+19:36:50 | INFO: Blender create Mesh node Cube.003
+19:36:50 | INFO: Blender create Mesh node Cube.033
+19:36:50 | INFO: Blender create Mesh node Cube.044
+19:36:50 | INFO: Blender create Mesh node Cube.068
+19:36:50 | INFO: Blender create Mesh node Cube.070
+19:36:50 | INFO: Blender create Mesh node Cube.091
+19:36:50 | INFO: Blender create Mesh node Cube.095
+19:36:50 | INFO: Blender create Mesh node Cube.106
+19:36:50 | INFO: Blender create Mesh node Cube.109
+19:36:50 | INFO: Blender create Mesh node Cube.112
+19:36:50 | INFO: Blender create Mesh node Cube.113
+19:36:50 | INFO: Blender create Mesh node Cube.130
+19:36:50 | INFO: Blender create Mesh node Cube.140
+19:36:50 | INFO: Blender create Mesh node Cube.152
+19:36:50 | INFO: Blender create Mesh node Cube.219
+19:36:50 | INFO: Blender create Mesh node Cube.220
+19:36:50 | INFO: Blender create Mesh node Cube.221
+19:36:50 | INFO: Blender create Mesh node Cube.222
+19:36:50 | INFO: Blender create Mesh node Cube.228
+19:36:50 | INFO: Blender create Mesh node Cube.229
+19:36:50 | INFO: Blender create Mesh node Cube.230
+19:36:50 | INFO: Blender create Mesh node Cube.231
+19:36:50 | INFO: Blender create Mesh node Cube.248
+19:36:50 | INFO: Blender create Mesh node Cube.249
+19:36:50 | INFO: Blender create Mesh node Cube.250
+19:36:50 | INFO: Blender create Mesh node Cube.251
+19:36:50 | INFO: Blender create Mesh node Plane.102
+19:36:50 | INFO: Blender create Mesh node Plane.086
+19:36:50 | INFO: Blender create Mesh node Plane.085
+19:36:50 | INFO: Blender create Mesh node Plane.059
+19:36:50 | INFO: Blender create Mesh node Plane.080
+19:36:50 | INFO: Blender create Mesh node Plane.088
+19:36:50 | INFO: Blender create Mesh node Plane.008
+19:36:50 | INFO: Blender create Mesh node Plane.012
+19:36:50 | INFO: Blender create Mesh node Plane.014
+19:36:50 | INFO: Blender create Mesh node Plane.017
+19:36:50 | INFO: Blender create Mesh node Plane.022
+19:36:50 | INFO: Blender create Mesh node Plane.025
+19:36:50 | INFO: Blender create Mesh node Plane.002
+19:36:50 | INFO: Blender create Mesh node Plane.006
+19:36:50 | INFO: Blender create Mesh node Plane.009
+19:36:50 | INFO: Blender create Mesh node Cube.747
+19:36:50 | INFO: Blender create Mesh node Cube.742
+19:36:50 | INFO: Blender create Mesh node Cube.814
+19:36:50 | INFO: Blender create Mesh node Cube.591
+19:36:50 | INFO: Blender create Mesh node Cube.015
+19:36:50 | INFO: Blender create Mesh node Cube.035
+19:36:50 | INFO: Blender create Mesh node Cube.041
+19:36:50 | INFO: Blender create Mesh node Cube.047
+19:36:50 | INFO: Blender create Mesh node Cube.083
+19:36:50 | INFO: Blender create Mesh node Cube.084
+19:36:50 | INFO: Blender create Mesh node Cube.596
+19:36:50 | INFO: Blender create Mesh node Cube.604
+19:36:50 | INFO: Blender create Mesh node Cube.010
+19:36:50 | INFO: Blender create Mesh node Cube.038
+19:36:50 | INFO: Blender create Mesh node Cube.045
+19:36:50 | INFO: Blender create Mesh node Cube.597
+19:36:50 | INFO: Blender create Mesh node Cube.019
+19:36:50 | INFO: Blender create Mesh node Cube.048
+19:36:50 | INFO: Blender create Mesh node Cube.053
+19:36:50 | INFO: Blender create Mesh node Cube.066
+19:36:50 | INFO: Blender create Mesh node Cube.071
+19:36:50 | INFO: Blender create Mesh node Cube.073
+19:36:50 | INFO: Blender create Mesh node Cube.075
+19:36:50 | INFO: Blender create Mesh node Cube.094
+19:36:50 | INFO: Blender create Mesh node Cube.097
+19:36:50 | INFO: Blender create Mesh node Cube.599
+19:36:50 | INFO: Blender create Mesh node Cube.079
+19:36:50 | INFO: Blender create Mesh node Cube.080
+19:36:50 | INFO: Blender create Mesh node Cube.031
+19:36:50 | INFO: Blender create Mesh node Cube.037
+19:36:50 | INFO: Blender create Mesh node Cube.043
+19:36:50 | INFO: Blender create Mesh node Cube.049
+19:36:50 | INFO: Blender create Mesh node Cube.804
+19:36:50 | INFO: Blender create Mesh node Cube.809
+19:36:50 | INFO: Blender create Mesh node Cube.843
+19:36:50 | INFO: Blender create Mesh node Cube.023
+19:36:50 | INFO: Blender create Mesh node Cube.040
+19:36:50 | INFO: Blender create Mesh node Cube.108
+19:36:50 | INFO: Blender create Mesh node Cube.442
+19:36:50 | INFO: Blender create Mesh node Cube.443
+19:36:50 | INFO: Blender create Mesh node Cube.444
+19:36:50 | INFO: Blender create Mesh node Cube.445
+19:36:50 | INFO: Blender create Mesh node Cube.116
+19:36:50 | INFO: Blender create Mesh node Cube.352
+19:36:50 | INFO: Blender create Mesh node Plane.063
+19:36:50 | INFO: Blender create Mesh node Cube.018
+19:36:50 | INFO: Blender create Mesh node Plane.126
+19:36:50 | INFO: Blender create Mesh node Cube.004
+19:36:50 | INFO: Blender create Mesh node Cube.005
+19:36:50 | INFO: Blender create Mesh node Cube.021
+19:36:50 | INFO: Blender create Mesh node Cube.024
+19:36:50 | INFO: Blender create Mesh node Cube.052
+19:36:50 | INFO: Blender create Mesh node Cube.056
+19:36:50 | INFO: Blender create Mesh node Cube.061
+19:36:50 | INFO: Blender create Mesh node Cube.067
+19:36:50 | INFO: Blender create Mesh node Cube.069
+19:36:50 | INFO: Blender create Mesh node Cube.088
+19:36:50 | INFO: Blender create Mesh node Cube.090
+19:36:50 | INFO: Blender create Mesh node Cube.105
+19:36:50 | INFO: Blender create Mesh node Cube.107
+19:36:50 | INFO: Blender create Mesh node Cube.110
+19:36:50 | INFO: Blender create Mesh node Cube.111
+19:36:50 | INFO: Blender create Mesh node Cube.121
+19:36:50 | INFO: Blender create Mesh node Cube.123
+19:36:50 | INFO: Blender create Mesh node Cube.124
+19:36:50 | INFO: Blender create Mesh node Cube.125
+19:36:50 | INFO: Blender create Mesh node Cube.135
+19:36:50 | INFO: Blender create Mesh node Cube.138
+19:36:50 | INFO: Blender create Mesh node Plane.001
+19:36:50 | INFO: Blender create Mesh node Plane.003
+19:36:50 | INFO: Blender create Mesh node Plane.007
+19:36:50 | INFO: Blender create Mesh node Cube.154
+19:36:50 | INFO: Blender create Mesh node Cube.156
+19:36:50 | INFO: Blender create Mesh node Cube.158
+19:36:50 | INFO: Blender create Mesh node Cube.160
+19:36:50 | INFO: Blender create Mesh node Cube.162
+19:36:50 | INFO: Blender create Mesh node Cube.164
+19:36:50 | INFO: Blender create Mesh node Cube.174
+19:36:50 | INFO: Blender create Mesh node Cube.178
+19:36:50 | INFO: Blender create Mesh node Cube.215
+19:36:50 | INFO: Blender create Mesh node Cube.216
+19:36:50 | INFO: Blender create Mesh node Cube.217
+19:36:50 | INFO: Blender create Mesh node Cube.218
+19:36:50 | INFO: Blender create Mesh node Cube.232
+19:36:50 | INFO: Blender create Mesh node Cube.233
+19:36:50 | INFO: Blender create Mesh node Cube.234
+19:36:50 | INFO: Blender create Mesh node Cube.235
+19:36:50 | INFO: Blender create Mesh node Cube.236
+19:36:50 | INFO: Blender create Mesh node Cube.237
+19:36:50 | INFO: Blender create Mesh node Cube.238
+19:36:50 | INFO: Blender create Mesh node Cube.239
+19:36:50 | INFO: Blender create Mesh node Cube.252
+19:36:50 | INFO: Blender create Mesh node Plane.018
+19:36:50 | INFO: Blender create Mesh node Cube.273
+19:36:50 | INFO: Blender create Mesh node Cube.293
+19:36:50 | INFO: Blender create Mesh node Cube.297
+19:36:50 | INFO: Blender create Mesh node Cube.301
+19:36:50 | INFO: Blender create Mesh node Cube.305
+19:36:51 | INFO: Blender create Mesh node Cube.310
+19:36:51 | INFO: Blender create Mesh node Cube.315
+19:36:51 | INFO: Blender create Mesh node Cube.320
+19:36:51 | INFO: Blender create Mesh node Plane.028
+19:36:51 | INFO: Blender create Mesh node Cube.001
+19:36:51 | INFO: Blender create Mesh node Cube.007
+19:36:51 | INFO: Blender create Mesh node Cube.008
+19:36:51 | INFO: Blender create Mesh node Cube.009
+19:36:51 | INFO: Blender create Mesh node Plane.087
+19:36:51 | INFO: Blender create Mesh node Plane.099
+19:36:51 | INFO: Blender create Mesh node Plane.172
+19:36:51 | INFO: Blender create Mesh node Plane.093
+19:36:51 | INFO: Blender create Mesh node Cube.539
+19:36:51 | INFO: Blender create Mesh node Cube.765
+19:36:51 | INFO: Blender create Mesh node Cube.803
+19:36:51 | INFO: Blender create Mesh node Cube.807
+19:36:51 | INFO: Blender create Mesh node Cube.141
+19:36:51 | INFO: Blender create Mesh node Cube.143
+19:36:51 | INFO: Blender create Mesh node Cube.147
+19:36:51 | INFO: Blender create Mesh node Cube.255
+19:36:51 | INFO: Blender create Mesh node Cube.274
+19:36:51 | INFO: Blender create Mesh node Cube.294
+19:36:51 | INFO: Blender create Mesh node Cube.298
+19:36:51 | INFO: Blender create Mesh node Cube.302
+19:36:51 | INFO: Blender create Mesh node Cube.323
+19:36:51 | INFO: Blender create Mesh node Cube.322
+19:36:51 | INFO: Blender create Mesh node Cube.307
+19:36:51 | INFO: Blender create Mesh node Cube.313
+19:36:51 | INFO: Blender create Mesh node Cube.318
+19:36:51 | INFO: glTF import finished in 0.71s
+PARTS kit_factory: ['cornice02_standard_standard_01 [modular_factory_facade_trim_01]', 'cornice02_end_01 [modular_factory_facade_trim_01]', 'cornice02_end_02 [modular_factory_facade_trim_01]', 'cornice02_standard_corner_small_01 [modular_factory_facade_trim_01]', 'cornice02_standard_corner_large_01 [modular_factory_facade_trim_01]', 'cornice02_standard_corner_large_02 [modular_factory_facade_trim_01]', 'cornice02_standard_corner_small_02 [modular_factory_facade_trim_01]', 'cornice02_pier_corner_01 [modular_factory_facade_trim_01]', 'cornice02_pier_corner_02 [modular_factory_facade_trim_01]', 'cornice02_pier_standard_01 [modular_factory_facade_trim_01]', 'window_centered_medium_03 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_medium_02 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_large_02 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_large_03 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_medium_04 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_large_04 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_tall_large_01 [modular_factory_facade_windows_glass, modular_factory_facade_windows, modular_factory_facade_trim_01]', 'window_tall_small_01 [modular_factory_facade_windows_glass, modular_factory_facade_windows, modular_factory_facade_trim_01]', 'window_centered_small_03 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_small_04 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_small_01 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_medium_01 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_large_01 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_small_02 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_tall_large_05 [modular_factory_facade_trim_01, modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_tall_large_010 [modular_factory_facade_trim_01]', 'window_tall_large_08 [modular_factory_facade_trim_01]', 'window_tall_large_03 [modular_factory_facade_trim_01, modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_tall_large_02 [modular_factory_facade_windows_glass, modular_factory_facade_windows]', 'window_tall_large_04 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_tall_large_06 [modular_factory_facade_trim_01]', 'window_tall_small_05 [modular_factory_facade_trim_01, modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_tall_small_010 [modular_factory_facade_trim_01]', 'window_tall_small_03 [modular_factory_facade_trim_01, modular_factory_facade_windows_glass, modular_factory_facade_windows]', 'window_tall_small_08 [modular_factory_facade_trim_01]', 'window_tall_small_02 [modular_factory_facade_windows_glass, modular_factory_facade_windows]', 'window_tall_small_04 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_tall_small_06 [modular_factory_facade_trim_01]', 'window_centered_double_03 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_double_04 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_double_01 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_centered_double_02 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_offset_small_06 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_offset_small_08 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_offset_small_02 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_offset_small_04 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_offset_small_05 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_offset_small_07 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_offset_small_01 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'window_offset_small_03 [modular_factory_facade_windows, modular_factory_facade_windows_glass]', 'dado_standard_corner_large_01 [modular_factory_facade_garage]', 'dado_end_02 [modular_factory_facade_garage]', 'dado_end_01 [modular_factory_facade_garage]', 'dado_standard_standard_01 [modular_factory_facade_garage]', 'dado_door_centered_large_01 [modular_factory_facade_garage]', 'dado_door_recessed_large_01 [modular_factory_facade_garage]', 'dado_garage_door_01 [modular_factory_facade_garage]', 'dado_garage_centered_01 [modular_factory_facade_garage]', 'dado_garage_door_02 [modular_factory_facade_garage]', 'dado_door_recessed_small_01 [modular_factory_facade_garage]', 'dado_garage_double_01 [modular_factory_facade_garage]', 'dado_door_centered_small_01 [modular_factory_facade_garage]', 'dado_standard_corner_small_01 [modular_factory_facade_garage]', 'dado_standard_corner_large_02 [modular_factory_facade_garage]', 'dado_standard_corner_small_02 [modular_factory_facade_garage]', 'dado_pier_corner_01 [modular_factory_facade_trim_01]', 'dado_pier_corner_02 [modular_factory_facade_trim_01]', 'dado_pier_pedestal_01 [modular_factory_facade_trim_01]', 'cornice03_standard_standard_01 [modular_factory_facade_windows]', 'cornice03_standard_corner_small_01 [modular_factory_facade_windows]', 'cornice03_standard_corner_large_01 [modular_factory_facade_windows]', 'cornice03_standard_corner_large_02 [modular_factory_facade_windows]', 'cornice03_standard_corner_small_02 [modular_factory_facade_windows]', 'base_standard_corner_large_01 [modular_factory_facade_trim_01]', 'base_end_02 [modular_factory_facade_trim_01]', 'base_standard_standard_01 [modular_factory_facade_trim_01]', 'base_end_01 [modular_factory_facade_trim_01]', 'base_standard_corner_small_01 [modular_factory_facade_trim_01]', 'base_standard_corner_large_02 [modular_factory_facade_trim_01]', 'base_standard_corner_small_02 [modular_factory_facade_trim_01]', 'cornice01_standard_standard_01 [modular_factory_facade_trim_01]', 'cornice01_standard_corner_large_01 [modular_factory_facade_trim_01]', 'cornice01_standard_corner_small_02 [modular_factory_facade_trim_01]', 'cornice01_pier_standard_01 [modular_factory_facade_trim_01]', 'cornice01_pier_corner_02 [modular_factory_facade_trim_01]', 'cornice01_end_01 [modular_factory_facade_trim_01]', 'cornice01_end_02 [modular_factory_facade_trim_01]', 'cornice01_pier_corner_01 [modular_factory_facade_trim_01]', 'cornice01_standard_corner_large_02 [modular_factory_facade_trim_01]', 'cornice01_standard_corner_small_01 [modular_factory_facade_trim_01]', 'crown_standard_standard_01 [modular_factory_facade_trim_01]', 'crown_end_01 [modular_factory_facade_trim_01]', 'crown_end_02 [modular_factory_facade_trim_01]', 'crown_standard_corner_small_01 [modular_factory_facade_trim_01]', 'crown_standard_corner_large_01 [modular_factory_facade_trim_01]', 'crown_standard_corner_large_02 [modular_factory_facade_trim_01]', 'crown_standard_corner_small_02 [modular_factory_facade_trim_01]', 'crown_pier_corner_01 [modular_factory_facade_trim_01]', 'crown_pier_corner_02 [modular_factory_facade_trim_01]', 'crown_pier_pedestal_01 [modular_factory_facade_trim_01]', 'wall_standard_standard_01 [modular_factory_facade_brick]', 'wall_door_centered_large_01 [modular_factory_facade_brick]', 'wall_window_tall_large_05 [modular_factory_facade_brick]', 'wall_window_centered_large_01 [modular_factory_facade_brick]', 'wall_window_centered_medium_01 [modular_factory_facade_brick]', 'wall_window_centered_large_02 [modular_factory_facade_brick]', 'wall_window_centered_medium_02 [modular_factory_facade_brick]', 'wall_window_centered_small_02 [modular_factory_facade_brick]', 'wall_window_centered_small_01 [modular_factory_facade_brick]', 'wall_door_recessed_small_01 [modular_factory_facade_brick]', 'wall_door_centered_small_01 [modular_factory_facade_brick]', 'wall_door_recessed_large_01 [modular_factory_facade_brick]', 'wall_window_centered_large_05 [modular_factory_facade_brick]', 'wall_window_centered_medium_05 [modular_factory_facade_brick]', 'wall_window_tall_large_06 [modular_factory_facade_brick]', 'wall_window_tall_large_010 [modular_factory_facade_brick]', 'wall_window_tall_large_08 [modular_factory_facade_brick]', 'wall_window_tall_large_07 [modular_factory_facade_brick]', 'wall_window_tall_large_01 [modular_factory_facade_brick]', 'wall_window_tall_large_03 [modular_factory_facade_brick]', 'wall_window_tall_large_02 [modular_factory_facade_brick]', 'wall_window_tall_large_04 [modular_factory_facade_brick]', 'wall_window_tall_large_09 [modular_factory_facade_brick]', 'wall_window_tall_small_05 [modular_factory_facade_brick]', 'wall_window_tall_small_010 [modular_factory_facade_brick]', 'wall_window_tall_small_03 [modular_factory_facade_brick]', 'wall_window_tall_small_08 [modular_factory_facade_brick]', 'wall_window_tall_small_06 [modular_factory_facade_brick]', 'wall_window_tall_small_01 [modular_factory_facade_brick]', 'wall_window_tall_small_02 [modular_factory_facade_brick]', 'wall_window_tall_small_07 [modular_factory_facade_brick]', 'wall_window_tall_small_04 [modular_factory_facade_brick]', 'wall_window_tall_small_09 [modular_factory_facade_brick]', 'wall_door_garage_door_02 [modular_factory_facade_brick]', 'wall_door_garage_door_01 [modular_factory_facade_brick]', 'wall_door_garage_centered_01 [modular_factory_facade_brick]', 'wall_window_centered_medium_03 [modular_factory_facade_brick]', 'wall_window_centered_large_03 [modular_factory_facade_brick]', 'wall_window_centered_medium_04 [modular_factory_facade_brick]', 'wall_window_centered_large_04 [modular_factory_facade_brick]', 'wall_window_centered_medium_06 [modular_factory_facade_brick]', 'wall_window_centered_large_06 [modular_factory_facade_brick]', 'wall_window_centered_small_04 [modular_factory_facade_brick]', 'wall_window_centered_small_03 [modular_factory_facade_brick]', 'wall_window_centered_double_02 [modular_factory_facade_brick]', 'wall_window_centered_double_01 [modular_factory_facade_brick]', 'wall_window_centered_double_04 [modular_factory_facade_brick]', 'wall_window_centered_double_03 [modular_factory_facade_brick]', 'wall_window_offset_small_02 [modular_factory_facade_brick]', 'wall_window_offset_small_04 [modular_factory_facade_brick]', 'wall_window_offset_small_06 [modular_factory_facade_brick]', 'wall_window_offset_small_08 [modular_factory_facade_brick]', 'wall_window_offset_small_03 [modular_factory_facade_brick]', 'wall_window_offset_small_01 [modular_factory_facade_brick]', 'wall_window_offset_small_07 [modular_factory_facade_brick]', 'wall_window_offset_small_05 [modular_factory_facade_brick]', 'wall_door_centered_small_02 [modular_factory_facade_brick]', 'wall_door_garage_double_01 [modular_factory_facade_brick]', 'wall_door_window_small_01 [modular_factory_facade_brick]', 'wall_door_window_small_03 [modular_factory_facade_brick]', 'wall_door_window_small_05 [modular_factory_facade_brick]', 'wall_door_window_small_07 [modular_factory_facade_brick]', 'wall_door_window_small_04 [modular_factory_facade_brick]', 'wall_door_window_small_06 [modular_factory_facade_brick]', 'wall_door_window_small_08 [modular_factory_facade_brick]', 'wall_door_window_small_02 [modular_factory_facade_brick]', 'wall_door_recessed_small_02 [modular_factory_facade_brick]', 'wall_standard_corner_large_01 [modular_factory_facade_brick]', 'wall_standard_corner_large_02 [modular_factory_facade_brick]', 'wall_standard_corner_small_01 [modular_factory_facade_brick]', 'wall_standard_corner_small_02 [modular_factory_facade_brick]', 'wall_pier_corner_01 [modular_factory_facade_brick]', 'wall_pier_corner_02 [modular_factory_facade_brick]', 'wall_pier_standard_01 [modular_factory_facade_brick]', 'door_recessed_large_01 [modular_factory_facade_garage, modular_factory_facade_brick_doors, modular_factory_facade_windows]', 'door_centered_large_01 [modular_factory_facade_brick_doors, modular_factory_facade_windows]', 'door_recessed_small_01 [modular_factory_facade_windows, modular_factory_facade_garage, modular_factory_facade_brick_doors]', 'door_centered_small_01 [modular_factory_facade_windows, modular_factory_facade_brick_doors]', 'door_centered_small_02 [modular_factory_facade_windows, modular_factory_facade_brick_doors]', 'door_garage_door_02 [modular_factory_facade_windows, modular_factory_facade_garage, modular_factory_facade_brick_doors]', 'door_garage_door_01 [modular_factory_facade_windows, modular_factory_facade_garage, modular_factory_facade_brick_doors]', 'door_garage_centered_01 [modular_factory_facade_windows, modular_factory_facade_garage]', 'door_garage_double_01 [modular_factory_facade_windows, modular_factory_facade_garage]', 'door_window_small_01 [modular_factory_facade_windows, modular_factory_facade_brick_doors, modular_factory_facade_windows_glass]', 'door_window_small_03 [modular_factory_facade_windows, modular_factory_facade_brick_doors, modular_factory_facade_windows_glass]', 'door_window_small_05 [modular_factory_facade_windows, modular_factory_facade_brick_doors, modular_factory_facade_windows_glass]', 'door_window_small_07 [modular_factory_facade_windows, modular_factory_facade_brick_doors, modular_factory_facade_windows_glass]', 'door_recessed_small_02 [modular_factory_facade_windows, modular_factory_facade_garage, modular_factory_facade_brick_doors]', 'door_window_small_02 [modular_factory_facade_windows, modular_factory_facade_windows_glass, modular_factory_facade_brick_doors]', 'door_window_small_04 [modular_factory_facade_windows, modular_factory_facade_windows_glass, modular_factory_facade_brick_doors]', 'door_window_small_06 [modular_factory_facade_windows, modular_factory_facade_windows_glass, modular_factory_facade_brick_doors]', 'door_window_small_08 [modular_factory_facade_windows, modular_factory_facade_windows_glass, modular_factory_facade_brick_doors]']
+  PART kit_factory/cornice02_standard_standard_01: 28 tris, from (-20.00, -0.06, 5.00) to (-17.00, 0.12, 5.16)
+  PART kit_factory/cornice02_end_01: 68 tris, from (-30.27, -0.06, 5.00) to (-30.10, 0.20, 5.16)
+  PART kit_factory/cornice02_end_02: 68 tris, from (-29.90, -0.06, 5.00) to (-29.73, 0.20, 5.16)
+  PART kit_factory/cornice02_standard_corner_small_01: 70 tris, from (-27.06, -0.06, 5.00) to (-25.00, 2.00, 5.16)
+  PART kit_factory/cornice02_standard_corner_large_01: 70 tris, from (-24.06, -0.06, 5.00) to (-21.00, 3.00, 5.16)
+  PART kit_factory/cornice02_standard_corner_large_02: 70 tris, from (-24.00, 2.00, 5.00) to (-20.88, 5.12, 5.16)
+  PART kit_factory/cornice02_standard_corner_small_02: 70 tris, from (-27.00, 3.00, 5.00) to (-24.88, 5.12, 5.16)
+  PART kit_factory/cornice02_pier_corner_01: 504 tris, from (-29.11, -0.11, 4.98) to (-28.75, 0.25, 5.18)
+  PART kit_factory/cornice02_pier_corner_02: 372 tris, from (-29.31, 0.59, 4.98) to (-28.90, 1.00, 5.18)
+  PART kit_factory/cornice02_pier_standard_01: 308 tris, from (-28.18, -0.11, 4.98) to (-27.82, 0.10, 5.18)
+  PART kit_factory/window_centered_medium_03: 494 tris, from (4.72, -0.03, 13.34) to (6.28, 0.19, 14.35)
+  PART kit_factory/window_centered_medium_02: 682 tris, from (4.80, -0.03, 8.48) to (6.20, 0.19, 10.10)
+  PART kit_factory/window_centered_large_02: 947 tris, from (0.45, -0.03, 8.48) to (2.55, 0.19, 10.10)
+  PART kit_factory/window_centered_large_03: 638 tris, from (0.39, -0.03, 13.34) to (2.61, 0.19, 14.35)
+  PART kit_factory/window_centered_medium_04: 454 tris, from (4.80, -0.03, 17.22) to (6.20, 0.19, 18.10)
+  PART kit_factory/window_centered_large_04: 605 tris, from (0.45, -0.03, 17.22) to (2.55, 0.19, 18.10)
+  PART kit_factory/window_tall_large_01: 1272 tris, from (-11.92, -0.07, 4.98) to (-9.08, 0.20, 7.00)
+  PART kit_factory/window_tall_small_01: 764 tris, from (-3.52, -0.07, 4.98) to (-1.48, 0.20, 7.00)
+  PART kit_factory/window_centered_small_03: 380 tris, from (9.04, -0.03, 13.34) to (9.95, 0.19, 14.35)
+  PART kit_factory/window_centered_small_04: 316 tris, from (9.04, -0.03, 17.70) to (9.95, 0.19, 18.35)
+  PART kit_factory/window_centered_small_01: 524 tris, from (9.04, -0.03, 4.59) to (9.95, 0.19, 6.33)
+  PART kit_factory/window_centered_medium_01: 734 tris, from (4.72, -0.03, 4.59) to (6.28, 0.19, 6.33)
+  PART kit_factory/window_centered_large_01: 1022 tris, from (0.39, -0.03, 4.59) to (2.61, 0.19, 6.33)
+  PART kit_factory/window_centered_small_02: 452 tris, from (9.04, -0.03, 8.96) to (9.95, 0.19, 10.33)
+  PART kit_factory/window_tall_large_05: 5775 tris, from (-12.00, 0.08, 20.00) to (-9.00, 0.25, 22.62)
+  PART kit_factory/window_tall_large_010: 90 tris, from (-16.00, 0.08, 20.00) to (-13.00, 0.25, 20.75)
+  PART kit_factory/window_tall_large_08: 90 tris, from (-16.00, 0.08, 12.00) to (-13.00, 0.25, 12.75)
+  PART kit_factory/window_tall_large_03: 6634 tris, from (-12.00, 0.08, 12.00) to (-9.00, 0.25, 15.00)
+  PART kit_factory/window_tall_large_02: 1632 tris, from (-11.50, 0.12, 8.00) to (-9.50, 0.19, 11.00)
+  PART kit_factory/window_tall_large_04: 1557 tris, from (-11.50, 0.12, 16.00) to (-9.50, 0.19, 18.62)
+  PART kit_factory/window_tall_large_06: 248 tris, from (-15.92, -0.07, 4.98) to (-13.08, 0.20, 5.13)
+  PART kit_factory/window_tall_small_05: 788 tris, from (-3.50, 0.08, 20.00) to (-1.50, 0.25, 22.62)
+  PART kit_factory/window_tall_small_010: 58 tris, from (-7.50, 0.08, 20.00) to (-5.50, 0.25, 20.75)
+  PART kit_factory/window_tall_small_03: 842 tris, from (-3.50, 0.08, 12.00) to (-1.50, 0.25, 15.00)
+  PART kit_factory/window_tall_small_08: 58 tris, from (-7.50, 0.08, 12.00) to (-5.50, 0.25, 12.75)
+  PART kit_factory/window_tall_small_02: 1024 tris, from (-3.17, 0.12, 8.00) to (-1.83, 0.19, 11.00)
+  PART kit_factory/window_tall_small_04: 1002 tris, from (-3.17, 0.12, 16.00) to (-1.83, 0.19, 18.62)
+  PART kit_factory/window_tall_small_06: 116 tris, from (-7.52, -0.07, 4.98) to (-5.48, 0.20, 5.13)
+  PART kit_factory/window_centered_double_03: 760 tris, from (12.29, -0.03, 13.34) to (14.70, 0.19, 14.35)
+  PART kit_factory/window_centered_double_04: 632 tris, from (12.29, -0.03, 17.70) to (14.70, 0.19, 18.35)
+  PART kit_factory/window_centered_double_01: 1048 tris, from (12.29, -0.03, 4.59) to (14.70, 0.19, 6.33)
+  PART kit_factory/window_centered_double_02: 904 tris, from (12.29, -0.03, 8.96) to (14.70, 0.19, 10.33)
+  PART kit_factory/window_offset_small_06: 380 tris, from (16.29, 1.97, 13.34) to (17.20, 2.19, 14.35)
+  PART kit_factory/window_offset_small_08: 316 tris, from (16.29, 1.97, 17.70) to (17.20, 2.19, 18.35)
+  PART kit_factory/window_offset_small_02: 524 tris, from (16.29, 1.97, 4.59) to (17.20, 2.19, 6.33)
+  PART kit_factory/window_offset_small_04: 452 tris, from (16.29, 1.97, 8.96) to (17.20, 2.19, 10.33)
+  PART kit_factory/window_offset_small_05: 380 tris, from (17.79, -0.03, 13.34) to (18.70, 0.19, 14.35)
+  PART kit_factory/window_offset_small_07: 316 tris, from (17.79, -0.03, 17.70) to (18.70, 0.19, 18.35)
+  PART kit_factory/window_offset_small_01: 524 tris, from (17.79, -0.03, 4.59) to (18.70, 0.19, 6.33)
+  PART kit_factory/window_offset_small_03: 452 tris, from (17.79, -0.03, 8.96) to (18.70, 0.19, 10.33)
+  PART kit_factory/dado_standard_corner_large_01: 30 tris, from (-24.10, -0.10, -1.00) to (-21.00, 3.00, -0.45)
+  PART kit_factory/dado_end_02: 23 tris, from (-29.90, -0.10, -1.00) to (-29.80, 0.36, -0.45)
+  PART kit_factory/dado_end_01: 23 tris, from (-30.20, -0.10, -1.00) to (-30.10, 0.36, -0.45)
+  PART kit_factory/dado_standard_standard_01: 6 tris, from (-20.00, -0.10, -1.00) to (-17.00, 0.00, -0.45)
+  PART kit_factory/dado_door_centered_large_01: 58 tris, from (16.00, -0.10, -1.00) to (19.00, 0.36, -0.45)
+  PART kit_factory/dado_door_recessed_large_01: 46 tris, from (8.00, -0.10, -1.00) to (11.00, 0.36, -0.45)
+  PART kit_factory/dado_garage_door_01: 92 tris, from (1.00, -0.10, -1.00) to (7.00, 0.36, -0.45)
+  PART kit_factory/dado_garage_centered_01: 114 tris, from (-16.00, -0.10, -1.00) to (-10.00, 0.36, -0.45)
+  PART kit_factory/dado_garage_door_02: 92 tris, from (1.00, 1.90, -1.00) to (7.00, 2.36, -0.45)
+  PART kit_factory/dado_door_recessed_small_01: 102 tris, from (12.00, -0.10, -1.00) to (15.00, 0.36, -0.45)
+  PART kit_factory/dado_garage_double_01: 192 tris, from (-9.00, -0.10, -1.00) to (-0.00, 0.36, -0.45)
+  PART kit_factory/dado_door_centered_small_01: 102 tris, from (20.00, -0.10, -1.00) to (23.00, 0.36, -0.45)
+  PART kit_factory/dado_standard_corner_small_01: 30 tris, from (-27.10, -0.10, -1.00) to (-25.00, 2.00, -0.45)
+  PART kit_factory/dado_standard_corner_large_02: 30 tris, from (-24.00, 2.00, -1.00) to (-21.00, 5.00, -0.45)
+  PART kit_factory/dado_standard_corner_small_02: 30 tris, from (-27.00, 3.00, -1.00) to (-25.00, 5.00, -0.45)
+  PART kit_factory/dado_pier_corner_01: 222 tris, from (-29.13, -0.13, -1.00) to (-28.73, 0.27, -0.25)
+  PART kit_factory/dado_pier_corner_02: 209 tris, from (-29.33, 0.57, -1.00) to (-28.90, 1.00, -0.25)
+  PART kit_factory/dado_pier_pedestal_01: 134 tris, from (-28.20, -0.13, -1.00) to (-27.80, 0.10, -0.25)
+  PART kit_factory/cornice03_standard_standard_01: 144 tris, from (-20.00, -0.03, 3.98) to (-17.00, 0.15, 4.10)
+  PART kit_factory/cornice03_standard_corner_small_01: 198 tris, from (-27.03, -0.03, 3.98) to (-25.00, 2.00, 4.10)
+  PART kit_factory/cornice03_standard_corner_large_01: 198 tris, from (-24.03, -0.03, 3.98) to (-21.00, 3.00, 4.10)
+  PART kit_factory/cornice03_standard_corner_large_02: 198 tris, from (-24.00, 2.00, 3.98) to (-20.82, 5.15, 4.10)
+  PART kit_factory/cornice03_standard_corner_small_02: 198 tris, from (-27.00, 3.00, 3.98) to (-24.82, 5.15, 4.10)
+  PART kit_factory/base_standard_corner_large_01: 40 tris, from (-24.20, -0.20, -2.00) to (-21.00, 3.00, -1.25)
+  PART kit_factory/base_end_02: 38 tris, from (-29.90, -0.20, -2.00) to (-29.70, 0.00, -1.25)
+  PART kit_factory/base_standard_standard_01: 8 tris, from (-20.00, -0.20, -2.00) to (-17.00, 0.00, -1.25)
+  PART kit_factory/base_end_01: 38 tris, from (-30.30, -0.20, -2.00) to (-30.10, 0.00, -1.25)
+  PART kit_factory/base_standard_corner_small_01: 40 tris, from (-27.20, -0.20, -2.00) to (-25.00, 2.00, -1.25)
+  PART kit_factory/base_standard_corner_large_02: 40 tris, from (-24.00, 2.00, -2.00) to (-21.00, 5.00, -1.25)
+  PART kit_factory/base_standard_corner_small_02: 40 tris, from (-27.00, 3.00, -2.00) to (-25.00, 5.00, -1.25)
+  PART kit_factory/cornice01_standard_standard_01: 48 tris, from (-20.00, -0.07, 6.00) to (-17.00, 0.10, 6.15)
+  PART kit_factory/cornice01_standard_corner_large_01: 144 tris, from (-24.07, -0.07, 6.00) to (-21.00, 3.00, 6.15)
+  PART kit_factory/cornice01_standard_corner_small_02: 144 tris, from (-27.00, 3.00, 6.00) to (-24.90, 5.10, 6.15)
+  PART kit_factory/cornice01_pier_standard_01: 188 tris, from (-28.22, -0.15, 6.00) to (-27.78, 0.02, 6.15)
+  PART kit_factory/cornice01_pier_corner_02: 146 tris, from (-29.35, 0.55, 6.00) to (-28.98, 0.92, 6.14)
+  PART kit_factory/cornice01_end_01: 94 tris, from (-30.32, -0.07, 6.00) to (-30.10, 0.10, 6.15)
+  PART kit_factory/cornice01_end_02: 94 tris, from (-29.90, -0.07, 6.00) to (-29.68, 0.10, 6.15)
+  PART kit_factory/cornice01_pier_corner_01: 284 tris, from (-29.15, -0.15, 6.00) to (-28.71, 0.29, 6.15)
+  PART kit_factory/cornice01_standard_corner_large_02: 144 tris, from (-24.00, 2.00, 6.00) to (-20.90, 5.10, 6.15)
+  PART kit_factory/cornice01_standard_corner_small_01: 144 tris, from (-27.07, -0.07, 6.00) to (-25.00, 2.00, 6.15)
+  PART kit_factory/crown_standard_standard_01: 32 tris, from (-20.00, -0.13, 7.00) to (-17.00, 0.00, 7.32)
+  PART kit_factory/crown_end_01: 160 tris, from (-30.33, -0.13, 7.00) to (-30.10, 0.20, 7.32)
+  PART kit_factory/crown_end_02: 160 tris, from (-29.90, -0.13, 7.00) to (-29.67, 0.20, 7.32)
+  PART kit_factory/crown_standard_corner_small_01: 160 tris, from (-27.13, -0.13, 7.00) to (-25.00, 2.00, 7.32)
+  PART kit_factory/crown_standard_corner_large_01: 160 tris, from (-24.13, -0.13, 7.00) to (-21.00, 3.00, 7.32)
+  PART kit_factory/crown_standard_corner_large_02: 160 tris, from (-24.00, 2.00, 7.00) to (-21.00, 5.00, 7.32)
+  PART kit_factory/crown_standard_corner_small_02: 160 tris, from (-27.00, 3.00, 7.00) to (-25.00, 5.00, 7.32)
+  PART kit_factory/crown_pier_corner_01: 537 tris, from (-29.21, -0.21, 7.00) to (-28.65, 0.35, 7.32)
+  PART kit_factory/crown_pier_corner_02: 405 tris, from (-29.41, 0.49, 7.00) to (-29.00, 0.90, 7.32)
+  PART kit_factory/crown_pier_pedestal_01: 310 tris, from (-28.28, -0.21, 7.00) to (-27.72, 0.00, 7.32)
+  PART kit_factory/wall_standard_standard_01: 1152 tris, from (-20.00, 0.00, 0.00) to (-17.00, 0.00, 3.00)
+  PART kit_factory/wall_door_centered_large_01: 744 tris, from (16.00, 0.00, 0.00) to (19.00, 0.00, 3.00)
+  PART kit_factory/wall_window_tall_large_05: 1924 tris, from (-12.00, -0.02, 20.00) to (-9.00, 0.29, 23.00)
+  PART kit_factory/wall_window_centered_large_01: 1256 tris, from (-0.00, 0.00, 4.00) to (3.00, 0.20, 7.00)
+  PART kit_factory/wall_window_centered_medium_01: 1316 tris, from (4.00, 0.00, 4.00) to (7.00, 0.20, 7.00)
+  PART kit_factory/wall_window_centered_large_02: 1540 tris, from (-0.00, -0.02, 8.00) to (3.00, 0.23, 11.00)
+  PART kit_factory/wall_window_centered_medium_02: 1584 tris, from (4.00, -0.02, 8.00) to (7.00, 0.23, 11.00)
+  PART kit_factory/wall_window_centered_small_02: 1344 tris, from (8.00, 0.00, 8.00) to (11.00, 0.20, 11.00)
+  PART kit_factory/wall_window_centered_small_01: 1356 tris, from (8.00, 0.00, 4.00) to (11.00, 0.20, 7.00)
+  PART kit_factory/wall_door_recessed_small_01: 1504 tris, from (12.00, -0.00, -0.00) to (15.00, 0.26, 3.00)
+  PART kit_factory/wall_door_centered_small_01: 864 tris, from (20.00, 0.00, -0.00) to (23.00, 0.00, 3.00)
+  PART kit_factory/wall_door_recessed_large_01: 1480 tris, from (8.00, 0.00, -0.00) to (11.00, 0.26, 3.00)
+  PART kit_factory/wall_window_centered_large_05: 2044 tris, from (-0.00, -0.02, 20.00) to (3.00, 0.23, 23.00)
+  PART kit_factory/wall_window_centered_medium_05: 1920 tris, from (4.00, -0.02, 20.00) to (7.00, 0.23, 23.00)
+  PART kit_factory/wall_window_tall_large_06: 2000 tris, from (-16.00, -0.00, 4.00) to (-13.00, 0.17, 7.00)
+  PART kit_factory/wall_window_tall_large_010: 2500 tris, from (-16.00, -0.02, 20.00) to (-13.00, 0.29, 23.00)
+  PART kit_factory/wall_window_tall_large_08: 1800 tris, from (-16.00, 0.00, 12.00) to (-13.00, 0.17, 15.00)
+  PART kit_factory/wall_window_tall_large_07: 2016 tris, from (-16.00, 0.00, 8.00) to (-13.00, 0.17, 11.00)
+  PART kit_factory/wall_window_tall_large_01: 1352 tris, from (-12.00, -0.00, 4.00) to (-9.00, 0.17, 7.00)
+  PART kit_factory/wall_window_tall_large_03: 1152 tris, from (-12.00, 0.00, 12.00) to (-9.00, 0.17, 15.00)
+  PART kit_factory/wall_window_tall_large_02: 1152 tris, from (-12.00, 0.00, 8.00) to (-9.00, 0.17, 11.00)
+  PART kit_factory/wall_window_tall_large_04: 1924 tris, from (-12.00, -0.02, 16.00) to (-9.00, 0.29, 19.00)
+  PART kit_factory/wall_window_tall_large_09: 2716 tris, from (-16.00, -0.02, 16.00) to (-13.00, 0.29, 19.00)
+  PART kit_factory/wall_window_tall_small_05: 2092 tris, from (-4.00, -0.02, 20.00) to (-1.00, 0.29, 23.00)
+  PART kit_factory/wall_window_tall_small_010: 2476 tris, from (-8.00, -0.02, 20.00) to (-5.00, 0.29, 23.00)
+  PART kit_factory/wall_window_tall_small_03: 1440 tris, from (-4.00, 0.00, 12.00) to (-1.00, 0.17, 15.00)
+  PART kit_factory/wall_window_tall_small_08: 1872 tris, from (-8.00, 0.00, 12.00) to (-5.00, 0.17, 15.00)
+  PART kit_factory/wall_window_tall_small_06: 1916 tris, from (-8.00, -0.00, 4.00) to (-5.00, 0.17, 7.00)
+  PART kit_factory/wall_window_tall_small_01: 1484 tris, from (-4.00, -0.00, 4.00) to (-1.00, 0.17, 7.00)
+  PART kit_factory/wall_window_tall_small_02: 1440 tris, from (-4.00, -0.00, 8.00) to (-1.00, 0.17, 11.00)
+  PART kit_factory/wall_window_tall_small_07: 2016 tris, from (-8.00, -0.00, 8.00) to (-5.00, 0.17, 11.00)
+  PART kit_factory/wall_window_tall_small_04: 2092 tris, from (-4.00, -0.02, 16.00) to (-1.00, 0.29, 19.00)
+  PART kit_factory/wall_window_tall_small_09: 2620 tris, from (-8.00, -0.02, 16.00) to (-5.00, 0.29, 19.00)
+  PART kit_factory/wall_door_garage_door_02: 2344 tris, from (1.00, 2.00, -0.00) to (7.00, 2.26, 3.00)
+  PART kit_factory/wall_door_garage_door_01: 2344 tris, from (1.00, -0.00, -0.00) to (7.00, 0.26, 3.00)
+  PART kit_factory/wall_door_garage_centered_01: 1992 tris, from (-16.00, -0.00, -0.00) to (-10.00, 0.26, 3.00)
+  PART kit_factory/wall_window_centered_medium_03: 1340 tris, from (4.00, -0.00, 12.00) to (7.00, 0.20, 15.00)
+  PART kit_factory/wall_window_centered_large_03: 1352 tris, from (0.00, -0.00, 12.00) to (3.00, 0.20, 15.00)
+  PART kit_factory/wall_window_centered_medium_04: 1572 tris, from (4.00, -0.02, 16.00) to (7.00, 0.23, 19.00)
+  PART kit_factory/wall_window_centered_large_04: 1596 tris, from (-0.00, -0.02, 16.00) to (3.00, 0.23, 19.00)
+  PART kit_factory/wall_window_centered_medium_06: 1764 tris, from (4.00, -0.02, 24.00) to (7.00, 0.23, 27.00)
+  PART kit_factory/wall_window_centered_large_06: 1884 tris, from (-0.00, -0.02, 24.00) to (3.00, 0.23, 27.00)
+  PART kit_factory/wall_window_centered_small_04: 1320 tris, from (8.00, -0.00, 16.00) to (11.00, 0.20, 19.00)
+  PART kit_factory/wall_window_centered_small_03: 1332 tris, from (8.00, -0.00, 12.00) to (11.00, 0.20, 15.00)
+  PART kit_factory/wall_window_centered_double_02: 1536 tris, from (12.00, 0.00, 8.00) to (15.00, 0.20, 11.00)
+  PART kit_factory/wall_window_centered_double_01: 1560 tris, from (12.00, 0.00, 4.00) to (15.00, 0.20, 7.00)
+  PART kit_factory/wall_window_centered_double_04: 1488 tris, from (12.00, -0.00, 16.00) to (15.00, 0.20, 19.00)
+  PART kit_factory/wall_window_centered_double_03: 1509 tris, from (12.00, -0.00, 12.00) to (15.00, 0.20, 15.00)
+  PART kit_factory/wall_window_offset_small_02: 1356 tris, from (16.00, 2.00, 4.00) to (19.00, 2.20, 7.00)
+  PART kit_factory/wall_window_offset_small_04: 1344 tris, from (16.00, 2.00, 8.00) to (19.00, 2.20, 11.00)
+  PART kit_factory/wall_window_offset_small_06: 1332 tris, from (16.00, 2.00, 12.00) to (19.00, 2.20, 15.00)
+  PART kit_factory/wall_window_offset_small_08: 1320 tris, from (16.00, 2.00, 16.00) to (19.00, 2.20, 19.00)
+  PART kit_factory/wall_window_offset_small_03: 1344 tris, from (16.00, 0.00, 8.00) to (19.00, 0.20, 11.00)
+  PART kit_factory/wall_window_offset_small_01: 1356 tris, from (16.00, 0.00, 4.00) to (19.00, 0.20, 7.00)
+  PART kit_factory/wall_window_offset_small_07: 1320 tris, from (16.00, -0.00, 16.00) to (19.00, 0.20, 19.00)
+  PART kit_factory/wall_window_offset_small_05: 1332 tris, from (16.00, -0.00, 12.00) to (19.00, 0.20, 15.00)
+  PART kit_factory/wall_door_centered_small_02: 864 tris, from (20.00, 2.00, -0.00) to (23.00, 2.00, 3.00)
+  PART kit_factory/wall_door_garage_double_01: 2832 tris, from (-9.00, -0.00, -0.00) to (-0.00, 0.26, 3.00)
+  PART kit_factory/wall_door_window_small_01: 1068 tris, from (20.00, -0.00, 4.00) to (23.00, 0.20, 7.00)
+  PART kit_factory/wall_door_window_small_03: 1056 tris, from (20.00, -0.00, 8.00) to (23.00, 0.20, 11.00)
+  PART kit_factory/wall_door_window_small_05: 1044 tris, from (20.00, -0.00, 12.00) to (23.00, 0.20, 15.00)
+  PART kit_factory/wall_door_window_small_07: 1032 tris, from (20.00, -0.00, 16.00) to (23.00, 0.20, 19.00)
+  PART kit_factory/wall_door_window_small_04: 1056 tris, from (20.00, 2.00, 8.00) to (23.00, 2.20, 11.00)
+  PART kit_factory/wall_door_window_small_06: 1044 tris, from (20.00, 2.00, 12.00) to (23.00, 2.20, 15.00)
+  PART kit_factory/wall_door_window_small_08: 1032 tris, from (20.00, 2.00, 16.00) to (23.00, 2.20, 19.00)
+  PART kit_factory/wall_door_window_small_02: 1068 tris, from (20.00, 2.00, 4.00) to (23.00, 2.20, 7.00)
+  PART kit_factory/wall_door_recessed_small_02: 1504 tris, from (12.00, 2.00, -0.00) to (15.00, 2.26, 3.00)
+  PART kit_factory/wall_standard_corner_large_01: 2400 tris, from (-24.00, 0.00, 0.00) to (-21.00, 3.00, 3.00)
+  PART kit_factory/wall_standard_corner_large_02: 2400 tris, from (-24.00, 2.00, 0.00) to (-21.00, 5.00, 3.00)
+  PART kit_factory/wall_standard_corner_small_01: 1632 tris, from (-27.00, 0.00, 0.00) to (-25.00, 2.00, 3.00)
+  PART kit_factory/wall_standard_corner_small_02: 1632 tris, from (-27.00, 3.00, 0.00) to (-25.00, 5.00, 3.00)
+  PART kit_factory/wall_pier_corner_01: 576 tris, from (-29.08, -0.08, 0.00) to (-28.78, 0.22, 3.00)
+  PART kit_factory/wall_pier_corner_02: 480 tris, from (-29.28, 0.62, 0.00) to (-29.00, 0.90, 3.00)
+  PART kit_factory/wall_pier_standard_01: 384 tris, from (-28.15, -0.08, 0.00) to (-27.85, 0.00, 3.00)
+  PART kit_factory/door_recessed_large_01: 806 tris, from (8.34, -0.03, 0.00) to (10.66, 0.50, 2.74)
+  PART kit_factory/door_centered_large_01: 668 tris, from (16.60, -0.03, 0.00) to (18.40, 0.21, 2.33)
+  PART kit_factory/door_recessed_small_01: 846 tris, from (12.84, -0.03, 0.00) to (14.16, 0.50, 2.74)
+  PART kit_factory/door_centered_small_01: 708 tris, from (20.87, -0.03, 0.00) to (22.13, 0.21, 2.33)
+  PART kit_factory/door_centered_small_02: 574 tris, from (20.87, 1.97, 0.00) to (22.13, 2.21, 2.33)
+  PART kit_factory/door_garage_door_02: 1314 tris, from (1.34, 1.97, 0.00) to (6.66, 2.50, 2.74)
+  PART kit_factory/door_garage_door_01: 1314 tris, from (1.34, -0.03, 0.00) to (6.66, 0.50, 2.74)
+  PART kit_factory/door_garage_centered_01: 468 tris, from (-14.66, -0.03, 0.00) to (-11.34, 0.50, 2.74)
+  PART kit_factory/door_garage_double_01: 936 tris, from (-8.16, -0.03, 0.00) to (-0.84, 0.50, 2.74)
+  PART kit_factory/door_window_small_01: 1098 tris, from (20.29, -0.03, 4.00) to (22.88, 0.21, 6.33)
+  PART kit_factory/door_window_small_03: 1026 tris, from (20.29, -0.03, 8.00) to (22.88, 0.21, 10.33)
+  PART kit_factory/door_window_small_05: 954 tris, from (20.29, -0.03, 12.00) to (22.88, 0.21, 14.35)
+  PART kit_factory/door_window_small_07: 890 tris, from (20.29, -0.03, 16.00) to (22.88, 0.21, 18.35)
+  PART kit_factory/door_recessed_small_02: 712 tris, from (12.84, 1.97, 0.00) to (14.16, 2.50, 2.74)
+  PART kit_factory/door_window_small_02: 1098 tris, from (20.12, 1.97, 4.00) to (22.70, 2.21, 6.33)
+  PART kit_factory/door_window_small_04: 1026 tris, from (20.12, 1.97, 8.00) to (22.70, 2.21, 10.33)
+  PART kit_factory/door_window_small_06: 954 tris, from (20.12, 1.97, 12.00) to (22.70, 2.21, 14.35)
+  PART kit_factory/door_window_small_08: 890 tris, from (20.12, 1.97, 16.00) to (22.70, 2.21, 18.35)
+19:36:51 | INFO: Data are loaded, start creating Blender stuff
+19:36:51 | INFO: Blender create Mesh node Cube.118
+19:36:51 | INFO: Blender create Mesh node Cube.113
+19:36:51 | INFO: Blender create Mesh node Cube.170
+19:36:51 | INFO: Blender create Mesh node Cube.175
+19:36:52 | INFO: Blender create Mesh node Cube.008
+19:36:52 | INFO: Blender create Mesh node Cube.093
+19:36:52 | INFO: Blender create Mesh node Cube.106
+19:36:52 | INFO: Blender create Mesh node Cube.161
+19:36:52 | INFO: Blender create Mesh node Cube.162
+19:36:52 | INFO: Blender create Mesh node Cube.163
+19:36:52 | INFO: Blender create Mesh node Cube.194
+19:36:52 | INFO: Blender create Mesh node Cube.195
+19:36:52 | INFO: Blender create Mesh node Cube.196
+19:36:52 | INFO: Blender create Mesh node Cube.073
+19:36:52 | INFO: Blender create Mesh node Cube.074
+19:36:52 | INFO: Blender create Mesh node Cube.145
+19:36:52 | INFO: Blender create Mesh node Cube.179
+19:36:52 | INFO: Blender create Mesh node Cube.144
+19:36:52 | INFO: Blender create Mesh node Cube.178
+19:36:52 | INFO: Blender create Mesh node Cube.146
+19:36:52 | INFO: Blender create Mesh node Cube.180
+19:36:52 | INFO: Blender create Mesh node Cube.497
+19:36:52 | INFO: Blender create Mesh node Cube.092
+19:36:52 | INFO: Blender create Mesh node Cube.293
+19:36:52 | INFO: Blender create Mesh node Cube.294
+19:36:52 | INFO: Blender create Mesh node Cube.295
+19:36:52 | INFO: Blender create Mesh node Cube.061
+19:36:52 | INFO: Blender create Mesh node Cube.066
+19:36:52 | INFO: Blender create Mesh node Cube.067
+19:36:52 | INFO: Blender create Mesh node Cube.068
+19:36:52 | INFO: Blender create Mesh node Plane.076
+19:36:52 | INFO: Blender create Mesh node Plane.077
+19:36:52 | INFO: Blender create Mesh node Plane.078
+19:36:52 | INFO: Blender create Mesh node Plane.001
+19:36:52 | INFO: Blender create Mesh node Cube.024
+19:36:52 | INFO: Blender create Mesh node Cube.029
+19:36:52 | INFO: Blender create Mesh node Cube.044
+19:36:52 | INFO: Blender create Mesh node Cube.052
+19:36:52 | INFO: Blender create Mesh node Cube.091
+19:36:52 | INFO: Blender create Mesh node Cube.304
+19:36:52 | INFO: Blender create Mesh node Cube.307
+19:36:52 | INFO: Blender create Mesh node Cube.069
+19:36:52 | INFO: Blender create Mesh node Cube.070
+19:36:52 | INFO: Blender create Mesh node Cube.034
+19:36:52 | INFO: Blender create Mesh node Cube.080
+19:36:52 | INFO: Blender create Mesh node Cube.082
+19:36:52 | INFO: Blender create Mesh node Cube.012
+19:36:52 | INFO: Blender create Mesh node Cube.097
+19:36:52 | INFO: Blender create Mesh node Cube.105
+19:36:52 | INFO: Blender create Mesh node Cube.484
+19:36:52 | INFO: Blender create Mesh node Cube.487
+19:36:52 | INFO: Blender create Mesh node Cube.486
+19:36:52 | INFO: Blender create Mesh node Cube.493
+19:36:52 | INFO: Blender create Mesh node Cube.255
+19:36:52 | INFO: Blender create Mesh node Cube.275
+19:36:52 | INFO: Blender create Mesh node Cube.276
+19:36:52 | INFO: Blender create Mesh node Cube.278
+19:36:52 | INFO: Blender create Mesh node Cube.296
+19:36:52 | INFO: Blender create Mesh node Cube.297
+19:36:52 | INFO: Blender create Mesh node Cube.298
+19:36:52 | INFO: Blender create Mesh node Cube.004
+19:36:52 | INFO: Blender create Mesh node Cube.005
+19:36:52 | INFO: Blender create Mesh node Cube.059
+19:36:52 | INFO: Blender create Mesh node Cube.060
+19:36:52 | INFO: Blender create Mesh node Plane.075
+19:36:52 | INFO: Blender create Mesh node Plane.073
+19:36:52 | INFO: Blender create Mesh node Plane.074
+19:36:52 | INFO: Blender create Mesh node Plane.005
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Mesh
+19:36:52 | INFO: Blender create Mesh node Plane.023
+19:36:52 | INFO: Blender create Mesh node Plane.021
+19:36:52 | INFO: Blender create Mesh node Plane.002
+19:36:52 | INFO: Blender create Mesh node Plane.027
+19:36:52 | INFO: Blender create Mesh node Cube.114
+19:36:52 | INFO: Blender create Mesh node Cube.003
+19:36:52 | INFO: Blender create Mesh node Cube.290
+19:36:52 | INFO: Blender create Mesh node Cube.291
+19:36:52 | INFO: Blender create Mesh node Cube.292
+19:36:52 | INFO: Blender create Mesh node Cube.311
+19:36:52 | INFO: Blender create Mesh node Cube.312
+19:36:52 | INFO: Blender create Mesh node Cube.057
+19:36:52 | INFO: Blender create Mesh node Cube.058
+19:36:52 | INFO: Blender create Mesh node Cube.132
+19:36:52 | INFO: Blender create Mesh node Cube.107
+19:36:52 | INFO: Blender create Mesh node Cube.123
+19:36:52 | INFO: Blender create Mesh node Cube.221
+19:36:52 | INFO: Blender create Mesh node Cube.222
+19:36:52 | INFO: Blender create Mesh node Cube.223
+19:36:52 | INFO: Blender create Mesh node Cube.062
+19:36:52 | INFO: Blender create Mesh node Cube.049
+19:36:52 | INFO: Blender create Mesh node Cube.051
+19:36:52 | INFO: Blender create Mesh node Cube.054
+19:36:52 | INFO: Blender create Mesh node Cube.063
+19:36:52 | INFO: Blender create Mesh node Cube.064
+19:36:52 | INFO: Blender create Mesh node Cube.065
+19:36:52 | INFO: Blender create Mesh node Cube.085
+19:36:52 | INFO: Blender create Mesh node Cube.086
+19:36:52 | INFO: Blender create Mesh node Cube.087
+19:36:52 | INFO: Blender create Mesh node Cube.111
+19:36:52 | INFO: Blender create Mesh node Cube.112
+19:36:52 | INFO: Blender create Mesh node Cube.115
+19:36:52 | INFO: glTF import finished in 0.78s
+PARTS kit_apartments: ['door_angled_small_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_centered_small_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_centered_large_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_angled_large_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_offset_small_01 [modular_urban_apartments_facade_objects]', 'door_offset_small_02 [modular_urban_apartments_facade_objects]', 'door_centered_small_02 [modular_urban_apartments_facade_objects]', 'door_window_small_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_window_small_05 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_window_small_09 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass, modular_urban_apartments_facade_trim_01]', 'door_window_small_03 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_window_small_07 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_window_small_011 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass, modular_urban_apartments_facade_trim_01]', 'door_offset_small_04 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_offset_small_03 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_window_small_02 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_window_small_04 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_window_small_06 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_window_small_08 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'door_window_small_010 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass, modular_urban_apartments_facade_trim_01]', 'door_window_small_012 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass, modular_urban_apartments_facade_trim_01]', 'cornice_end_02 [modular_urban_apartments_facade_trim_01]', 'cornice_end_01 [modular_urban_apartments_facade_trim_01]', 'cornice_standard_standard_01 [modular_urban_apartments_facade_trim_01]', 'cornice_standard_angled_large_01 [modular_urban_apartments_facade_trim_01]', 'cornice_standard_angled_small_01 [modular_urban_apartments_facade_trim_01]', 'cornice_standard_corner_large_01 [modular_urban_apartments_facade_trim_01]', 'cornice_standard_corner_large_02 [modular_urban_apartments_facade_trim_01]', 'cornice_standard_corner_small_01 [modular_urban_apartments_facade_trim_01]', 'cornice_standard_corner_small_02 [modular_urban_apartments_facade_trim_01]', 'cornice_pier_angled_01 [modular_urban_apartments_facade_trim_01]', 'cornice_pier_corner_01 [modular_urban_apartments_facade_trim_01]', 'cornice_pier_standard_01 [modular_urban_apartments_facade_trim_01]', 'cornice_pier_corner_02 [modular_urban_apartments_facade_trim_01]', 'crown_standard_angled_large_01 [modular_urban_apartments_facade_trim_02]', 'crown_standard_standard_01 [modular_urban_apartments_facade_trim_02]', 'crown_standard_angled_small_01 [modular_urban_apartments_facade_trim_02]', 'crown_end_02 [modular_urban_apartments_facade_trim_02]', 'crown_end_01 [modular_urban_apartments_facade_trim_02]', 'crown_standard_corner_large_01 [modular_urban_apartments_facade_trim_02]', 'crown_standard_corner_large_02 [modular_urban_apartments_facade_trim_02]', 'crown_standard_corner_small_01 [modular_urban_apartments_facade_trim_02]', 'crown_standard_corner_small_02 [modular_urban_apartments_facade_trim_02]', 'crown_pier_pedestal_01 [modular_urban_apartments_facade_trim_02]', 'crown_pier_corner_01 [modular_urban_apartments_facade_trim_02]', 'crown_pier_angled_01 [modular_urban_apartments_facade_trim_02]', 'crown_pier_corner_02 [modular_urban_apartments_facade_trim_02]', 'dado_end_02 [modular_urban_apartments_facade_trim_01]', 'dado_end_01 [modular_urban_apartments_facade_trim_01]', 'dado_door_centered_large_01 [modular_urban_apartments_facade_trim_01]', 'dado_door_centered_small_01 [modular_urban_apartments_facade_trim_01]', 'dado_door_angled_large_01 [modular_urban_apartments_facade_trim_01]', 'dado_door_angled_small_01 [modular_urban_apartments_facade_trim_01]', 'dado_door_centered_small_02 [modular_urban_apartments_facade_trim_01]', 'dado_door_offset_small_01 [modular_urban_apartments_facade_trim_01]', 'dado_door_offset_small_02 [modular_urban_apartments_facade_trim_01]', 'dado_door_window_small_01 [modular_urban_apartments_facade_trim_01]', 'dado_standard_standard_01 [modular_urban_apartments_facade_trim_01]', 'dado_standard_angled_large_01 [modular_urban_apartments_facade_trim_01]', 'dado_standard_angled_small_01 [modular_urban_apartments_facade_trim_01]', 'dado_standard_corner_large_01 [modular_urban_apartments_facade_trim_01]', 'dado_standard_corner_large_02 [modular_urban_apartments_facade_trim_01]', 'dado_standard_corner_small_01 [modular_urban_apartments_facade_trim_01]', 'dado_standard_corner_small_02 [modular_urban_apartments_facade_trim_01]', 'dado_pier_pedestal_01 [modular_urban_apartments_facade_trim_01]', 'dado_pier_angled_01 [modular_urban_apartments_facade_trim_01]', 'dado_pier_corner_01 [modular_urban_apartments_facade_trim_01]', 'dado_pier_corner_02 [modular_urban_apartments_facade_trim_01]', 'wall_door_centered_large_01 [modular_urban_apartments_facade_plaster]', 'wall_door_angled_large_01 [modular_urban_apartments_facade_plaster]', 'wall_door_angled_small_01 [modular_urban_apartments_facade_plaster]', 'wall_window_angled_large_01 [modular_urban_apartments_facade_plaster]', 'wall_window_angled_small_01 [modular_urban_apartments_facade_plaster]', 'wall_window_centered_large_01 [modular_urban_apartments_facade_plaster]', 'wall_window_centered_large_02 [modular_urban_apartments_facade_plaster]', 'wall_window_angled_small_02 [modular_urban_apartments_facade_plaster]', 'wall_window_angled_large_02 [modular_urban_apartments_facade_plaster]', 'wall_window_centered_large_03 [modular_urban_apartments_facade_plaster]', 'wall_window_centered_double_03 [modular_urban_apartments_facade_plaster]', 'wall_window_centered_double_02 [modular_urban_apartments_facade_plaster]', 'wall_window_centered_double_01 [modular_urban_apartments_facade_plaster]', 'wall_door_centered_small_01 [modular_urban_apartments_facade_plaster]', 'wall_door_centered_small_02 [modular_urban_apartments_facade_plaster]', 'wall_window_centered_small_02 [modular_urban_apartments_facade_plaster]', 'wall_window_centered_small_03 [modular_urban_apartments_facade_plaster]', 'wall_window_centered_small_01 [modular_urban_apartments_facade_plaster]', 'wall_window_offset_small_05 [modular_urban_apartments_facade_plaster]', 'wall_window_offset_small_03 [modular_urban_apartments_facade_plaster]', 'wall_window_offset_small_01 [modular_urban_apartments_facade_plaster]', 'wall_window_offset_small_06 [modular_urban_apartments_facade_plaster]', 'wall_window_offset_small_04 [modular_urban_apartments_facade_plaster]', 'wall_window_offset_small_02 [modular_urban_apartments_facade_plaster]', 'wall_door_offset_small_01 [modular_urban_apartments_facade_plaster]', 'wall_door_offset_small_02 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_010 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_06 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_02 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_01 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_05 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_09 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_013 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_08 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_04 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_012 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_07 [modular_urban_apartments_facade_plaster]', 'wall_door_window_small_03 [modular_urban_apartments_facade_plaster]', 'wall_standard_standard_01 [modular_urban_apartments_facade_plaster]', 'wall_standard_angled_large_01 [modular_urban_apartments_facade_plaster]', 'wall_standard_angled_small_01 [modular_urban_apartments_facade_plaster]', 'wall_standard_corner_large_01 [modular_urban_apartments_facade_plaster]', 'wall_standard_corner_large_02 [modular_urban_apartments_facade_plaster]', 'wall_standard_corner_small_01 [modular_urban_apartments_facade_plaster]', 'wall_standard_corner_small_02 [modular_urban_apartments_facade_plaster]', 'wall_door_offset_small_04 [modular_urban_apartments_facade_plaster]', 'wall_door_offset_small_03 [modular_urban_apartments_facade_plaster]', 'wall_pier_angled_01 [modular_urban_apartments_facade_plaster]', 'wall_pier_corner_01 [modular_urban_apartments_facade_plaster]', 'wall_pier_corner_02 [modular_urban_apartments_facade_plaster]', 'wall_pier_standard_01 [modular_urban_apartments_facade_plaster]', 'base_end_02 [modular_urban_apartments_facade_trim_01]', 'base_end_01 [modular_urban_apartments_facade_trim_01]', 'base_standard_01 [modular_urban_apartments_facade_trim_01]', 'base_angled_large_01 [modular_urban_apartments_facade_trim_01]', 'base_angled_small_01 [modular_urban_apartments_facade_trim_01]', 'base_corner_large_02 [modular_urban_apartments_facade_trim_01]', 'base_corner_large_01 [modular_urban_apartments_facade_trim_01]', 'base_corner_small_02 [modular_urban_apartments_facade_trim_01]', 'base_corner_small_01 [modular_urban_apartments_facade_trim_01]', 'window_centered_large_02 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_angled_small_02 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_angled_large_02 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_centered_large_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_angled_small_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_angled_large_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_centered_large_03 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass, modular_urban_apartments_facade_trim_01]', 'window_centered_double_02 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_centered_double_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_centered_double_03 [modular_urban_apartments_facade_trim_01, modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_offset_small_03 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_offset_small_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_offset_small_05 [modular_urban_apartments_facade_trim_01, modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_offset_small_04 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_offset_small_02 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_offset_small_06 [modular_urban_apartments_facade_trim_01, modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_centered_small_02 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_centered_small_01 [modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]', 'window_centered_small_03 [modular_urban_apartments_facade_trim_01, modular_urban_apartments_facade_objects, modular_urban_apartments_facade_glass]']
+  PART kit_apartments/door_angled_small_01: 1360 tris, from (4.84, -0.16, 0.00) to (6.19, 1.19, 2.81)
+  PART kit_apartments/door_centered_small_01: 1360 tris, from (12.76, -0.20, 0.00) to (14.24, 0.24, 2.81)
+  PART kit_apartments/door_centered_large_01: 1711 tris, from (8.46, -0.20, 0.00) to (10.54, 0.24, 2.81)
+  PART kit_apartments/door_angled_large_01: 1711 tris, from (1.13, 0.13, 0.00) to (2.91, 1.91, 2.81)
+  PART kit_apartments/door_offset_small_01: 790 tris, from (21.69, -0.03, 0.00) to (22.81, 0.20, 2.26)
+  PART kit_apartments/door_offset_small_02: 790 tris, from (20.19, 1.97, 0.00) to (21.31, 2.20, 2.26)
+  PART kit_apartments/door_centered_small_02: 790 tris, from (16.94, -0.03, 0.00) to (18.06, 0.20, 2.26)
+  PART kit_apartments/door_window_small_01: 1637 tris, from (24.19, -0.15, 4.00) to (26.81, 0.24, 6.30)
+  PART kit_apartments/door_window_small_05: 1597 tris, from (24.19, -0.15, 8.00) to (26.81, 0.24, 10.30)
+  PART kit_apartments/door_window_small_09: 1195 tris, from (24.33, -0.04, 12.00) to (26.81, 0.21, 14.26)
+  PART kit_apartments/door_window_small_03: 2207 tris, from (24.19, 3.80, 4.00) to (26.99, 4.24, 6.81)
+  PART kit_apartments/door_window_small_07: 2167 tris, from (24.19, 3.80, 8.00) to (26.99, 4.24, 10.81)
+  PART kit_apartments/door_window_small_011: 1765 tris, from (24.33, 3.80, 12.00) to (26.99, 4.24, 14.81)
+  PART kit_apartments/door_offset_small_04: 1360 tris, from (20.01, 5.80, 0.00) to (21.49, 6.24, 2.81)
+  PART kit_apartments/door_offset_small_03: 1360 tris, from (21.51, 3.80, 0.00) to (22.99, 4.24, 2.81)
+  PART kit_apartments/door_window_small_02: 1637 tris, from (24.19, 1.85, 4.00) to (26.81, 2.24, 6.30)
+  PART kit_apartments/door_window_small_04: 2207 tris, from (24.01, 5.80, 4.00) to (26.81, 6.24, 6.81)
+  PART kit_apartments/door_window_small_06: 1597 tris, from (24.19, 1.85, 8.00) to (26.81, 2.24, 10.30)
+  PART kit_apartments/door_window_small_08: 2167 tris, from (24.01, 5.80, 8.00) to (26.81, 6.24, 10.81)
+  PART kit_apartments/door_window_small_010: 1195 tris, from (24.19, 1.96, 12.00) to (26.67, 2.21, 14.26)
+  PART kit_apartments/door_window_small_012: 1765 tris, from (24.01, 5.80, 12.00) to (26.67, 6.24, 14.81)
+  PART kit_apartments/cornice_end_02: 90 tris, from (-23.90, -0.04, 3.40) to (-23.76, 0.10, 3.60)
+  PART kit_apartments/cornice_end_01: 90 tris, from (-24.24, -0.04, 3.40) to (-24.10, 0.10, 3.60)
+  PART kit_apartments/cornice_standard_standard_01: 18 tris, from (-3.00, -0.04, 3.40) to (0.00, 0.00, 3.60)
+  PART kit_apartments/cornice_standard_angled_large_01: 180 tris, from (-11.04, -0.04, 3.40) to (-8.00, 3.00, 3.60)
+  PART kit_apartments/cornice_standard_angled_small_01: 180 tris, from (-17.04, -0.04, 3.40) to (-15.00, 2.00, 3.60)
+  PART kit_apartments/cornice_standard_corner_large_01: 90 tris, from (-7.04, -0.04, 3.40) to (-4.00, 3.00, 3.60)
+  PART kit_apartments/cornice_standard_corner_large_02: 90 tris, from (-7.00, 1.00, 3.40) to (-4.00, 4.00, 3.60)
+  PART kit_apartments/cornice_standard_corner_small_01: 90 tris, from (-14.04, -0.04, 3.40) to (-12.00, 2.00, 3.60)
+  PART kit_apartments/cornice_standard_corner_small_02: 90 tris, from (-14.00, 2.00, 3.40) to (-12.00, 4.00, 3.60)
+  PART kit_apartments/cornice_pier_angled_01: 56 tris, from (-18.25, -0.10, 3.40) to (-17.75, 0.18, 3.60)
+  PART kit_apartments/cornice_pier_corner_01: 56 tris, from (-20.10, -0.10, 3.40) to (-19.75, 0.25, 3.60)
+  PART kit_apartments/cornice_pier_standard_01: 42 tris, from (-22.18, -0.10, 3.40) to (-21.83, 0.00, 3.60)
+  PART kit_apartments/cornice_pier_corner_02: 98 tris, from (-20.35, 1.65, 3.40) to (-20.00, 2.00, 3.60)
+  PART kit_apartments/crown_standard_angled_large_01: 1500 tris, from (-11.33, -0.33, 4.00) to (-8.00, 3.00, 4.75)
+  PART kit_apartments/crown_standard_standard_01: 684 tris, from (-3.00, -0.33, 4.00) to (-0.00, 0.10, 4.75)
+  PART kit_apartments/crown_standard_angled_small_01: 1194 tris, from (-17.33, -0.33, 4.00) to (-15.00, 2.00, 4.75)
+  PART kit_apartments/crown_end_02: 442 tris, from (-23.90, -0.33, 4.00) to (-23.47, 0.10, 4.75)
+  PART kit_apartments/crown_end_01: 442 tris, from (-24.53, -0.33, 4.00) to (-24.10, 0.10, 4.75)
+  PART kit_apartments/crown_standard_corner_large_01: 1700 tris, from (-7.33, -0.33, 4.00) to (-4.00, 3.00, 4.75)
+  PART kit_apartments/crown_standard_corner_large_02: 1554 tris, from (-7.00, 1.00, 4.00) to (-3.90, 4.10, 4.75)
+  PART kit_apartments/crown_standard_corner_small_01: 1292 tris, from (-14.33, -0.33, 4.00) to (-12.00, 2.00, 4.75)
+  PART kit_apartments/crown_standard_corner_small_02: 1146 tris, from (-14.00, 2.00, 4.00) to (-11.90, 4.10, 4.75)
+  PART kit_apartments/crown_pier_pedestal_01: 486 tris, from (-22.35, -0.43, 3.94) to (-21.65, 0.10, 4.78)
+  PART kit_apartments/crown_pier_corner_01: 634 tris, from (-20.42, -0.42, 3.94) to (-19.57, 0.43, 4.78)
+  PART kit_apartments/crown_pier_angled_01: 634 tris, from (-18.63, -0.42, 3.94) to (-17.55, 0.40, 4.78)
+  PART kit_apartments/crown_pier_corner_02: 680 tris, from (-20.53, 1.47, 3.94) to (-19.90, 2.10, 4.78)
+  PART kit_apartments/dado_end_02: 40 tris, from (-23.90, -0.04, -1.00) to (-23.76, 0.04, -0.50)
+  PART kit_apartments/dado_end_01: 40 tris, from (-24.24, -0.04, -1.00) to (-24.10, 0.04, -0.50)
+  PART kit_apartments/dado_door_centered_large_01: 48 tris, from (8.00, -0.04, -1.00) to (11.00, 0.04, -0.50)
+  PART kit_apartments/dado_door_centered_small_01: 48 tris, from (12.00, -0.04, -1.00) to (15.00, 0.04, -0.50)
+  PART kit_apartments/dado_door_angled_large_01: 80 tris, from (0.96, -0.04, -1.00) to (4.00, 3.00, -0.50)
+  PART kit_apartments/dado_door_angled_small_01: 80 tris, from (4.96, -0.04, -1.00) to (7.00, 2.00, -0.50)
+  PART kit_apartments/dado_door_centered_small_02: 48 tris, from (16.00, -0.04, -1.00) to (19.00, 0.04, -0.50)
+  PART kit_apartments/dado_door_offset_small_01: 40 tris, from (20.00, -0.04, -1.00) to (23.00, 0.04, -0.50)
+  PART kit_apartments/dado_door_offset_small_02: 40 tris, from (20.00, 1.96, -1.00) to (23.00, 2.04, -0.50)
+  PART kit_apartments/dado_door_window_small_01: 80 tris, from (24.00, -0.04, -1.00) to (27.00, 0.04, -0.50)
+  PART kit_apartments/dado_standard_standard_01: 8 tris, from (-3.00, -0.04, -1.00) to (0.00, 0.00, -0.50)
+  PART kit_apartments/dado_standard_angled_large_01: 80 tris, from (-11.04, -0.04, -1.00) to (-8.00, 3.00, -0.50)
+  PART kit_apartments/dado_standard_angled_small_01: 72 tris, from (-17.04, -0.04, -1.00) to (-15.00, 2.00, -0.50)
+  PART kit_apartments/dado_standard_corner_large_01: 40 tris, from (-7.04, -0.04, -1.00) to (-4.00, 3.00, -0.50)
+  PART kit_apartments/dado_standard_corner_large_02: 40 tris, from (-7.00, 1.00, -1.00) to (-4.00, 4.00, -0.50)
+  PART kit_apartments/dado_standard_corner_small_01: 40 tris, from (-14.04, -0.04, -1.00) to (-12.00, 2.00, -0.50)
+  PART kit_apartments/dado_standard_corner_small_02: 40 tris, from (-14.00, 2.00, -1.00) to (-12.00, 4.00, -0.50)
+  PART kit_apartments/dado_pier_pedestal_01: 50 tris, from (-22.20, -0.13, -1.00) to (-21.80, -0.00, -0.46)
+  PART kit_apartments/dado_pier_angled_01: 68 tris, from (-18.29, -0.13, -1.00) to (-17.72, 0.22, -0.46)
+  PART kit_apartments/dado_pier_corner_01: 68 tris, from (-20.13, -0.13, -1.00) to (-19.72, 0.28, -0.46)
+  PART kit_apartments/dado_pier_corner_02: 122 tris, from (-20.38, 1.62, -1.00) to (-20.00, 2.00, -0.46)
+  PART kit_apartments/wall_door_centered_large_01: 2256 tris, from (8.00, -0.00, 0.00) to (11.00, -0.00, 3.00)
+  PART kit_apartments/wall_door_angled_large_01: 5736 tris, from (1.00, -0.00, 0.00) to (4.00, 3.00, 3.00)
+  PART kit_apartments/wall_door_angled_small_01: 4800 tris, from (5.00, -0.00, 0.00) to (7.00, 2.00, 3.00)
+  PART kit_apartments/wall_window_angled_large_01: 6696 tris, from (1.00, -0.00, 4.00) to (4.00, 3.00, 7.00)
+  PART kit_apartments/wall_window_angled_small_01: 5312 tris, from (5.00, -0.00, 4.00) to (7.00, 2.00, 7.00)
+  PART kit_apartments/wall_window_centered_large_01: 2944 tris, from (8.00, 0.00, 4.00) to (11.00, 0.00, 7.00)
+  PART kit_apartments/wall_window_centered_large_02: 2944 tris, from (8.00, 0.00, 8.00) to (11.00, 0.00, 11.00)
+  PART kit_apartments/wall_window_angled_small_02: 5312 tris, from (5.00, -0.00, 8.00) to (7.00, 2.00, 11.00)
+  PART kit_apartments/wall_window_angled_large_02: 6696 tris, from (1.00, -0.00, 8.00) to (4.00, 3.00, 11.00)
+  PART kit_apartments/wall_window_centered_large_03: 4608 tris, from (8.00, 0.00, 12.00) to (11.00, 0.18, 15.00)
+  PART kit_apartments/wall_window_centered_double_03: 5504 tris, from (16.00, 0.00, 12.00) to (19.00, 0.18, 15.00)
+  PART kit_apartments/wall_window_centered_double_02: 2944 tris, from (16.00, 0.00, 8.00) to (19.00, 0.00, 11.00)
+  PART kit_apartments/wall_window_centered_double_01: 2944 tris, from (16.00, 0.00, 4.00) to (19.00, 0.00, 7.00)
+  PART kit_apartments/wall_door_centered_small_01: 3264 tris, from (12.00, -0.00, 0.00) to (15.00, 0.00, 3.00)
+  PART kit_apartments/wall_door_centered_small_02: 3520 tris, from (16.00, 0.00, 0.00) to (19.00, 0.00, 3.00)
+  PART kit_apartments/wall_window_centered_small_02: 3776 tris, from (12.00, 0.00, 8.00) to (15.00, 0.00, 11.00)
+  PART kit_apartments/wall_window_centered_small_03: 5056 tris, from (12.00, 0.00, 12.00) to (15.00, 0.18, 15.00)
+  PART kit_apartments/wall_window_centered_small_01: 3776 tris, from (12.00, 0.00, 4.00) to (15.00, 0.00, 7.00)
+  PART kit_apartments/wall_window_offset_small_05: 5056 tris, from (20.00, 0.00, 12.00) to (23.00, 0.18, 15.00)
+  PART kit_apartments/wall_window_offset_small_03: 3776 tris, from (20.00, 0.00, 8.00) to (23.00, 0.00, 11.00)
+  PART kit_apartments/wall_window_offset_small_01: 3776 tris, from (20.00, 0.00, 4.00) to (23.00, 0.00, 7.00)
+  PART kit_apartments/wall_window_offset_small_06: 5056 tris, from (20.00, 2.00, 12.00) to (23.00, 2.18, 15.00)
+  PART kit_apartments/wall_window_offset_small_04: 3776 tris, from (20.00, 2.00, 8.00) to (23.00, 2.00, 11.00)
+  PART kit_apartments/wall_window_offset_small_02: 3776 tris, from (20.00, 2.00, 4.00) to (23.00, 2.00, 7.00)
+  PART kit_apartments/wall_door_offset_small_01: 3520 tris, from (20.00, 0.00, 0.00) to (23.00, 0.00, 3.00)
+  PART kit_apartments/wall_door_offset_small_02: 3520 tris, from (20.00, 2.00, 0.00) to (23.00, 2.00, 3.00)
+  PART kit_apartments/wall_door_window_small_010: 3968 tris, from (24.00, 2.00, 12.00) to (27.00, 2.18, 15.00)
+  PART kit_apartments/wall_door_window_small_06: 2688 tris, from (24.00, 2.00, 8.00) to (27.00, 2.00, 11.00)
+  PART kit_apartments/wall_door_window_small_02: 2688 tris, from (24.00, 2.00, 4.00) to (27.00, 2.00, 7.00)
+  PART kit_apartments/wall_door_window_small_01: 2688 tris, from (24.00, 0.00, 4.00) to (27.00, 0.00, 7.00)
+  PART kit_apartments/wall_door_window_small_05: 2688 tris, from (24.00, 0.00, 8.00) to (27.00, 0.00, 11.00)
+  PART kit_apartments/wall_door_window_small_09: 3968 tris, from (24.00, 0.00, 12.00) to (27.00, 0.18, 15.00)
+  PART kit_apartments/wall_door_window_small_013: 3712 tris, from (24.00, 6.00, 12.00) to (27.00, 6.18, 15.00)
+  PART kit_apartments/wall_door_window_small_08: 2432 tris, from (24.00, 6.00, 8.00) to (27.00, 6.00, 11.00)
+  PART kit_apartments/wall_door_window_small_04: 2432 tris, from (24.00, 6.00, 4.00) to (27.00, 6.00, 7.00)
+  PART kit_apartments/wall_door_window_small_012: 3712 tris, from (24.00, 4.00, 12.00) to (27.00, 4.18, 15.00)
+  PART kit_apartments/wall_door_window_small_07: 2432 tris, from (24.00, 4.00, 8.00) to (27.00, 4.00, 11.00)
+  PART kit_apartments/wall_door_window_small_03: 2432 tris, from (24.00, 4.00, 4.00) to (27.00, 4.00, 7.00)
+  PART kit_apartments/wall_standard_standard_01: 4608 tris, from (-3.00, 0.00, 0.00) to (0.00, 0.00, 3.00)
+  PART kit_apartments/wall_standard_angled_large_01: 8256 tris, from (-11.00, -0.00, 0.00) to (-8.00, 3.00, 3.00)
+  PART kit_apartments/wall_standard_angled_small_01: 6144 tris, from (-17.00, -0.00, 0.00) to (-15.00, 2.00, 3.00)
+  PART kit_apartments/wall_standard_corner_large_01: 9216 tris, from (-7.00, -0.00, 0.00) to (-4.00, 3.00, 3.00)
+  PART kit_apartments/wall_standard_corner_large_02: 9216 tris, from (-7.00, 1.00, 0.00) to (-4.00, 4.00, 3.00)
+  PART kit_apartments/wall_standard_corner_small_01: 6144 tris, from (-14.00, -0.00, 0.00) to (-12.00, 2.00, 3.00)
+  PART kit_apartments/wall_standard_corner_small_02: 6144 tris, from (-14.00, 2.00, 0.00) to (-12.00, 4.00, 3.00)
+  PART kit_apartments/wall_door_offset_small_04: 3264 tris, from (20.00, 6.00, 0.00) to (23.00, 6.00, 3.00)
+  PART kit_apartments/wall_door_offset_small_03: 3264 tris, from (20.00, 4.00, 0.00) to (23.00, 4.00, 3.00)
+  PART kit_apartments/wall_pier_angled_01: 576 tris, from (-18.17, -0.05, 0.00) to (-17.80, 0.14, 3.00)
+  PART kit_apartments/wall_pier_corner_01: 576 tris, from (-20.05, -0.05, 0.00) to (-19.80, 0.20, 3.00)
+  PART kit_apartments/wall_pier_corner_02: 576 tris, from (-20.30, 1.70, 0.00) to (-20.00, 2.00, 3.00)
+  PART kit_apartments/wall_pier_standard_01: 384 tris, from (-22.12, -0.05, 0.00) to (-21.88, 0.00, 3.00)
+  PART kit_apartments/base_end_02: 38 tris, from (-23.90, -0.20, -2.00) to (-23.70, 0.00, -1.25)
+  PART kit_apartments/base_end_01: 38 tris, from (-24.30, -0.20, -2.00) to (-24.10, 0.00, -1.25)
+  PART kit_apartments/base_standard_01: 8 tris, from (-3.00, -0.20, -2.00) to (0.00, 0.00, -1.25)
+  PART kit_apartments/base_angled_large_01: 64 tris, from (-11.20, -0.20, -2.00) to (-8.00, 3.00, -1.25)
+  PART kit_apartments/base_angled_small_01: 64 tris, from (-17.20, -0.20, -2.00) to (-15.00, 2.00, -1.25)
+  PART kit_apartments/base_corner_large_02: 40 tris, from (-7.00, 1.00, -2.00) to (-4.00, 4.00, -1.25)
+  PART kit_apartments/base_corner_large_01: 40 tris, from (-7.20, -0.20, -2.00) to (-4.00, 3.00, -1.25)
+  PART kit_apartments/base_corner_small_02: 40 tris, from (-14.00, 2.00, -2.00) to (-12.00, 4.00, -1.25)
+  PART kit_apartments/base_corner_small_01: 40 tris, from (-14.20, -0.20, -2.00) to (-12.00, 2.00, -1.25)
+  PART kit_apartments/window_centered_large_02: 1264 tris, from (8.44, -0.15, 8.30) to (10.56, 0.24, 10.30)
+  PART kit_apartments/window_angled_small_02: 807 tris, from (5.00, 0.00, 8.30) to (6.07, 1.07, 10.30)
+  PART kit_apartments/window_angled_large_02: 1264 tris, from (1.18, 0.11, 8.30) to (2.95, 1.88, 10.30)
+  PART kit_apartments/window_centered_large_01: 1408 tris, from (8.44, -0.15, 4.00) to (10.56, 0.24, 6.30)
+  PART kit_apartments/window_angled_small_01: 847 tris, from (5.00, 0.00, 4.00) to (6.07, 1.07, 6.30)
+  PART kit_apartments/window_angled_large_01: 1408 tris, from (1.15, 0.15, 4.00) to (2.92, 1.92, 6.30)
+  PART kit_apartments/window_centered_large_03: 730 tris, from (8.63, -0.04, 12.45) to (10.37, 0.16, 14.14)
+  PART kit_apartments/window_centered_double_02: 1614 tris, from (16.19, -0.15, 8.30) to (18.81, 0.24, 10.30)
+  PART kit_apartments/window_centered_double_01: 1694 tris, from (16.19, -0.15, 4.00) to (18.81, 0.24, 6.30)
+  PART kit_apartments/window_centered_double_03: 810 tris, from (16.33, -0.04, 12.45) to (18.67, 0.21, 14.14)
+  PART kit_apartments/window_offset_small_03: 807 tris, from (21.69, -0.15, 8.30) to (22.81, 0.24, 10.30)
+  PART kit_apartments/window_offset_small_01: 847 tris, from (21.69, -0.15, 4.00) to (22.81, 0.24, 6.30)
+  PART kit_apartments/window_offset_small_05: 405 tris, from (21.83, -0.04, 12.45) to (22.67, 0.21, 14.14)
+  PART kit_apartments/window_offset_small_04: 807 tris, from (20.19, 1.85, 8.30) to (21.31, 2.24, 10.30)
+  PART kit_apartments/window_offset_small_02: 847 tris, from (20.19, 1.85, 4.00) to (21.31, 2.24, 6.30)
+  PART kit_apartments/window_offset_small_06: 405 tris, from (20.33, 1.96, 12.45) to (21.17, 2.21, 14.14)
+  PART kit_apartments/window_centered_small_02: 807 tris, from (12.94, -0.15, 8.30) to (14.06, 0.24, 10.30)
+  PART kit_apartments/window_centered_small_01: 847 tris, from (12.94, -0.15, 4.00) to (14.06, 0.24, 6.30)
+  PART kit_apartments/window_centered_small_03: 405 tris, from (13.08, -0.04, 12.45) to (13.92, 0.21, 14.14)
+MODELS OK: 35 of 35 made
