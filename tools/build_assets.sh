@@ -32,5 +32,10 @@ prepare=("$HOLLOWPINE_ASSETS" game/assets)
 
 echo "== yard props"
 "$PY" -I tools/assets/props.py game/assets/props > build/logs/props.log 2>&1 || { tail -30 build/logs/props.log; exit 1; }
+# real (photo-scanned) models take the place of the plain prop of the same name; a missing download keeps the plain one
+models=("$HOLLOWPINE_ASSETS" game/assets/props)
+[ -z "${REQUIRE_ASSETS:-}" ] || models+=(--require)
+"$PY" -I tools/assets/models.py "${models[@]}" > build/logs/models.log 2>&1 || { tail -30 build/logs/models.log; exit 1; }
+grep "^MODELS OK" build/logs/models.log
 grep -E "^PROP" build/logs/props.log
 grep -q "^PROPS OK" build/logs/props.log

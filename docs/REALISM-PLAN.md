@@ -224,3 +224,25 @@ First piece of section 6 done: the chapter-1 yard (and the test yard) are now Go
   tint, position and turn (largest difference 0.00000). All suites pass (movement 28, fight 69, area 27, firearm 83). Pictures
   of the gate, the patch and the lane after the change differ from before by at most 2 of 255 (noise).
 - Not verified: the editor view itself (headless editor load runs with no script errors; the owner has to open it on a real PC).
+
+## 15. Real props in the yard (18 December)
+The yard props are no longer all made of simple shapes: the build now downloads photo-scanned models from Poly Haven (CC0, so
+they may be sold in a game) and puts them in the yard next to the plain ones.
+- **What.** `tools/assets/sources.json`, section `models`: three oil drums, a Jersey-style concrete barrier and a flat slab, a tyre
+  and wheel rims, a fire hydrant, a rusty bin, a fuse cabinet, a generator with a gas bottle, a propane tank, an aircon unit, a security
+  camera, a ladder, a tarpaulin-covered car, a metal rack, ammunition crates, cement bags, bin bags, a jerrycan, a hand truck, a plastic
+  crate, a cardboard box, a manhole cover, a "wet floor" sign, a wall lamp, a roller-shutter door, and a Victorian street lamp (kept for the city
+  streets). The big kits (chain-link fence, electricity poles, fire escape, factory and apartment facades) are only listed so their parts can be chosen.
+- **How.** `fetch.py` downloads each model. `tools/assets/models.py` (Blender) joins its parts, thins heavy meshes to a triangle budget (the
+  game has to run on weak graphics cards), turns it the right way up, stands it on the ground with its origin in the middle of its base and
+  writes `<name>.glb` over the plain prop of the same name (or as a new kind). A model that cannot be downloaded leaves the plain prop in place,
+  so nothing breaks on a machine that cannot reach Poly Haven.
+- **In the game.** `Prop` keeps the model's own photo textures (materials named `photo_...`), builds its solid shape from the model's measured size,
+  and falls back to the plain prop when needed. Placement is in the scene files (`game/scenes/yard_night.tscn`), the new things in `Yard._night_details`.
+- **Looking at them quickly.** The `models` workflow (a few minutes) converts the models and publishes them to the throwaway `ci-models` branch;
+  `game/tools/prop_sheet.gd` renders any of them on a plain floor (`xvfb-run godot ... --script res://tools/prop_sheet.gd -- <out> <kinds...>`).
+  The full online build takes about two hours.
+- **Costs.** About 60 MB of textures in the Windows build and roughly 200,000 triangles more in the night yard; only real hardware can say what that does
+  to the frame rate.
+- **Not done.** Fence, poles and facades from the kits; warehouse, hut, skyline and containers are still made of plain shapes; props do not cast a
+  contact shadow on the ground, so some look as if they hover (the skip, the car).

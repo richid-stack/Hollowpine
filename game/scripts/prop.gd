@@ -11,10 +11,11 @@ const MODELS := "res://assets/props/%s.glb"
 ## Real (photo-scanned) models that stand in for a plain one of the same family when they have not been downloaded, and take its solid shape.
 const FAMILY := {"drum_blue": "drum", "drum_poly": "drum", "rim": "tyre"}
 ## Kinds whose solid shape is simply the box or the post round the model, measured from the model itself.
-const BOXES := ["slab", "bin", "utility_box", "generator", "cardboard_box", "sack", "aircon"]
-const POSTS := ["hydrant", "gas_tank"]
+const BOXES := ["slab", "bin", "utility_box", "generator", "cardboard_box", "aircon", "car", "ammo_crate", "trash_bag",
+		"jerrycan", "hand_truck", "rack"]
+const POSTS := ["hydrant", "gas_tank", "propane"]
 ## Too thin, too small or too high up for the player to bump into.
-const NO_SOLID := ["rim", "manhole", "camera", "ladder"]
+const NO_SOLID := ["rim", "manhole", "camera", "ladder", "cement_bag", "plastic_crate", "wet_sign", "wall_lamp", "shutter_door", "street_lamp"]
 
 static var _meshes: Dictionary = {}
 

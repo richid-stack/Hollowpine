@@ -186,6 +186,12 @@ func _area_shots() -> Array[Dictionary]:
 		{"name": "a7_yard", "at": Vector3(0.5, 0.02, 15.0), "face": PI,
 			"eye": Vector3(-14.0, 7.5, 21.0), "target": Vector3(8.0, 1.5, -2.0), "fov": 66.0},
 		{"name": "a8_dark_end", "at": Vector3(13.0, 0.02, -3.0), "face": PI, "yaw": 0.0, "pitch": -3.0},
+		{"name": "a9_hut", "at": Vector3(0.0, 0.02, 12.0), "face": PI,
+			"eye": Vector3(-0.5, 1.7, 15.5), "target": Vector3(-6.5, 1.0, 22.0), "fov": 64.0},
+		{"name": "a10_west", "at": Vector3(0.0, 0.02, 12.0), "face": PI,
+			"eye": Vector3(-8.5, 1.7, 11.5), "target": Vector3(-18.5, 0.9, 8.0), "fov": 70.0},
+		{"name": "a11_east", "at": Vector3(0.0, 0.02, 12.0), "face": PI,
+			"eye": Vector3(11.0, 1.7, 10.0), "target": Vector3(18.5, 0.8, 9.0), "fov": 70.0},
 	]
 
 

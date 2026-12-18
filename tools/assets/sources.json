@@ -175,12 +175,6 @@
       "tris": 3000
     },
     {
-      "name": "sack",
-      "id": "compost_bag_02",
-      "res": "1k",
-      "tris": 5000
-    },
-    {
       "name": "camera",
       "id": "security_camera_01",
       "res": "1k",
@@ -202,7 +196,7 @@
       "tris": 3000
     },
     {
-      "name": "lamp_post",
+      "name": "street_lamp",
       "id": "street_lamp_01",
       "res": "2k",
       "tris": 14000,
@@ -270,7 +264,10 @@
     {
       "name": "shutter_door",
       "id": "rollershutter_door",
-      "res": "2k"
+      "res": "2k",
+      "drop": [
+        "graffiti"
+      ]
     },
     {
       "name": "kit_fence",

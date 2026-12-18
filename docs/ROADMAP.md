@@ -72,6 +72,9 @@ open yard at dusk is kept for the tests, the tours and the recorded fight video.
 - **Look.** A sky made from maths (stars, a moon and halo, cloud lit orange from below by the town), a moon light, thick
   haze so that the floodlights show their beams, a cool light that rides on each fighter so they never go black, and
   lit and dark windows in the skyline.
+- **Props.** Real photo-scanned models (CC0, from Poly Haven) stand in the yard: oil drums, Jersey barriers, tyres and rims, a fire
+  hydrant, a rusty bin, a fuse cabinet, a generator, a tarp-covered car, crates, cement bags and more (see `docs/REALISM-PLAN.md`, section 15).
+  The yard is a scene file (`game/scenes/yard_night.tscn`) that opens in the Godot editor.
 - **Sound.** Harbour, night insects and a low town hum loop for as long as you are there; a ship's horn and a far dog
   sound now and then from a long way off; footsteps come from the feet. A man who is struck grunts, a heavy swing carries
   a breath, every swing rustles cloth, and a worn-out man (under 40% stamina) is heard breathing harder and quicker as it

@@ -412,14 +412,31 @@ func _night_details() -> void:
 	place("camera", Vector3(-4.85, 2.8, 19.6), 0.0)
 	place("hydrant", Vector3(8.2, 0.0, 22.7), 190.0)
 	place("bin", Vector3(-18.9, 0.0, 19.6), 90.0)
-	# manhole covers in the road, wheel rims by the tyres, a sack and a box on the pallets, a ladder leaning on the lane wall
+	# manhole covers in the road, wheel rims by the tyres, a crate and a box by the pallets, a ladder leaning on the lane wall
 	place("manhole", Vector3(-1.6, -0.03, 10.6), 12.0)
 	place("manhole", Vector3(5.4, -0.03, 3.2), 0.0)
 	place("rim", Vector3(-10.6, 0.0, 12.5), 20.0)
 	place("rim", Vector3(-12.9, 0.0, 10.3), -35.0)
-	place("sack", Vector3(16.9, 0.58, 8.6), 30.0)
+	place("plastic_crate", Vector3(16.9, 0.58, 8.6), 30.0)
 	place("cardboard_box", Vector3(15.7, 0.0, 8.2), 25.0)
 	place("ladder", Vector3(LANE_X - 1.2, 0.0, 4.2), 90.0, Color(0, 0, 0, 0), Vector2(-12.0, 0.0))
+	# along the west wall: a car under a tarpaulin that nobody has moved in years, a rack, the bin's rubbish
+	place("car", Vector3(-17.4, 0.0, 3.4), 92.0)
+	place("rack", Vector3(-19.45, 0.0, 8.2), 90.0)
+	place("plastic_crate", Vector3(-18.6, 0.0, 9.3), 15.0)
+	place("plastic_crate", Vector3(-18.7, 0.0, 9.3), -20.0)
+	place("trash_bag", Vector3(-18.3, 0.0, 18.5), 40.0)
+	place("trash_bag", Vector3(-18.0, 0.0, 19.1), -70.0)
+	# against the east wall: ammunition crates, cement bags, a hand truck
+	place("ammo_crate", Vector3(18.5, 0.0, 4.6), 90.0)
+	place("ammo_crate", Vector3(18.55, 0.465, 4.55), 84.0)
+	for i in 3:
+		place("cement_bag", Vector3(18.4, 0.18 * i, 12.4), 70.0 * i + 15.0)
+	place("hand_truck", Vector3(18.9, 0.0, 15.2), 90.0)
+	place("jerrycan", Vector3(-2.5, 0.0, 22.4), 30.0)
+	place("propane", Vector3(-8.9, 0.0, 22.9), 0.0)
+	# where the ground was scrubbed: the cleaners' sign
+	place("wet_sign", Vector3(-3.1, 0.0, 5.4), 25.0)
 
 
 func _night_lights() -> void:
