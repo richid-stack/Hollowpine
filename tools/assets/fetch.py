@@ -155,6 +155,47 @@ def browse_polyhaven(sheets):
         sheet(images, os.path.join(sheets, f"sky_{word}.jpg"))
 
 
+MODEL_WORDS = ["industrial", "urban", "street", "construction", "container", "barrel", "drum", "tyre", "tire", "pallet",
+               "crate", "fence", "pole", "lamp", "light", "pipe", "cable", "bin", "trash", "dumpster", "cone", "barrier",
+               "concrete", "brick", "metal", "rust", "wood", "plank", "cinder", "sack", "bag", "tool", "ladder", "scaffold",
+               "shutter", "door", "window", "sign", "vent", "wire", "hydrant", "bollard", "chain", "gate", "shelf", "tank"]
+
+
+def browse_models(sheets):
+    """Writes models.txt (every Poly Haven model: id, name, categories, size, triangles) and contact sheets of the
+    ones that could suit an industrial yard or a street. Only reads; nothing here goes into the game."""
+    models = get_json(f"{API}/assets?t=models")
+    print("MODELS in Poly Haven:", len(models))
+    rows, picks = [], []
+    for k, v in sorted(models.items(), key=lambda kv: -kv[1].get("download_count", 0)):
+        words = " ".join([k, v.get("name", "")] + v.get("categories", []) + v.get("tags", [])).lower()
+        keep = any(w in words for w in MODEL_WORDS)
+        info = {}
+        if keep:
+            try:
+                info = get_json(f"{API}/info/{k}")
+            except Exception as e:
+                print("  no info for", k, e)
+        dims = info.get("dimensions") or []
+        size = "x".join(f"{d / 1000.0:.2f}" for d in dims[:3]) if dims else "?"
+        rows.append(f"{k} | {v.get('name')} | {','.join(v.get('categories', []))} | {','.join(v.get('tags', []))} "
+                    f"| size_m {size} | tris {info.get('polycount', '?')} | downloads {v.get('download_count')} "
+                    f"| authors {','.join((v.get('authors') or {}).keys())} | maxres {v.get('max_resolution')}")
+        if keep:
+            picks.append((k, v))
+    with open(os.path.join(sheets, "models.txt"), "w") as f:
+        f.write("\n".join(rows) + "\n")
+    for n in range(0, len(picks), 36):
+        images = []
+        for k, v in picks[n:n + 36]:
+            url = v.get("thumbnail_url") or f"https://cdn.polyhaven.com/asset_img/thumbs/{k}.png?width=256&height=256"
+            try:
+                images.append((k[:28], download(url, os.path.join(sheets, "_t", "model_" + k + ".png"), tries=2)))
+            except Exception as e:
+                print("  skipped", k, e)
+        sheet(images, os.path.join(sheets, f"models_{n // 36 + 1:02d}.jpg"), tile=6)
+
+
 def main():
     out = os.path.abspath(sys.argv[1])
     sources = json.load(open(os.path.join(HERE, "sources.json")))
@@ -170,6 +211,7 @@ def main():
         for root in packs:
             browse_pack(root, sheets)
         browse_polyhaven(sheets)
+        browse_models(sheets)
         shutil.rmtree(os.path.join(sheets, "_t"), ignore_errors=True)
     print("ASSETS OK")
 
