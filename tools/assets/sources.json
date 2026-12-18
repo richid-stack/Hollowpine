@@ -96,6 +96,12 @@
     },
     {
       "name": "barrier",
+      "id": "concrete_road_barrier",
+      "res": "2k",
+      "tris": 14000
+    },
+    {
+      "name": "slab",
       "id": "concrete_road_barrier_02",
       "res": "2k",
       "tris": 14000
@@ -125,13 +131,19 @@
       "name": "hydrant",
       "id": "fire_hydrant",
       "res": "1k",
-      "tris": 14000
+      "tris": 14000,
+      "drop": [
+        "aged"
+      ]
     },
     {
       "name": "bin",
       "id": "metal_trash_can",
       "res": "1k",
-      "tris": 12000
+      "tris": 12000,
+      "keep": [
+        "rust"
+      ]
     },
     {
       "name": "utility_box",
@@ -178,7 +190,10 @@
       "name": "aircon",
       "id": "exterior_aircon_unit",
       "res": "1k",
-      "tris": 12000
+      "tris": 12000,
+      "keep": [
+        "rusted"
+      ]
     },
     {
       "name": "manhole",

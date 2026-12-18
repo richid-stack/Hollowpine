@@ -3,7 +3,7 @@
     python -I tools/assets/models.py <downloaded assets> <out dir> [--require]
 
 For every entry of "models" in sources.json this opens the downloaded glTF in Blender, then
-  - joins its parts into one mesh (or keeps only the parts named in "keep"),
+  - joins its parts into one mesh (choosing among several looks with "keep" / "drop", see below),
   - thins it to the triangle budget in "tris" when it has more (the game must run on weak graphics cards),
   - turns it by "rot" (degrees about X, then Y, then Z; a tyre is modelled standing up, the game lays it flat) and
     scales it by "scale" when the entry says so (real size otherwise),
@@ -54,14 +54,19 @@ def make_prop(entry, folder):
     reset()
     bpy.ops.import_scene.gltf(filepath=os.path.join(folder, info["gltf"]))
     parts = meshes_in_world()
-    words = entry.get("keep")
-    if words:
-        for obj in list(parts):
-            if not any(w in obj.name for w in words):
-                bpy.data.objects.remove(obj)
-                parts.remove(obj)
+    names = [f"{o.name} [{', '.join(s.material.name for s in o.material_slots if s.material)}]" for o in parts]
+    print(f"PARTS {entry['name']}: {names}")
+    # Some models hold several looks side by side (a clean one and a rusty one): "keep" / "drop" choose by a word in a
+    # part's name or in the name of one of its materials.
+    def hits(obj, words):
+        label = obj.name + " " + " ".join(s.material.name for s in obj.material_slots if s.material)
+        return any(w in label for w in words)
+    for obj in list(parts):
+        if (entry.get("keep") and not hits(obj, entry["keep"])) or (entry.get("drop") and hits(obj, entry["drop"])):
+            bpy.data.objects.remove(obj)
+            parts.remove(obj)
     if not parts:
-        sys.exit(f"MODEL {entry['name']}: nothing left to export (parts kept: {words})")
+        raise RuntimeError(f"nothing left to export (keep {entry.get('keep')}, drop {entry.get('drop')}; parts were {names})")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in parts:
         obj.select_set(True)
