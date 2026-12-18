@@ -31,7 +31,7 @@ jobs:
       - name: Convert them to props
         run: |
           mkdir -p "$RUNNER_TEMP/out"
-          "$RUNNER_TEMP/venv/bin/python" -I tools/assets/models.py "$RUNNER_TEMP/assets" "$RUNNER_TEMP/out" --require 2>&1 | tee "$RUNNER_TEMP/out/report.txt"
+          "$RUNNER_TEMP/venv/bin/python" -I tools/assets/models.py "$RUNNER_TEMP/assets" "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/report.txt"
           grep -q "^MODELS OK" "$RUNNER_TEMP/out/report.txt"
       - name: Publish the props
         env:
@@ -44,3 +44,5 @@ jobs:
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -qm "Converted CC0 models for $GITHUB_SHA"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-models
+      - name: Fail if a model could not be converted
+        run: "! grep -q 'FAILED' \"$RUNNER_TEMP/out/report.txt\""

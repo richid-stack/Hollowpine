@@ -71,7 +71,7 @@ def make_prop(entry, folder):
     obj = bpy.context.view_layer.objects.active
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     if obj.data.shape_keys:  # a modifier cannot be applied to a mesh that has shape keys; the resting shape is what we want
-        bpy.ops.object.shape_key_remove(all=True)
+        obj.shape_key_clear()
     before = triangles(obj)
 
     budget = entry.get("tris")
@@ -112,7 +112,7 @@ def make_prop(entry, folder):
 def main():
     entries = json.load(open(os.path.join(HERE, "sources.json"))).get("models", [])
     os.makedirs(OUT, exist_ok=True)
-    made = 0
+    made, failed = 0, []
     for entry in entries:
         folder = os.path.join(SOURCE, "models", entry["name"])
         if not os.path.isfile(os.path.join(folder, "model.json")):
@@ -120,9 +120,15 @@ def main():
                 sys.exit(f"MODEL {entry['name']} ({entry['id']}) was not downloaded")
             print(f"MODEL {entry['name']}: not downloaded, the plain prop stays")
             continue
-        make_prop(entry, folder)
-        made += 1
-    print(f"MODELS OK: {made} of {len(entries)} made")
+        try:
+            make_prop(entry, folder)
+            made += 1
+        except Exception as e:  # one odd model must not hide the others
+            print(f"MODEL {entry['name']} = {entry['id']} FAILED: {type(e).__name__}: {e}")
+            failed.append(entry["name"])
+    print(f"MODELS OK: {made} of {len(entries)} made" + (f"; FAILED: {', '.join(failed)}" if failed else ""))
+    if failed and REQUIRE:
+        sys.exit(1)
 
 
 main()
