@@ -1,0 +1,12 @@
+TEXTURE asphalt: downloaded, tile 3.0 m
+TEXTURE concrete: downloaded, tile 3.0 m
+TEXTURE plaster: downloaded, tile 3.0 m
+TEXTURE brick: downloaded, tile 1.0 m
+TEXTURE cladding: downloaded, tile 2.0 m
+TEXTURE rusty: downloaded, tile 2.0 m
+TEXTURE paint: downloaded, tile 1.0 m
+TEXTURE rust: downloaded, tile 2.2 m
+TEXTURE wood: downloaded, tile 1.8 m
+TEXTURE shutter: downloaded, tile 1.37 m
+SKY downloaded {'real': True, 'sun_azimuth': 0.6366, 'sun_elevation': 0.0721, 'sun_colour': [1.0, 0.492, 0.224], 'mean_luminance': 0.9375}
+PREPARE OK (0 stand-ins)

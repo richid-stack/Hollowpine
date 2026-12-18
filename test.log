@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  the character stands on the ground
+PASS  looping animation: idle
+PASS  looping animation: walk
+PASS  looping animation: jog
+PASS  looping animation: sprint
+PASS  standing head height 1.62 m is human
+PASS  walk covers 1.45 m in a second (target 1.45)
+PASS  walk goes where the camera points
+PASS  walk shows the movement animation
+PASS  walk lifts the feet (0.20 m)
+PASS  walk keeps the feet on the floor (lowest ankle 0.08 m)
+PASS  jog covers 3.40 m in a second (target 3.40)
+PASS  jog goes where the camera points
+PASS  jog shows the movement animation
+PASS  jog lifts the feet (0.28 m)
+PASS  jog keeps the feet on the floor (lowest ankle 0.08 m)
+PASS  sprint covers 5.40 m in a second (target 5.40)
+PASS  sprint goes where the camera points
+PASS  sprint shows the movement animation
+PASS  sprint lifts the feet (0.52 m)
+PASS  sprint keeps the feet on the floor (lowest ankle 0.08 m)
+PASS  stops and returns to standing
+PASS  turns round to move back towards the camera
+PASS  a container blocks the way (stopped at x 12.07)
+PASS  legs stop when pushing against a wall (0.00)
+PASS  camera moves in near a wall (0.58 m)
+PASS  camera stays out of the wall
+PASS  camera circles beside the warehouse without clipping (0 bad frames)
+28 checks, 0 failed
+TESTS OK
