@@ -13,6 +13,8 @@ const BLUE := Color(0.045, 0.085, 0.2)
 const SAGE := Color(0.13, 0.19, 0.13)
 const GREY := Color(0.24, 0.24, 0.23)
 
+const TYRE_STEP := 0.165  ## how high one tyre of a stack is
+
 const LANE_X := 13.0  ## the night yard's container lane runs north-south along this line
 const LANE_HALF := 1.7  ## half the width between the two walls of containers
 
@@ -72,6 +74,17 @@ func place(prop: String, at: Vector3, yaw := 0.0, tint := Color(0, 0, 0, 0), til
 	node.rotation_degrees = Vector3(tilt.x, yaw, tilt.y)
 	add_child(node)
 	return node
+
+
+## A drum. The tint says which one: red and ochre are the red steel barrel, blue the blue steel one, sage the plastic one.
+## (Where the real models are not downloaded, all three are the plain drum in that colour.)
+func _drum(at: Vector3, yaw: float, tint: Color, tilt := Vector2.ZERO) -> Prop:
+	var kind := "drum"
+	if tint == BLUE:
+		kind = "drum_blue"
+	elif tint == SAGE:
+		kind = "drum_poly"
+	return place(kind, at, yaw, tint, tilt)
 
 
 func _body(parent: Node3D, shape: Shape3D, centre: Vector3) -> void:
@@ -134,8 +147,8 @@ func _clutter() -> void:
 	# drums by the personnel door
 	for spot: Array in [[0.9, -13.4, SAGE], [1.6, -13.5, BLUE], [1.25, -12.8, SAGE], [10.8, -7.4, RED],
 			[11.5, -7.9, OCHRE], [-12.2, 7.4, BLUE]]:
-		place("drum", Vector3(spot[0], 0.0, spot[1]), _rng.randf_range(0.0, 360.0), spot[2])
-	place("drum", Vector3(10.2, 0.29, -8.6), 25.0, OCHRE, Vector2(0.0, 90.0))
+		_drum(Vector3(spot[0], 0.0, spot[1]), _rng.randf_range(0.0, 360.0), spot[2])
+	_drum(Vector3(10.2, 0.29, -8.6), 25.0, OCHRE, Vector2(0.0, 90.0))
 	for i in 5:
 		place("pallet", Vector3(-9.4 + _rng.randf_range(-0.05, 0.05), 0.145 * i, -12.9), _rng.randf_range(-6.0, 6.0))
 	for i in 2:
@@ -152,7 +165,7 @@ func _clutter() -> void:
 	place("barrier", Vector3(-9.4, 0.0, 6.8), 66.0)
 	place("skip", Vector3(10.2, 0.0, -12.0), 78.0, Color(0.38, 0.27, 0.03))
 	for i in 4:
-		place("tyre", Vector3(-11.3 + _rng.randf_range(-0.08, 0.08), 0.21 * i, 10.2), _rng.randf_range(0.0, 90.0))
+		place("tyre", Vector3(-11.3 + _rng.randf_range(-0.08, 0.08), TYRE_STEP * i, 10.2), _rng.randf_range(0.0, 90.0))
 	place("tyre", Vector3(-10.3, 0.0, 10.9), 40.0)
 	place("tyre", Vector3(-11.9, 0.0, 11.4), 10.0)
 	place("pipes", Vector3(-18.4, 0.0, 13.0), 90.0)
@@ -372,7 +385,7 @@ func _cleaned_patch() -> void:
 
 func _night_clutter() -> void:
 	for spot: Array in [[-2.0, 0.5, SAGE], [-1.3, 0.9, BLUE], [9.7, 6.9, RED], [10.6, 7.3, OCHRE], [-12.3, 3.2, BLUE]]:
-		place("drum", Vector3(spot[0], 0.0, spot[1]), _rng.randf_range(0.0, 360.0), spot[2])
+		_drum(Vector3(spot[0], 0.0, spot[1]), _rng.randf_range(0.0, 360.0), spot[2])
 	for i in 4:
 		place("pallet", Vector3(16.9 + _rng.randf_range(-0.05, 0.05), 0.145 * i, 8.6), _rng.randf_range(-5.0, 5.0))
 	place("crate", Vector3(LANE_X - 1.1, 0.0, -10.6), 14.0)
@@ -383,7 +396,7 @@ func _night_clutter() -> void:
 	place("spool", Vector3(2.6, 0.0, -2.8), 51.0)
 	place("skip", Vector3(-12.0, 0.0, -2.0), 92.0, Color(0.38, 0.27, 0.03))
 	for i in 4:
-		place("tyre", Vector3(-11.8 + _rng.randf_range(-0.08, 0.08), 0.21 * i, 11.4), _rng.randf_range(0.0, 90.0))
+		place("tyre", Vector3(-11.8 + _rng.randf_range(-0.08, 0.08), TYRE_STEP * i, 11.4), _rng.randf_range(0.0, 90.0))
 	for spot: Array in [[LANE_X - 0.6, -5.0, 40.0], [LANE_X + 0.9, 2.2, 110.0], [3.0, 12.0, 70.0], [-8.0, 13.6, 10.0]]:
 		place("plank", Vector3(spot[0], 0.0, spot[1]), spot[2])
 

@@ -5,7 +5,8 @@
 For every entry of "models" in sources.json this opens the downloaded glTF in Blender, then
   - joins its parts into one mesh (or keeps only the parts named in "keep"),
   - thins it to the triangle budget in "tris" when it has more (the game must run on weak graphics cards),
-  - turns it by "yaw" degrees and scales it by "scale" when the entry says so (real size otherwise),
+  - turns it by "rot" (degrees about X, then Y, then Z; a tyre is modelled standing up, the game lays it flat) and
+    scales it by "scale" when the entry says so (real size otherwise),
   - stands it on the ground with its origin at the middle of its base (Blender: Z up, the game's props all do this),
   - marks every material "photo_..." so the game keeps the model's own photo textures instead of its own paint,
 and writes <out dir>/<name>.glb. A model that was not downloaded (a machine that cannot reach Poly Haven) is
@@ -69,6 +70,8 @@ def make_prop(entry, folder):
         bpy.ops.object.join()
     obj = bpy.context.view_layer.objects.active
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    if obj.data.shape_keys:  # a modifier cannot be applied to a mesh that has shape keys; the resting shape is what we want
+        bpy.ops.object.shape_key_remove(all=True)
     before = triangles(obj)
 
     budget = entry.get("tris")
@@ -80,8 +83,10 @@ def make_prop(entry, folder):
         mod.use_collapse_triangulate = True
         bpy.ops.object.modifier_apply(modifier=mod.name)
 
-    if entry.get("yaw") or entry.get("scale"):
-        obj.data.transform(Matrix.Rotation(math.radians(entry.get("yaw", 0.0)), 4, "Z") @ Matrix.Scale(entry.get("scale", 1.0), 4))
+    if entry.get("rot") or entry.get("scale"):
+        rx, ry, rz = (math.radians(a) for a in entry.get("rot", [0.0, 0.0, 0.0]))
+        obj.data.transform(Matrix.Rotation(rz, 4, "Z") @ Matrix.Rotation(ry, 4, "Y") @ Matrix.Rotation(rx, 4, "X")
+                           @ Matrix.Scale(entry.get("scale", 1.0), 4))
     # stand it on the ground, origin at the middle of the base
     low = [min(v.co[i] for v in obj.data.vertices) for i in range(3)]
     high = [max(v.co[i] for v in obj.data.vertices) for i in range(3)]

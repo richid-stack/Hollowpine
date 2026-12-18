@@ -2,236 +2,236 @@
 
 [ext_resource type="Script" path="res://scripts/prop.gd" id="1_7m4iv"]
 
-[node name="Layout" type="Node3D" unique_id=2013244675]
+[node name="Layout" type="Node3D" unique_id=1995468894]
 
-[node name="Walls" type="Node3D" parent="." unique_id=1213539260]
+[node name="Walls" type="Node3D" parent="." unique_id=748255583]
 
-[node name="Wall 1" type="Node3D" parent="Walls" unique_id=160199399]
+[node name="Wall 1" type="Node3D" parent="Walls" unique_id=1790173268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 2" type="Node3D" parent="Walls" unique_id=1064142048]
+[node name="Wall 2" type="Node3D" parent="Walls" unique_id=286880646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 3" type="Node3D" parent="Walls" unique_id=2000918021]
+[node name="Wall 3" type="Node3D" parent="Walls" unique_id=2004135038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 4" type="Node3D" parent="Walls" unique_id=724412836]
+[node name="Wall 4" type="Node3D" parent="Walls" unique_id=97478022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 5" type="Node3D" parent="Walls" unique_id=2055366969]
+[node name="Wall 5" type="Node3D" parent="Walls" unique_id=864974768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 6" type="Node3D" parent="Walls" unique_id=627489945]
+[node name="Wall 6" type="Node3D" parent="Walls" unique_id=2076286194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 7" type="Node3D" parent="Walls" unique_id=2039651600]
+[node name="Wall 7" type="Node3D" parent="Walls" unique_id=527246429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 8" type="Node3D" parent="Walls" unique_id=1154350299]
+[node name="Wall 8" type="Node3D" parent="Walls" unique_id=1980749561]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 9" type="Node3D" parent="Walls" unique_id=1724712077]
+[node name="Wall 9" type="Node3D" parent="Walls" unique_id=950798661]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 10" type="Node3D" parent="Walls" unique_id=900722977]
+[node name="Wall 10" type="Node3D" parent="Walls" unique_id=581716761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 11" type="Node3D" parent="Walls" unique_id=2088843620]
+[node name="Wall 11" type="Node3D" parent="Walls" unique_id=1726509491]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, -22)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 12" type="Node3D" parent="Walls" unique_id=1986432247]
+[node name="Wall 12" type="Node3D" parent="Walls" unique_id=143644859]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, -22)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 13" type="Node3D" parent="Walls" unique_id=1586864936]
+[node name="Wall 13" type="Node3D" parent="Walls" unique_id=5932311]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, -18)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 14" type="Node3D" parent="Walls" unique_id=714871668]
+[node name="Wall 14" type="Node3D" parent="Walls" unique_id=1551228133]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, -18)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 15" type="Node3D" parent="Walls" unique_id=403670183]
+[node name="Wall 15" type="Node3D" parent="Walls" unique_id=1168630569]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, -14)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 16" type="Node3D" parent="Walls" unique_id=396550871]
+[node name="Wall 16" type="Node3D" parent="Walls" unique_id=663272158]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, -14)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 17" type="Node3D" parent="Walls" unique_id=1904465818]
+[node name="Wall 17" type="Node3D" parent="Walls" unique_id=481333032]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, -10)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 18" type="Node3D" parent="Walls" unique_id=86888666]
+[node name="Wall 18" type="Node3D" parent="Walls" unique_id=1929520275]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, -10)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 19" type="Node3D" parent="Walls" unique_id=177988466]
+[node name="Wall 19" type="Node3D" parent="Walls" unique_id=1205055276]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, -6)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 20" type="Node3D" parent="Walls" unique_id=1052483226]
+[node name="Wall 20" type="Node3D" parent="Walls" unique_id=191092257]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, -6)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 21" type="Node3D" parent="Walls" unique_id=1405161082]
+[node name="Wall 21" type="Node3D" parent="Walls" unique_id=721335306]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, -2)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 22" type="Node3D" parent="Walls" unique_id=117508415]
+[node name="Wall 22" type="Node3D" parent="Walls" unique_id=1077800145]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, -2)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 23" type="Node3D" parent="Walls" unique_id=272718312]
+[node name="Wall 23" type="Node3D" parent="Walls" unique_id=1563772474]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, 2)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 24" type="Node3D" parent="Walls" unique_id=1762289032]
+[node name="Wall 24" type="Node3D" parent="Walls" unique_id=1423227806]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, 2)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 25" type="Node3D" parent="Walls" unique_id=1116756467]
+[node name="Wall 25" type="Node3D" parent="Walls" unique_id=1251862301]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, 6)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 26" type="Node3D" parent="Walls" unique_id=1087806460]
+[node name="Wall 26" type="Node3D" parent="Walls" unique_id=2061544273]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, 6)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 27" type="Node3D" parent="Walls" unique_id=91721646]
+[node name="Wall 27" type="Node3D" parent="Walls" unique_id=397055568]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, 10)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 28" type="Node3D" parent="Walls" unique_id=1929139642]
+[node name="Wall 28" type="Node3D" parent="Walls" unique_id=2018365503]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, 10)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 29" type="Node3D" parent="Walls" unique_id=1444074293]
+[node name="Wall 29" type="Node3D" parent="Walls" unique_id=1431065748]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, 14)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 30" type="Node3D" parent="Walls" unique_id=1578911189]
+[node name="Wall 30" type="Node3D" parent="Walls" unique_id=687219678]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, 14)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 31" type="Node3D" parent="Walls" unique_id=1726883015]
+[node name="Wall 31" type="Node3D" parent="Walls" unique_id=509346924]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, 18)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 32" type="Node3D" parent="Walls" unique_id=1247870527]
+[node name="Wall 32" type="Node3D" parent="Walls" unique_id=1919105723]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, 18)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 33" type="Node3D" parent="Walls" unique_id=1002408419]
+[node name="Wall 33" type="Node3D" parent="Walls" unique_id=1602698685]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, 22)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 34" type="Node3D" parent="Walls" unique_id=1549523707]
+[node name="Wall 34" type="Node3D" parent="Walls" unique_id=1349346205]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 0, 22)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 35" type="Node3D" parent="Walls" unique_id=2053455216]
+[node name="Wall 35" type="Node3D" parent="Walls" unique_id=637322715]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.4, 0, 24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 36" type="Node3D" parent="Walls" unique_id=695762894]
+[node name="Wall 36" type="Node3D" parent="Walls" unique_id=512030731]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.4, 0, 24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 37" type="Node3D" parent="Walls" unique_id=372439369]
+[node name="Wall 37" type="Node3D" parent="Walls" unique_id=2070353261]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.4, 0, 24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 38" type="Node3D" parent="Walls" unique_id=1434636216]
+[node name="Wall 38" type="Node3D" parent="Walls" unique_id=974144661]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.4, 0, 24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 39" type="Node3D" parent="Walls" unique_id=1174160675]
+[node name="Wall 39" type="Node3D" parent="Walls" unique_id=1180893454]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.4, 0, 24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 40" type="Node3D" parent="Walls" unique_id=2075375560]
+[node name="Wall 40" type="Node3D" parent="Walls" unique_id=679542095]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.4, 0, 24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 41" type="Node3D" parent="Walls" unique_id=1997717211]
+[node name="Wall 41" type="Node3D" parent="Walls" unique_id=1005413166]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.8, 0, 24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Wall 42" type="Node3D" parent="Walls" unique_id=1520748447]
+[node name="Wall 42" type="Node3D" parent="Walls" unique_id=987460046]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.8, 0, 24)
 script = ExtResource("1_7m4iv")
 kind = "wall"
 
-[node name="Gates" type="Node3D" parent="." unique_id=1027391168]
+[node name="Gates" type="Node3D" parent="." unique_id=1974228200]
 
-[node name="Gate 1" type="Node3D" parent="Gates" unique_id=2027363269]
+[node name="Gate 1" type="Node3D" parent="Gates" unique_id=1214722480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24)
 script = ExtResource("1_7m4iv")
 kind = "gate"
 
-[node name="Warehouse" type="Node3D" parent="." unique_id=1374038158]
+[node name="Warehouse" type="Node3D" parent="." unique_id=440346265]
 
-[node name="Warehouse 1" type="Node3D" parent="Warehouse" unique_id=932545027]
+[node name="Warehouse 1" type="Node3D" parent="Warehouse" unique_id=1936663426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -18.7)
 script = ExtResource("1_7m4iv")
 kind = "warehouse"
 tint = Color(0.09, 0.17, 0.2, 1)
 
-[node name="Light" type="SpotLight3D" parent="Warehouse/Warehouse 1" unique_id=1076794962]
+[node name="Light" type="SpotLight3D" parent="Warehouse/Warehouse 1" unique_id=1486580756]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 3.37, 2.65, 4.85)
 light_color = Color(1, 0.7, 0.4, 1)
 light_energy = 2.2
@@ -241,291 +241,295 @@ spot_range = 7.0
 spot_angle = 64.0
 spot_angle_attenuation = 0.8
 
-[node name="Bollards" type="Node3D" parent="." unique_id=2138558776]
+[node name="Bollards" type="Node3D" parent="." unique_id=1253985906]
 
-[node name="Bollard 1" type="Node3D" parent="Bollards" unique_id=1615950675]
+[node name="Bollard 1" type="Node3D" parent="Bollards" unique_id=530782159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 0, -13.1)
 script = ExtResource("1_7m4iv")
 kind = "bollard"
 
-[node name="Bollard 2" type="Node3D" parent="Bollards" unique_id=1621800177]
+[node name="Bollard 2" type="Node3D" parent="Bollards" unique_id=75646119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -13.1)
 script = ExtResource("1_7m4iv")
 kind = "bollard"
 
-[node name="Bollard 3" type="Node3D" parent="Bollards" unique_id=524137451]
+[node name="Bollard 3" type="Node3D" parent="Bollards" unique_id=1685599934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, -13.1)
 script = ExtResource("1_7m4iv")
 kind = "bollard"
 
-[node name="Containers" type="Node3D" parent="." unique_id=804920674]
+[node name="Containers" type="Node3D" parent="." unique_id=314240342]
 
-[node name="Container 1" type="Node3D" parent="Containers" unique_id=170080458]
+[node name="Container 1" type="Node3D" parent="Containers" unique_id=1392704108]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.6, 0, -2)
 script = ExtResource("1_7m4iv")
 kind = "container"
 tint = Color(0.27, 0.055, 0.035, 1)
 
-[node name="Container 2" type="Node3D" parent="Containers" unique_id=190876670]
+[node name="Container 2" type="Node3D" parent="Containers" unique_id=1694885347]
 transform = Transform3D(-0.061048474, 0, 0.9981348, 0, 1, 0, -0.9981348, 0, -0.061048474, 13.5, 2.6, -2.5)
 script = ExtResource("1_7m4iv")
 kind = "container"
 tint = Color(0.035, 0.15, 0.17, 1)
 
-[node name="Container 3" type="Node3D" parent="Containers" unique_id=459502068]
+[node name="Container 3" type="Node3D" parent="Containers" unique_id=1742994344]
 transform = Transform3D(0.052335974, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, 0.052335974, 14, 0, 5.7)
 script = ExtResource("1_7m4iv")
 kind = "container"
 tint = Color(0.42, 0.22, 0.03, 1)
 
-[node name="Container 4" type="Node3D" parent="Containers" unique_id=315288345]
+[node name="Container 4" type="Node3D" parent="Containers" unique_id=1995951659]
 transform = Transform3D(0.4694716, 0, 0.88294756, 0, 1, 0, -0.88294756, 0, 0.4694716, -14.8, 0, 2.6)
 script = ExtResource("1_7m4iv")
 kind = "container"
 tint = Color(0.045, 0.085, 0.2, 1)
 
-[node name="Container 5" type="Node3D" parent="Containers" unique_id=1764026397]
+[node name="Container 5" type="Node3D" parent="Containers" unique_id=605301813]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17, 0, -7.8)
 script = ExtResource("1_7m4iv")
 kind = "container"
 tint = Color(0.13, 0.19, 0.13, 1)
 
-[node name="Container 6" type="Node3D" parent="Containers" unique_id=1035491907]
+[node name="Container 6" type="Node3D" parent="Containers" unique_id=815505082]
 transform = Transform3D(0.034899496, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, 0.034899496, -16.9, 2.6, -7.5)
 script = ExtResource("1_7m4iv")
 kind = "container"
 tint = Color(0.27, 0.055, 0.035, 1)
 
-[node name="Container 7" type="Node3D" parent="Containers" unique_id=327320162]
+[node name="Container 7" type="Node3D" parent="Containers" unique_id=906712751]
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 13.8, 0, -17.5)
 script = ExtResource("1_7m4iv")
 kind = "container"
 tint = Color(0.24, 0.24, 0.23, 1)
 
-[node name="Drums" type="Node3D" parent="." unique_id=622659643]
+[node name="Drum Poly" type="Node3D" parent="." unique_id=1159162159]
 
-[node name="Drum 1" type="Node3D" parent="Drums" unique_id=504445814]
+[node name="Drum Poly 1" type="Node3D" parent="Drum Poly" unique_id=23289043]
 transform = Transform3D(0.14716925, 0, 0.9891113, 0, 1, 0, -0.9891113, 0, 0.14716925, 0.9, 0, -13.4)
 script = ExtResource("1_7m4iv")
-kind = "drum"
+kind = "drum_poly"
 tint = Color(0.13, 0.19, 0.13, 1)
 
-[node name="Drum 2" type="Node3D" parent="Drums" unique_id=599336568]
-transform = Transform3D(-0.040690552, 0, 0.9991718, 0, 1, 0, -0.9991718, 0, -0.040690552, 1.6, 0, -13.5)
-script = ExtResource("1_7m4iv")
-kind = "drum"
-tint = Color(0.045, 0.085, 0.2, 1)
-
-[node name="Drum 3" type="Node3D" parent="Drums" unique_id=1154123379]
+[node name="Drum Poly 2" type="Node3D" parent="Drum Poly" unique_id=1946930760]
 transform = Transform3D(0.9750261, 0, -0.22209035, 0, 1, 0, 0.22209035, 0, 0.9750261, 1.25, 0, -12.8)
 script = ExtResource("1_7m4iv")
-kind = "drum"
+kind = "drum_poly"
 tint = Color(0.13, 0.19, 0.13, 1)
 
-[node name="Drum 4" type="Node3D" parent="Drums" unique_id=1786222438]
+[node name="Drum Blue" type="Node3D" parent="." unique_id=2064471827]
+
+[node name="Drum Blue 1" type="Node3D" parent="Drum Blue" unique_id=1132786925]
+transform = Transform3D(-0.040690552, 0, 0.9991718, 0, 1, 0, -0.9991718, 0, -0.040690552, 1.6, 0, -13.5)
+script = ExtResource("1_7m4iv")
+kind = "drum_blue"
+tint = Color(0.045, 0.085, 0.2, 1)
+
+[node name="Drum Blue 2" type="Node3D" parent="Drum Blue" unique_id=288153337]
+transform = Transform3D(-0.9723095, 0, -0.23369683, 0, 1, 0, 0.23369683, 0, -0.9723095, -12.2, 0, 7.4)
+script = ExtResource("1_7m4iv")
+kind = "drum_blue"
+tint = Color(0.045, 0.085, 0.2, 1)
+
+[node name="Drums" type="Node3D" parent="." unique_id=1845221779]
+
+[node name="Drum 1" type="Node3D" parent="Drums" unique_id=1455294966]
 transform = Transform3D(0.8684989, 0, 0.49569103, 0, 1, 0, -0.49569103, 0, 0.8684989, 10.8, 0, -7.4)
 script = ExtResource("1_7m4iv")
 kind = "drum"
 tint = Color(0.27, 0.055, 0.035, 1)
 
-[node name="Drum 5" type="Node3D" parent="Drums" unique_id=325087076]
+[node name="Drum 2" type="Node3D" parent="Drums" unique_id=662489265]
 transform = Transform3D(-0.95505154, 0, -0.29643986, 0, 1, 0, 0.29643986, 0, -0.95505154, 11.5, 0, -7.9)
 script = ExtResource("1_7m4iv")
 kind = "drum"
 tint = Color(0.42, 0.22, 0.03, 1)
 
-[node name="Drum 6" type="Node3D" parent="Drums" unique_id=1439287931]
-transform = Transform3D(-0.9723095, 0, -0.23369683, 0, 1, 0, 0.23369683, 0, -0.9723095, -12.2, 0, 7.4)
-script = ExtResource("1_7m4iv")
-kind = "drum"
-tint = Color(0.045, 0.085, 0.2, 1)
-
-[node name="Drum 7" type="Node3D" parent="Drums" unique_id=941024837]
+[node name="Drum 3" type="Node3D" parent="Drums" unique_id=1597095677]
 transform = Transform3D(-3.961597e-08, -0.90630776, 0.42261827, 1, -4.371139e-08, 0, 1.8473232e-08, 0.42261827, 0.90630776, 10.2, 0.29, -8.6)
 script = ExtResource("1_7m4iv")
 kind = "drum"
 tint = Color(0.42, 0.22, 0.03, 1)
 
-[node name="Pallets" type="Node3D" parent="." unique_id=488583739]
+[node name="Pallets" type="Node3D" parent="." unique_id=2103734158]
 
-[node name="Pallet 1" type="Node3D" parent="Pallets" unique_id=790269220]
+[node name="Pallet 1" type="Node3D" parent="Pallets" unique_id=482821978]
 transform = Transform3D(0.9999944, 0, -0.0033417032, 0, 1, 0, 0.0033417032, 0, 0.9999944, -9.386279, 0, -12.9)
 script = ExtResource("1_7m4iv")
 kind = "pallet"
 
-[node name="Pallet 2" type="Node3D" parent="Pallets" unique_id=1678626088]
+[node name="Pallet 2" type="Node3D" parent="Pallets" unique_id=1051006033]
 transform = Transform3D(0.9949335, 0, 0.10053564, 0, 1, 0, -0.10053564, 0, 0.9949335, -9.379549, 0.145, -12.9)
 script = ExtResource("1_7m4iv")
 kind = "pallet"
 
-[node name="Pallet 3" type="Node3D" parent="Pallets" unique_id=486404399]
+[node name="Pallet 3" type="Node3D" parent="Pallets" unique_id=1857352135]
 transform = Transform3D(0.9999904, 0, 0.0043803533, 0, 1, 0, -0.0043803533, 0, 0.9999904, -9.3753805, 0.29, -12.9)
 script = ExtResource("1_7m4iv")
 kind = "pallet"
 
-[node name="Pallet 4" type="Node3D" parent="Pallets" unique_id=1309337551]
+[node name="Pallet 4" type="Node3D" parent="Pallets" unique_id=68942004]
 transform = Transform3D(0.9983953, 0, 0.056628443, 0, 1, 0, -0.056628443, 0, 0.9983953, -9.35206, 0.435, -12.9)
 script = ExtResource("1_7m4iv")
 kind = "pallet"
 
-[node name="Pallet 5" type="Node3D" parent="Pallets" unique_id=1961119872]
+[node name="Pallet 5" type="Node3D" parent="Pallets" unique_id=319878056]
 transform = Transform3D(0.99642754, 0, 0.084452294, 0, 1, 0, -0.084452294, 0, 0.99642754, -9.380811, 0.58, -12.9)
 script = ExtResource("1_7m4iv")
 kind = "pallet"
 
-[node name="Pallet 6" type="Node3D" parent="Pallets" unique_id=1977296516]
+[node name="Pallet 6" type="Node3D" parent="Pallets" unique_id=1074482376]
 transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, -7.9, 0, -13)
 script = ExtResource("1_7m4iv")
 kind = "pallet"
 
-[node name="Pallet 7" type="Node3D" parent="Pallets" unique_id=1030651358]
+[node name="Pallet 7" type="Node3D" parent="Pallets" unique_id=562127951]
 transform = Transform3D(-0.017452352, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, -0.017452352, -7.9, 0.145, -13)
 script = ExtResource("1_7m4iv")
 kind = "pallet"
 
-[node name="Pallet 8" type="Node3D" parent="Pallets" unique_id=283000554]
+[node name="Pallet 8" type="Node3D" parent="Pallets" unique_id=960621504]
 transform = Transform3D(0.8571673, 0, 0.5150381, 0, 1, 0, -0.5150381, 0, 0.8571673, 10.9, 0, 9.9)
 script = ExtResource("1_7m4iv")
 kind = "pallet"
 
-[node name="Crates" type="Node3D" parent="." unique_id=2041751904]
+[node name="Crates" type="Node3D" parent="." unique_id=2111064693]
 
-[node name="Crate 1" type="Node3D" parent="Crates" unique_id=557789930]
+[node name="Crate 1" type="Node3D" parent="Crates" unique_id=909923224]
 transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 10.9, 0, 1.2)
 script = ExtResource("1_7m4iv")
 kind = "crate"
 
-[node name="Crate 2" type="Node3D" parent="Crates" unique_id=1474285593]
+[node name="Crate 2" type="Node3D" parent="Crates" unique_id=1025647496]
 transform = Transform3D(0.97437006, 0, -0.22495106, 0, 1, 0, 0.22495106, 0, 0.97437006, 11.1, 0, 2.45)
 script = ExtResource("1_7m4iv")
 kind = "crate"
 
-[node name="Crate 3" type="Node3D" parent="Crates" unique_id=1216052714]
+[node name="Crate 3" type="Node3D" parent="Crates" unique_id=1538041158]
 transform = Transform3D(0.8910065, 0, 0.4539905, 0, 1, 0, -0.4539905, 0, 0.8910065, 11, 0.9, 1.65)
 script = ExtResource("1_7m4iv")
 kind = "crate"
 
-[node name="Crate 4" type="Node3D" parent="Crates" unique_id=274381336]
+[node name="Crate 4" type="Node3D" parent="Crates" unique_id=467868341]
 transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, -11.6, 0, -12.4)
 script = ExtResource("1_7m4iv")
 kind = "crate"
 
-[node name="Barriers" type="Node3D" parent="." unique_id=1283560598]
+[node name="Barriers" type="Node3D" parent="." unique_id=1377954195]
 
-[node name="Barrier 1" type="Node3D" parent="Barriers" unique_id=314567686]
+[node name="Barrier 1" type="Node3D" parent="Barriers" unique_id=1225045855]
 transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, -5.4, 0, 19.4)
 script = ExtResource("1_7m4iv")
 kind = "barrier"
 
-[node name="Barrier 2" type="Node3D" parent="Barriers" unique_id=1139141286]
+[node name="Barrier 2" type="Node3D" parent="Barriers" unique_id=813153844]
 transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -3.1, 0, 19.6)
 script = ExtResource("1_7m4iv")
 kind = "barrier"
 
-[node name="Barrier 3" type="Node3D" parent="Barriers" unique_id=27541785]
+[node name="Barrier 3" type="Node3D" parent="Barriers" unique_id=1824644989]
 transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 5.2, 0, 20.4)
 script = ExtResource("1_7m4iv")
 kind = "barrier"
 
-[node name="Barrier 4" type="Node3D" parent="Barriers" unique_id=540479549]
+[node name="Barrier 4" type="Node3D" parent="Barriers" unique_id=1374223124]
 transform = Transform3D(0.2756374, 0, 0.9612617, 0, 1, 0, -0.9612617, 0, 0.2756374, -8.6, 0, 4.6)
 script = ExtResource("1_7m4iv")
 kind = "barrier"
 
-[node name="Barrier 5" type="Node3D" parent="Barriers" unique_id=1075893918]
+[node name="Barrier 5" type="Node3D" parent="Barriers" unique_id=365704202]
 transform = Transform3D(0.4067366, 0, 0.9135455, 0, 1, 0, -0.9135455, 0, 0.4067366, -9.4, 0, 6.8)
 script = ExtResource("1_7m4iv")
 kind = "barrier"
 
-[node name="Skips" type="Node3D" parent="." unique_id=1245788126]
+[node name="Skips" type="Node3D" parent="." unique_id=758546228]
 
-[node name="Skip 1" type="Node3D" parent="Skips" unique_id=926188024]
+[node name="Skip 1" type="Node3D" parent="Skips" unique_id=2024031283]
 transform = Transform3D(0.20791166, 0, 0.9781476, 0, 1, 0, -0.9781476, 0, 0.20791166, 10.2, 0, -12)
 script = ExtResource("1_7m4iv")
 kind = "skip"
 tint = Color(0.38, 0.27, 0.03, 1)
 
-[node name="Tyres" type="Node3D" parent="." unique_id=342612079]
+[node name="Tyres" type="Node3D" parent="." unique_id=1268851507]
 
-[node name="Tyre 1" type="Node3D" parent="Tyres" unique_id=733261688]
+[node name="Tyre 1" type="Node3D" parent="Tyres" unique_id=1663566482]
 transform = Transform3D(0.8899277, 0, 0.4561016, 0, 1, 0, -0.4561016, 0, 0.8899277, -11.309508, 0, 10.2)
 script = ExtResource("1_7m4iv")
 kind = "tyre"
 
-[node name="Tyre 2" type="Node3D" parent="Tyres" unique_id=361244315]
-transform = Transform3D(0.89900714, 0, 0.437934, 0, 1, 0, -0.437934, 0, 0.89900714, -11.257313, 0.21, 10.2)
+[node name="Tyre 2" type="Node3D" parent="Tyres" unique_id=2036180508]
+transform = Transform3D(0.89900714, 0, 0.437934, 0, 1, 0, -0.437934, 0, 0.89900714, -11.257313, 0.165, 10.2)
 script = ExtResource("1_7m4iv")
 kind = "tyre"
 
-[node name="Tyre 3" type="Node3D" parent="Tyres" unique_id=1282678884]
-transform = Transform3D(0.4002656, 0, 0.9163992, 0, 1, 0, -0.9163992, 0, 0.4002656, -11.297467, 0.42, 10.2)
+[node name="Tyre 3" type="Node3D" parent="Tyres" unique_id=1277259329]
+transform = Transform3D(0.4002656, 0, 0.9163992, 0, 1, 0, -0.9163992, 0, 0.4002656, -11.297467, 0.33, 10.2)
 script = ExtResource("1_7m4iv")
 kind = "tyre"
 
-[node name="Tyre 4" type="Node3D" parent="Tyres" unique_id=1822293478]
-transform = Transform3D(0.50765026, 0, 0.86156327, 0, 1, 0, -0.86156327, 0, 0.50765026, -11.340237, 0.63, 10.2)
+[node name="Tyre 4" type="Node3D" parent="Tyres" unique_id=316269778]
+transform = Transform3D(0.50765026, 0, 0.86156327, 0, 1, 0, -0.86156327, 0, 0.50765026, -11.340237, 0.495, 10.2)
 script = ExtResource("1_7m4iv")
 kind = "tyre"
 
-[node name="Tyre 5" type="Node3D" parent="Tyres" unique_id=713042792]
+[node name="Tyre 5" type="Node3D" parent="Tyres" unique_id=215652316]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -10.3, 0, 10.9)
 script = ExtResource("1_7m4iv")
 kind = "tyre"
 
-[node name="Tyre 6" type="Node3D" parent="Tyres" unique_id=542488817]
+[node name="Tyre 6" type="Node3D" parent="Tyres" unique_id=276737300]
 transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -11.9, 0, 11.4)
 script = ExtResource("1_7m4iv")
 kind = "tyre"
 
-[node name="Pipes" type="Node3D" parent="." unique_id=422430930]
+[node name="Pipes" type="Node3D" parent="." unique_id=182492901]
 
-[node name="Pipes 1" type="Node3D" parent="Pipes" unique_id=1298160265]
+[node name="Pipes 1" type="Node3D" parent="Pipes" unique_id=1628827317]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.4, 0, 13)
 script = ExtResource("1_7m4iv")
 kind = "pipes"
 
-[node name="Cable spools" type="Node3D" parent="." unique_id=1146899744]
+[node name="Cable spools" type="Node3D" parent="." unique_id=901001856]
 
-[node name="Spool 1" type="Node3D" parent="Cable spools" unique_id=872693633]
+[node name="Spool 1" type="Node3D" parent="Cable spools" unique_id=1272416598]
 transform = Transform3D(0.8290376, 0, 0.5591929, 0, 1, 0, -0.5591929, 0, 0.8290376, 7.8, 0, 10.6)
 script = ExtResource("1_7m4iv")
 kind = "spool"
 
-[node name="Spool 2" type="Node3D" parent="Cable spools" unique_id=1969003535]
+[node name="Spool 2" type="Node3D" parent="Cable spools" unique_id=1050002890]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -17.6, 0, -17)
 script = ExtResource("1_7m4iv")
 kind = "spool"
 
-[node name="Planks" type="Node3D" parent="." unique_id=1734670366]
+[node name="Planks" type="Node3D" parent="." unique_id=1182112321]
 
-[node name="Plank 1" type="Node3D" parent="Planks" unique_id=1218273398]
+[node name="Plank 1" type="Node3D" parent="Planks" unique_id=1418129341]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 8.9, 0, -10.1)
 script = ExtResource("1_7m4iv")
 kind = "plank"
 
-[node name="Plank 2" type="Node3D" parent="Planks" unique_id=274463600]
+[node name="Plank 2" type="Node3D" parent="Planks" unique_id=1361022087]
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -6.4, 0, -12.6)
 script = ExtResource("1_7m4iv")
 kind = "plank"
 
-[node name="Plank 3" type="Node3D" parent="Planks" unique_id=549809037]
+[node name="Plank 3" type="Node3D" parent="Planks" unique_id=1783488049]
 transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, 12.4, 0, 12.6)
 script = ExtResource("1_7m4iv")
 kind = "plank"
 
-[node name="Plank 4" type="Node3D" parent="Planks" unique_id=1020085873]
+[node name="Plank 4" type="Node3D" parent="Planks" unique_id=1514562860]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -13, 0, 15.5)
 script = ExtResource("1_7m4iv")
 kind = "plank"
 
-[node name="Lamp posts" type="Node3D" parent="." unique_id=1922616308]
+[node name="Lamp posts" type="Node3D" parent="." unique_id=1278415412]
 
-[node name="Lamp Post 1" type="Node3D" parent="Lamp posts" unique_id=203300105]
+[node name="Lamp Post 1" type="Node3D" parent="Lamp posts" unique_id=1371749300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 8.5)
 script = ExtResource("1_7m4iv")
 kind = "lamp_post"
 
-[node name="Light" type="SpotLight3D" parent="Lamp posts/Lamp Post 1" unique_id=1085642310]
+[node name="Light" type="SpotLight3D" parent="Lamp posts/Lamp Post 1" unique_id=1412425701]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.97, 5, 0)
 light_color = Color(1, 0.68, 0.36, 1)
 light_energy = 5.0
@@ -536,12 +540,12 @@ spot_range = 11.0
 spot_angle = 64.0
 spot_angle_attenuation = 0.8
 
-[node name="Lamp Post 2" type="Node3D" parent="Lamp posts" unique_id=137049911]
+[node name="Lamp Post 2" type="Node3D" parent="Lamp posts" unique_id=1997284567]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.6, 0, 13.4)
 script = ExtResource("1_7m4iv")
 kind = "lamp_post"
 
-[node name="Light" type="SpotLight3D" parent="Lamp posts/Lamp Post 2" unique_id=1464628735]
+[node name="Light" type="SpotLight3D" parent="Lamp posts/Lamp Post 2" unique_id=883569336]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.97, 5, 0)
 light_color = Color(1, 0.68, 0.36, 1)
 light_energy = 5.0
@@ -551,12 +555,12 @@ spot_range = 11.0
 spot_angle = 64.0
 spot_angle_attenuation = 0.8
 
-[node name="Lamp Post 3" type="Node3D" parent="Lamp posts" unique_id=168179163]
+[node name="Lamp Post 3" type="Node3D" parent="Lamp posts" unique_id=1801996586]
 transform = Transform3D(-0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, -0.81915206, 9.2, 0, -9.6)
 script = ExtResource("1_7m4iv")
 kind = "lamp_post"
 
-[node name="Light" type="SpotLight3D" parent="Lamp posts/Lamp Post 3" unique_id=1822633721]
+[node name="Light" type="SpotLight3D" parent="Lamp posts/Lamp Post 3" unique_id=96135426]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.97, 5, 0)
 light_color = Color(1, 0.68, 0.36, 1)
 light_energy = 5.0
@@ -567,12 +571,12 @@ spot_range = 11.0
 spot_angle = 64.0
 spot_angle_attenuation = 0.8
 
-[node name="Lamp Post 4" type="Node3D" parent="Lamp posts" unique_id=2001405041]
+[node name="Lamp Post 4" type="Node3D" parent="Lamp posts" unique_id=91714308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6, 0, -2)
 script = ExtResource("1_7m4iv")
 kind = "lamp_post"
 
-[node name="Light" type="SpotLight3D" parent="Lamp posts/Lamp Post 4" unique_id=851672016]
+[node name="Light" type="SpotLight3D" parent="Lamp posts/Lamp Post 4" unique_id=341717102]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.97, 5, 0)
 light_color = Color(1, 0.68, 0.36, 1)
 light_energy = 5.0
@@ -582,63 +586,63 @@ spot_range = 11.0
 spot_angle = 64.0
 spot_angle_attenuation = 0.8
 
-[node name="Skyline" type="Node3D" parent="." unique_id=1450858410]
+[node name="Skyline" type="Node3D" parent="." unique_id=267786284]
 
-[node name="Skyline 1" type="Node3D" parent="Skyline" unique_id=1756024678]
+[node name="Skyline 1" type="Node3D" parent="Skyline" unique_id=154580128]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -78)
 script = ExtResource("1_7m4iv")
 kind = "skyline"
 
-[node name="Skyline 2" type="Node3D" parent="Skyline" unique_id=36766523]
+[node name="Skyline 2" type="Node3D" parent="Skyline" unique_id=148604018]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -82, 0, -8)
 script = ExtResource("1_7m4iv")
 kind = "skyline"
 
-[node name="Skyline 3" type="Node3D" parent="Skyline" unique_id=364979911]
+[node name="Skyline 3" type="Node3D" parent="Skyline" unique_id=1830626738]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 84, 0, 6)
 script = ExtResource("1_7m4iv")
 kind = "skyline"
 
-[node name="Skyline 4" type="Node3D" parent="Skyline" unique_id=2081251266]
+[node name="Skyline 4" type="Node3D" parent="Skyline" unique_id=1747233959]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 0, 86)
 script = ExtResource("1_7m4iv")
 kind = "skyline"
 
-[node name="Cranes" type="Node3D" parent="." unique_id=1262200525]
+[node name="Cranes" type="Node3D" parent="." unique_id=372774661]
 
-[node name="Crane 1" type="Node3D" parent="Cranes" unique_id=1074025892]
+[node name="Crane 1" type="Node3D" parent="Cranes" unique_id=397608072]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 30, 0, -52)
 script = ExtResource("1_7m4iv")
 kind = "crane"
 
-[node name="Crane 2" type="Node3D" parent="Cranes" unique_id=688955705]
+[node name="Crane 2" type="Node3D" parent="Cranes" unique_id=215731229]
 transform = Transform3D(0.7880108, 0, -0.6156615, 0, 1, 0, 0.6156615, 0, 0.7880108, -52, 0, -34)
 script = ExtResource("1_7m4iv")
 kind = "crane"
 
-[node name="Poles" type="Node3D" parent="." unique_id=21488290]
+[node name="Poles" type="Node3D" parent="." unique_id=1821584475]
 
-[node name="Pole 1" type="Node3D" parent="Poles" unique_id=1496963614]
+[node name="Pole 1" type="Node3D" parent="Poles" unique_id=2082841982]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38, 0, -28.74)
 script = ExtResource("1_7m4iv")
 kind = "pole"
 
-[node name="Pole 2" type="Node3D" parent="Poles" unique_id=715038553]
+[node name="Pole 2" type="Node3D" parent="Poles" unique_id=1637226702]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19, 0, -29.12)
 script = ExtResource("1_7m4iv")
 kind = "pole"
 
-[node name="Pole 3" type="Node3D" parent="Poles" unique_id=1791006712]
+[node name="Pole 3" type="Node3D" parent="Poles" unique_id=1429254868]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -29.5)
 script = ExtResource("1_7m4iv")
 kind = "pole"
 
-[node name="Pole 4" type="Node3D" parent="Poles" unique_id=1960954223]
+[node name="Pole 4" type="Node3D" parent="Poles" unique_id=280504122]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19, 0, -29.12)
 script = ExtResource("1_7m4iv")
 kind = "pole"
 
-[node name="Pole 5" type="Node3D" parent="Poles" unique_id=329715131]
+[node name="Pole 5" type="Node3D" parent="Poles" unique_id=802372963]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 38, 0, -28.74)
 script = ExtResource("1_7m4iv")
 kind = "pole"

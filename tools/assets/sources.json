@@ -103,35 +103,45 @@
     {
       "name": "tyre",
       "id": "old_tyre",
-      "res": "2k"
+      "res": "1k",
+      "rot": [
+        90,
+        0,
+        0
+      ]
     },
     {
       "name": "rim",
       "id": "rusted_wheel_rim_01",
       "res": "1k",
-      "tris": 6000
+      "tris": 6000,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     },
     {
       "name": "hydrant",
       "id": "fire_hydrant",
-      "res": "2k",
+      "res": "1k",
       "tris": 14000
     },
     {
       "name": "bin",
       "id": "metal_trash_can",
-      "res": "2k",
+      "res": "1k",
       "tris": 12000
     },
     {
       "name": "utility_box",
       "id": "utility_box_02",
-      "res": "2k"
+      "res": "1k"
     },
     {
       "name": "generator",
       "id": "portable_generator",
-      "res": "2k",
+      "res": "1k",
       "tris": 14000
     },
     {
@@ -143,7 +153,7 @@
     {
       "name": "ladder",
       "id": "ladder_sectioned_01",
-      "res": "2k",
+      "res": "1k",
       "tris": 12000
     },
     {
@@ -167,7 +177,7 @@
     {
       "name": "aircon",
       "id": "exterior_aircon_unit",
-      "res": "2k",
+      "res": "1k",
       "tris": 12000
     },
     {
