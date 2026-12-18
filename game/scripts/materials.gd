@@ -1,3 +1,4 @@
+@tool
 class_name Materials
 ## Builds each surface material once and hands it out by the name used in the models.
 

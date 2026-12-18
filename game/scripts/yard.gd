@@ -3,7 +3,7 @@ extends Node3D
 ## Lays out the test area: a walled industrial yard with a warehouse, containers and clutter.
 ## The play area runs from x -20 to 20 and z -24 (north) to 24 (south).
 
-const PROPS := "res://assets/props/%s.glb"
+const SCENE := "res://scenes/yard_%s.tscn"  ## where the props stand: the scene to open and rearrange in the Godot editor
 const SPAWN := Vector3(0.0, 0.02, 12.0)
 
 const RED := Color(0.27, 0.055, 0.035)
@@ -18,10 +18,12 @@ const LANE_HALF := 1.7  ## half the width between the two walls of containers
 
 ## "test" is the open yard the automatic tests and tours use; "night" is chapter 1: the gate, the cleaned patch
 ## where Danny died, and the lane between the stacks where Joe is ambushed.
+static var from_code := false  ## true while the scene is being (re)made from the code below (`bash tools/bake_yard.sh`)
+
 var area := "test"
 var spawn := SPAWN  ## where the player starts (and starts again)
 var enemy_at := Vector3(0.0, 0.02, 4.5)  ## where the opponent stands at the start of the fight
-var _meshes: Dictionary = {}
+var _skip_props := false  ## while true the layout code below places nothing: the scene already has the props
 var _rng := RandomNumberGenerator.new()
 
 
@@ -34,7 +36,14 @@ func _init(layout := "test") -> void:
 
 func _ready() -> void:
 	_rng.seed = 77
+	var scene_path := SCENE % area
+	if not from_code and ResourceLoader.exists(scene_path):
+		_skip_props = true
 	_ground()
+	if _skip_props:
+		add_child((load(scene_path) as PackedScene).instantiate())
+	# What follows is the code that laid the yard out before it was a scene. With the scene present it places no props (so the
+	# scene decides where they stand) but still runs, so the ground cover, the wires and the tape come out as they always did.
 	_boundary()
 	_warehouse()
 	if area == "night":
@@ -45,61 +54,24 @@ func _ready() -> void:
 		_lamps()
 	_distance()
 	_ground_cover()
+	_skip_props = false
 
 
 func mesh_of(prop: String) -> Mesh:
-	if not _meshes.has(prop):
-		var scene: Node = (load(PROPS % prop) as PackedScene).instantiate()
-		var found: MeshInstance3D = scene.find_children("*", "MeshInstance3D", true, false)[0]
-		var mesh := found.mesh
-		for i in mesh.get_surface_count():
-			mesh.surface_set_material(i, Materials.named(mesh.surface_get_material(i).resource_name))
-		scene.free()
-		_meshes[prop] = mesh
-	return _meshes[prop]
+	return Prop.mesh_of(prop)
 
 
 ## Puts one prop in the yard. rot is in degrees; solid props block the player.
-func place(prop: String, at: Vector3, yaw := 0.0, tint := Color(0, 0, 0, 0), tilt := Vector2.ZERO) -> MeshInstance3D:
-	var node := MeshInstance3D.new()
-	node.mesh = mesh_of(prop)
+func place(prop: String, at: Vector3, yaw := 0.0, tint := Color(0, 0, 0, 0), tilt := Vector2.ZERO) -> Prop:
+	if _skip_props:
+		return null
+	var node := Prop.new()
+	node.kind = prop
+	node.tint = tint
 	node.position = at
 	node.rotation_degrees = Vector3(tilt.x, yaw, tilt.y)
-	node.gi_mode = GeometryInstance3D.GI_MODE_STATIC
-	if tint.a > 0.0:
-		node.set_instance_shader_parameter("instance_tint", tint)
 	add_child(node)
-	_make_solid(node, prop)
 	return node
-
-
-func _make_solid(node: MeshInstance3D, prop: String) -> void:
-	match prop:
-		"container", "pallet", "crate", "barrier", "skip", "pipes", "spool", "gate", "plank":
-			if prop == "plank":
-				return
-			var bounds := node.mesh.get_aabb()
-			_box(node, bounds.size, bounds.get_center())
-		"wall":
-			_box(node, Vector3(4.5, 2.9, 0.5), Vector3(0.0, 1.45, 0.0))
-		"warehouse":
-			_box(node, Vector3(22.2, 6.5, 9.15), Vector3(0.0, 3.25, 0.0))
-			for x in [-6.55, -1.25]:
-				_post(node, 0.1, 1.1, Vector3(x, 0.55, 4.95))
-		"drum":
-			_post(node, 0.3, 0.88, Vector3(0.0, 0.44, 0.0))
-		"tyre":
-			_post(node, 0.42, 0.22, Vector3(0.0, 0.11, 0.0))
-		"bollard":
-			_post(node, 0.09, 0.96, Vector3(0.0, 0.48, 0.0))
-		"lamp_post":
-			_post(node, 0.13, 5.0, Vector3(0.0, 2.5, 0.0))
-		"pole":
-			_post(node, 0.16, 9.0, Vector3(0.0, 4.5, 0.0))
-		"mast":
-			_post(node, 0.22, 11.0, Vector3(0.0, 5.5, 0.0))
-		"hut":
-			_box(node, Vector3(3.0, 2.8, 3.5), Vector3(0.0, 1.4, 0.0))
 
 
 func _body(parent: Node3D, shape: Shape3D, centre: Vector3) -> void:
@@ -114,13 +86,6 @@ func _body(parent: Node3D, shape: Shape3D, centre: Vector3) -> void:
 func _box(parent: Node3D, size: Vector3, centre: Vector3) -> void:
 	var shape := BoxShape3D.new()
 	shape.size = size
-	_body(parent, shape, centre)
-
-
-func _post(parent: Node3D, radius: float, height: float, centre: Vector3) -> void:
-	var shape := CylinderShape3D.new()
-	shape.radius = radius
-	shape.height = height
 	_body(parent, shape, centre)
 
 
@@ -198,6 +163,8 @@ func _clutter() -> void:
 
 
 func _light(parent: Node3D, at: Vector3, colour: Color, energy: float, reach: float, shadows: bool) -> void:
+	if _skip_props:
+		return  # the lights of props are part of the scene too
 	var lamp := SpotLight3D.new()
 	lamp.position = at
 	lamp.rotation_degrees.x = -90.0
@@ -215,6 +182,8 @@ func _light(parent: Node3D, at: Vector3, colour: Color, energy: float, reach: fl
 ## A spot that looks along the +X of its parent, tipped down by `pitch` degrees (a floodlight on a mast).
 func _flood(parent: Node3D, at: Vector3, colour: Color, energy: float, reach: float, pitch: float, angle: float,
 		shadows: bool, beam := 3.0) -> SpotLight3D:
+	if _skip_props:
+		return null
 	var lamp := SpotLight3D.new()
 	lamp.position = at
 	lamp.rotation_degrees = Vector3(-pitch, -90.0, 0.0)

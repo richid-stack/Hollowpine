@@ -69,6 +69,7 @@ func _run() -> void:
 	_yard = _game.yard
 
 	_check(_game.area == "night" and _yard.area == "night", "the night yard is the one that was built")
+	await _check_scene()
 	_check(_player.global_position.distance_to(_yard.spawn) < 0.3 and _player.is_on_floor(),
 		"the player starts at the gate, on the ground")
 
@@ -174,6 +175,61 @@ func _steps_and_walls() -> void:
 	var through_container := await _walk_to(Vector3(Yard.LANE_X - 6.0, 0.0, -4.0), 5.0)
 	_check(not through_container and _peak_y < 0.05 and _player.global_position.y < 0.05,
 		"the container beside the lane cannot be climbed (x %.2f, peak %.2f m)" % [_player.global_position.x, _peak_y])
+
+
+## The yard's props come from its scene file (scenes/yard_night.tscn) and stand exactly where the code that used to place them put
+## them: same kinds, same colours, same spots, and the same solid shape on each.
+func _check_scene() -> void:
+	var layout := _yard.get_node_or_null("Layout")
+	_check(layout != null, "the night yard's props come from scenes/yard_night.tscn")
+	var from_scene := _props_of(_yard)
+	_check(from_scene.size() > 100, "the scene holds the yard's props (%d)" % from_scene.size())
+	var solid := 0
+	for prop in from_scene:
+		if prop.has_node("Solid"):
+			solid += 1
+	_check(solid > 80, "and the props that block the way have their solid shape (%d)" % solid)
+	var code := Yard.new("night")
+	Yard.from_code = true
+	root.add_child(code)
+	await physics_frame
+	Yard.from_code = false
+	var from_code := _props_of(code)
+	var same := from_code.size() == from_scene.size()
+	var worst := 0.0
+	if same:
+		var a := _keys(from_scene)
+		var b := _keys(from_code)
+		for i in a.size():
+			if a[i].kind != b[i].kind or a[i].tint != b[i].tint:
+				same = false
+			worst = maxf(worst, (a[i].at as Vector3).distance_to(b[i].at))
+			worst = maxf(worst, absf(a[i].yaw - b[i].yaw) * 0.01)
+	_check(same and worst < 0.001, "every prop is where the code put it (%d props, largest difference %.5f)" % [from_code.size(), worst])
+	code.free()
+
+
+func _props_of(yard: Node) -> Array[Prop]:
+	var found: Array[Prop] = []
+	for node in yard.find_children("*", "Prop", true, false):
+		found.append(node as Prop)
+	return found
+
+
+## The props as comparable records, in a fixed order (kind, then spot).
+func _keys(props: Array[Prop]) -> Array:
+	var keys: Array = []
+	for prop in props:
+		keys.append({"kind": prop.kind, "tint": prop.tint, "at": prop.global_position, "yaw": prop.global_rotation.y})
+	keys.sort_custom(func(x: Dictionary, y: Dictionary) -> bool:
+		if x.kind != y.kind:
+			return x.kind < y.kind
+		if not is_equal_approx(x.at.x, y.at.x):
+			return x.at.x < y.at.x
+		if not is_equal_approx(x.at.z, y.at.z):
+			return x.at.z < y.at.z
+		return x.at.y < y.at.y)
+	return keys
 
 
 ## How many footsteps are in the recent sound history (the history keeps the last 64 events of any kind).

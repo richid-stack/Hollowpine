@@ -141,7 +141,7 @@ Seen in the pictures, not yet right:
 - No recorded draw, holster or walk-with-pistol clips in the free packs: those stay calculated for now.
 - The recorded shot clip is not used (it would drag the aim to level at every shot); the kick is put on by code.
 
-Not started: section 6 (real scenes and real `.blend` files), foot IK, ragdoll blend, armed enemy with the clips.
+Not started: the rest of section 6 (fighter and pistol as scenes, real `.blend` files; the yard is done, see section 14), foot IK, ragdoll blend, armed enemy with the clips.
 
 ## 12. Hands on the gun: no more fingers through it (13 December)
 The owner saw fingers and hands inside the pistol and the trigger finger off the trigger. Measured against the real pistol
@@ -208,3 +208,19 @@ forearm pass through it (idle about 15%, jab up to 80% of its points; its limits
 getting worse). Fixing that needs the hand kept off the holster (a small hand offset in the clips) or the holster moved back, and
 a look at the real play. The vest's side pouches still swell out beside the arms; plates are not yet stiffer than the vest; the
 arms go through the vest in the hit and fall clips.
+
+## 14. The yard is a real scene (18 December)
+First piece of section 6 done: the chapter-1 yard (and the test yard) are now Godot scene files you can open in the editor.
+- `game/scenes/yard_night.tscn` and `yard_test.tscn` hold every container, barrier, drum, lamp post, wall and light as a node,
+  grouped by kind ("Containers", "Barriers", "Lamp posts" ...) with its own position, turn and tint. Open one in the free Godot
+  editor, click a prop, and move or turn it by hand.
+- `game/scripts/prop.gd` (`Prop`, runs in the editor too): one node per prop. It has a `kind` (which model) and a `tint`; it loads the
+  model from `game/assets/props/<kind>.glb`, dresses it with the game's materials, and when the game runs gives it its solid
+  collision (so the player and bullets cannot pass through). Nothing but kind, tint and place is saved in the scene.
+- `Yard` loads the scene when it exists. The old code still runs for the ground, the lane cables, tape and ground cover, which
+  are not props yet. `bash tools/bake_yard.sh` rewrites both scene files from the code layout (use it only to start over: once
+  you move things by hand, baking again would undo that).
+- Proof: `game/tests/test_area.gd` builds the yard from the scene and from the old code and checks every prop has the same kind,
+  tint, position and turn (largest difference 0.00000). All suites pass (movement 28, fight 69, area 27, firearm 83). Pictures
+  of the gate, the patch and the lane after the change differ from before by at most 2 of 255 (noise).
+- Not verified: the editor view itself (headless editor load runs with no script errors; the owner has to open it on a real PC).
