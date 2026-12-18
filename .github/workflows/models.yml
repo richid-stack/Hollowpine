@@ -1,0 +1,46 @@
+name: models
+# Downloads the Poly Haven models listed in tools/assets/sources.json (all CC0), turns them into game props
+# (tools/assets/models.py) and publishes the .glb files to the "ci-models" branch, so they can be looked at
+# in the game within minutes instead of waiting for the full build. The branch is throwaway: it is replaced every run.
+on:
+  push:
+    branches: ["setup/**", "feature/**"]
+    paths: ["tools/assets/models.py", "tools/assets/fetch.py", "tools/assets/sources.json", ".github/workflows/models.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write   # only used to publish the ci-models branch
+concurrency:
+  group: models-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Blender as a Python module
+        run: |
+          python3 -m pip install -q --user --break-system-packages uv
+          export PATH="$HOME/.local/bin:$PATH"
+          uv venv -q -p 3.13 "$RUNNER_TEMP/venv"
+          VIRTUAL_ENV="$RUNNER_TEMP/venv" uv pip install -q bpy==5.3.0 numpy==2.5.5
+      - name: Download the models
+        run: python3 -I tools/assets/fetch.py "$RUNNER_TEMP/assets" --models-only
+      - name: Convert them to props
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          "$RUNNER_TEMP/venv/bin/python" -I tools/assets/models.py "$RUNNER_TEMP/assets" "$RUNNER_TEMP/out" --require 2>&1 | tee "$RUNNER_TEMP/out/report.txt"
+          grep -q "^MODELS OK" "$RUNNER_TEMP/out/report.txt"
+      - name: Publish the props
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          du -sh .
+          git init -q -b ci-models
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Converted CC0 models for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-models

@@ -1,5 +1,5 @@
 {
-  "comment": "Third-party assets fetched at build time, never committed. All are CC0. Record new ones in CREDITS.md.",
+  "comment": "Third-party assets fetched at build time, never committed. All are CC0 (Poly Haven, MakeHuman, Quaternius). Record new ones in CREDITS.md.",
   "packs": [
     {
       "name": "makehuman_system",
@@ -76,6 +76,105 @@
       "name": "sky",
       "id": "industrial_sunset_puresky",
       "res": "2k"
+    }
+  ],
+  "models": [
+    {
+      "name": "drum",
+      "id": "Barrel_01",
+      "res": "2k"
+    },
+    {
+      "name": "drum_blue",
+      "id": "barrel_03",
+      "res": "2k"
+    },
+    {
+      "name": "drum_poly",
+      "id": "Barrel_02",
+      "res": "2k"
+    },
+    {
+      "name": "barrier",
+      "id": "concrete_road_barrier_02",
+      "res": "2k",
+      "tris": 14000
+    },
+    {
+      "name": "tyre",
+      "id": "old_tyre",
+      "res": "2k"
+    },
+    {
+      "name": "rim",
+      "id": "rusted_wheel_rim_01",
+      "res": "1k",
+      "tris": 6000
+    },
+    {
+      "name": "hydrant",
+      "id": "fire_hydrant",
+      "res": "2k",
+      "tris": 14000
+    },
+    {
+      "name": "bin",
+      "id": "metal_trash_can",
+      "res": "2k",
+      "tris": 12000
+    },
+    {
+      "name": "utility_box",
+      "id": "utility_box_02",
+      "res": "2k"
+    },
+    {
+      "name": "generator",
+      "id": "portable_generator",
+      "res": "2k",
+      "tris": 14000
+    },
+    {
+      "name": "gas_tank",
+      "id": "small_lpg_tank",
+      "res": "1k",
+      "tris": 8000
+    },
+    {
+      "name": "ladder",
+      "id": "ladder_sectioned_01",
+      "res": "2k",
+      "tris": 12000
+    },
+    {
+      "name": "cardboard_box",
+      "id": "cardboard_box_01",
+      "res": "1k",
+      "tris": 3000
+    },
+    {
+      "name": "sack",
+      "id": "compost_bag_02",
+      "res": "1k",
+      "tris": 5000
+    },
+    {
+      "name": "camera",
+      "id": "security_camera_01",
+      "res": "1k",
+      "tris": 8000
+    },
+    {
+      "name": "aircon",
+      "id": "exterior_aircon_unit",
+      "res": "2k",
+      "tris": 12000
+    },
+    {
+      "name": "manhole",
+      "id": "water_manhole_cover",
+      "res": "1k",
+      "tris": 3000
     }
   ]
 }

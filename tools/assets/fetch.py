@@ -1,6 +1,7 @@
 """Downloads the third-party assets listed in sources.json and checks them.
 
     python3 -I tools/assets/fetch.py <out dir>            download and verify everything listed
+    python3 -I tools/assets/fetch.py <out dir> --models-only   only the 3D models (quick)
     python3 -I tools/assets/fetch.py <out dir> --browse   also list candidates and make contact sheets
 
 Meant to run on GitHub's machines; some of these sites cannot be reached from every workspace.
@@ -88,6 +89,20 @@ def fetch_texture(t, out):
     with open(os.path.join(dest, "info.json"), "w") as f:
         json.dump({"id": t["id"], "size_m": size}, f)
     print("have texture", t["name"], "=", t["id"], "tile", size, "m")
+
+
+def fetch_model(m, out):
+    """One Poly Haven model as glTF: the .gltf, its .bin and its texture files, kept at the paths the .gltf expects."""
+    files = get_json(f"{API}/files/{m['id']}")
+    entry = files["gltf"][m["res"]]["gltf"]
+    dest = os.path.join(out, "models", m["name"])
+    name = os.path.basename(entry["url"].split("?")[0])
+    checked_file(entry, os.path.join(dest, name))
+    for rel, info in (entry.get("include") or {}).items():
+        checked_file(info, os.path.join(dest, rel))
+    with open(os.path.join(dest, "model.json"), "w") as f:
+        json.dump({"id": m["id"], "gltf": name}, f)
+    print("have model", m["name"], "=", m["id"], m["res"], name, len(entry.get("include") or {}), "files")
 
 
 def fetch_sky(s, out):
@@ -199,11 +214,18 @@ def browse_models(sheets):
 def main():
     out = os.path.abspath(sys.argv[1])
     sources = json.load(open(os.path.join(HERE, "sources.json")))
+    if "--models-only" in sys.argv:
+        for m in sources.get("models", []):
+            fetch_model(m, out)
+        print("ASSETS OK (models only)")
+        return
     packs = [fetch_pack(p, out) for p in sources["packs"]]
     for t in sources["textures"]:
         fetch_texture(t, out)
     for s in sources["skies"]:
         fetch_sky(s, out)
+    for m in sources.get("models", []):
+        fetch_model(m, out)
     if "--browse" in sys.argv:
         sheets = os.path.join(out, "_sheets")
         shutil.rmtree(sheets, ignore_errors=True)
