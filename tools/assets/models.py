@@ -7,7 +7,7 @@ For every entry of "models" in sources.json this opens the downloaded glTF in Bl
   - thins it to the triangle budget in "tris" when it has more (the game must run on weak graphics cards),
   - turns it by "rot" (degrees about X, then Y, then Z; a tyre is modelled standing up, the game lays it flat) and
     scales it by "scale" when the entry says so (real size otherwise),
-  - stands it on the ground with its origin at the middle of its base (Blender: Z up, the game's props all do this),
+  - stands it on the ground with its origin at the middle of its base (or, with "pivot": "origin", at the model's own origin) (Blender: Z up, the game's props all do this),
   - marks every material "photo_..." so the game keeps the model's own photo textures instead of its own paint,
 and writes <out dir>/<name>.glb. A model that was not downloaded (a machine that cannot reach Poly Haven) is
 skipped: the plain prop of the same name made by props.py stays. With --require a missing model stops the build.
@@ -56,6 +56,13 @@ def make_prop(entry, folder):
     parts = meshes_in_world()
     names = [f"{o.name} [{', '.join(s.material.name for s in o.material_slots if s.material)}]" for o in parts]
     print(f"PARTS {entry['name']}: {names}")
+    if entry.get("probe"):  # a big kit: only list what is in it (size and place of each part), make nothing
+        for o in parts:
+            lo = [min((o.matrix_world @ v.co)[i] for v in o.data.vertices) for i in range(3)]
+            hi = [max((o.matrix_world @ v.co)[i] for v in o.data.vertices) for i in range(3)]
+            print(f"  PART {entry['name']}/{o.name}: {sum(len(q.vertices) - 2 for q in o.data.polygons)} tris, "
+                  f"from ({lo[0]:.2f}, {lo[1]:.2f}, {lo[2]:.2f}) to ({hi[0]:.2f}, {hi[1]:.2f}, {hi[2]:.2f})")
+        return
     # Some models hold several looks side by side (a clean one and a rusty one): "keep" / "drop" choose by a word in a
     # part's name or in the name of one of its materials.
     def hits(obj, words):
@@ -95,7 +102,10 @@ def make_prop(entry, folder):
     # stand it on the ground, origin at the middle of the base
     low = [min(v.co[i] for v in obj.data.vertices) for i in range(3)]
     high = [max(v.co[i] for v in obj.data.vertices) for i in range(3)]
-    obj.data.transform(Matrix.Translation(((-(low[0] + high[0]) / 2), -((low[1] + high[1]) / 2), -low[2])))
+    if entry.get("pivot") == "origin":  # lamp posts and the like: the model's own origin is the foot of the post, keep it
+        obj.data.transform(Matrix.Translation((0.0, 0.0, -low[2])))
+    else:
+        obj.data.transform(Matrix.Translation(((-(low[0] + high[0]) / 2), -((low[1] + high[1]) / 2), -low[2])))
     obj.name = entry["name"]
     obj.data.name = entry["name"]
     for slot in obj.material_slots:
@@ -110,7 +120,8 @@ def make_prop(entry, folder):
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_tangents=True)
     size = [round(high[i] - low[i], 3) for i in range(3)]
     print(f"MODEL {entry['name']} = {entry['id']}: {before} -> {triangles(obj)} triangles, "
-          f"size {size[0]} x {size[1]} x {size[2]} m, {os.path.getsize(path) // 1024} KB, "
+          f"size {size[0]} x {size[1]} x {size[2]} m, x {low[0]:.2f}..{high[0]:.2f}, y {low[1]:.2f}..{high[1]:.2f} (Blender axes), "
+          f"{os.path.getsize(path) // 1024} KB, "
           f"materials {[s.material.name for s in obj.material_slots if s.material]}")
 
 

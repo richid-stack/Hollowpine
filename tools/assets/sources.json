@@ -200,6 +200,107 @@
       "id": "water_manhole_cover",
       "res": "1k",
       "tris": 3000
+    },
+    {
+      "name": "lamp_post",
+      "id": "street_lamp_01",
+      "res": "2k",
+      "tris": 14000,
+      "pivot": "origin"
+    },
+    {
+      "name": "car",
+      "id": "covered_car",
+      "res": "2k",
+      "tris": 12000
+    },
+    {
+      "name": "ammo_crate",
+      "id": "wooden_military_crate",
+      "res": "1k",
+      "tris": 8000
+    },
+    {
+      "name": "cement_bag",
+      "id": "cement_bag",
+      "res": "1k"
+    },
+    {
+      "name": "trash_bag",
+      "id": "trashbag",
+      "res": "1k"
+    },
+    {
+      "name": "jerrycan",
+      "id": "metal_jerrycan_green",
+      "res": "1k",
+      "tris": 5000
+    },
+    {
+      "name": "hand_truck",
+      "id": "hand_truck",
+      "res": "1k",
+      "tris": 9000
+    },
+    {
+      "name": "rack",
+      "id": "worn_metal_rack",
+      "res": "1k"
+    },
+    {
+      "name": "plastic_crate",
+      "id": "plastic_crate_02",
+      "res": "1k"
+    },
+    {
+      "name": "propane",
+      "id": "propane_tank",
+      "res": "1k"
+    },
+    {
+      "name": "wet_sign",
+      "id": "WetFloorSign_01",
+      "res": "1k"
+    },
+    {
+      "name": "wall_lamp",
+      "id": "industrial_wall_lamp",
+      "res": "1k"
+    },
+    {
+      "name": "shutter_door",
+      "id": "rollershutter_door",
+      "res": "2k"
+    },
+    {
+      "name": "kit_fence",
+      "id": "modular_chainlink_fence",
+      "res": "1k",
+      "probe": true
+    },
+    {
+      "name": "kit_poles",
+      "id": "modular_electricity_poles",
+      "res": "1k",
+      "probe": true
+    },
+    {
+      "name": "kit_fire_escape",
+      "id": "modular_fire_escape",
+      "res": "1k",
+      "probe": true
+    },
+    {
+      "name": "kit_factory",
+      "id": "modular_factory_facade",
+      "res": "1k",
+      "probe": true
+    },
+    {
+      "name": "kit_apartments",
+      "id": "modular_urban_apartments_facade",
+      "res": "1k",
+      "probe": true
     }
   ]
 }

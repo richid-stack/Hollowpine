@@ -323,6 +323,7 @@ func _night() -> void:
 	_gatehouse()
 	_cleaned_patch()
 	_night_clutter()
+	_night_details()
 	_night_lights()
 
 
@@ -399,6 +400,26 @@ func _night_clutter() -> void:
 		place("tyre", Vector3(-11.8 + _rng.randf_range(-0.08, 0.08), TYRE_STEP * i, 11.4), _rng.randf_range(0.0, 90.0))
 	for spot: Array in [[LANE_X - 0.6, -5.0, 40.0], [LANE_X + 0.9, 2.2, 110.0], [3.0, 12.0, 70.0], [-8.0, 13.6, 10.0]]:
 		place("plank", Vector3(spot[0], 0.0, spot[1]), spot[2])
+
+
+## The everyday things a working yard has lying about, so it is a place and not a stage set.
+func _night_details() -> void:
+	# round the gate hut: the site's fuse cabinet, a generator with its gas bottle, a condenser unit, a camera on the roof corner
+	place("utility_box", Vector3(-9.6, 0.0, 19.0), 0.0)
+	place("generator", Vector3(-3.8, 0.0, 22.5), -20.0)
+	place("gas_tank", Vector3(-3.0, 0.0, 22.8), 0.0)
+	place("aircon", Vector3(-8.05, 0.0, 21.2), -90.0)
+	place("camera", Vector3(-4.85, 2.8, 19.6), 0.0)
+	place("hydrant", Vector3(8.2, 0.0, 22.7), 190.0)
+	place("bin", Vector3(-18.9, 0.0, 19.6), 90.0)
+	# manhole covers in the road, wheel rims by the tyres, a sack and a box on the pallets, a ladder leaning on the lane wall
+	place("manhole", Vector3(-1.6, -0.03, 10.6), 12.0)
+	place("manhole", Vector3(5.4, -0.03, 3.2), 0.0)
+	place("rim", Vector3(-10.6, 0.0, 12.5), 20.0)
+	place("rim", Vector3(-12.9, 0.0, 10.3), -35.0)
+	place("sack", Vector3(16.9, 0.58, 8.6), 30.0)
+	place("cardboard_box", Vector3(15.7, 0.0, 8.2), 25.0)
+	place("ladder", Vector3(LANE_X - 1.2, 0.0, 4.2), 90.0, Color(0, 0, 0, 0), Vector2(-12.0, 0.0))
 
 
 func _night_lights() -> void:
