@@ -37,6 +37,11 @@ const RELIEF := 0.7
 ## Of the turn that raises or lowers the barrel to the aim, this share is made at the shoulders (the arms swing) and the
 ## rest in the spine. Turning to the side is always made in the spine.
 const ARM_SHARE := 0.75
+## The shooting stance (see `_extend`): how straight the arms are (1 would lock the elbows), how far below the head
+## bone the middle of the grip sits (this puts the sights on the eye's line), and how far the gun sits to the right.
+const STRAIGHT := 0.955
+const GRIP_BELOW_HEAD := 0.005
+const STANCE_RIGHT := 0.025
 ## The kick of a shot on the arms, in radians at full recoil: shoulders, then wrists. Together they flip the muzzle up.
 const KICK_ARM := 0.035
 const KICK_WRIST := 0.06
@@ -136,6 +141,9 @@ func _process_modification() -> void:
 	var placed := _gun_transform(skeleton, gun, down)
 	if _clip > 0.001:
 		placed = placed.interpolate_with(held, _clip)
+	var stance := smoothstep(0.0, 1.0, _raise) * _clip * (1.0 - _reload)
+	if stance > 0.001 and not down:
+		placed = _extend(skeleton, gun, placed, stance)
 	gun.transform = placed
 	_place_torch(skeleton, gun, placed)
 	if _clip > 0.001 and _left_w > 0.001:
@@ -163,6 +171,40 @@ func _process_modification() -> void:
 		if _reload > 0.01:
 			target.origin = _reload_hand(skeleton, gun, placed, left_grip.origin)
 		_reach(skeleton, "Left", target, _left_w * by_calculation, Vector3(0.55, -1.0, -0.35))
+
+
+## The recorded pistol clips keep the elbows folded and the gun at the chest. A trained shooter pushes it out at the end
+## of almost straight arms, up on the line of his eyes. The gun is moved there and both arms follow it; the hands keep
+## the hold on the gun (and on each other) that the recording gives them. Returns where the gun now is.
+func _extend(skeleton: Skeleton3D, gun: Firearm, placed: Transform3D, weight: float) -> Transform3D:
+	if not (_arm.has("Right") and _arm.has("Left")):
+		return placed
+	var right_hand := skeleton.get_bone_global_pose(skeleton.find_bone("RightHand"))
+	var left_hand := skeleton.get_bone_global_pose(skeleton.find_bone("LeftHand"))
+	var right_rel := placed.affine_inverse() * right_hand  # each hand in the gun's own frame
+	var left_rel := placed.affine_inverse() * left_hand
+	var head := skeleton.get_bone_global_pose(skeleton.find_bone("Head")).origin
+	var right := skeleton.get_bone_global_pose(skeleton.find_bone("RightArm")).origin
+	var left := skeleton.get_bone_global_pose(skeleton.find_bone("LeftArm")).origin
+	var middle := (right + left) * 0.5
+	var to_right := _dir.cross(Vector3.UP)
+	to_right = to_right.normalized() if to_right.length() > 0.01 else Vector3(-1.0, 0.0, 0.0)
+	var basis := Basis.looking_at(_dir, Vector3.UP).rotated(to_right, 0.11 * gun.recoil_pose)
+	# start level with the shoulders' middle, at the height of the eyes, then slide out as far as both arms allow
+	var start := middle + to_right * STANCE_RIGHT + Vector3.UP * (head.y - GRIP_BELOW_HEAD - middle.y)
+	var reach := 10.0
+	for side: Array in [["Right", right, right_rel], ["Left", left, left_rel]]:
+		var info: Dictionary = _arm[side[0]]
+		var wrist := Transform3D(basis, start) * (side[2] as Transform3D).origin - (side[1] as Vector3)
+		var b := wrist.dot(_dir)
+		var r := (float(info.l1) + float(info.l2)) * STRAIGHT
+		reach = minf(reach, -b + sqrt(maxf(b * b - wrist.length_squared() + r * r, 0.0)))
+	var kick := float(gun.spec.recoil.kick) * gun.recoil_pose
+	var target := Transform3D(basis, start + _dir * (maxf(reach, 0.25) - kick))
+	var moved := placed.interpolate_with(target, weight)
+	_reach(skeleton, "Right", _palm_frame("Right", moved * right_rel), weight, Vector3(-0.6, -1.0, 0.0))
+	_reach(skeleton, "Left", _palm_frame("Left", moved * left_rel), weight, Vector3(0.6, -1.0, 0.0))
+	return moved
 
 
 ## The torch sits on the gun's rail while the gun is up, and is otherwise held at the chest, pointing where the man looks.

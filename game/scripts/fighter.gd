@@ -260,7 +260,7 @@ func equip_gun(weapon: String) -> Firearm:
 	gun.state_changed.connect(_on_gun_state)
 	if _torch != null:
 		_torch.lens = gun.mount_light()
-	_grip = Grip.load_for(weapon)
+	_grip = Grip.load_for(weapon, model_path)
 	_aim_pose.set_grip(_grip)
 	return gun
 

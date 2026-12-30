@@ -4,7 +4,7 @@ extends SceneTree
 ##
 ##   godot --headless --path game -s res://tools/grip_fit.gd
 ##
-## Environment: GRIP_WEAPON (default "pistol"), GRIP_OUT (default res://assets/weapons/<weapon>.grip.json),
+## Environment: GRIP_MODEL (another character .glb; give GRIP_OUT too), GRIP_WEAPON (default "pistol"), GRIP_OUT (default res://assets/weapons/<weapon>.grip.json),
 ## GRIP_QUICK=1 (fewer search rounds, to try things out), GRIP_STAND_IN=1 (fit the plain stand-in pistol that public builds
 ## use, and write res://data/grip_<weapon>.json, which is kept in the repository).
 ##
@@ -82,8 +82,14 @@ func _initialize() -> void:
 
 
 # ------------------------------------------------------------------------------------------------ the character
+## GRIP_MODEL picks another character (the ready-made ones have different hands, so each needs its own fit).
+func _model_path() -> String:
+	var other := OS.get_environment("GRIP_MODEL")
+	return other if other != "" else MODEL
+
+
 func _load_character() -> void:
-	var model := (load(MODEL) as PackedScene).instantiate()
+	var model := (load(_model_path()) as PackedScene).instantiate()
 	_model = model
 	root.add_child(model)
 	_skeleton = model.find_children("*", "Skeleton3D", true, false)[0]

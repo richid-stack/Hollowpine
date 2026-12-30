@@ -16,11 +16,15 @@ var left_fingers := PackedFloat32Array()
 
 
 ## The grip for a weapon, or null if none has been worked out.
-static func load_for(weapon: String) -> Grip:
+static func load_for(weapon: String, model_path := "") -> Grip:
+	var paths: Array[String] = []
+	if model_path != "":  # a fit made for this character's own hands (tools/build_heroes.sh writes it)
+		paths.append("%s/%s.grip.json" % [model_path.get_base_dir(), weapon])
 	for pattern: String in PATHS:
 		if pattern.begins_with("res://data") and GunModel.has_real_model(weapon):
 			continue  # the stand-in's grip does not fit a real model
-		var path: String = pattern % weapon
+		paths.append(pattern % weapon)
+	for path: String in paths:
 		if not FileAccess.file_exists(path):
 			continue
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))

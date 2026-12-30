@@ -16,3 +16,11 @@ for pair in joe:Joe swat:Swat_Guy; do
   grep -q "^EXPORT OK" "build/logs/hero_$id.log"
   echo "built $id"
 done
+# Each character's hands are a different size, so how they lie on the pistol is worked out for each one (about two minutes each).
+"$GODOT" --headless --path game --import > build/logs/hero_import.log 2>&1 || true
+for id in joe swat; do
+  GRIP_MODEL="res://assets/character/$id/hero.glb" GRIP_OUT="res://assets/character/$id/pistol.grip.json" \
+    "$GODOT" --headless --path game -s res://tools/grip_fit.gd > "build/logs/grip_$id.log" 2>&1 || true
+  grep -q "^GRIP written" "build/logs/grip_$id.log" || { tail -30 "build/logs/grip_$id.log"; exit 1; }
+  grep -E "^GRIP" "build/logs/grip_$id.log" | tail -6
+done
