@@ -25,6 +25,7 @@ import eyes as eye_colour  # noqa: E402  (our own modules next to this file)
 import combat  # noqa: E402
 import hair  # noqa: E402
 import outfit
+import ready_made  # noqa: E402
 import motion  # noqa: E402
 import ual_clips  # noqa: E402
 
@@ -42,6 +43,7 @@ ap.add_argument("--ual", default="", help="Quaternius UAL1.glb (default: looked 
 ap.add_argument("--require-assets", action="store_true")
 ap.add_argument("--blend", default="", help="folder for hero.blend: the finished character as a real Blender file (rig, skin, clothes, every clip)")
 ap.add_argument("--outfit", default=os.environ.get("HOLLOWPINE_OUTFIT", ""), help="suit: a tactical suit grown from the body, in place of the casual clothes")
+ap.add_argument("--body", default=os.environ.get("HOLLOWPINE_BODY", ""), help="a ready-made rigged .fbx character to use instead of the generated one (never committed)")
 args = ap.parse_args()
 hero = json.load(open(os.path.join(HERE, "hero.json")))
 gaits = json.load(open(os.path.join(HERE, "locomotion.json")))
@@ -82,16 +84,6 @@ def activate(obj):
 
 
 # ---------------------------------------------------------------- body and skeleton
-body = HumanService.create_human(macro_detail_dict=hero["macro"])
-activate(body)
-if body.data.shape_keys:
-    bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
-marks = hair.landmarks(body)
-rig = HumanService.add_builtin_rig(body, "mixamo")
-rig.name = "Hero"
-body.name = "Body"
-
-
 def game_material(obj, mhmat, label):
     Wrapper = importlib.import_module(name + ".entities.nodemodel.v2.materials.nodewrappergameengine").NodeWrapperGameEngine
     MhMaterial = importlib.import_module(name + ".entities.material.mhmaterial").MhMaterial
@@ -114,78 +106,95 @@ def attach(kind, asset, part):
     return obj
 
 
-if dressed:
-    HumanService.set_character_skin(os.path.join(pack, "skins", hero["skin"], hero["skin"] + ".mhmat"), body,
-                                    skin_type="GAMEENGINE", material_instances=False)
-    body.data.materials[0].name = "skin"
-    eyes = attach("eyes", hero["eyes"], "Eyes")
-    game_material(eyes, os.path.join(pack, "eyes", "materials", hero["eye_material"] + ".mhmat"), "eyes")
-    eye_colour.deepen_iris(eyes.data.materials[0])
-    for entry in hero["parts"]:
-        kind, asset = entry.split("/")
-        obj = attach(kind, asset, kind.capitalize())
-        if obj.data.materials:
-            obj.data.materials[0].name = kind
-    for asset in [] if args.outfit == "suit" else hero["clothes"]:
-        part = "Shoes" if asset.startswith("shoes") else "Clothes"
-        obj = attach("clothes", asset, part)
-        if obj.data.materials:
-            obj.data.materials[0].name = part.lower()
-
-# Remove helper geometry and the skin hidden under clothes; keep only the skeleton binding.
-for obj in [o for o in scene.objects if o.type == "MESH"]:
-    activate(obj)
-    for m in list(obj.modifiers):
-        if m.type == "MASK":
-            bpy.ops.object.modifier_apply(modifier=m.name)
-        elif m.type != "ARMATURE":
-            obj.modifiers.remove(m)
-    for p in obj.data.polygons:
-        p.use_smooth = True
-
-if hero.get("haircut") == "crop":
+if args.body:
+    rig, _ = ready_made.load(args.body)
+    rig.name = "Hero"
+    dressed = True
+    for bone in rig.data.bones:
+        bone.name = bone.name.split(":")[-1]
+else:
+    body = HumanService.create_human(macro_detail_dict=hero["macro"])
     activate(body)
-    hair.crop(body, marks)
+    if body.data.shape_keys:
+        bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+    marks = hair.landmarks(body)
+    rig = HumanService.add_builtin_rig(body, "mixamo")
+    rig.name = "Hero"
+    body.name = "Body"
 
-# Plain bone names ("mixamorig:Hips" -> "Hips"); vertex groups are renamed with them.
-for bone in rig.data.bones:
-    bone.name = bone.name.split(":")[-1]
 
-if not dressed:
-    # Remove anything the helper mask missed, then colour regions so movement is readable.
-    keep = body.vertex_groups.get("body")
-    if keep:
-        bm = bmesh.new()
-        bm.from_mesh(body.data)
-        layer = bm.verts.layers.deform.active
-        bmesh.ops.delete(bm, geom=[v for v in bm.verts if keep.index not in v[layer]], context="VERTS")
-        bm.to_mesh(body.data)
-        bm.free()
-    body.data.materials.clear()
-    for label, colour, rough in (("skin", (0.09, 0.045, 0.03), 0.55), ("clothes", (0.03, 0.04, 0.035), 0.9),
-                                 ("trousers", (0.015, 0.025, 0.05), 0.85), ("shoes", (0.01, 0.008, 0.006), 0.6)):
-        mat = bpy.data.materials.new(label)
-        mat.use_nodes = True
-        node = mat.node_tree.nodes["Principled BSDF"]
-        node.inputs["Base Color"].default_value = (*colour, 1)
-        node.inputs["Roughness"].default_value = rough
-        body.data.materials.append(mat)
-    names = {g.index: g.name for g in body.vertex_groups}
-    bones = {b.name for b in rig.data.bones}
-    shirt = {"Spine", "Spine1", "Spine2", "LeftShoulder", "RightShoulder", "LeftArm", "RightArm"}
-    legs = {"Hips", "LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg"}
-    feet = {"LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase"}
-    for p in body.data.polygons:
-        weight = {}
-        for vi in p.vertices:
-            for g in body.data.vertices[vi].groups:
-                if names[g.group] in bones:
-                    weight[names[g.group]] = weight.get(names[g.group], 0) + g.weight
-        top = max(weight, key=weight.get) if weight else "Head"
-        p.material_index = 1 if top in shirt else 2 if top in legs else 3 if top in feet else 0
+    if dressed:
+        HumanService.set_character_skin(os.path.join(pack, "skins", hero["skin"], hero["skin"] + ".mhmat"), body,
+                                        skin_type="GAMEENGINE", material_instances=False)
+        body.data.materials[0].name = "skin"
+        eyes = attach("eyes", hero["eyes"], "Eyes")
+        game_material(eyes, os.path.join(pack, "eyes", "materials", hero["eye_material"] + ".mhmat"), "eyes")
+        eye_colour.deepen_iris(eyes.data.materials[0])
+        for entry in hero["parts"]:
+            kind, asset = entry.split("/")
+            obj = attach(kind, asset, kind.capitalize())
+            if obj.data.materials:
+                obj.data.materials[0].name = kind
+        for asset in [] if args.outfit == "suit" else hero["clothes"]:
+            part = "Shoes" if asset.startswith("shoes") else "Clothes"
+            obj = attach("clothes", asset, part)
+            if obj.data.materials:
+                obj.data.materials[0].name = part.lower()
 
-if args.outfit == "suit":
-    outfit.build(body, rig)
+    # Remove helper geometry and the skin hidden under clothes; keep only the skeleton binding.
+    for obj in [o for o in scene.objects if o.type == "MESH"]:
+        activate(obj)
+        for m in list(obj.modifiers):
+            if m.type == "MASK":
+                bpy.ops.object.modifier_apply(modifier=m.name)
+            elif m.type != "ARMATURE":
+                obj.modifiers.remove(m)
+        for p in obj.data.polygons:
+            p.use_smooth = True
+
+    if hero.get("haircut") == "crop":
+        activate(body)
+        hair.crop(body, marks)
+
+    # Plain bone names ("mixamorig:Hips" -> "Hips"); vertex groups are renamed with them.
+    for bone in rig.data.bones:
+        bone.name = bone.name.split(":")[-1]
+
+    if not dressed:
+        # Remove anything the helper mask missed, then colour regions so movement is readable.
+        keep = body.vertex_groups.get("body")
+        if keep:
+            bm = bmesh.new()
+            bm.from_mesh(body.data)
+            layer = bm.verts.layers.deform.active
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if keep.index not in v[layer]], context="VERTS")
+            bm.to_mesh(body.data)
+            bm.free()
+        body.data.materials.clear()
+        for label, colour, rough in (("skin", (0.09, 0.045, 0.03), 0.55), ("clothes", (0.03, 0.04, 0.035), 0.9),
+                                     ("trousers", (0.015, 0.025, 0.05), 0.85), ("shoes", (0.01, 0.008, 0.006), 0.6)):
+            mat = bpy.data.materials.new(label)
+            mat.use_nodes = True
+            node = mat.node_tree.nodes["Principled BSDF"]
+            node.inputs["Base Color"].default_value = (*colour, 1)
+            node.inputs["Roughness"].default_value = rough
+            body.data.materials.append(mat)
+        names = {g.index: g.name for g in body.vertex_groups}
+        bones = {b.name for b in rig.data.bones}
+        shirt = {"Spine", "Spine1", "Spine2", "LeftShoulder", "RightShoulder", "LeftArm", "RightArm"}
+        legs = {"Hips", "LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg"}
+        feet = {"LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase"}
+        for p in body.data.polygons:
+            weight = {}
+            for vi in p.vertices:
+                for g in body.data.vertices[vi].groups:
+                    if names[g.group] in bones:
+                        weight[names[g.group]] = weight.get(names[g.group], 0) + g.weight
+            top = max(weight, key=weight.get) if weight else "Head"
+            p.material_index = 1 if top in shirt else 2 if top in legs else 3 if top in feet else 0
+
+    if args.outfit == "suit":
+        outfit.build(body, rig)
 
 meshes = [o for o in scene.objects if o.type == "MESH"]
 unbound = [o.name for o in meshes if not any(m.type == "ARMATURE" for m in o.modifiers)]
