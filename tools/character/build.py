@@ -24,6 +24,7 @@ sys.path.insert(0, HERE)
 import eyes as eye_colour  # noqa: E402  (our own modules next to this file)
 import combat  # noqa: E402
 import hair  # noqa: E402
+import outfit
 import motion  # noqa: E402
 import ual_clips  # noqa: E402
 
@@ -40,6 +41,7 @@ ap.add_argument("--move-previews", default="", help="folder for pictures of ever
 ap.add_argument("--ual", default="", help="Quaternius UAL1.glb (default: looked for in --assets/quaternius_ual)")
 ap.add_argument("--require-assets", action="store_true")
 ap.add_argument("--blend", default="", help="folder for hero.blend: the finished character as a real Blender file (rig, skin, clothes, every clip)")
+ap.add_argument("--outfit", default=os.environ.get("HOLLOWPINE_OUTFIT", ""), help="suit: a tactical suit grown from the body, in place of the casual clothes")
 args = ap.parse_args()
 hero = json.load(open(os.path.join(HERE, "hero.json")))
 gaits = json.load(open(os.path.join(HERE, "locomotion.json")))
@@ -124,7 +126,7 @@ if dressed:
         obj = attach(kind, asset, kind.capitalize())
         if obj.data.materials:
             obj.data.materials[0].name = kind
-    for asset in hero["clothes"]:
+    for asset in [] if args.outfit == "suit" else hero["clothes"]:
         part = "Shoes" if asset.startswith("shoes") else "Clothes"
         obj = attach("clothes", asset, part)
         if obj.data.materials:
@@ -181,6 +183,9 @@ if not dressed:
                     weight[names[g.group]] = weight.get(names[g.group], 0) + g.weight
         top = max(weight, key=weight.get) if weight else "Head"
         p.material_index = 1 if top in shirt else 2 if top in legs else 3 if top in feet else 0
+
+if args.outfit == "suit":
+    outfit.build(body, rig)
 
 meshes = [o for o in scene.objects if o.type == "MESH"]
 unbound = [o.name for o in meshes if not any(m.type == "ARMATURE" for m in o.modifiers)]
