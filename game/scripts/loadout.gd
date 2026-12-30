@@ -15,6 +15,7 @@ const SETS := {
 	"heavy": {"gun": "pistol", "gear": ["holster", "pouches", "plates", "helmet", "torch"]},
 	"vest": {"gun": "", "gear": ["vest"]},
 	"armed": {"gun": "pistol", "gear": ["holster"]},
+	"ready": {"gun": "pistol", "gear": []},
 }
 
 

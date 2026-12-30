@@ -26,6 +26,12 @@ func _ready() -> void:
 	Controls.setup()
 	var capture := OS.get_environment("HOLLOWPINE_CAPTURE")
 	var automated := capture != "" or OS.get_environment("HOLLOWPINE_TEST") != ""
+	if OS.get_environment("HOLLOWPINE_HERO") != "":
+		Heroes.chosen = OS.get_environment("HOLLOWPINE_HERO")
+	elif not automated and Heroes.chosen == "" and Heroes.available().size() > 1:
+		var select := HeroSelect.new()
+		add_child(select)
+		Heroes.chosen = await select.picked
 	area = OS.get_environment("HOLLOWPINE_AREA")
 	if area == "":
 		area = "night" if (not automated or capture.begins_with("area") or capture == "gunplay") else "dusk"
@@ -36,6 +42,7 @@ func _ready() -> void:
 	add_child(yard)
 	player = Player.make()
 	player.position = yard.spawn
+	player.model_path = Heroes.model_of(Heroes.chosen)
 	add_child(player)
 	rig = CameraRig.new()
 	rig.target = player
@@ -71,6 +78,8 @@ func _ready() -> void:
 	var loadout := OS.get_environment("HOLLOWPINE_LOADOUT")
 	if loadout == "":
 		loadout = "none" if automated else "full"
+	if loadout != "none" and player.model_path != Fighter.MODEL:
+		loadout = "ready"  # their clothes and kit are part of the model; the built-in man's fitted gear would not fit
 	Loadout.apply(player, loadout)
 	if encounter != null:
 		Loadout.apply(encounter.enemy, OS.get_environment("HOLLOWPINE_ENEMY_LOADOUT") if OS.get_environment("HOLLOWPINE_ENEMY_LOADOUT") != "" else "none")

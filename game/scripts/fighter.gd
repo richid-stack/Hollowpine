@@ -26,6 +26,7 @@ const SPEED_UP := 4.5  ## metres per second, per second
 const SLOW_DOWN := 8.0
 const MODEL := "res://assets/character/hero.glb"
 const MODEL_INFO := "res://assets/character/hero.json"
+var model_path := MODEL  ## the player may be another character (Heroes); set before entering the tree
 const GAITS: Array[String] = ["walk", "jog", "sprint"]
 const LOWER_BODY := ["Hips", "UpLeg", "Leg", "Foot", "ToeBase"]
 ## The recorded pistol clips (cut onto the character by tools/character/ual_clips.py). With all of them present the
@@ -182,19 +183,24 @@ func _ready() -> void:
 		_collider.position.y = 0.9
 		add_child(_collider)
 	_move_dir = Vector3(sin(heading), 0.0, cos(heading))
-	var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MODEL_INFO))
+	var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(model_path.get_basename() + ".json" if model_path != MODEL else MODEL_INFO))
 	_gait = info.animations
 	_moves = info.get("combat", {})
 	_stance_turn = float(_moves.get("guard", {}).get("aim", 0.0))
 	_model = get_node_or_null("Model") as Node3D
+	if _model != null and model_path != MODEL:  # the scene holds the built-in man; another was chosen
+		remove_child(_model)
+		_model.free()
+		_model = null
 	if _model == null:
-		_model = (load(MODEL) as PackedScene).instantiate()
+		_model = (load(model_path) as PackedScene).instantiate()
 		_model.name = "Model"
 		add_child(_model)
 	_model.rotation.y = heading
 	_skeleton = _model.find_children("*", "Skeleton3D", true, false)[0]
 	if not baking:
 		_dress()
+		Heroes.shade(_model, model_path)
 	_reaction = _modifier("Reaction", Reaction) as Reaction
 	_fists = _modifier("FistPose", FistPose) as FistPose
 	_aim_pose = _modifier("AimPose", AimPose) as AimPose  # last, so it has the final say over arms and spine

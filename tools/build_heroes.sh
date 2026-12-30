@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Builds the selectable characters from ready-made .fbx files (PRIVATE builds only: the files may not be shared).
+#   HEROES_DIR=...   folder holding Joe.fbx and Swat_Guy.fbx
+#   MIXAMO_DIR=...   optional: the same fighting moves the built-in man gets
+set -euo pipefail
+cd "$(dirname "$0")/.."; source tools/env.sh
+: "${HEROES_DIR:?set HEROES_DIR to the folder with the character .fbx files}"
+mkdir -p build/logs
+extra=()
+[ -z "${MIXAMO_DIR:-}" ] || extra+=(--mixamo "$MIXAMO_DIR")
+for pair in joe:Joe swat:Swat_Guy; do
+  id=${pair%%:*}; file="$HEROES_DIR/${pair##*:}.fbx"
+  "$PY" -I tools/character/build.py --mpfb "$HOLLOWPINE_TOOLS/mpfb2" --mocap "$HOLLOWPINE_TOOLS/mocap" \
+    --assets "$HOLLOWPINE_ASSETS" --out "game/assets/character/$id" --body "$file" ${extra[@]+"${extra[@]}"} \
+    > "build/logs/hero_$id.log" 2>&1 || { tail -30 "build/logs/hero_$id.log"; exit 1; }
+  grep -q "^EXPORT OK" "build/logs/hero_$id.log"
+  echo "built $id"
+done

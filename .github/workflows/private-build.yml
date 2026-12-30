@@ -106,6 +106,13 @@ jobs:
             unzip -q -o zips/freesound-ghana-world.part-001.zip '*/254125_*' '*/253664_*' -d sounds
             unzip -q -o zips/freesound-foley.part-001.zip '*/554907_*' '*/163383_*' '*/624478_*' -d sounds
             unzip -q -o zips/freesound-creatures.part-001.zip '*/211536_*' '*/370036_*' -d sounds
+            # the two characters the player can choose between (Mixamo: private builds only)
+            gh release download assets-characters --repo "$PRIVATE_REPO" -p 'mixamo-hf-characters.part-00*.zip' -D zips
+            for z in zips/mixamo-hf-characters.part-*.zip; do
+              unzip -q -o -j "$z" '*character_refined/Joe.fbx/*' '*character_refined/Swat_Guy.fbx/*' -d heroes || [ $? = 11 ]
+            done
+            rm -f zips/mixamo-hf-characters.part-*.zip
+            [ -s heroes/Joe.fbx ] && [ -s heroes/Swat_Guy.fbx ]
           } > "$RUNNER_TEMP/fetch.log" 2>&1 || { echo "fetching failed (details are in the private logs, not here)"; cp "$RUNNER_TEMP/fetch.log" fetch-failed.log; exit 1; }
           echo "Mixamo clips: $(ls mixamo/*.fbx | wc -l)"
 
@@ -127,6 +134,13 @@ jobs:
           REQUIRE_ASSETS: "1"
           MIXAMO_DIR: ${{ github.workspace }}/mixamo
         run: bash tools/build_assets.sh > "$RUNNER_TEMP/assets.log" 2>&1 && echo "assets built" || { echo "asset build failed (see the private logs)"; exit 1; }
+
+      - name: Build the characters to choose from
+        working-directory: hollowpine
+        env:
+          HEROES_DIR: ${{ github.workspace }}/heroes
+          MIXAMO_DIR: ${{ github.workspace }}/mixamo
+        run: bash tools/build_heroes.sh > "$RUNNER_TEMP/heroes.log" 2>&1 && echo "characters built" || { echo "character build failed (see the private logs)"; exit 1; }
 
       - name: Fit the pistol, vest and helmet to the character
         working-directory: hollowpine
@@ -193,6 +207,7 @@ jobs:
           MOVIE_FPS: "12"
           HOLLOWPINE_FIGHT_FINISH: "34"
           RENDER_LIMIT: "4800"
+          HOLLOWPINE_HERO: swat
         run: bash tools/preview.sh areawalk > "$RUNNER_TEMP/video.log" 2>&1 && echo "video recorded" || echo "video failed (see the private logs)"
 
       - name: Publish to the private release hollowpine-builds-private (private repo only)
