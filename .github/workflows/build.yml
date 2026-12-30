@@ -65,6 +65,11 @@ jobs:
       - name: Record preview pictures and video
         continue-on-error: true
         run: bash tools/preview.sh
+      # a bot plays the chapter 1 walk-in and fight and records it, so the owner can watch it on a phone
+      - name: Record a playthrough
+        continue-on-error: true
+        timeout-minutes: 40
+        run: bash tools/preview.sh areawalk
       - name: Publish preview images
         if: always()
         env:
