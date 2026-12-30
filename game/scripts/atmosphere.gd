@@ -80,7 +80,7 @@ func _build_night_sky() -> void:
 	environment.background_mode = Environment.BG_SKY
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	environment.ambient_light_energy = 1.7
+	environment.ambient_light_energy = 1.15
 	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 
 
@@ -107,7 +107,7 @@ func _build_moon() -> void:
 ## Night: darker, cooler, with plenty of haze so that lamps show their beams.
 func _night_effects() -> void:
 	var e := environment
-	e.tonemap_exposure = 1.35
+	e.tonemap_exposure = 1.42
 	e.fog_light_color = Color(0.1, 0.13, 0.2)
 	e.fog_light_energy = 1.0
 	e.fog_density = 0.0024

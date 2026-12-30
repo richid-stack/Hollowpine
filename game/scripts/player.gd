@@ -6,6 +6,10 @@ extends Fighter
 const SCENE := "res://scenes/player.tscn"
 
 
+func _enter_tree() -> void:
+	add_to_group("player")  # the night yard's edge light looks for him
+
+
 ## A new player: from its scene (open scenes/player.tscn in the Godot editor to see the nodes), or, if the scene files
 ## have not been written (see game/tools/bake_scenes.gd), put together in code.
 static func make() -> Player:

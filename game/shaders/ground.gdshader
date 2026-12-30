@@ -77,15 +77,16 @@ void fragment() {
 	float rain = wetness * smoothstep(-1.0, 0.5, inner);
 	// Stones in the surface stand proud of shallow water, which gives puddles broken edges.
 	float stones = (texture(noise_tex, w * 2.3).g - 0.5) * 0.018 + (texture(noise_tex, w * 0.71).b - 0.5) * 0.016;
-	float damp = smoothstep(0.56, 0.69, dip) * rain; // dark wet ground around the standing water
-	float puddle = smoothstep(0.69, 0.697, dip + stones) * rain;
+	float damp = smoothstep(0.40, 0.62, dip) * rain; // dark wet ground around the standing water
+	float puddle = smoothstep(0.615, 0.627, dip + stones) * rain;
 
 	colour *= 1.0 - oil * 0.4;
 	colour *= 1.0 - joint * 0.55 - crack * 0.6;
 	colour *= mix(1.0, 0.6, damp);
 	colour = mix(colour, colour * 0.45, puddle);
 	rough = mix(rough, 0.32, oil * 0.6);
-	rough = mix(rough, rough * 0.72, damp);
+	rough *= mix(1.0, 0.72, rain); // after rain everything outdoors keeps a thin film of water
+	rough = mix(rough, rough * 0.55, damp);
 	rough = mix(rough, 0.025, puddle);
 	// Water is never a perfect mirror out of doors: a slow ripple bends the reflections.
 	vec2 ripple = vec2(texture(noise_tex, w * 0.53).g, texture(noise_tex, w * 0.53 + vec2(0.41, 0.17)).g) - 0.5;

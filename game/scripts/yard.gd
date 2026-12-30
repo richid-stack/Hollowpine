@@ -440,11 +440,13 @@ func _night_details() -> void:
 
 
 func _night_lights() -> void:
+	if not Engine.is_editor_hint():
+		add_child(HeroRim.new())
 	# sodium lamp posts: warm pools on the ground, shadows on the ones that matter
 	for spot: Array in [[-9.5, 9.5, 0.0, true], [6.0, 18.0, 180.0, false], [-14.5, -3.0, 0.0, false],
 			[3.4, -10.6, 90.0, true]]:
 		var post := place("lamp_post", Vector3(spot[0], 0.0, spot[1]), spot[2])
-		_light(post, Vector3(0.97, 5.0, 0.0), Color(1.0, 0.64, 0.3), 9.0, 14.0, spot[3])
+		_light(post, Vector3(0.97, 5.0, 0.0), Color(1.0, 0.64, 0.3), 14.0, 14.0, spot[3])
 	# the floodlight mast in front of the lane: cold white, looking up the lane to the north
 	var mast := place("mast", Vector3(LANE_X, 0.0, 12.0), 90.0)
 	_flood(mast, Vector3(0.7, 11.5, 0.0), Color(0.84, 0.91, 1.0), 120.0, 34.0, 11.0, 34.0, true, 4.0)
