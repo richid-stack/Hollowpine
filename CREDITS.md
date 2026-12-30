@@ -1,6 +1,6 @@
 # Third-party tools and data
 
-Nothing below is committed to this repository; the setup scripts download it. Check each licence again before release.
+Except the agent skills, nothing below is committed to this repository; the setup scripts download it. Check each licence again before release.
 
 | Item | Use | Licence (as stated by its source) | Source |
 |---|---|---|---|
@@ -21,6 +21,19 @@ Nothing below is committed to this repository; the setup scripts download it. Ch
 | Expy Kit (Blender) | Rig conversion | GPL v3 (covers the tool) | https://github.com/pKrime/Expy-Kit |
 | Rigify, FBX, Cycles (ship with Blender) | Rigging, file import, rendering | GPL (covers the tool) | https://www.blender.org |
 | Lighting images bundled with Blender | Sky and room lighting | CC0, by Greg Zaal (Poly Haven) | Inside the `bpy` package, `datafiles/studiolights/world` |
+
+## Agent skills (committed, in `.claude/skills/`; pinned commits in `SOURCES.md`)
+
+| Item | Use | Licence | Source |
+|---|---|---|---|
+| GodotPrompter | Development only, not in the game: Godot skills in `.claude/skills/` | MIT (Ship tier) | https://github.com/jame581/GodotPrompter |
+| godot-skill | Development only, not in the game: Godot toolkit skill in `.claude/skills/` | MIT (Ship tier) | https://github.com/haxqer/godot-skill |
+| awesome-gamedev-agent-skills | Development only, not in the game: game design disciplines in `.claude/skills/` | Apache 2.0 (Ship tier) | https://github.com/gamedev-skills/awesome-gamedev-agent-skills |
+| ForgeSkills | Development only, not in the game: production and visual quality skills in `.claude/skills/` | Apache 2.0 (Ship tier) | https://github.com/sekaikx/ForgeSkills |
+| blender-skills | Development only, not in the game: Blender skills in `.claude/skills/` | MIT (Ship tier) | https://github.com/el4cteo/blender-skills |
+| blender-game-skills | Development only, not in the game: image to 3D skill in `.claude/skills/` | MIT (Ship tier) | https://github.com/majidmanzarpour/blender-game-skills |
+| keyframe-coach | Development only, not in the game: animation skill in `.claude/skills/` | MIT (Ship tier) | https://github.com/Guilherme-M-Mateus/keyframe-coach |
+| blender-skills (set-dressing) | Development only, not in the game: set dressing skill in `.claude/skills/` | MIT (Ship tier) | https://github.com/arjun988/blender-skills |
 
 ## Godot add-ons (`tools/setup_addons.sh`)
 

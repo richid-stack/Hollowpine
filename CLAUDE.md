@@ -18,3 +18,6 @@ Quality bar: detailed, industry-level, as close to photorealistic as achievable.
 - Raw files that may not be redistributed (for example Mixamo's) never go into a public repository or public release.
 - Design source of truth: `docs/STORY.md` and `docs/ROADMAP.md`.
 - Software rendering checks appearance only. Performance numbers must come from real hardware.
+
+## Skills
+- `.claude/skills/` holds this project's skills; see its `README.md`. For guns, fights, pictures, builds and assets use the project's own skill first.
