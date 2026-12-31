@@ -363,6 +363,30 @@ func _run() -> void:
 	_player.max_health = tough
 	_player.recover_fully()
 
+	# --- he does not see through walls, and he looks for cover when shot at
+	await _stage(8.0)
+	Loadout.apply(_enemy, "armed")
+	_enemy.command = {}
+	var wall := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(3.0, 2.6, 0.3)
+	shape.shape = box
+	wall.add_child(shape)
+	_game.add_child(wall)
+	wall.global_position = Vector3(0.0, 1.3, 5.0)
+	_foe_shots = 0
+	_enemy.thinking = true
+	await _seconds(0.3)
+	_check(not _enemy.brain.sees, "with a wall between them he does not see the player")
+	_check(_foe_shots == 0, "and does not shoot at the wall")
+	wall.global_position = Vector3(2.6, 1.3, 2.5)  # off to one side now: somewhere to hide
+	await _seconds(0.2)
+	var hide: Variant = _enemy.brain._find_cover(_player)
+	_check(hide != null, "he finds a spot behind a wall that the player cannot see into")
+	wall.queue_free()
+	_enemy.thinking = false
+
 	# --- the hands hold the gun and do not go through it
 	await _stage(8.0)
 	if not _player.gun.in_hand():
