@@ -89,7 +89,7 @@ jobs:
           set -e
           mkdir -p zips mixamo sounds models
           {
-            gh release download animations-ready --repo "$PRIVATE_REPO" -p 'mixamo-combat.zip' -p 'mixamo-reactions.zip' -D zips
+            gh release download animations-ready --repo "$PRIVATE_REPO" -p 'mixamo-combat.zip' -p 'mixamo-reactions.zip' -p 'mixamo-locomotion.zip' -D zips
             gh release download assets-audio --repo "$PRIVATE_REPO" \
               -p 'freesound-combat.part-001.zip' -p 'freesound-combat-extra.part-001.zip' -p 'freesound-world.part-001.zip' -p 'freesound-foley-extra.part-001.zip' \
               -p 'freesound-ghana-world.part-001.zip' -p 'freesound-foley.part-001.zip' -p 'freesound-creatures.part-001.zip' -D zips

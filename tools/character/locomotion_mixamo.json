@@ -1,0 +1,5 @@
+{
+  "walk": { "clip": "gh_Walking.fbx", "loop": true, "gaze_pitch": -5.0 },
+  "jog": { "clip": "hf_Jog_Forward.fbx", "loop": true },
+  "sprint": { "clip": "hf_Fast_Run.fbx", "loop": true }
+}

@@ -208,8 +208,13 @@ print(f"CHARACTER height {height:.2f} m, meshes {len(meshes)}, "
 # ---------------------------------------------------------------- movement
 info = {}
 actions = {}
+# In private builds the walk and runs come from Mixamo's cleaner game loops instead (locomotion_mixamo.json).
+if args.mixamo:
+    for label, spec in json.load(open(os.path.join(HERE, "locomotion_mixamo.json"))).items():
+        if os.path.exists(os.path.join(args.mixamo, spec["clip"])):
+            gaits[label] = spec
 for label, spec in gaits.items():
-    clip = motion.Clip(os.path.join(args.mocap, "data", spec["clip"] + ".bvh"))
+    clip = motion.Clip(motion.clip_path(args.mixamo if spec["clip"].endswith(".fbx") else args.mocap, spec["clip"]))
     gait = label != "idle"
     samples, seconds, source_speed = motion.extract(clip, spec, gait)
     if "head_motion" in spec:

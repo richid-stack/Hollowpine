@@ -187,6 +187,18 @@ def close_loop(samples):
         s["hips"] = s["hips"] + fix_p * t
 
 
+def planted_speed(clip, a, b):
+    """The ground speed of a walk recorded on the spot: how fast the lower (planted) foot slides backwards."""
+    speeds = []
+    for f in range(a, b):
+        now, then = clip.pose(f)[0], clip.pose(f + 1)[0]
+        side = min(("Left", "Right"), key=lambda s: now[s + "ToeBase"].z + then[s + "ToeBase"].z)
+        step = then[side + "ToeBase"] - now[side + "ToeBase"]
+        speeds.append(-step.dot(FORWARD) * clip.fps)
+    speeds.sort()
+    return max(speeds[len(speeds) // 2], 0.1)
+
+
 def extract(clip, spec, gait):
     """Returns (samples, real seconds per loop, ground speed in recording units per second)."""
     rest_turn = Quaternion()
@@ -194,12 +206,18 @@ def extract(clip, spec, gait):
     if gait:
         # Judge poses with the walking direction pointing forward.
         travel = clip.pose(clip.last)[0]["Hips"] - clip.pose(clip.first)[0]["Hips"]
-        features = clip.features(yaw_between(Vector((travel.x, travel.y, 0.0))))
-        lo, hi = (int(round(s * MOCAP_FPS)) for s in spec["cycle_seconds"])
-        a, b = find_cycle(clip, features, lo, hi)
+        if spec.get("loop"):  # a game clip that is already one seamless loop, travelling or walking on the spot
+            a, b = clip.first, clip.last
+        else:
+            features = clip.features(yaw_between(Vector((travel.x, travel.y, 0.0))))
+            lo, hi = (int(round(s * clip.fps)) for s in spec["cycle_seconds"])
+            a, b = find_cycle(clip, features, lo, hi)
         move = clip.pose(b)[0]["Hips"] - clip.pose(a)[0]["Hips"]
         move.z = 0.0
-        turn = yaw_between(move)
+        in_place = move.length < 0.3 * clip.leg
+        turn = Quaternion() if in_place else yaw_between(move)
+        if in_place:
+            move = FORWARD * planted_speed(clip, a, b) * ((b - a) / clip.fps)
         count = 32
     else:
         length = int(spec["seconds"] * MOCAP_FPS)
@@ -211,7 +229,7 @@ def extract(clip, spec, gait):
             look += Vector((ahead.x, ahead.y, 0.0))
         turn = yaw_between(look)
         count = int(spec["seconds"] * 30)
-    seconds = (b - a) / MOCAP_FPS
+    seconds = (b - a) / clip.fps
     start = clip.pose(a)[0]["Hips"].copy()
     drift = clip.pose(b)[0]["Hips"] - start
     drift.z = 0.0

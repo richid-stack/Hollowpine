@@ -387,6 +387,16 @@ func _run() -> void:
 	wall.queue_free()
 	_enemy.thinking = false
 
+	# --- stepping sideways with the gun up turns the legs, not the chest
+	await _stage(8.0)
+	_player.command = {"guard": true, "aim_at": _enemy.bone_point("Spine2"), "dir": Vector3(1.0, 0.0, 0.0)}
+	await _seconds(0.8)
+	var legs: LegTurn = _player._leg_turn
+	_check(absf(legs.angle) > 0.7, "a sidestep turns the legs the way he goes (%.0f degrees)" % rad_to_deg(legs.angle))
+	_player.command = {"move": Vector2.ZERO}
+	await _seconds(0.8)
+	_check(absf(legs.angle) < 0.1, "and they square up again when he stops")
+
 	# --- the hands hold the gun and do not go through it
 	await _stage(8.0)
 	if not _player.gun.in_hand():

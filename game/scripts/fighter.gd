@@ -150,6 +150,7 @@ var _stun := 0.0
 var _push := Vector3.ZERO  ## a shove that carries the body along, metres per second, dying away on its own
 var _move_dir := Vector3.ZERO  ## the way the body travels; differs from the way it faces while guarding
 var _backwards := false
+var _leg_turn: LegTurn
 var _before_speed := 0.0
 var _since_action := 10.0
 var _reaction: Reaction
@@ -205,6 +206,8 @@ func _ready() -> void:
 	_fists = _modifier("FistPose", FistPose) as FistPose
 	_aim_pose = _modifier("AimPose", AimPose) as AimPose  # last, so it has the final say over arms and spine
 	_aim_pose.fighter = self
+	_leg_turn = _modifier("LegTurn", LegTurn) as LegTurn
+	_skeleton.move_child(_leg_turn, _reaction.get_index())  # before the others: they work on the turned body
 	_build_animation_tree()
 	if baking:
 		set_physics_process(false)  # the scene is only being written down, not played
@@ -1255,13 +1258,21 @@ func _animate(delta: float, ground_speed: float) -> void:
 	_tree.set(base + "gaits/blend_position", blend)
 	# Each gait is stored one second long, so the rate is simply strides per second.
 	var pace := clampf(anim_speed / step, 0.55, 2.1)
-	# backing away in guard plays the walk in reverse, which reads as a backwards step
-	var forward := Vector3(sin(heading), 0.0, cos(heading))
-	var along := get_real_velocity().dot(forward)
-	if along < -0.25 and absf(along) > ground_speed * 0.5:
-		_backwards = true
-	elif along > -0.1 or ground_speed < 0.1:
+	# Moving other than straight ahead: the hips and legs turn the way he goes (see LegTurn), and past a sideways step
+	# the walk plays in reverse with the legs turned the opposite way, which reads as stepping backwards.
+	var moving := get_real_velocity() * Vector3(1.0, 0.0, 1.0)
+	var turn := 0.0
+	if moving.length() > 0.25 and mode == Mode.FREE:
+		var off := angle_difference(heading, atan2(moving.x, moving.z))
+		if absf(off) > deg_to_rad(105.0 if not _backwards else 85.0):
+			_backwards = true
+			off = angle_difference(0.0, off - PI)
+		else:
+			_backwards = false
+		turn = clampf(off, -deg_to_rad(70.0), deg_to_rad(70.0))
+	elif ground_speed < 0.1:
 		_backwards = false
+	_leg_turn.angle = lerp_angle(_leg_turn.angle, turn * move_amount, 1.0 - exp(-10.0 * delta))
 	_tree.set(base + "pace/scale", -pace if _backwards else pace)
 	_tree.set(base + "move/blend_amount", move_amount)
 	if _tree.get(base + "upper/blend_amount") != null:
