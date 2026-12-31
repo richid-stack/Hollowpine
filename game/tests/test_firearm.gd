@@ -35,6 +35,7 @@ class HandProbe extends SkeletonModifier3D:
 
 
 func _initialize() -> void:
+	OS.set_environment("HOLLOWPINE_FOE", "builtin")  # the worn gear tested here is fitted to the built-in man
 	OS.set_environment("HOLLOWPINE_TEST", "1")
 	OS.set_environment("HOLLOWPINE_FIGHT", "1")
 	OS.set_environment("HOLLOWPINE_LOADOUT", "light")

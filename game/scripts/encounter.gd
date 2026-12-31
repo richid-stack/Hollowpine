@@ -21,7 +21,7 @@ var _since_end := 0.0
 
 func _ready() -> void:
 	enemy = Enemy.make()
-	if ResourceLoader.exists(Heroes.FOE):
+	if ResourceLoader.exists(Heroes.FOE) and OS.get_environment("HOLLOWPINE_FOE") != "builtin":
 		enemy.model_path = Heroes.FOE
 	enemy.heading = 0.0  # facing south, towards the player
 	enemy.position = yard.enemy_at
