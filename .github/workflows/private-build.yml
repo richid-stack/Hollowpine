@@ -106,13 +106,13 @@ jobs:
             unzip -q -o zips/freesound-ghana-world.part-001.zip '*/254125_*' '*/253664_*' -d sounds
             unzip -q -o zips/freesound-foley.part-001.zip '*/554907_*' '*/163383_*' '*/624478_*' -d sounds
             unzip -q -o zips/freesound-creatures.part-001.zip '*/211536_*' '*/370036_*' -d sounds
-            # the two characters the player can choose between (Mixamo: private builds only)
+            # the two characters the player can choose between, and the opponent (Mixamo: private builds only)
             gh release download assets-characters --repo "$PRIVATE_REPO" -p 'mixamo-hf-characters.part-00*.zip' -D zips
             for z in zips/mixamo-hf-characters.part-*.zip; do
-              unzip -q -o -j "$z" '*character_refined/Joe.fbx/*' '*character_refined/Swat_Guy.fbx/*' -d heroes || [ $? = 11 ]
+              unzip -q -o -j "$z" '*character_refined/Joe.fbx/*' '*character_refined/Swat_Guy.fbx/*' '*character_refined/Adam.fbx/*' -d heroes || [ $? = 11 ]
             done
             rm -f zips/mixamo-hf-characters.part-*.zip
-            [ -s heroes/Joe.fbx ] && [ -s heroes/Swat_Guy.fbx ]
+            [ -s heroes/Joe.fbx ] && [ -s heroes/Swat_Guy.fbx ] && [ -s heroes/Adam.fbx ]
             # the street: a saloon car, palms and a power pole
             gh release download assets-vehicles --repo "$PRIVATE_REPO" -p 'sketchfab-vehicles.part-002.zip' -D zips
             gh release download assets-buildings --repo "$PRIVATE_REPO" -p 'sketchfab-ghana-streets.part-001.zip' -D zips

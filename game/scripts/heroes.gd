@@ -10,6 +10,9 @@ const LIST: Array[Dictionary] = [
 		"shade": Color(0.42, 0.45, 0.5)},  # the file's camouflage is pale grey; a night operator wears it dark
 ]
 
+## The man in the yard, built the same way; without him the opponent is the built-in man.
+const FOE := "res://assets/character/foe/hero.glb"
+
 static var chosen := ""  ## kept while the game runs, so restarting the yard does not ask again
 
 
