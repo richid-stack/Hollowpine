@@ -23,6 +23,7 @@ const LANE_HALF := 1.7  ## half the width between the two walls of containers
 static var from_code := false  ## true while the scene is being (re)made from the code below (`bash tools/bake_yard.sh`)
 
 var area := "test"
+var in_town := false  ## the yard stands in the city: the ground reaches further and the gate is open
 var spawn := SPAWN  ## where the player starts (and starts again)
 var enemy_at := Vector3(0.0, 0.02, 4.5)  ## where the opponent stands at the start of the fight
 var _skip_props := false  ## while true the layout code below places nothing: the scene already has the props
@@ -57,6 +58,21 @@ func _ready() -> void:
 	_distance()
 	_ground_cover()
 	_skip_props = false
+	if in_town:
+		_open_to_town()
+
+
+## In the city the gate stands open, and the flat pictures of a town that stood to the south, east and west give way
+## to the real streets.
+func _open_to_town() -> void:
+	for node: Node in find_children("*", "Node3D", true, false):
+		var prop := node as Prop
+		if prop == null:
+			continue
+		var at := prop.global_position
+		if prop.kind == "gate" or (prop.kind.begins_with("skyline") and at.z > -60.0):
+			prop.get_parent().remove_child(prop)
+			prop.queue_free()
 
 
 func mesh_of(prop: String) -> Mesh:
@@ -104,13 +120,14 @@ func _box(parent: Node3D, size: Vector3, centre: Vector3) -> void:
 
 func _ground() -> void:
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(220.0, 220.0)
+	var reach := 800.0 if in_town else 220.0
+	plane.size = Vector2(reach, reach)
 	var node := MeshInstance3D.new()
 	node.mesh = plane
 	node.material_override = Materials.ground()
 	node.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 	add_child(node)
-	_box(self, Vector3(220.0, 1.0, 220.0), Vector3(0.0, -0.5, 0.0))
+	_box(self, Vector3(reach, 1.0, reach), Vector3(0.0, -0.5, 0.0))
 
 
 func _boundary() -> void:

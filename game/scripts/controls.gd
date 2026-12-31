@@ -16,6 +16,7 @@ const KEYS := {
 	"draw_weapon": [KEY_1],
 	"reload": [KEY_R],
 	"torch": [KEY_T],
+	"interact": [KEY_G],
 	"pause": [KEY_ESCAPE],
 	"fullscreen": [KEY_F11],
 	"stats": [KEY_F3],
@@ -36,6 +37,7 @@ const BUTTONS := {
 	"draw_weapon": [JOY_BUTTON_DPAD_UP],
 	"reload": [JOY_BUTTON_X],
 	"torch": [JOY_BUTTON_DPAD_RIGHT],
+	"interact": [JOY_BUTTON_DPAD_LEFT],
 	"pause": [JOY_BUTTON_START],
 }
 const AXES := {

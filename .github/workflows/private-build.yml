@@ -113,6 +113,11 @@ jobs:
             done
             rm -f zips/mixamo-hf-characters.part-*.zip
             [ -s heroes/Joe.fbx ] && [ -s heroes/Swat_Guy.fbx ]
+            # the street: a saloon car, palms and a power pole
+            gh release download assets-vehicles --repo "$PRIVATE_REPO" -p 'sketchfab-vehicles.part-002.zip' -D zips
+            gh release download assets-buildings --repo "$PRIVATE_REPO" -p 'sketchfab-ghana-streets.part-001.zip' -D zips
+            unzip -q -o zips/sketchfab-vehicles.part-002.zip '*/sf-36f95ef*/*' -d city
+            unzip -q -o zips/sketchfab-ghana-streets.part-001.zip '*/sf-917c18d*/*' '*/sf-39052ea*/*' '*/sf-13b1a28*/*' -d city
           } > "$RUNNER_TEMP/fetch.log" 2>&1 || { echo "fetching failed (details are in the private logs, not here)"; cp "$RUNNER_TEMP/fetch.log" fetch-failed.log; exit 1; }
           echo "Mixamo clips: $(ls mixamo/*.fbx | wc -l)"
 
@@ -176,6 +181,12 @@ jobs:
           MIXAMO_DIR: ${{ github.workspace }}/mixamo
         run: bash tools/build_heroes.sh > "$RUNNER_TEMP/heroes.log" 2>&1 && echo "characters built" || { echo "character build failed (see the private logs)"; exit 1; }
 
+      - name: Prepare the car, palms and poles for the town
+        working-directory: hollowpine
+        run: |
+          source tools/env.sh
+          "$PY" tools/city_private.py "$GITHUB_WORKSPACE/city" > "$RUNNER_TEMP/city.log" 2>&1 && [ -s game/assets/city/car.glb ] && echo "town models ready" || { echo "town models failed (see the private logs)"; exit 1; }
+
       - name: Test movement, camera and fight
         working-directory: hollowpine
         run: |
@@ -193,6 +204,7 @@ jobs:
           for f in area body gun; do printf '\n' >> SOUND-SOURCES.txt; cat "../../../$f-sound-credits.txt" >> SOUND-SOURCES.txt; done
           echo "3D models (CC BY, from Sketchfab; fitted to the character by tools/gear/fit.py):" > MODEL-SOURCES.txt
           cat ../../../models/weapons/sketchfab-weapons/*/*/ATTRIBUTION.txt >> MODEL-SOURCES.txt
+          find ../../../city -name ATTRIBUTION.txt -exec cat {} + >> MODEL-SOURCES.txt
           printf '%s\n' "PRIVATE BUILD. Contains Mixamo (Adobe) animations and Freesound recordings." \
             "Do not share or publish it. Sound licences and authors: SOUND-SOURCES.txt; 3D models: MODEL-SOURCES.txt." > PRIVATE-README.txt
           zip -q -9 -r ../Hollowpine-private-windows.zip .

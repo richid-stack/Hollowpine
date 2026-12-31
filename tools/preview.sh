@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Plays the game on a virtual screen and records still pictures and a short tour video.
 # Software rendering (no graphics card): checks appearance only, says nothing about speed.
-#   bash tools/preview.sh [stills|movie|all|fightstills|fightgun|fight|area|areawalk|gunplay]
+#   bash tools/preview.sh [stills|movie|all|fightstills|fightgun|fight|area|areawalk|gunplay|city]
 #   HOLLOWPINE_ONLY=3_yard bash tools/preview.sh stills     one picture only
 set -euo pipefail
 cd "$(dirname "$0")/.."; source tools/env.sh
@@ -87,6 +87,14 @@ if [ "$WANT" = area ]; then
   grep -q "^STILLS OK" build/logs/areastills.log
   for f in "$OUT"/areastills/*.png; do convert "$f" -quality 92 "$OUT/$(basename "${f%.png}").jpg"; done
   ls "$OUT"/a*.jpg
+fi
+
+if [ "$WANT" = city ]; then
+  echo "== the town and the drive"
+  play city "${STILL_SIZE:-1280x720}" --fixed-fps 30
+  grep -q "^STILLS OK" build/logs/city.log
+  for f in "$OUT"/city/*.png; do convert "$f" -quality 92 "$OUT/$(basename "${f%.png}").jpg"; done
+  ls "$OUT"/c*.jpg
 fi
 
 if [ "$WANT" = areawalk ]; then

@@ -49,6 +49,9 @@ func _ready() -> void:
 	elif mode == "fightgun":
 		set_physics_process(false)
 		_gun_stills()
+	elif mode == "city":
+		set_physics_process(false)
+		_city_stills()
 	elif mode == "areastills":
 		set_physics_process(false)
 		_take_shots(_area_shots())
@@ -655,3 +658,45 @@ func _stage(gap: float) -> void:
 	await get_tree().physics_frame
 	rig.snap()
 	await _frames(int(OS.get_environment("HOLLOWPINE_SETTLE")) if OS.get_environment("HOLLOWPINE_SETTLE") != "" else 24)
+
+
+## Pictures of the town: the man beside his car, then the drive seen from behind the car and along the streets.
+func _city_stills() -> void:
+	var trip: Trip = main.trip
+	var car := trip.car
+	var only := OS.get_environment("HOLLOWPINE_ONLY")
+	for i in 40:
+		await get_tree().physics_frame
+	await _city_shot("c1_start", only, Vector3.ZERO, Vector3.ZERO, 60.0)
+	var camera := Camera3D.new()
+	camera.far = 900.0
+	add_child(camera)
+	camera.make_current()
+	var at := car.global_position
+	await _city_shot("c2_car", only, at + Vector3(3.6, 1.5, -4.6), at + Vector3(0.0, 0.7, 0.0), 45.0, camera)
+	await _city_shot("c3_street", only, Vector3(1.5, 2.0, 175.0), Vector3(-1.0, 3.0, 110.0), 62.0, camera)
+	await _city_shot("c4_junction", only, Vector3(-2.0, 7.0, 150.0), Vector3(12.0, 1.0, 122.0), 62.0, camera)
+	await _city_shot("c5_shops", only, Vector3(-86.0, 1.8, 215.0), Vector3(-98.0, 2.8, 196.0), 60.0, camera)
+	await _city_shot("c6_gate", only, Vector3(3.0, 2.4, 52.0), Vector3(0.0, 2.0, 20.0), 60.0, camera)
+	car.global_position = Vector3(2.4, 0.1, 190.0)
+	car.reset_physics_interpolation()
+	camera.queue_free()
+	trip.get_in()
+	for i in 60:
+		await get_tree().physics_frame
+	await _city_shot("c7_drive", only, Vector3.ZERO, Vector3.ZERO, 68.0)
+	print("STILLS OK")
+	get_tree().quit()
+
+
+func _city_shot(label: String, only: String, from: Vector3, to: Vector3, fov: float, camera: Camera3D = null) -> void:
+	if only != "" and not label.begins_with(only):
+		return
+	if camera:
+		camera.fov = fov
+		camera.look_at_from_position(from, to)
+	for i in int(OS.get_environment("HOLLOWPINE_SETTLE") if OS.get_environment("HOLLOWPINE_SETTLE") != "" else "12"):
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(_out.path_join(label + ".png"))
+	print("SHOT ", label)

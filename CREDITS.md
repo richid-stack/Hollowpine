@@ -110,3 +110,17 @@ The owner's private repository holds material that may not be redistributed. A b
 | ERJA motion library (35 clips in `Annimate`) | None found | Unknown: do not use until the source and licence are known |
 | Gun models in `weapons` | None found | Unknown, Prototype at best; do not use |
 | Halo battle rifle in `weapons` | Another company's game weapon | **Never** |
+
+## Town models (private builds only)
+
+From the private library's Sketchfab folders, all **CC BY 4.0** (**Ship** tier with this credit). Like the rest of that
+library they are never committed here and appear only in private builds (`tools/city_private.py`). The car carries a
+maker's badge (a trademark): replace or de-badge it before any sale.
+
+| Model | Sketchfab id |
+|---|---|
+| "2014 Toyota Corolla E180 EU (with interior)" (wheels cut apart) | 36f95efb0585464cae43a25a3b3392e8 |
+| "Realistic Palm Tree 4 Free", "Realistic Palm Tree Free" | 917c18d6b2d04d33950dea6e20bc074f, 39052ea764c945858449e699318efa53 |
+| "13.8kv Power Pole" | 13b1a28037914b439da6dd4b0e97c19e |
+
+Each model's author is named in the `ATTRIBUTION.txt` that the build copies into `MODEL-SOURCES.txt`.

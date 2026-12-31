@@ -62,6 +62,12 @@ jobs:
           STILL_SIZE: 1280x720
           HOLLOWPINE_ONLY: a1,a2,a3,a4,a5,a6,a7,a8
         run: bash tools/preview.sh area
+      - name: Record town pictures
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          STILL_SIZE: 1280x720
+        run: bash tools/preview.sh city
       - name: Record preview pictures and video
         continue-on-error: true
         run: bash tools/preview.sh

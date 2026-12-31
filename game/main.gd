@@ -5,8 +5,8 @@ extends Node3D
 ##   HOLLOWPINE_CAPTURE=movie|stills   play a scripted tour and save pictures
 ##   HOLLOWPINE_TEST=1                 no menu or mouse capture, for automated tests
 ##   HOLLOWPINE_FIGHT=1|0              force the yard fight on or off (on in normal play, off in tests and tours)
-##   HOLLOWPINE_AREA=night|dusk        night is chapter 1's container yard (normal play); dusk is the open test yard
-##                                     (tests, tours and the recorded fight)
+##   HOLLOWPINE_AREA=city|night|dusk   city is normal play: drive through town to chapter 1's container yard. night is
+##                                     the yard alone; dusk is the open test yard (tests, tours and the recorded fight)
 ##   HOLLOWPINE_LOADOUT=none|light|full|heavy   what the player carries (full in normal play, none in tests and tours)
 ##   HOLLOWPINE_ENEMY_LOADOUT=none|vest|armed   what the opponent carries (none unless asked)
 
@@ -20,6 +20,7 @@ var encounter: Encounter
 var fight_hud: FightHud
 var quality := "high"
 var area := "night"
+var trip: Trip
 
 
 func _ready() -> void:
@@ -34,11 +35,12 @@ func _ready() -> void:
 		Heroes.chosen = await select.picked
 	area = OS.get_environment("HOLLOWPINE_AREA")
 	if area == "":
-		area = "night" if (not automated or capture.begins_with("area") or capture == "gunplay") else "dusk"
+		area = "city" if not automated or capture == "city" else ("night" if capture.begins_with("area") or capture == "gunplay" else "dusk")
 	atmosphere = Atmosphere.new()
-	atmosphere.night = area == "night"
+	atmosphere.night = area != "dusk"
 	add_child(atmosphere)
-	yard = Yard.new("night" if area == "night" else "test")
+	yard = Yard.new("night" if area != "dusk" else "test")
+	yard.in_town = area == "city"
 	add_child(yard)
 	player = Player.make()
 	player.position = yard.spawn
@@ -49,6 +51,16 @@ func _ready() -> void:
 	add_child(rig)
 	player.camera = rig
 	var film := _film_layer()
+	if area == "city":
+		var city := City.new()
+		add_child(city)
+		trip = Trip.new()
+		trip.city = city
+		trip.player = player
+		trip.rig = rig
+		add_child(trip)
+		player.teleport(city.start + Vector3(2.4, -0.4, -1.0), PI)
+		rig.snap()
 
 	var settings := ConfigFile.new()
 	if not automated:
@@ -61,7 +73,7 @@ func _ready() -> void:
 	Torch.shadows = quality != "lowest"
 
 	var fight := OS.get_environment("HOLLOWPINE_FIGHT")
-	if fight == "1" or (fight == "" and (not automated or capture.begins_with("fight") or capture.begins_with("area") or capture == "gunplay")):
+	if fight == "1" or (fight == "" and (not automated or capture == "city" or capture.begins_with("fight") or capture.begins_with("area") or capture == "gunplay")):
 		encounter = Encounter.new()
 		encounter.player = player
 		encounter.rig = rig
@@ -74,6 +86,8 @@ func _ready() -> void:
 		fight_hud.layer = film.layer + 1
 		add_child(fight_hud)
 		encounter.hud = fight_hud
+		if trip:
+			trip.fight_hud = fight_hud
 
 	var loadout := OS.get_environment("HOLLOWPINE_LOADOUT")
 	if loadout == "":
@@ -83,7 +97,7 @@ func _ready() -> void:
 	Loadout.apply(player, loadout)
 	if encounter != null:
 		Loadout.apply(encounter.enemy, OS.get_environment("HOLLOWPINE_ENEMY_LOADOUT") if OS.get_environment("HOLLOWPINE_ENEMY_LOADOUT") != "" else "none")
-	if area == "night":
+	if area != "dusk":
 		_fill_light(player)
 		if encounter != null:
 			_fill_light(encounter.enemy)
