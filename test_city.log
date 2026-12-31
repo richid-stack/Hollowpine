@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  the car stands on its wheels (-0.10)
+PASS  and level
+PASS  the man starts beside it
+PASS  he gets in
+PASS  the throttle takes it north (50 m in 4 s)
+PASS  in a straight line (drifted 0.0 m)
+PASS  he cannot step out of a moving car
+PASS  steering left turns it west
+PASS  the handbrake stops it (0.0 m/s)
+PASS  and he gets out
+PASS  beside the car
+PASS  at the gate the objective changes
+PASS  he walks in through the open gate (z 18.3)
+PASS  and the search begins
+TESTS OK
