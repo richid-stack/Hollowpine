@@ -43,6 +43,16 @@ jobs:
           path: build/win/
           retention-days: 3
           if-no-files-found: error
+      - name: Build Android app
+        continue-on-error: true
+        timeout-minutes: 40
+        run: bash tools/export_android.sh
+      - uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: Hollowpine-android
+          path: build/android/Hollowpine.apk
+          retention-days: 3
       # the pictures are for looking at; a slow runner must not make a good build look broken
       - name: Record fight pictures
         continue-on-error: true

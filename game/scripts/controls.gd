@@ -61,6 +61,11 @@ static func setup() -> void:
 			event.physical_keycode = key
 			_bind(action, event)
 	for action: String in MOUSE:
+		if TouchControls.wanted():
+			# a finger on the screen also counts as a mouse click: it must not throw a punch
+			if not InputMap.has_action(action):
+				InputMap.add_action(action, 0.2)
+			continue
 		for button: MouseButton in MOUSE[action]:
 			var event := InputEventMouseButton.new()
 			event.button_index = button

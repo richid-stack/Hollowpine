@@ -102,12 +102,22 @@ func _ready() -> void:
 		if encounter != null:
 			_fill_light(encounter.enemy)
 
+	if TouchControls.wanted():
+		var touch := TouchControls.new()
+		touch.player = player
+		touch.rig = rig
+		touch.trip = trip
+		touch.layer = film.layer + 2
+		add_child(touch)
+
 	if capture != "":
 		player.accepts_input = false
 		var director := Director.new()
 		director.main = self
 		director.mode = capture
 		add_child(director)
+	elif TouchControls.wanted():
+		pass  # the keyboard menu and its hints are of no use on a phone
 	elif not automated:
 		var hud := Hud.new()
 		hud.main = self
@@ -135,6 +145,8 @@ func _fill_light(fighter: Node3D) -> void:
 ## An integrated chip starts on "low" and a computer with no graphics chip on "lowest"; anything else on "high".
 ## The menu changes it, and a level chosen there is remembered.
 func _default_quality() -> String:
+	if OS.has_feature("mobile"):
+		return "lowest"
 	match RenderingServer.get_video_adapter_type():
 		RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
 			return "low"

@@ -85,8 +85,13 @@ func get_out() -> bool:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if driving and event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		_look = wrapf(_look - event.relative.x * CameraRig.MOUSE, -PI, PI)
-		_since_look = 0.0
+		turn_view(event.relative.x * CameraRig.MOUSE)
+
+
+## Swings the driving camera round the car.
+func turn_view(turn: float) -> void:
+	_look = wrapf(_look - turn, -PI, PI)
+	_since_look = 0.0
 
 
 func _physics_process(_delta: float) -> void:
@@ -114,8 +119,10 @@ func _physics_process(_delta: float) -> void:
 		"enter": line = "Stop, get out and go in through the gate"
 		"search": line = "Search the yard"
 	if driving:
-		line += "\n%d km/h    W/S drive and brake, A/D steer, Space handbrake, G get out" % int(absf(car.forward_speed()) * 3.6)
-	elif near:
+		line += "\n%d km/h" % int(absf(car.forward_speed()) * 3.6)
+		if not TouchControls.wanted():
+			line += "    W/S drive and brake, A/D steer, Space handbrake, G get out"
+	elif near and not TouchControls.wanted():
 		line += "\nG  get in the car"
 	_label.text = line
 

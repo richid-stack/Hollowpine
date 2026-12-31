@@ -19,3 +19,6 @@ if grep -q "SCRIPT ERROR" build/logs/test_firearm.log; then echo "Script errors 
 timeout 600 "$GODOT" --headless --fixed-fps 60 --path game -s res://tests/test_city.gd 2>&1 | tee build/logs/test_city.log
 grep -q "^TESTS OK" build/logs/test_city.log
 if grep -q "SCRIPT ERROR" build/logs/test_city.log; then echo "Script errors found"; exit 1; fi
+timeout 600 "$GODOT" --headless --fixed-fps 60 --path game -s res://tests/test_touch.gd 2>&1 | tee build/logs/test_touch.log
+grep -q "^TESTS OK" build/logs/test_touch.log
+if grep -q "SCRIPT ERROR" build/logs/test_touch.log; then echo "Script errors found"; exit 1; fi

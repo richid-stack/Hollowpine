@@ -223,6 +223,12 @@ jobs:
           HOLLOWPINE_HERO: swat
         run: bash tools/preview.sh areawalk > "$RUNNER_TEMP/video.log" 2>&1 && echo "video recorded" || echo "video failed (see the private logs)"
 
+      - name: Build the Android app for the owner's phone
+        continue-on-error: true
+        timeout-minutes: 45
+        working-directory: hollowpine
+        run: bash tools/export_android.sh > "$RUNNER_TEMP/android.log" 2>&1 && echo "Android app built" || { echo "Android app failed (see the private logs)"; exit 1; }
+
       - name: Publish to the private release hollowpine-builds-private (private repo only)
         if: ${{ always() }}
         env:
@@ -244,6 +250,9 @@ jobs:
           if [ -f hollowpine/build/previews/areawalk.mp4 ]; then
             cp hollowpine/build/previews/areawalk.mp4 "$RUNNER_TEMP/send/Hollowpine-private-walkin-video-run$RUN.mp4"
             cp hollowpine/build/previews/areawalk.mp4 "$RUNNER_TEMP/send/Hollowpine-private-walkin-video-latest.mp4"
+          fi
+          if [ -f hollowpine/build/android/Hollowpine.apk ]; then
+            cp hollowpine/build/android/Hollowpine.apk "$RUNNER_TEMP/send/Hollowpine-private-android-latest.apk"
           fi
           gh release view hollowpine-builds-private --repo "$PRIVATE_REPO" > /dev/null 2>&1 || gh release create hollowpine-builds-private --repo "$PRIVATE_REPO" \
             --title "hollowpine-builds-private" --notes "PRIVATE Windows builds of Hollowpine with restricted assets. Do not share." > /dev/null
